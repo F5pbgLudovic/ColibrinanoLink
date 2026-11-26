@@ -1,0 +1,364 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Ostatné frekvencie
+13|Klasická (modrá, zelená, žltá, červená)
+14|Dúha
+15|Teplá (čierna, červená, žltá, biela)
+16|Sivá (čierna a biela)
+17|Zelený fosfor
+18|Ľad (modrá a azúrová)
+19|Plazma (fialová, oranžová, žltá)
+20|Jantárová
+21|Klasická (zelená, žltá, červená)
+22|Ľadová modrá
+23|Biela
+24|Fialová
+25|Ladenie zamknuté (Shift+T odomkne)
+26|Ladenie zamknuté na transceiveri: zapnite „Riadiť“ pre ladenie transceivera odtiaľto
+27|Zastavené
+28|Chyba kľúča: 
+29|Chyba zvuku: 
+30|Chyba spustenia: 
+31|Beží
+32|Zvuk: obnovenie nie je možné (
+33|Spektrum: pásmo %s (%.3f až %.3f MHz)
+34|%d bodov — RBW %.1f Hz
+35|AGC vyp.
+36|AGC rýchle
+37|AGC stredné
+38|AGC pomalé
+39|Obdĺžnikové (bez okna) — bočné laloky −13 dB
+40|Hann (predvolené) — bočné laloky −31 dB
+41|Hamming — bočné laloky −43 dB
+42|Blackman — bočné laloky −58 dB
+43|Nuttall (4 členy) — bočné laloky −93 dB
+44|Blackman-Harris (4 členy) — bočné laloky −92 dB
+45|Blackman-Nuttall — bočné laloky −98 dB
+46|Kaiser β = 9 — bočné laloky −80 dB
+47|Kaiser β = 14 — bočné laloky −120 dB (veľmi vysoká presnosť)
+48|Flat-top — presná úroveň čiar
+49|Gauss — bez zákmitov, široké čiary
+50|SDR-Device
+51|Soundcard
+52|Možnosti
+53|Štart
+54|FreqMgr
+55|VFO A
+56|Hlasitosť
+57|AGC prah
+58|Sync
+59|Stlmiť PTT
+60|Min. latencia
+61|NB RF
+62|NB IF
+63|Stlmiť
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Vodopád
+69|Spektrum
+70|Zoom
+71|Rýchlosť
+72|Posun IF %+.0f Hz (stredné tlačidlo = 0)
+73|Žiadne (okamžité)
+74|Veľmi slabé (0,15 s)
+75|Slabé (0,3 s)
+76|Stredné (0,6 s)
+77|Silné (1 s)
+78|Veľmi silné (2 s)
+79|Squelch
+80|TX — zvuk vypnutý
+81|VFO B
+82|Stop
+83|AGC str.
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|zvuk uvoľnený (Mute)
+88|zvuk %s %.1f ms, latencia ≈ %.0f ms
+89|zdieľaný
+90| (IF)
+91| zrkadlo
+92|Nahrávanie
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink: %.0f %%
+95|Konverzia na MP3…
+96|Nahrávanie MP3: 
+97|MP3 nedostupné, nahrávka WAV zachovaná: 
+98|REC: najprv spustite príjem
+99|REC prebieha (MP3 po zastavení): 
+100|Nahrávanie IQ dokončené: 
+101|Nahrávanie IQ: 
+102|DIG horné (PKT-U)
+103|DIG dolné (PKT-L)
+104|Automatické zarovnanie
+105|Úplné zarovnanie nie je možné: ovláda transceiver. Vyžaduje pripojený HamRadioLink, aktívne „Riadiť“, aktívny Sync, zvolený VFO A, transceiver v príjme a spustený príjem.
+106|Úplné zarovnanie: ladenie na 7,300 MHz…
+107|Zarovnanie: stabilizácia…
+108|Zarovnanie prerušené: príjem nie je spustený.
+109|Prerušené: prebieha vysielanie alebo sa stratilo spojenie s HamRadioLink.\n
+110|Úplné zarovnanie: režim %s (%d/8)
+111|režim sa na transceiveri nepodarilo nastaviť (ignorované)
+112|Úplné zarovnanie: návrat na pôvodný režim a frekvenciu…
+113|Úplné zarovnanie dokončené. Globálny posun %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG horné %.0f, DIG dolné %.0f, AM %.0f, FM %.0f Hz. Transceiver vrátený na %.3f kHz.
+114|Zarovnanie: meranie %d (%d/6)
+115|vo viditeľnom pásme je málo vysielacích nosných (mriežka 5 kHz). Naladte transceiver na vysielacie pásmo (napr. 7,3 MHz) a zopakujte.
+116|kontrolné meranie sa nepodarilo vykonať.
+117|už zarovnané (odchýlka %+.1f Hz na %d nosných).
+118|posun režimu
+119|globálny posun
+120|odchýlka %+.1f Hz → %+.1f Hz (%d nosných).
+121|Zisk podľa pásma
+122|Príjem nie je spustený.
+123|Prebieha zarovnanie.
+124|Nastavenie všetkých pásiem ovláda transceiver (len príjem, nikdy vysielanie).\nVyžaduje pripojený HamRadioLink, aktívne „Riadiť“, aktívny Sync, zvolený VFO A a transceiver v príjme.
+125|Zisk podľa pásma: prechod pásmami…
+126|Zisk podľa pásma: meranie šumu na %s…
+127|Nastavenie zisku prerušené.
+128|Zisk podľa pásma: %s (%d/11)…
+129|Pásmo %s: transceiver je naladený na %.3f MHz.\n\nTeraz nastavte pásmo (ladenie ATU, anténa): urobíte to vy, program nikdy nevysiela.\n\nÁno = zmerať šum tohto pásma\nNie = preskočiť toto pásmo\nZrušiť = zastaviť a vrátiť transceiver ako predtým
+130|Zisk podľa pásma: %s (%d/11)
+131|%s: preskočené\n
+132|Zastavené operátorom.\n
+133|%s: šum %.1f dBFS → zisk %+.1f dB\n
+134|Zisk %s: %+.1f dB
+135|Zisk podľa pásma: návrat na pôvodnú frekvenciu…
+136|Hotovo. Transceiver vrátený na %.3f kHz.
+137|Predvolený výstup Windows
+138|Zobrazenie
+139|Spektrum a vodopád
+140|Prehodiť polohu spektrum / vodopád
+141|Vodopád: posun nahor
+142|Pevné spektrum (frekvencia sa po ňom pohybuje)
+143|Podržanie špičiek (peak hold)
+144|Okno spektra (FFT)
+145|Paleta vodopádu
+146|Štýl spektra
+147|Vyhladenie S-metra
+148|Zobraziť čas v UTC (nezaškrtnuté: miestny čas)
+149|Automatická úroveň spektra (raz)
+150|Príjem
+151|Nastavovaný režim
+152|Filter režimu
+153|Dolná hrana (vzdialenosť od nosnej)
+154|Horná hrana (AM, SAM, FM: polovičná šírka)
+155|Strmosť filtra: rád (4 až 16)
+156|4 rýchle filtre (tlačidlá pod S-metrom)
+157|Filter %d: dolná hrana
+158|Filter %d: horná hrana
+159|AGC režimu
+160|Rýchlosť AGC
+161|Vypnuté (pevný zisk = prah)
+162|Rýchla
+163|Stredná
+164|Pomalá
+165|Prah / zisk AGC
+166|%s: nábeh
+167|%s: doznievanie
+168|%s: výdrž
+169|Squelch, notch, šum
+170|Squelch (−140 = vypnutý)
+171|Frekvencia ručného notchu
+172|Prah blankera NB (× priemerná úroveň)
+173|Redukcia šumu NR (0 až 1)
+174|Zvuk
+175|Zvukový výstup
+176|Exkluzívny režim (minimálna latencia, blokuje ostatné zvuky)
+177|Stlmiť zvuk počas môjho vysielania (čítané cez HamRadioLink)
+178|Ekvalizér
+179|10-pásmový ekvalizér…
+180|Transceiver
+181|HamRadioLink (frekvencia a režim transceivera)
+182|Pripojiť sa k HamRadioLink na sledovanie transceivera
+183|Riadiť transceiver (posielať frekvenciu a režim)
+184|Adresa servera
+185|Port
+186|Kľúč
+187|ColibriNANO
+188|SDR-Device: rýchlosť IQ, ATT / Preamp…
+189|Kalibrácia (IF, posuny, zrkadlo, zarovnanie)… (zatvorí toto okno)
+190|Kalibrácia sa mení len tu (alebo v Možnosti > Kalibrácia).
+191|Zisk príjmu podľa pásma (spektrum, S-meter a zvuk)
+192|Aktuálne pásmo: %s — použitý zisk: %+.1f dB
+193|Automatické nastavenie
+194|Cieľová úroveň šumu
+195|Tu nameraná úroveň šumu: %.1f dBFS (aktuálny zisk %+.1f dB)
+196|Nastaviť aktuálne pásmo (meranie 6 s)
+197|Nastaviť všetky pásma (ovláda transceiver)
+198|Všetky pásma: transceiver sa naladí na každé pásmo, vy nastavíte ATU,
+199|potom potvrdíte; program nikdy nevysiela. Rovnaká cieľová úroveň šumu na každom pásme.
+200|Susedné vysielacie pásmo: zisk najbližšieho amatérskeho pásma.
+201|Diagnostika
+202|Diagnostický záznam
+203|Exportovať diagnostický záznam…
+204|Vytvorí textový súbor: verzia, Windows, USB hardvér, nastavenia, udalosti.
+205|Žiadne zariadenie nie je otvorené. Súbor v Documents\\ColibrinanoLink.
+206|SDR prijímače
+207|USB hardvér zistený na tomto PC…
+208|Známe SDR prijímače a stav podpory…
+209|Pamäte
+210|Frekvencie a pásma
+211|Pamäte frekvencií…
+212|Správca pásiem (FreqMgr)…
+213|Nastavenia ColibrinanoLink
+214|Kalibrácia ColibriNANO
+215|Kľúč je na IF výstupe transceivera (zobrazenie = frekvencia transceivera)
+216|Frekvencia IF
+217|Globálny posun
+218|Posuny podľa režimu (Hz):
+219|AM / SAM
+220|CW (horné pásmo)
+221|CW (dolné pásmo, CW-R)
+222|DIG (horné pásmo, PKT-U)
+223|DIG (dolné pásmo, PKT-L)
+224|Obrátiť znamienko posunov režimov
+225|Zrkadlo RF spektra všeobecne (inverzia spektra)
+226|Zrkadlo len od frekvencie:
+227|… hraničná frekvencia
+228|Hodiny prevodníka kľúča
+229|Úroveň zodpovedajúca S9
+230|Pôvodné hodnoty a zarovnanie
+231|Reset: pôvodné hodnoty tohto kľúča
+232|Automatické zarovnanie (všetky režimy, ovláda transceiver)
+233|Rýchle zarovnanie (len aktuálny režim)
+234|Kalibrácia
+235|Priepustné pásmo — režim %s
+236|Výška tónu CW
+237|Šírka filtra
+238|Horná hrana
+239|Celková šírka filtra
+240|Rád filtra (4 až 16)
+241|AGC, squelch, notch
+242|Priepustné pásmo a AGC
+243|ColibrinanoLink — príjem ColibriNANO s nízkou latenciou\n\n• Kliknutie vo vodopáde alebo spektre: ladenie. Koliesko: ladenie (Shift = ×10, Ctrl = zoom).\n• Ťahanie žltých čiar spektra: priepustné pásmo. Pravé tlačidlo + ťahanie: zoom. Stredné tlačidlo: zruší posun.\n• Číslice frekvencie: kliknutie hore = +, dole = −, alebo koliesko.\n• Žiadne klávesové skratky: všetko sa ovláda myšou.\n• SDR-Device: rýchlosť IQ a ATT/Preamp (−31,5 až +6 dB, režim Auto). Možnosti > Kalibrácia: nastavenia kľúča (jediné miesto).\n• IF rádio: kľúč je na IF výstupe transceivera; HamRadioLink sleduje frekvenciu a režim transceivera (Riadiť: posiela ich tiež).\n• REC: nahráva zvuk do MP3 v Documents\\ColibrinanoLink. Pri zatvorení počas REC sa program opýta, či QSO uložiť.\n\nVšetky nastavenia sa robia na obrazovke a ukladajú sa automaticky.
+244|Pomoc
+245|+6 dB (predzosilňovač)
+246|ATT / Preamp
+247|SDR-Device: kľúč ColibriNANO
+248|Vzorkovacia rýchlosť IQ
+249|Auto: útlm sleduje úroveň prevodníka (preťaženie = viac útlmu)
+250|Aktuálna hodnota kľúča: 
+251|   (Auto)
+252|Ďalšie SDR prijímače: zoznam a stav podpory…
+253|Soundcard: zvukový výstup
+254|Nastavenia…  (karty)
+255|Kalibrácia…
+256|Podržanie špičiek (Peak hold)
+257|Zobraziť čas v UTC
+258|Automatický štart
+259|Ekvalizér…
+260|Automatická úroveň spektra
+261|Vyhladenie S-metra (priemerovanie v čase)
+262|Vyhladenie S-metra: 
+263|Okno spektra (od najmenej po najpresnejšie)
+264|Okno spektra: 
+265|Pevné spektrum: okno sa nehýbe, frekvencia (a transceiver) sa v ňom posúva
+266|Pevná frekvencia v strede: spektrum sa posúva okolo frekvencie
+267|Mem: 
+268| uložené
+269|PTT: HamRadioLink nie je pripojený alebo „Riadiť transceiver“ je vypnuté
+270|PTT: návrat na príjem
+271|PTT: vysielanie
+272|Vysielanie automaticky zastavené po 
+273| (bezpečnostný limit, pravé tlačidlo na PTT ho zmení)
+274|Bezpečnostný limit TX (tlačidlo PTT)
+275|Bezpečnostný limit TX: 
+276|Vlastná šírka: ťahajte žlté čiary spektra alebo Možnosti > Nastavenia > Príjem
+277|Filter 
+278|Min. latencia: exkluzívny režim zapnutý (blokuje ostatné zvuky)
+279|Min. latencia vypnutá: zdieľaný režim
+280|VFO B: ladenie = VFO B transceivera
+281|VFO A: ladenie = VFO A transceivera
+282|Sync: príjem preberá frekvenciu a režim vysielača
+283|Sync vypnutý: voľné ladenie, vysielaču sa nič neposiela
+284|Tok prerušený
+285|Auto gain (prah sleduje šum pozadia)
+286|Priečinok nahrávok
+287|Priečinok nahrávok: 
+288|Ručné notche vymazané
+289|Šírka notchov
+290|Šírka notchov: %.0f Hz
+291|Prebieha nahrávanie.\nUložiť QSO pred zatvorením?\n\nÁno = uložiť (MP3), Nie = zahodiť nahrávku, Zrušiť = zostať.
+292|Zrušiť
+293|Pamäte frekvencií
+294|Názov novej pamäte:
+295|Vyvolať
+296|Pridať aktuálnu
+297|Odstrániť
+298|Zavrieť
+299|Prijímací zvukový ekvalizér
+300|Ekvalizér aktívny
+301|Všetko na 0 dB
+302|Odstrániť všetky položky?
+303|Správca frekvencií
+304|Správca frekvencií + pásiem
+305|Začiatok
+306|Ladenie
+307|Režim
+308|Pridať
+309|Vložiť
+310|Nahradiť
+311|Nahor
+312|Nadol
+313|Odstrániť všetko
+314|Neplatná frekvencia: zadajte hodnotu v kHz, napr. 7074 alebo 14074.5
+315|Auto %d min
+316|Uložené do pamätí frekvencií.
+317|Mem — posledných 20 frekvencií
+318|Prázdny zoznam: napĺňa ho „Store“ alebo automatické ukladanie.
+319|Dvojklik: vyvolať frekvenciu a režim.
+320|Uložiť
+321|Frekvencia (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), názov USB „ColibriNANO“.
+325|Rýchlosť IQ 96 k až 2,56 M, ATT / predzosilňovač, spektrum a zvuk s nízkou latenciou.
+326|Nastavené a otestované: je to prijímač tohto programu.
+327|RX888 mk2 / mk3 (karta SDDC)
+328|v príprave (skúšky treťou stranou)
+329|USB 3 Cypress FX3: 04B4:00F3 pri štarte, potom 04B4:00F1 po nahratí firmvéru.
+330|ADC LTC2208 16 bit, tok 16 bit do 135 MS/s; hodiny a zisk cez príkazy USB.
+331|Zdokumentované príkazy (MIT): AA štart, AB stop, B2 hodiny ADC, B6 atenuátor / VGA.
+332|Zatiaľ nepripojené: chýba skúška na skutočnej karte (použite export diagnostiky).
+333|12-bitové SDR „MSI.SDR“ (klon RSP1, AliExpress)
+334|v príprave
+335|Čipy Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bit, pásmo 10 MHz.
+336|Uvádzaných 10 kHz až 2 GHz; viac anténnych vstupov podľa predajcu (4 alebo 5).
+337|Slobodný ovládač libmirisdr (GPL) alebo SDRplay API: treba vybrať pred vývojom.
+338|Kupujúci hlási ponuku „4 porty“, ktorú USB nerozpoznáva: najprv overiť.
+339|SDRplay RSP1A / RSPdx (oficiálne)
+340|možné, neplánované
+341|12 až 14 bit, 1 kHz až 2 GHz, pásmo do 10 MHz.
+342|Vyžaduje proprietárne SDRplay API (DLL a licencia výrobcu).
+343|Airspy R2 / Mini
+344|12 bit, 24 až 1800 MHz, pásmo 10 MHz (R2) alebo 6 MHz (Mini), USB 1D50:60A1.
+345|Knižnica libairspy pod slobodnou licenciou (BSD).
+346|HackRF One
+347|8 bit, 1 MHz až 6 GHz, pásmo do 20 MHz, USB 1D50:6089.
+348|Knižnica libhackrf pod slobodnou licenciou (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 bit, 2,4 MS/s, USB 0BDA:2832 alebo 0BDA:2838.
+351|librtlsdr pod licenciou GPL: preskúmať pred akýmkoľvek šírením.
+352|Známe SDR prijímače
+353|Aktívna je len ColibriNANO. Ostatné sú zdokumentované pre skúšky.
+354|Príjem ColibriNANO sa týmito položkami nemení.
+355|✔ Zistené na tomto PC
+356|Nezistené na tomto PC
+357|Zistený USB hardvér (len na čítanie, nič sa neotvára):\n\n
+358|USB hardvér
+359|Diagnostický súbor sa nepodarilo zapísať.
+360|Diagnostika exportovaná: 
+361|Diagnostický záznam uložený:\n\n
+362|\n\nPošlite tento súbor spolu so správou o skúške.
+363|Jazyk
+364|Jazyk: %s

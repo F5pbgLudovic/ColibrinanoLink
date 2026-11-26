@@ -1,0 +1,343 @@
+Autres fréquences	Kiti dažniai
+Classique (bleu, vert, jaune, rouge)	Klasikinė (mėlyna, žalia, geltona, raudona)
+Arc-en-ciel	Vaivorykštė
+Chaud (noir, rouge, jaune, blanc)	Šilta (juoda, raudona, geltona, balta)
+Gris (noir et blanc)	Pilka (juoda ir balta)
+Phosphore vert	Žalias fosforas
+Glace (bleu et cyan)	Ledas (mėlyna ir žydra)
+Plasma (violet, orange, jaune)	Plazma (violetinė, oranžinė, geltona)
+Ambre	Gintaras
+Classique (vert, jaune, rouge)	Klasikinė (žalia, geltona, raudona)
+Bleu glace	Ledo mėlyna
+Blanc	Balta
+Violet	Violetinė
+Accord verrouillé (Maj+T pour déverrouiller)	Derinimas užrakintas (Shift+T atrakinti)
+Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Derinimas užrakintas radijuje: įjunkite „Valdyti“, kad radiją derintumėte iš čia
+Arrêtée	Sustabdyta
+Erreur clé : 	Rakto klaida: 
+Erreur audio : 	Garso klaida: 
+Erreur démarrage : 	Paleidimo klaida: 
+En marche	Veikia
+Audio : reprise impossible (	Garsas: atnaujinti nepavyko (
+Spectre : bande %s (%.3f à %.3f MHz)	Spektras: juosta %s (%.3f–%.3f MHz)
+%d points — RBW %.1f Hz	%d taškų — RBW %.1f Hz
+AGC arrêt	AGC išjungtas
+AGC rapide	AGC greitas
+AGC moyen	AGC vidutinis
+AGC lent	AGC lėtas
+Rectangulaire (aucune fenêtre) — lobes −13 dB	Stačiakampis (be lango) — šoninės skiltys −13 dB
+Hann (défaut) — lobes −31 dB	Hann (numatytasis) — šoninės skiltys −31 dB
+Hamming — lobes −43 dB	Hamming — šoninės skiltys −43 dB
+Blackman — lobes −58 dB	Blackman — šoninės skiltys −58 dB
+Nuttall (4 termes) — lobes −93 dB	Nuttall (4 nariai) — šoninės skiltys −93 dB
+Blackman-Harris (4 termes) — lobes −92 dB	Blackman-Harris (4 nariai) — šoninės skiltys −92 dB
+Blackman-Nuttall — lobes −98 dB	Blackman-Nuttall — šoninės skiltys −98 dB
+Kaiser β = 9 — lobes −80 dB	Kaiser β = 9 — šoninės skiltys −80 dB
+Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — šoninės skiltys −120 dB (labai didelis tikslumas)
+Flat-top — niveau exact des raies	Flat-top — tikslus linijų lygis
+Gauss — sans rebonds, raies larges	Gauss — be atšokimų, plačios linijos
+Options	Parinktys
+Volume	Garsumas
+AGC Thresh.	AGC slenkstis
+Mute PTT	Nutildyti PTT
+Latence mini	Min. vėlinimas
+Mute	Nutildyti
+Waterfall	Krioklys
+Spectrum	Spektras
+Zoom	Mastelis
+Speed	Greitis
+IF shift %+.0f Hz (clic milieu = 0)	IF poslinkis %+.0f Hz (vidurinis spustelėjimas = 0)
+Aucun (instantané)	Nėra (momentinis)
+Très faible (0,15 s)	Labai silpnas (0,15 s)
+Faible (0,3 s)	Silpnas (0,3 s)
+Moyen (0,6 s)	Vidutinis (0,6 s)
+Fort (1 s)	Stiprus (1 s)
+Très fort (2 s)	Labai stiprus (2 s)
+TX — son coupé	TX — garsas išjungtas
+AGC moy.	AGC vid.
+audio libéré (Mute)	garsas atlaisvintas (Mute)
+audio %s %.1f ms, latence ≈ %.0f ms	garsas %s %.1f ms, vėlinimas ≈ %.0f ms
+partagé	bendras
+ (FI)	 (IF)
+ miroir	 veidrodis
+Enregistrement	Įrašymas
+CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
+Conversion en MP3…	Konvertavimas į MP3…
+Enregistrement MP3 : 	MP3 įrašas: 
+MP3 indisponible, enregistrement WAV conservé : 	MP3 nepasiekiamas, WAV įrašas išsaugotas: 
+REC : démarrer la réception d'abord	REC: pirmiausia paleiskite priėmimą
+REC en cours (MP3 à l'arrêt) : 	REC vyksta (MP3 sustabdžius): 
+Enregistrement IQ terminé : 	IQ įrašas baigtas: 
+Enregistrement IQ : 	IQ įrašas: 
+DIG haut (PKT-U)	DIG viršutinė (PKT-U)
+DIG bas (PKT-L)	DIG apatinė (PKT-L)
+Réalignement automatique	Automatinis perlygiavimas
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Visiškas perlygiavimas neįmanomas: jis valdo radiją. Reikia prijungto HamRadioLink, aktyvaus „Valdyti“, aktyvaus Sync, pasirinkto VFO A, radijo priėmimo režimu ir paleisto priėmimo.
+Réalignement complet : accord sur 7,300 MHz…	Visiškas perlygiavimas: derinimas į 7,300 MHz…
+Réalignement : stabilisation…	Perlygiavimas: stabilizavimas…
+Réalignement interrompu : la réception n'est pas démarrée.	Perlygiavimas nutrauktas: priėmimas nepaleistas.
+Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Nutraukta: vyksta perdavimas arba prarastas ryšys su HamRadioLink.\n
+Réalignement complet : mode %s (%d/8)	Visiškas perlygiavimas: režimas %s (%d/8)
+mode non obtenu sur le poste (ignoré)	režimas radijuje negautas (praleista)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Visiškas perlygiavimas: grįžtama prie pradinio režimo ir dažnio…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Visiškas perlygiavimas baigtas. Bendras poslinkis %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG viršutinė %.0f, DIG apatinė %.0f, AM %.0f, FM %.0f Hz. Radijas grąžintas į %.3f kHz.
+Réalignement : mesure %d (%d/6)	Perlygiavimas: matavimas %d (%d/6)
+pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	matomoje juostoje nepakanka transliacijų nešlių (5 kHz tinklelis). Suderinkite radiją į transliacijų juostą (pvz., 7,3 MHz) ir kartokite.
+la mesure de contrôle n'a pas pu être faite.	kontrolinio matavimo atlikti nepavyko.
+déjà aligné (écart %+.1f Hz sur %d porteuses).	jau sulygiuota (nuokrypis %+.1f Hz esant %d nešlių).
+décalage du mode	režimo poslinkis
+décalage global	bendras poslinkis
+écart %+.1f Hz → %+.1f Hz (%d porteuses).	nuokrypis %+.1f Hz → %+.1f Hz (%d nešlių).
+Gain par bande	Stiprinimas pagal juostas
+La réception n'est pas démarrée.	Priėmimas nepaleistas.
+Un réalignement est en cours.	Perlygiavimas jau vyksta.
+Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	Visų juostų reguliavimas valdo radiją (tik priėmimas, niekada perdavimas).\nReikia prijungto HamRadioLink, aktyvaus „Valdyti“, aktyvaus Sync, pasirinkto VFO A ir radijo priėmimo režimu.
+Gain par bande : parcours des bandes…	Stiprinimas pagal juostas: juostų perėjimas…
+Gain par bande : mesure du bruit sur %s…	Stiprinimas pagal juostas: triukšmo matavimas %s…
+Réglage du gain interrompu.	Stiprinimo reguliavimas nutrauktas.
+Gain par bande : %s (%d/11)…	Stiprinimas pagal juostas: %s (%d/11)…
+Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Juosta %s: radijas suderintas į %.3f MHz.\n\nDabar sureguliuokite juostą (antenos derintuvą, anteną): tai jūsų darbas, programa niekada nesiunčia.\n\nTaip = išmatuoti šios juostos triukšmą\nNe = praleisti šią juostą\nAtšaukti = sustabdyti ir grąžinti radiją į ankstesnę būseną
+Gain par bande : %s (%d/11)	Stiprinimas pagal juostas: %s (%d/11)
+%s : passée\n	%s: praleista\n
+Arrêté par l'opérateur.\n	Sustabdė operatorius.\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s: triukšmas %.1f dBFS → stiprinimas %+.1f dB\n
+Gain %s : %+.1f dB	Stiprinimas %s: %+.1f dB
+Gain par bande : retour à la fréquence d'origine…	Stiprinimas pagal juostas: grįžtama prie pradinio dažnio…
+Terminé. Poste remis sur %.3f kHz.	Baigta. Radijas grąžintas į %.3f kHz.
+Sortie par défaut de Windows	Numatytoji „Windows“ išvestis
+Affichage	Vaizdas
+Spectre et cascade	Spektras ir krioklys
+Inverser la position spectre / cascade	Sukeisti spektro / krioklio vietas
+Cascade : défilement vers le haut	Krioklys: slinkimas aukštyn
+Spectre fixe (la fréquence se balade dessus)	Fiksuotas spektras (dažnis juda juo)
+Maintien des crêtes (peak hold)	Smailių išlaikymas (peak hold)
+Fenêtre du spectre (FFT)	Spektro langas (FFT)
+Palette de la cascade	Krioklio paletė
+Style du spectre	Spektro stilius
+Lissage du S-mètre	S-metro glotninimas
+Afficher l'heure en UTC (décoché : heure locale)	Rodyti laiką UTC (nepažymėta: vietinis laikas)
+Niveau automatique du spectre (une fois)	Automatinis spektro lygis (vieną kartą)
+Réception	Priėmimas
+Mode à régler	Derinamas režimas
+Filtre du mode	Režimo filtras
+Bord bas (distance à la porteuse)	Apatinė riba (atstumas nuo nešlio)
+Bord haut (AM, SAM, FM : demi-largeur)	Viršutinė riba (AM, SAM, FM: pusė pločio)
+Pente du filtre : ordre (4 à 16)	Filtro statumas: eilė (nuo 4 iki 16)
+4 filtres rapides (boutons sous le S-mètre)	4 greitieji filtrai (mygtukai po S-metru)
+Filtre %d : bord bas	Filtras %d: apatinė riba
+Filtre %d : bord haut	Filtras %d: viršutinė riba
+AGC du mode	Režimo AGC
+Vitesse de l'AGC	AGC greitis
+Désactivé (gain fixe = seuil)	Išjungta (fiksuotas stiprinimas = slenkstis)
+Rapide	Greitas
+Moyen	Vidutinis
+Lent	Lėtas
+Seuil / gain AGC	AGC slenkstis / stiprinimas
+%s : attaque	%s: atakos laikas
+%s : décroissance	%s: slopimas
+%s : maintien	%s: išlaikymas
+Squelch, notch, bruit	Squelch, notch, triukšmas
+Squelch (−140 = désactivé)	Squelch (−140 = išjungta)
+Fréquence du notch manuel	Rankinio notch dažnis
+Seuil du blanker NB (× niveau moyen)	NB blanker slenkstis (× vidutinis lygis)
+Réduction de bruit NR (0 à 1)	NR triukšmo mažinimas (nuo 0 iki 1)
+Audio	Garsas
+Sortie audio	Garso išvestis
+Mode exclusif (latence minimale, bloque les autres sons)	Išskirtinis režimas (minimalus vėlinimas, blokuoja kitus garsus)
+Couper le son pendant mon émission (lu via HamRadioLink)	Nutildyti garsą mano perdavimo metu (skaitoma per HamRadioLink)
+Égaliseur	Ekvalaizeris
+Égaliseur 10 bandes…	10 juostų ekvalaizeris…
+Poste	Radijas
+HamRadioLink (fréquence et mode du poste)	HamRadioLink (radijo dažnis ir režimas)
+Se connecter à HamRadioLink pour suivre le poste	Prisijungti prie HamRadioLink radijui sekti
+Piloter le poste (envoyer fréquence et mode)	Valdyti radiją (siųsti dažnį ir režimą)
+Adresse du serveur	Serverio adresas
+Port	Prievadas
+Clé	Raktas
+SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: IQ sparta, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibravimas (IF, poslinkiai, veidrodis, perlygiavimas)… (uždaro šį langą)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Kalibravimą galima keisti tik čia (arba Parinktys > Kalibravimas).
+Gain de réception par bande (spectre, S-mètre et son)	Priėmimo stiprinimas pagal juostas (spektras, S-metras ir garsas)
+Bande actuelle : %s — gain appliqué : %+.1f dB	Dabartinė juosta: %s — taikomas stiprinimas: %+.1f dB
+Réglage automatique	Automatinis nustatymas
+Niveau de bruit visé	Tikslinis triukšmo lygis
+Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)	Čia išmatuotas triukšmo lygis: %.1f dBFS (dabartinis stiprinimas %+.1f dB)
+Régler la bande actuelle (mesure de 6 s)	Nustatyti dabartinę juostą (6 s matavimas)
+Régler toutes les bandes (commande le poste)	Nustatyti visas juostas (valdo radiją)
+Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,	Visos juostos: radijas suderinamas į kiekvieną juostą, jūs sureguliuojate antenos derintuvą,
+puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.	tada patvirtinate; programa niekada nesiunčia. Tas pats tikslinis triukšmo lygis kiekvienoje juostoje.
+Radiodiffusion voisine : gain de la bande amateur la plus proche.	Gretima transliacija: artimiausios mėgėjų juostos stiprinimas.
+Diagnostic	Diagnostika
+Journal de diagnostic	Diagnostikos žurnalas
+Exporter le journal de diagnostic…	Eksportuoti diagnostikos žurnalą…
+Crée un fichier texte : version, Windows, matériel USB, réglages, événements.	Sukuria tekstinį failą: versija, Windows, USB įranga, nustatymai, įvykiai.
+Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.	Joks įrenginys neatidarytas. Failas aplanke Documents\\ColibrinanoLink.
+Récepteurs SDR	SDR imtuvai
+Matériel USB détecté sur ce PC…	Šiame kompiuteryje aptikta USB įranga…
+Récepteurs SDR connus et état de prise en charge…	Žinomi SDR imtuvai ir palaikymo būsena…
+Mémoires	Atmintys
+Fréquences et bandes	Dažniai ir juostos
+Mémoires de fréquences…	Dažnių atmintys…
+Gestionnaire de bandes (FreqMgr)…	Juostų tvarkyklė (FreqMgr)…
+Réglages ColibrinanoLink	ColibrinanoLink nustatymai
+Calibration de la ColibriNANO	ColibriNANO kalibravimas
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Raktas prijungtas prie radijo IF išvesties (rodmuo = radijo dažnis)
+Fréquence FI	IF dažnis
+Décalage global	Bendras poslinkis
+Décalages par mode (Hz) :	Režimų poslinkiai (Hz):
+CW (bande haute)	CW (viršutinė juosta)
+CW (bande basse, CW-R)	CW (apatinė juosta, CW-R)
+DIG (bande haute, PKT-U)	DIG (viršutinė juosta, PKT-U)
+DIG (bande basse, PKT-L)	DIG (apatinė juosta, PKT-L)
+Inverser le signe des décalages de mode	Apversti režimų poslinkių ženklą
+Miroir du spectre RF en général (inversion de spectre)	Bendras RF spektro veidrodis (spektro inversija)
+Miroir seulement à partir d'une fréquence :	Veidrodis tik nuo dažnio:
+… fréquence limite	… ribinis dažnis
+Horloge du convertisseur de la clé	Rakto keitiklio laikrodis
+Niveau correspondant à S9	Lygis, atitinkantis S9
+Valeurs d'origine et alignement	Pradinės vertės ir sulygiavimas
+Réinit : valeurs d'origine de cette clé	Atstatyti: šio rakto pradinės vertės
+Réalignement automatique (tous les modes, commande le poste)	Automatinis perlygiavimas (visi režimai, valdo radiją)
+Réalignement rapide (mode en cours seulement)	Greitas perlygiavimas (tik dabartinis režimas)
+Calibration	Kalibravimas
+Bande passante — mode %s	Pralaidumo juosta — režimas %s
+Hauteur du son CW	CW tono aukštis
+Largeur du filtre	Filtro plotis
+Bord haut	Viršutinė riba
+Largeur totale du filtre	Bendras filtro plotis
+Ordre du filtre (4 à 16)	Filtro eilė (nuo 4 iki 16)
+Bande passante et AGC	Pralaidumo juosta ir AGC
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO priėmimas su mažu vėlinimu\n\n• Spustelėkite krioklyje ar spektre: derinti. Pelės ratukas: derinti (Shift = ×10, Ctrl = mastelis).\n• Vilkite geltonas spektro linijas: pralaidumo juosta. Dešinysis klavišas + vilkimas: mastelis. Vidurinis spustelėjimas: panaikina poslinkį.\n• Dažnio skaitmenys: spustelėjimas viršuje = +, apačioje = −, arba pelės ratukas.\n• Klaviatūros nuorodų nėra: viskas valdoma pele.\n• SDR-Device: IQ sparta ir ATT/Preamp (nuo −31,5 iki +6 dB, Auto režimas). Parinktys > Kalibravimas: rakto nustatymai (vienintelė vieta).\n• IF radijas: raktas prijungtas prie radijo IF išvesties; HamRadioLink seka radijo dažnį ir režimą (Valdyti: siunčia juos taip pat).\n• REC: įrašo garsą MP3 formatu į Documents\\ColibrinanoLink. Uždarant REC metu paklausiama, ar išsaugoti QSO.\n\nVisi nustatymai atliekami ekrane ir įsimenami automatiškai.
+Aide	Žinynas
++6 dB (préampli)	+6 dB (preamp)
+SDR-Device : clé ColibriNANO	SDR-Device: ColibriNANO raktas
+Cadence d'échantillonnage IQ	IQ diskretizavimo dažnis
+Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: slopinimas seka keitiklio lygį (perkrova = daugiau slopinimo)
+Valeur actuelle de la clé : 	Dabartinė rakto vertė: 
+Autres récepteurs SDR : liste et état de prise en charge…	Kiti SDR imtuvai: sąrašas ir palaikymo būsena…
+Soundcard : sortie audio	Soundcard: garso išvestis
+Réglages…  (onglets)	Nustatymai…  (skirtukai)
+Calibration…	Kalibravimas…
+Maintien des crêtes (Peak hold)	Smailių išlaikymas (Peak hold)
+Afficher l'heure en UTC	Rodyti laiką UTC
+Démarrage automatique	Automatinis paleidimas
+Égaliseur…	Ekvalaizeris…
+Niveau automatique du spectre	Automatinis spektro lygis
+Lissage du S-mètre (moyennage dans le temps)	S-metro glotninimas (vidurkinimas laike)
+Lissage du S-mètre : 	S-metro glotninimas: 
+Fenêtre du spectre (du moins précis au plus précis)	Spektro langas (nuo mažiausiai iki tiksliausio)
+Fenêtre du spectre : 	Spektro langas: 
+Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Fiksuotas spektras: langas nejuda, dažnis (ir radijas) juda jame
+Fréquence fixe au centre : le spectre défile autour de la fréquence	Fiksuotas dažnis centre: spektras slenka aplink dažnį
+Mem : 	Mem: 
+ mémorisée	 išsaugota
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT: HamRadioLink neprijungtas arba „Valdyti radiją“ išjungta
+PTT : retour en réception	PTT: grįžimas į priėmimą
+PTT : émission	PTT: perdavimas
+Émission arrêtée automatiquement après 	Perdavimas automatiškai sustabdytas po 
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (saugos delsa, norėdami pakeisti, spustelėkite PTT dešiniuoju klavišu)
+Délai de sécurité TX (bouton PTT)	TX saugos delsa (PTT mygtukas)
+Délai de sécurité TX : 	TX saugos delsa: 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Pasirinktinis plotis: vilkite geltonas spektro linijas arba Parinktys > Nustatymai > Priėmimas
+Filtre 	Filtras 
+Latence mini : mode exclusif activé (bloque les autres sons)	Min. vėlinimas: išskirtinis režimas įjungtas (blokuoja kitus garsus)
+Latence mini désactivée : mode partagé	Min. vėlinimas išjungtas: bendras režimas
+VFO B : accord = VFO B du poste	VFO B: derinimas = radijo VFO B
+VFO A : accord = VFO A du poste	VFO A: derinimas = radijo VFO A
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync: priėmimas perima siųstuvo dažnį ir režimą
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync išjungtas: laisvas derinimas, siųstuvui niekas nesiunčiama
+Flux interrompu	Srautas nutrauktas
+Auto gain (le seuil suit le bruit de fond)	Auto gain (slenkstis seka foninį triukšmą)
+Dossier des enregistrements	Įrašų aplankas
+Dossier des enregistrements : 	Įrašų aplankas: 
+Notchs manuels effacés	Rankiniai notch išvalyti
+Largeur des notchs	Notch plotis
+Largeur des notchs : %.0f Hz	Notch plotis: %.0f Hz
+Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	Vyksta įrašymas.\nIšsaugoti QSO prieš uždarant?\n\nTaip = išsaugoti (MP3), Ne = atsisakyti įrašo, Atšaukti = likti.
+Annuler	Atšaukti
+Mémoires de fréquences	Dažnių atmintys
+Nom de la nouvelle mémoire :	Naujos atminties pavadinimas:
+Rappeler	Iškviesti
+Ajouter l'actuelle	Pridėti dabartinę
+Supprimer	Ištrinti
+Fermer	Uždaryti
+Égaliseur audio de réception	Priėmimo garso ekvalaizeris
+Égaliseur actif	Ekvalaizeris įjungtas
+Tout à 0 dB	Viskas 0 dB
+Supprimer toutes les entrées ?	Ištrinti visus įrašus?
+Gestionnaire de fréquences	Dažnių tvarkyklė
+Gestionnaire de fréquences + bandes	Dažnių + juostų tvarkyklė
+Début	Pradžia
+Accord	Derinimas
+Mode	Režimas
+Ajouter	Pridėti
+Insérer	Įterpti
+Remplacer	Pakeisti
+Monter	Aukštyn
+Descendre	Žemyn
+Tout supprimer	Ištrinti viską
+Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Netinkamas dažnis: įveskite vertę kHz, pvz. 7074 arba 14074.5
+Mémorisée dans les mémoires de fréquences.	Išsaugota dažnių atmintyse.
+Mem — 20 dernières fréquences	Mem — 20 paskutinių dažnių
+Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Sąrašas tuščias: jį užpildo „Store“ arba automatinis įrašymas.
+Double-clic : rappeler la fréquence et le mode.	Dukart spustelėkite: iškviesti dažnį ir režimą.
+Mémoriser	Išsaugoti
+Fréquence (kHz)	Dažnis (kHz)
+USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».	USB 2 FTDI FT232H (0403:6014), USB pavadinimas „ColibriNANO“.
+Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.	IQ sparta nuo 96 k iki 2,56 M, ATT / preamp, spektras ir garsas su mažu vėlinimu.
+Réglé et testé : c'est le récepteur de ce logiciel.	Sureguliuota ir išbandyta: tai šios programos imtuvas.
+RX888 mk2 / mk3 (carte SDDC)	RX888 mk2 / mk3 (SDDC plokštė)
+en préparation (essais par un tiers)	ruošiama (bandymai trečiosios šalies)
+USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.	USB 3 Cypress FX3: 04B4:00F3 paleidžiant, po to 04B4:00F1 įkėlus programinę įrangą.
+ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.	ADC LTC2208 16 bitų, 16 bitų srautas iki 135 MS/s; laikrodis ir stiprinimas USB komandomis.
+Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.	Dokumentuotos komandos (MIT): AA paleisti, AB sustabdyti, B2 ADC laikrodis, B6 slopintuvas / VGA.
+Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).	Dar neprijungta: trūksta bandymo su tikra plokšte (naudokite diagnostikos eksportą).
+SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)	12 bitų SDR „MSI.SDR“ (RSP1 klonas, AliExpress)
+en préparation	ruošiama
+Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.	Mirics MSi001 + MSi2500 lustai, USB 1DF7:2500, 12 bitų, 10 MHz juosta.
+10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).	Skelbiama 10 kHz–2 GHz; kelios antenos įvestys pagal pardavėją (4 arba 5).
+Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.	Laisvoji tvarkyklė libmirisdr (GPL) arba SDRplay API: pasirinkti prieš bet kokį kūrimą.
+Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.	Vienas pirkėjas praneša apie „4 prievadų“ skelbimą, kuris USB neatpažįstamas: pirmiausia patikrinti.
+SDRplay RSP1A / RSPdx (officiels)	SDRplay RSP1A / RSPdx (oficialūs)
+possible, non prévu	galima, neplanuojama
+12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.	12–14 bitų, 1 kHz–2 GHz, juosta iki 10 MHz.
+Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).	Reikalinga uždara SDRplay API (gamintojo DLL ir licencija).
+12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.	12 bitų, 24–1800 MHz, 10 MHz (R2) arba 6 MHz (Mini) juosta, USB 1D50:60A1.
+Bibliothèque libairspy sous licence libre (BSD).	Biblioteka libairspy su laisva licencija (BSD).
+8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.	8 bitai, 1 MHz–6 GHz, juosta iki 20 MHz, USB 1D50:6089.
+Bibliothèque libhackrf sous licence libre (BSD).	Biblioteka libhackrf su laisva licencija (BSD).
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.	8 bitai, 2,4 MS/s, USB 0BDA:2832 arba 0BDA:2838.
+librtlsdr sous licence GPL : à examiner avant toute diffusion.	librtlsdr su GPL licencija: ištirti prieš bet kokį platinimą.
+Récepteurs SDR connus	Žinomi SDR imtuvai
+Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	Aktyvus tik ColibriNANO. Kiti dokumentuoti bandymams.
+La réception de la ColibriNANO n'est pas modifiée par ces entrées.	ColibriNANO priėmimo šie įrašai nekeičia.
+✔ Détecté sur ce PC	✔ Aptikta šiame kompiuteryje
+Non détecté sur ce PC	Šiame kompiuteryje neaptikta
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	Aptikta USB įranga (tik skaitymas, niekas neatidaroma):\n\n
+Matériel USB	USB įranga
+Impossible d'écrire le fichier de diagnostic.	Nepavyko įrašyti diagnostikos failo.
+Diagnostic exporté : 	Diagnostika eksportuota: 
+Journal de diagnostic enregistré :\n\n	Diagnostikos žurnalas įrašytas:\n\n
+\n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nSiųskite šį failą su savo bandymo ataskaita.
+Langue	Kalba
+Langue : %s	Kalba: %s
+exclusif	išskirtinis
+pilotage	valdymas
+lecture	skaitymas
+connexion…	jungiamasi…
+perdus : %llu	prarasta : %llu
+ftd2xx.dll introuvable	ftd2xx.dll nerasta
+aucun peripherique FTDI	nėra FTDI įrenginio
+la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	ColibriNANO jau atidaryta kitos programos (ExpertSDR3, HDSDR...)
+ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO nerasta (patikrinkite USB laidą)
+ouverture de la ColibriNANO impossible	nepavyksta atidaryti ColibriNANO
+clé non ouverte	raktas neatidarytas
+débit invalide	neteisingas diskretizavimo dažnis
+échec d'envoi des commandes à la clé	nepavyko išsiųsti komandų raktui
+WASAPI : énumérateur indisponible	WASAPI : išvardiklis nepasiekiamas
+aucune sortie audio par défaut	nėra numatytosios garso išvesties
+sortie audio inaccessible	garso išvestis nepasiekiama
+service de rendu exclusif indisponible	išskirtinio atkūrimo paslauga nepasiekiama
+initialisation audio impossible	nepavyksta inicializuoti garso
+service de rendu audio indisponible	garso atkūrimo paslauga nepasiekiama
+actif	aktyvus

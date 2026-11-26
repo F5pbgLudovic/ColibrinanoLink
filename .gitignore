@@ -25,3 +25,7 @@ claudecolibrinano*
 tests/*.mp3
 tests/*.wav
 tests/*.ini
+
+dist/lang/
+tests/*.json
+!tests/master_final.txt

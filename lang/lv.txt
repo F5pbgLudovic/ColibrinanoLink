@@ -1,0 +1,342 @@
+Autres fréquences	Citas frekvences
+Classique (bleu, vert, jaune, rouge)	Klasiskā (zila, zaļa, dzeltena, sarkana)
+Arc-en-ciel	Varavīksne
+Chaud (noir, rouge, jaune, blanc)	Silta (melna, sarkana, dzeltena, balta)
+Gris (noir et blanc)	Pelēka (melna un balta)
+Phosphore vert	Zaļais fosfors
+Glace (bleu et cyan)	Ledus (zila un ciāna)
+Plasma (violet, orange, jaune)	Plazma (violeta, oranža, dzeltena)
+Ambre	Dzintars
+Classique (vert, jaune, rouge)	Klasiskā (zaļa, dzeltena, sarkana)
+Bleu glace	Ledus zils
+Blanc	Balta
+Violet	Violeta
+Accord verrouillé (Maj+T pour déverrouiller)	Uzskaņošana bloķēta (Shift+T atbloķēšanai)
+Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Uzskaņošana bloķēta radiostacijā: ieslēdziet „Vadīt“, lai uzskaņotu radiostaciju no šejienes
+Arrêtée	Apturēts
+Erreur clé : 	Atslēgas kļūda: 
+Erreur audio : 	Audio kļūda: 
+Erreur démarrage : 	Startēšanas kļūda: 
+En marche	Darbojas
+Audio : reprise impossible (	Audio: atsākšana neiespējama (
+Spectre : bande %s (%.3f à %.3f MHz)	Spektrs: josla %s (no %.3f līdz %.3f MHz)
+%d points — RBW %.1f Hz	%d punkti — RBW %.1f Hz
+AGC arrêt	AGC izslēgts
+AGC rapide	AGC ātrs
+AGC moyen	AGC vidējs
+AGC lent	AGC lēns
+Rectangulaire (aucune fenêtre) — lobes −13 dB	Taisnstūra (bez loga) — sānu daivas −13 dB
+Hann (défaut) — lobes −31 dB	Hann (noklusējums) — sānu daivas −31 dB
+Hamming — lobes −43 dB	Hamming — sānu daivas −43 dB
+Blackman — lobes −58 dB	Blackman — sānu daivas −58 dB
+Nuttall (4 termes) — lobes −93 dB	Nuttall (4 locekļi) — sānu daivas −93 dB
+Blackman-Harris (4 termes) — lobes −92 dB	Blackman-Harris (4 locekļi) — sānu daivas −92 dB
+Blackman-Nuttall — lobes −98 dB	Blackman-Nuttall — sānu daivas −98 dB
+Kaiser β = 9 — lobes −80 dB	Kaiser β = 9 — sānu daivas −80 dB
+Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — sānu daivas −120 dB (ļoti augsta precizitāte)
+Flat-top — niveau exact des raies	Flat-top — precīzs līniju līmenis
+Gauss — sans rebonds, raies larges	Gauss — bez atlēcieniem, platas līnijas
+Options	Opcijas
+Volume	Skaļums
+AGC Thresh.	AGC slieksnis
+Mute PTT	Apklusināt PTT
+Latence mini	Min. aizkave
+Mute	Apklusināt
+Waterfall	Ūdenskritums
+Spectrum	Spektrs
+Zoom	Tālummaiņa
+Speed	Ātrums
+IF shift %+.0f Hz (clic milieu = 0)	IF nobīde %+.0f Hz (vidējā poga = 0)
+Aucun (instantané)	Nav (momentāns)
+Très faible (0,15 s)	Ļoti vāja (0,15 s)
+Faible (0,3 s)	Vāja (0,3 s)
+Moyen (0,6 s)	Vidēja (0,6 s)
+Fort (1 s)	Spēcīga (1 s)
+Très fort (2 s)	Ļoti spēcīga (2 s)
+TX — son coupé	TX — skaņa izslēgta
+AGC moy.	AGC vid.
+audio libéré (Mute)	audio atbrīvots (Mute)
+audio %s %.1f ms, latence ≈ %.0f ms	audio %s %.1f ms, aizkave ≈ %.0f ms
+partagé	koplietots
+ (FI)	 (IF)
+ miroir	 spogulis
+Enregistrement	Ierakstīšana
+CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
+Conversion en MP3…	Pārveidošana uz MP3…
+Enregistrement MP3 : 	MP3 ieraksts: 
+MP3 indisponible, enregistrement WAV conservé : 	MP3 nav pieejams, WAV ieraksts saglabāts: 
+REC : démarrer la réception d'abord	REC: vispirms sāciet uztveršanu
+REC en cours (MP3 à l'arrêt) : 	REC notiek (MP3 pēc apturēšanas): 
+Enregistrement IQ terminé : 	IQ ieraksts pabeigts: 
+Enregistrement IQ : 	IQ ieraksts: 
+DIG haut (PKT-U)	DIG augšējā (PKT-U)
+DIG bas (PKT-L)	DIG apakšējā (PKT-L)
+Réalignement automatique	Automātiska pārlīdzināšana
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Pilnīga pārlīdzināšana nav iespējama: tā vada radiostaciju. Nepieciešams pieslēgts HamRadioLink, aktīvs „Vadīt“, aktīvs Sync, izvēlēts VFO A, radiostacija uztveršanā un sākta uztveršana.
+Réalignement complet : accord sur 7,300 MHz…	Pilnīga pārlīdzināšana: uzskaņošana uz 7,300 MHz…
+Réalignement : stabilisation…	Pārlīdzināšana: stabilizēšana…
+Réalignement interrompu : la réception n'est pas démarrée.	Pārlīdzināšana pārtraukta: uztveršana nav sākta.
+Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Pārtraukts: notiek raidīšana vai zaudēts savienojums ar HamRadioLink.\n
+Réalignement complet : mode %s (%d/8)	Pilnīga pārlīdzināšana: režīms %s (%d/8)
+mode non obtenu sur le poste (ignoré)	režīms radiostacijā nav iegūts (izlaists)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Pilnīga pārlīdzināšana: atgriešanās pie sākotnējā režīma un frekvences…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Pilnīga pārlīdzināšana pabeigta. Kopējā nobīde %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG augšējā %.0f, DIG apakšējā %.0f, AM %.0f, FM %.0f Hz. Radiostacija atjaunota uz %.3f kHz.
+Réalignement : mesure %d (%d/6)	Pārlīdzināšana: mērījums %d (%d/6)
+pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	redzamajā joslā nav pietiekami daudz apraides nesēju (5 kHz režģis). Uzskaņojiet radiostaciju uz apraides joslu (piemēram, 7,3 MHz) un sāciet vēlreiz.
+la mesure de contrôle n'a pas pu être faite.	kontrolmērījumu nevarēja veikt.
+déjà aligné (écart %+.1f Hz sur %d porteuses).	jau izlīdzināts (novirze %+.1f Hz uz %d nesējiem).
+décalage du mode	režīma nobīde
+décalage global	kopējā nobīde
+écart %+.1f Hz → %+.1f Hz (%d porteuses).	novirze %+.1f Hz → %+.1f Hz (%d nesēji).
+Gain par bande	Pastiprinājums pa joslām
+La réception n'est pas démarrée.	Uztveršana nav sākta.
+Un réalignement est en cours.	Pārlīdzināšana jau notiek.
+Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	Visu joslu regulēšana vada radiostaciju (tikai uztveršana, nekad raidīšana).\nNepieciešams pieslēgts HamRadioLink, aktīvs „Vadīt“, aktīvs Sync, izvēlēts VFO A un radiostacija uztveršanā.
+Gain par bande : parcours des bandes…	Pastiprinājums pa joslām: joslu apstaigāšana…
+Gain par bande : mesure du bruit sur %s…	Pastiprinājums pa joslām: trokšņa mērīšana uz %s…
+Réglage du gain interrompu.	Pastiprinājuma regulēšana pārtraukta.
+Gain par bande : %s (%d/11)…	Pastiprinājums pa joslām: %s (%d/11)…
+Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Josla %s: radiostacija uzskaņota uz %.3f MHz.\n\nTagad noregulējiet joslu (antenas tjūnera uzskaņošana, antena): tas jādara jums, programma nekad neraida.\n\nJā = izmērīt šīs joslas troksni\nNē = izlaist šo joslu\nAtcelt = apturēt un atjaunot radiostacijas iepriekšējo stāvokli
+Gain par bande : %s (%d/11)	Pastiprinājums pa joslām: %s (%d/11)
+%s : passée\n	%s: izlaista\n
+Arrêté par l'opérateur.\n	Operatora apturēts.\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s: troksnis %.1f dBFS → pastiprinājums %+.1f dB\n
+Gain %s : %+.1f dB	Pastiprinājums %s: %+.1f dB
+Gain par bande : retour à la fréquence d'origine…	Pastiprinājums pa joslām: atgriešanās pie sākotnējās frekvences…
+Terminé. Poste remis sur %.3f kHz.	Pabeigts. Radiostacija atjaunota uz %.3f kHz.
+Sortie par défaut de Windows	Windows noklusējuma izeja
+Affichage	Skats
+Spectre et cascade	Spektrs un ūdenskritums
+Inverser la position spectre / cascade	Apmainīt spektra / ūdenskrituma vietas
+Cascade : défilement vers le haut	Ūdenskritums: ritināšana uz augšu
+Spectre fixe (la fréquence se balade dessus)	Fiksēts spektrs (frekvence pārvietojas pa to)
+Maintien des crêtes (peak hold)	Maksimumu noturēšana (peak hold)
+Fenêtre du spectre (FFT)	Spektra logs (FFT)
+Palette de la cascade	Ūdenskrituma palete
+Style du spectre	Spektra stils
+Lissage du S-mètre	S-metra izlīdzināšana
+Afficher l'heure en UTC (décoché : heure locale)	Rādīt laiku UTC (nenoķeksēts: vietējais laiks)
+Niveau automatique du spectre (une fois)	Automātisks spektra līmenis (vienreiz)
+Réception	Uztveršana
+Mode à régler	Regulējamais režīms
+Filtre du mode	Režīma filtrs
+Bord bas (distance à la porteuse)	Apakšējā mala (attālums no nesēja)
+Bord haut (AM, SAM, FM : demi-largeur)	Augšējā mala (AM, SAM, FM: pusplatums)
+Pente du filtre : ordre (4 à 16)	Filtra stāvums: kārta (no 4 līdz 16)
+4 filtres rapides (boutons sous le S-mètre)	4 ātrie filtri (pogas zem S-metra)
+Filtre %d : bord bas	Filtrs %d: apakšējā mala
+Filtre %d : bord haut	Filtrs %d: augšējā mala
+AGC du mode	Režīma AGC
+Vitesse de l'AGC	AGC ātrums
+Désactivé (gain fixe = seuil)	Izslēgts (fiksēts pastiprinājums = slieksnis)
+Rapide	Ātrs
+Moyen	Vidējs
+Lent	Lēns
+Seuil / gain AGC	AGC slieksnis / pastiprinājums
+%s : attaque	%s: ieslēgšanās
+%s : décroissance	%s: norimšana
+%s : maintien	%s: noturēšana
+Squelch, notch, bruit	Squelch, notch, troksnis
+Squelch (−140 = désactivé)	Squelch (−140 = izslēgts)
+Fréquence du notch manuel	Manuālā notch frekvence
+Seuil du blanker NB (× niveau moyen)	NB blanker slieksnis (× vidējais līmenis)
+Réduction de bruit NR (0 à 1)	NR trokšņu samazināšana (no 0 līdz 1)
+Sortie audio	Audio izeja
+Mode exclusif (latence minimale, bloque les autres sons)	Ekskluzīvais režīms (minimāla aizkave, bloķē citas skaņas)
+Couper le son pendant mon émission (lu via HamRadioLink)	Izslēgt skaņu manas raidīšanas laikā (nolasa caur HamRadioLink)
+Égaliseur	Ekvalaizers
+Égaliseur 10 bandes…	10 joslu ekvalaizers…
+Poste	Radiostacija
+HamRadioLink (fréquence et mode du poste)	HamRadioLink (radiostacijas frekvence un režīms)
+Se connecter à HamRadioLink pour suivre le poste	Pieslēgties HamRadioLink, lai sekotu radiostacijai
+Piloter le poste (envoyer fréquence et mode)	Vadīt radiostaciju (sūtīt frekvenci un režīmu)
+Adresse du serveur	Servera adrese
+Port	Ports
+Clé	Atslēga
+SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: IQ ātrums, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibrēšana (IF, nobīdes, spogulis, pārlīdzināšana)… (aizver šo logu)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Kalibrēšanu var mainīt tikai šeit (vai Opcijas > Kalibrēšana).
+Gain de réception par bande (spectre, S-mètre et son)	Uztveršanas pastiprinājums pa joslām (spektrs, S-metrs un skaņa)
+Bande actuelle : %s — gain appliqué : %+.1f dB	Pašreizējā josla: %s — pielietotais pastiprinājums: %+.1f dB
+Réglage automatique	Automātiskā regulēšana
+Niveau de bruit visé	Mērķa trokšņa līmenis
+Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)	Šeit izmērītais trokšņa līmenis: %.1f dBFS (pašreizējais pastiprinājums %+.1f dB)
+Régler la bande actuelle (mesure de 6 s)	Noregulēt pašreizējo joslu (6 s mērījums)
+Régler toutes les bandes (commande le poste)	Noregulēt visas joslas (vada radiostaciju)
+Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,	Visas joslas: radiostacija tiek uzskaņota uz katru joslu, jūs noregulējat antenas tjūneri,
+puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.	pēc tam to apstiprināt; programma nekad neraida. Viens un tas pats mērķa trokšņa līmenis katrā joslā.
+Radiodiffusion voisine : gain de la bande amateur la plus proche.	Tuvējā apraide: tuvākās amatieru joslas pastiprinājums.
+Diagnostic	Diagnostika
+Journal de diagnostic	Diagnostikas žurnāls
+Exporter le journal de diagnostic…	Eksportēt diagnostikas žurnālu…
+Crée un fichier texte : version, Windows, matériel USB, réglages, événements.	Izveido teksta failu: versija, Windows, USB aparatūra, iestatījumi, notikumi.
+Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.	Neviena ierīce nav atvērta. Fails mapē Documents\\ColibrinanoLink.
+Récepteurs SDR	SDR uztvērēji
+Matériel USB détecté sur ce PC…	Šajā datorā atrastā USB aparatūra…
+Récepteurs SDR connus et état de prise en charge…	Zināmie SDR uztvērēji un atbalsta statuss…
+Mémoires	Atmiņas
+Fréquences et bandes	Frekvences un joslas
+Mémoires de fréquences…	Frekvenču atmiņas…
+Gestionnaire de bandes (FreqMgr)…	Joslu pārvaldnieks (FreqMgr)…
+Réglages ColibrinanoLink	ColibrinanoLink iestatījumi
+Calibration de la ColibriNANO	ColibriNANO kalibrēšana
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Atslēga ir pieslēgta radiostacijas IF izejai (displejs = radiostacijas frekvence)
+Fréquence FI	IF frekvence
+Décalage global	Kopējā nobīde
+Décalages par mode (Hz) :	Režīmu nobīdes (Hz):
+CW (bande haute)	CW (augšējā josla)
+CW (bande basse, CW-R)	CW (apakšējā josla, CW-R)
+DIG (bande haute, PKT-U)	DIG (augšējā josla, PKT-U)
+DIG (bande basse, PKT-L)	DIG (apakšējā josla, PKT-L)
+Inverser le signe des décalages de mode	Apgriezt režīmu nobīžu zīmi
+Miroir du spectre RF en général (inversion de spectre)	RF spektra spogulis kopumā (spektra inversija)
+Miroir seulement à partir d'une fréquence :	Spogulis tikai no frekvences:
+… fréquence limite	… robežfrekvence
+Horloge du convertisseur de la clé	Atslēgas pārveidotāja pulkstenis
+Niveau correspondant à S9	Līmenis, kas atbilst S9
+Valeurs d'origine et alignement	Sākotnējās vērtības un līdzināšana
+Réinit : valeurs d'origine de cette clé	Atiestatīt: šīs atslēgas sākotnējās vērtības
+Réalignement automatique (tous les modes, commande le poste)	Automātiska pārlīdzināšana (visi režīmi, vada radiostaciju)
+Réalignement rapide (mode en cours seulement)	Ātrā pārlīdzināšana (tikai pašreizējais režīms)
+Calibration	Kalibrēšana
+Bande passante — mode %s	Caurlaides josla — režīms %s
+Hauteur du son CW	CW toņa augstums
+Largeur du filtre	Filtra platums
+Bord haut	Augšējā mala
+Largeur totale du filtre	Filtra kopējais platums
+Ordre du filtre (4 à 16)	Filtra kārta (no 4 līdz 16)
+Bande passante et AGC	Caurlaides josla un AGC
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO uztveršana ar mazu aizkavi\n\n• Klikšķis ūdenskritumā vai spektrā: uzskaņot. Peles rullītis: uzskaņot (Shift = ×10, Ctrl = tālummaiņa).\n• Velciet spektra dzeltenās līnijas: caurlaides josla. Labā poga + vilkšana: tālummaiņa. Vidējā poga: atceļ nobīdi.\n• Frekvences cipari: klikšķis augšā = +, apakšā = −, vai peles rullītis.\n• Tastatūras īsinājumtaustiņu nav: viss tiek vadīts ar peli.\n• SDR-Device: IQ ātrums un ATT/Preamp (no −31,5 līdz +6 dB, Auto režīms). Opcijas > Kalibrēšana: atslēgas iestatījumi (vienīgā vieta).\n• IF radio: atslēga ir pieslēgta radiostacijas IF izejai; HamRadioLink seko radiostacijas frekvencei un režīmam (Vadīt: sūta tos arī).\n• REC: ieraksta audio MP3 formātā mapē Documents\\ColibrinanoLink. Aizverot REC laikā, tiek jautāts, vai saglabāt QSO.\n\nVisi iestatījumi tiek veikti ekrānā un saglabāti automātiski.
+Aide	Palīdzība
++6 dB (préampli)	+6 dB (preamp)
+SDR-Device : clé ColibriNANO	SDR-Device: ColibriNANO atslēga
+Cadence d'échantillonnage IQ	IQ iztveršanas frekvence
+Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: vājinājums seko pārveidotāja līmenim (piesātinājums = lielāks vājinājums)
+Valeur actuelle de la clé : 	Atslēgas pašreizējā vērtība: 
+Autres récepteurs SDR : liste et état de prise en charge…	Citi SDR uztvērēji: saraksts un atbalsta statuss…
+Soundcard : sortie audio	Soundcard: audio izeja
+Réglages…  (onglets)	Iestatījumi…  (cilnes)
+Calibration…	Kalibrēšana…
+Maintien des crêtes (Peak hold)	Maksimumu noturēšana (Peak hold)
+Afficher l'heure en UTC	Rādīt laiku UTC
+Démarrage automatique	Automātiska palaišana
+Égaliseur…	Ekvalaizers…
+Niveau automatique du spectre	Automātisks spektra līmenis
+Lissage du S-mètre (moyennage dans le temps)	S-metra izlīdzināšana (vidējošana laikā)
+Lissage du S-mètre : 	S-metra izlīdzināšana: 
+Fenêtre du spectre (du moins précis au plus précis)	Spektra logs (no mazāk precīza līdz precīzākajam)
+Fenêtre du spectre : 	Spektra logs: 
+Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Fiksēts spektrs: logs nekustas, frekvence (un radiostacija) pārvietojas tajā
+Fréquence fixe au centre : le spectre défile autour de la fréquence	Fiksēta frekvence centrā: spektrs ritinās ap frekvenci
+Mem : 	Mem: 
+ mémorisée	 saglabāta
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT: HamRadioLink nav pieslēgts vai „Vadīt radiostaciju“ ir izslēgts
+PTT : retour en réception	PTT: atgriešanās uztveršanā
+PTT : émission	PTT: raidīšana
+Émission arrêtée automatiquement après 	Raidīšana automātiski apturēta pēc 
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (drošības aizture, lai mainītu, noklikšķiniet uz PTT ar peles labo pogu)
+Délai de sécurité TX (bouton PTT)	TX drošības aizture (PTT poga)
+Délai de sécurité TX : 	TX drošības aizture: 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Pielāgots platums: velciet spektra dzeltenās līnijas vai Opcijas > Iestatījumi > Uztveršana
+Filtre 	Filtrs 
+Latence mini : mode exclusif activé (bloque les autres sons)	Min. aizkave: ekskluzīvais režīms ieslēgts (bloķē citas skaņas)
+Latence mini désactivée : mode partagé	Min. aizkave izslēgta: koplietošanas režīms
+VFO B : accord = VFO B du poste	VFO B: uzskaņošana = radiostacijas VFO B
+VFO A : accord = VFO A du poste	VFO A: uzskaņošana = radiostacijas VFO A
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync: uztveršana pārņem raidītāja frekvenci un režīmu
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync izslēgts: brīva uzskaņošana, raidītājam nekas netiek sūtīts
+Flux interrompu	Plūsma pārtraukta
+Auto gain (le seuil suit le bruit de fond)	Auto gain (slieksnis seko fona troksnim)
+Dossier des enregistrements	Ierakstu mape
+Dossier des enregistrements : 	Ierakstu mape: 
+Notchs manuels effacés	Manuālie notch izdzēsti
+Largeur des notchs	Notch platums
+Largeur des notchs : %.0f Hz	Notch platums: %.0f Hz
+Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	Notiek ierakstīšana.\nSaglabāt QSO pirms aizvēršanas?\n\nJā = saglabāt (MP3), Nē = atmest ierakstu, Atcelt = palikt.
+Annuler	Atcelt
+Mémoires de fréquences	Frekvenču atmiņas
+Nom de la nouvelle mémoire :	Jaunās atmiņas nosaukums:
+Rappeler	Izsaukt
+Ajouter l'actuelle	Pievienot pašreizējo
+Supprimer	Dzēst
+Fermer	Aizvērt
+Égaliseur audio de réception	Uztveršanas audio ekvalaizers
+Égaliseur actif	Ekvalaizers aktīvs
+Tout à 0 dB	Visi 0 dB
+Supprimer toutes les entrées ?	Dzēst visus ierakstus?
+Gestionnaire de fréquences	Frekvenču pārvaldnieks
+Gestionnaire de fréquences + bandes	Frekvenču + joslu pārvaldnieks
+Début	Sākums
+Accord	Uzskaņošana
+Mode	Režīms
+Ajouter	Pievienot
+Insérer	Ievietot
+Remplacer	Aizstāt
+Monter	Uz augšu
+Descendre	Uz leju
+Tout supprimer	Dzēst visu
+Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Nederīga frekvence: ievadiet vērtību kHz, piem., 7074 vai 14074.5
+Mémorisée dans les mémoires de fréquences.	Saglabāta frekvenču atmiņās.
+Mem — 20 dernières fréquences	Mem — pēdējās 20 frekvences
+Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Saraksts tukšs: „Store“ vai automātiskā saglabāšana to aizpilda.
+Double-clic : rappeler la fréquence et le mode.	Dubultklikšķis: izsaukt frekvenci un režīmu.
+Mémoriser	Saglabāt
+Fréquence (kHz)	Frekvence (kHz)
+USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».	USB 2 FTDI FT232H (0403:6014), USB nosaukums „ColibriNANO“.
+Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.	IQ ātrums no 96 k līdz 2,56 M, ATT / preamp, spektrs un audio ar mazu aizkavi.
+Réglé et testé : c'est le récepteur de ce logiciel.	Noregulēts un pārbaudīts: šis ir šīs programmas uztvērējs.
+RX888 mk2 / mk3 (carte SDDC)	RX888 mk2 / mk3 (SDDC plate)
+en préparation (essais par un tiers)	sagatavošanā (pārbaudes veic trešā puse)
+USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.	USB 3 Cypress FX3: 04B4:00F3 startējot, pēc tam 04B4:00F1 pēc programmaparatūras ielādes.
+ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.	ADC LTC2208 16 biti, 16 bitu plūsma līdz 135 MS/s; pulkstenis un pastiprinājums ar USB komandām.
+Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.	Dokumentētās komandas (MIT): AA starts, AB stop, B2 ADC pulkstenis, B6 vājinātājs / VGA.
+Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).	Vēl nav pieslēgts: trūkst pārbaudes ar īstu plati (izmantojiet diagnostikas eksportu).
+SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)	12 bitu SDR „MSI.SDR“ (RSP1 klons, AliExpress)
+en préparation	sagatavošanā
+Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.	Mirics MSi001 + MSi2500 mikroshēmas, USB 1DF7:2500, 12 biti, 10 MHz josla.
+10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).	Deklarēts 10 kHz līdz 2 GHz; vairākas antenas ieejas atkarībā no pārdevēja (4 vai 5).
+Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.	Brīvais draiveris libmirisdr (GPL) vai SDRplay API: jāizvēlas pirms jebkādas izstrādes.
+Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.	Kāds pircējs ziņo par „4 portu“ sludinājumu, kas netiek atpazīts USB: vispirms jāpārbauda.
+SDRplay RSP1A / RSPdx (officiels)	SDRplay RSP1A / RSPdx (oficiālie)
+possible, non prévu	iespējams, nav plānots
+12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.	12 līdz 14 biti, 1 kHz līdz 2 GHz, josla līdz 10 MHz.
+Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).	Nepieciešams SDRplay slēgtais API (ražotāja DLL un licence).
+12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.	12 biti, 24 līdz 1800 MHz, 10 MHz josla (R2) vai 6 MHz (Mini), USB 1D50:60A1.
+Bibliothèque libairspy sous licence libre (BSD).	Bibliotēka libairspy ar brīvo licenci (BSD).
+8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.	8 biti, 1 MHz līdz 6 GHz, josla līdz 20 MHz, USB 1D50:6089.
+Bibliothèque libhackrf sous licence libre (BSD).	Bibliotēka libhackrf ar brīvo licenci (BSD).
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.	8 biti, 2,4 MS/s, USB 0BDA:2832 vai 0BDA:2838.
+librtlsdr sous licence GPL : à examiner avant toute diffusion.	librtlsdr ar GPL licenci: jāizvērtē pirms jebkādas izplatīšanas.
+Récepteurs SDR connus	Zināmie SDR uztvērēji
+Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	Aktīvs ir tikai ColibriNANO. Pārējie ir dokumentēti pārbaudēm.
+La réception de la ColibriNANO n'est pas modifiée par ces entrées.	ColibriNANO uztveršanu šie ieraksti nemaina.
+✔ Détecté sur ce PC	✔ Atrasts šajā datorā
+Non détecté sur ce PC	Šajā datorā nav atrasts
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	Atrastā USB aparatūra (tikai lasīšana, nekas netiek atvērts):\n\n
+Matériel USB	USB aparatūra
+Impossible d'écrire le fichier de diagnostic.	Nevar ierakstīt diagnostikas failu.
+Diagnostic exporté : 	Diagnostika eksportēta: 
+Journal de diagnostic enregistré :\n\n	Diagnostikas žurnāls saglabāts:\n\n
+\n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nNosūtiet šo failu kopā ar savu pārbaudes ziņojumu.
+Langue	Valoda
+Langue : %s	Valoda: %s
+exclusif	ekskluzīvs
+pilotage	vadība
+lecture	lasīšana
+connexion…	savienojas…
+perdus : %llu	zaudēti : %llu
+ftd2xx.dll introuvable	ftd2xx.dll nav atrasta
+aucun peripherique FTDI	nav FTDI ierīces
+la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	ColibriNANO jau ir atvērta citā programmā (ExpertSDR3, HDSDR...)
+ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO nav atrasta (pārbaudiet USB kabeli)
+ouverture de la ColibriNANO impossible	nevar atvērt ColibriNANO
+clé non ouverte	atslēga nav atvērta
+débit invalide	nederīgs diskretizācijas biežums
+échec d'envoi des commandes à la clé	neizdevās nosūtīt komandas atslēgai
+WASAPI : énumérateur indisponible	WASAPI : uzskaitītājs nav pieejams
+aucune sortie audio par défaut	nav noklusējuma audio izvades
+sortie audio inaccessible	audio izvade nav pieejama
+service de rendu exclusif indisponible	ekskluzīvās atskaņošanas pakalpojums nav pieejams
+initialisation audio impossible	nevar inicializēt audio
+service de rendu audio indisponible	audio atskaņošanas pakalpojums nav pieejams
+actif	aktīvs

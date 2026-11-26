@@ -45,7 +45,7 @@ static LRESULT CALLBACK FmProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         if (id == FM_UP) { if (sel > 0) { std::swap(B[sel], B[sel - 1]); fmFill(s, sel - 1); } return 0; }
         if (id == FM_DOWN) { if (sel >= 0 && sel + 1 < (int)B.size()) { std::swap(B[sel], B[sel + 1]); fmFill(s, sel + 1); } return 0; }
         if (id == FM_DEL) { if (sel >= 0) { B.erase(B.begin() + sel); fmFill(s, std::min(sel, (int)B.size() - 1)); } return 0; }
-        if (id == FM_DELALL) { if (MessageBoxW(h, L"Delete all entries?", L"Frequency Manager", MB_YESNO | MB_ICONQUESTION) == IDYES) { B.clear(); fmFill(s); } return 0; }
+        if (id == FM_DELALL) { if (MessageBoxW(h, L"Supprimer toutes les entrées ?", L"Gestionnaire de fréquences", MB_YESNO | MB_ICONQUESTION) == IDYES) { B.clear(); fmFill(s); } return 0; }
         if (id == FM_CLOSE) { s->done = true; return 0; }
     }
     if (m == WM_CLOSE && s) { s->done = true; return 0; }
@@ -59,21 +59,21 @@ void runFreqMgr(HWND parent, std::vector<MgrBand>& bands, const std::vector<std:
     const int cw = 740, ch = 520;
     RECT pr = { 0, 0, 800, 600 }; if (parent) GetWindowRect(parent, &pr);
     RECT wr = { 0, 0, cw, ch }; AdjustWindowRect(&wr, WS_POPUP | WS_CAPTION | WS_SYSMENU, FALSE);
-    int ww = wr.right - wr.left, wh = wr.bottom - wr.top, sx = GetSystemMetrics(SM_CXSCREEN), sy = GetSystemMetrics(SM_CYSCREEN);
-    int wx = std::max(0, std::min(sx - ww, (int)(pr.left + 20))), wy = std::max(0, std::min(sy - wh, (int)(pr.top + 30)));
-    HWND h = CreateWindowExW(0, L"CLFreqMgr", L"Frequency Manager + Bands", WS_POPUP | WS_CAPTION | WS_SYSMENU, wx, wy, ww, wh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
+    int ww = wr.right - wr.left, wh = wr.bottom - wr.top; RECT MW = monWork(parent); int sx = MW.right, sy = MW.bottom;
+    int wx = std::max((int)MW.left, std::min(sx - ww, (int)(pr.left + 20))), wy = std::max((int)MW.top, std::min(sy - wh, (int)(pr.top + 30)));
+    HWND h = CreateWindowExW(0, L"CLFreqMgr", L"Gestionnaire de fréquences + bandes", WS_POPUP | WS_CAPTION | WS_SYSMENU, wx, wy, ww, wh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
     SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st);
     st.list = CreateWindowExW(WS_EX_CLIENTEDGE, WC_LISTVIEWW, L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS, 8, 8, cw - 16, ch - 120, h, (HMENU)FM_LIST, nullptr, nullptr);
     ListView_SetExtendedListViewStyle(st.list, LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
-    const wchar_t* cn[6] = { L"Name", L"Start", L"Stop", L"Tune", L"Mode", L"Step" }; int cwid[6] = { 90, 110, 110, 110, 70, 80 };
-    for (int i = 0; i < 6; i++) { LVCOLUMNW c = {}; c.mask = LVCF_TEXT | LVCF_WIDTH; c.pszText = (LPWSTR)cn[i]; c.cx = cwid[i]; SendMessageW(st.list, LVM_INSERTCOLUMNW, i, (LPARAM)&c); }
+    const wchar_t* cn[6] = { L"Nom", L"Début", L"Fin", L"Accord", L"Mode", L"Pas" }; int cwid[6] = { 90, 110, 110, 110, 70, 80 };
+    for (int i = 0; i < 6; i++) { LVCOLUMNW c = {}; c.mask = LVCF_TEXT | LVCF_WIDTH; std::wstring cnt = trw(cn[i]); c.pszText = (LPWSTR)cnt.c_str(); c.cx = cwid[i]; SendMessageW(st.list, LVM_INSERTCOLUMNW, i, (LPARAM)&c); }
     SendMessageW(st.list, WM_SETFONT, (WPARAM)uiFont(), TRUE);
     int y = ch - 104; int xs[6] = { 8, 100, 214, 328, 442, 520 }, ws[6] = { 88, 110, 110, 110, 74, 100 };
     for (int i = 0; i < 6; i++) {
         if (i == 4) { st.cmbMode = CreateWindowW(L"COMBOBOX", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | CBS_DROPDOWNLIST | WS_VSCROLL, xs[i], y, ws[i], 200, h, nullptr, nullptr, nullptr); setFont(st.cmbMode); for (auto& mn : modeNames) SendMessageW(st.cmbMode, CB_ADDSTRING, 0, (LPARAM)mn.c_str()); SendMessageW(st.cmbMode, CB_SETCURSEL, 0, 0); continue; }
         int k = i < 4 ? i : 4; HWND e = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, xs[i], y, ws[i], 24, h, (HMENU)(INT_PTR)(FM_ED0 + k), nullptr, nullptr); setFont(e); st.ed[k] = e;
     }
-    const wchar_t* bt[7] = { L"Add New", L"Insert", L"Replace", L"Move Up", L"Move Down", L"Delete", L"Delete All" }; int bid[7] = { FM_ADD, FM_INS, FM_REP, FM_UP, FM_DOWN, FM_DEL, FM_DELALL };
+    const wchar_t* bt[7] = { L"Ajouter", L"Insérer", L"Remplacer", L"Monter", L"Descendre", L"Supprimer", L"Tout supprimer" }; int bid[7] = { FM_ADD, FM_INS, FM_REP, FM_UP, FM_DOWN, FM_DEL, FM_DELALL };
     for (int i = 0; i < 7; i++) { HWND b = CreateWindowW(L"BUTTON", bt[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 8 + i * 88, y + 40, 82, 28, h, (HMENU)(INT_PTR)bid[i], nullptr, nullptr); setFont(b); }
     HWND bc = CreateWindowW(L"BUTTON", L"Close", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON, cw - 90, y + 40, 82, 28, h, (HMENU)FM_CLOSE, nullptr, nullptr); setFont(bc);
     for (int i = 0; i < 5; i++) if (st.ed[i]) setFont(st.ed[i]);

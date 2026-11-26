@@ -1,0 +1,335 @@
+Autres fréquences	Andere frequenties
+Classique (bleu, vert, jaune, rouge)	Klassiek (blauw, groen, geel, rood)
+Arc-en-ciel	Regenboog
+Chaud (noir, rouge, jaune, blanc)	Warm (zwart, rood, geel, wit)
+Gris (noir et blanc)	Grijs (zwart en wit)
+Phosphore vert	Groen fosfor
+Glace (bleu et cyan)	IJs (blauw en cyaan)
+Plasma (violet, orange, jaune)	Plasma (paars, oranje, geel)
+Ambre	Amber
+Classique (vert, jaune, rouge)	Klassiek (groen, geel, rood)
+Bleu glace	IJsblauw
+Blanc	Wit
+Violet	Paars
+Accord verrouillé (Maj+T pour déverrouiller)	Afstemming vergrendeld (Shift+T om te ontgrendelen)
+Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Afstemming vergrendeld op de transceiver: activeer «Besturen» om de transceiver vanaf hier af te stemmen
+Arrêtée	Gestopt
+Erreur clé : 	Dongle-fout: 
+Erreur audio : 	Audiofout: 
+Erreur démarrage : 	Opstartfout: 
+En marche	Actief
+Audio : reprise impossible (	Audio: hervatten niet mogelijk (
+Spectre : bande %s (%.3f à %.3f MHz)	Spectrum: band %s (%.3f tot %.3f MHz)
+%d points — RBW %.1f Hz	%d punten — RBW %.1f Hz
+AGC arrêt	AGC uit
+AGC rapide	AGC snel
+AGC moyen	AGC middel
+AGC lent	AGC langzaam
+Rectangulaire (aucune fenêtre) — lobes −13 dB	Rechthoekig (geen venster) — zijlobben −13 dB
+Hann (défaut) — lobes −31 dB	Hann (standaard) — zijlobben −31 dB
+Hamming — lobes −43 dB	Hamming — zijlobben −43 dB
+Blackman — lobes −58 dB	Blackman — zijlobben −58 dB
+Nuttall (4 termes) — lobes −93 dB	Nuttall (4 termen) — zijlobben −93 dB
+Blackman-Harris (4 termes) — lobes −92 dB	Blackman-Harris (4 termen) — zijlobben −92 dB
+Blackman-Nuttall — lobes −98 dB	Blackman-Nuttall — zijlobben −98 dB
+Kaiser β = 9 — lobes −80 dB	Kaiser β = 9 — zijlobben −80 dB
+Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — zijlobben −120 dB (zeer hoge precisie)
+Flat-top — niveau exact des raies	Flat-top — exact niveau van de lijnen
+Gauss — sans rebonds, raies larges	Gauss — geen overshoot, brede lijnen
+Latence mini	Min. latentie
+IF shift %+.0f Hz (clic milieu = 0)	IF shift %+.0f Hz (middelklik = 0)
+Aucun (instantané)	Geen (direct)
+Très faible (0,15 s)	Zeer zwak (0,15 s)
+Faible (0,3 s)	Zwak (0,3 s)
+Moyen (0,6 s)	Middel (0,6 s)
+Fort (1 s)	Sterk (1 s)
+Très fort (2 s)	Zeer sterk (2 s)
+TX — son coupé	TX — geluid uit
+AGC moy.	AGC gem.
+audio libéré (Mute)	audio vrijgegeven (Mute)
+audio %s %.1f ms, latence ≈ %.0f ms	audio %s %.1f ms, latentie ≈ %.0f ms
+partagé	gedeeld
+ (FI)	 (IF)
+ miroir	 gespiegeld
+Enregistrement	Opname
+CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
+Conversion en MP3…	Omzetten naar MP3…
+Enregistrement MP3 : 	MP3-opname: 
+MP3 indisponible, enregistrement WAV conservé : 	MP3 niet beschikbaar, WAV-opname bewaard: 
+REC : démarrer la réception d'abord	REC: start eerst de ontvangst
+REC en cours (MP3 à l'arrêt) : 	REC bezig (MP3 bij stoppen): 
+Enregistrement IQ terminé : 	IQ-opname voltooid: 
+Enregistrement IQ : 	IQ-opname: 
+DIG haut (PKT-U)	DIG hoog (PKT-U)
+DIG bas (PKT-L)	DIG laag (PKT-L)
+Réalignement automatique	Automatische herafstemming
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Volledige herafstemming niet mogelijk: ze bestuurt de transceiver. HamRadioLink moet verbonden zijn, «Besturen» actief, Sync actief, VFO A gekozen, de transceiver in ontvangst en de ontvangst gestart.
+Réalignement complet : accord sur 7,300 MHz…	Volledige herafstemming: afstemmen op 7,300 MHz…
+Réalignement : stabilisation…	Herafstemming: stabiliseren…
+Réalignement interrompu : la réception n'est pas démarrée.	Herafstemming onderbroken: de ontvangst is niet gestart.
+Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Onderbroken: zenden bezig of HamRadioLink-verbinding verbroken.\n
+Réalignement complet : mode %s (%d/8)	Volledige herafstemming: modus %s (%d/8)
+mode non obtenu sur le poste (ignoré)	modus niet verkregen op de transceiver (genegeerd)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Volledige herafstemming: terug naar oorspronkelijke modus en frequentie…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Volledige herafstemming voltooid. Globale offset %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG hoog %.0f, DIG laag %.0f, AM %.0f, FM %.0f Hz. Transceiver teruggezet op %.3f kHz.
+Réalignement : mesure %d (%d/6)	Herafstemming: meting %d (%d/6)
+pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	te weinig omroepdragers in de zichtbare band (raster van 5 kHz). Stem de transceiver af op een omroepband (bijvoorbeeld 7,3 MHz) en begin opnieuw.
+la mesure de contrôle n'a pas pu être faite.	de controlemeting kon niet worden uitgevoerd.
+déjà aligné (écart %+.1f Hz sur %d porteuses).	al uitgelijnd (afwijking %+.1f Hz op %d dragers).
+décalage du mode	modusoffset
+décalage global	globale offset
+écart %+.1f Hz → %+.1f Hz (%d porteuses).	afwijking %+.1f Hz → %+.1f Hz (%d dragers).
+Gain par bande	Gain per band
+La réception n'est pas démarrée.	De ontvangst is niet gestart.
+Un réalignement est en cours.	Er is een herafstemming bezig.
+Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	Het instellen van alle banden bestuurt de transceiver (alleen ontvangst, nooit zenden).\nHamRadioLink moet verbonden zijn, «Besturen» actief, Sync actief, VFO A gekozen en de transceiver in ontvangst.
+Gain par bande : parcours des bandes…	Gain per band: banden doorlopen…
+Gain par bande : mesure du bruit sur %s…	Gain per band: ruis meten op %s…
+Réglage du gain interrompu.	Gain-instelling onderbroken.
+Gain par bande : %s (%d/11)…	Gain per band: %s (%d/11)…
+Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Band %s: de transceiver is afgestemd op %.3f MHz.\n\nStel nu de band af (antennetuner, antenne): dat doet u zelf, het programma zendt nooit.\n\nJa = ruis van deze band meten\nNee = deze band overslaan\nAnnuleren = stoppen en de transceiver terugzetten zoals het was
+Gain par bande : %s (%d/11)	Gain per band: %s (%d/11)
+%s : passée\n	%s: overgeslagen\n
+Arrêté par l'opérateur.\n	Gestopt door de operator.\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s: ruis %.1f dBFS → gain %+.1f dB\n
+Gain %s : %+.1f dB	Gain %s: %+.1f dB
+Gain par bande : retour à la fréquence d'origine…	Gain per band: terug naar oorspronkelijke frequentie…
+Terminé. Poste remis sur %.3f kHz.	Klaar. Transceiver teruggezet op %.3f kHz.
+Sortie par défaut de Windows	Standaarduitvoer van Windows
+Affichage	Weergave
+Spectre et cascade	Spectrum en waterfall
+Inverser la position spectre / cascade	Positie spectrum / waterfall omwisselen
+Cascade : défilement vers le haut	Waterfall: omhoog scrollen
+Spectre fixe (la fréquence se balade dessus)	Vast spectrum (de frequentie beweegt erover)
+Maintien des crêtes (peak hold)	Piekhouden (peak hold)
+Fenêtre du spectre (FFT)	Spectrumvenster (FFT)
+Palette de la cascade	Waterfallpalet
+Style du spectre	Spectrumstijl
+Lissage du S-mètre	S-meter-demping
+Afficher l'heure en UTC (décoché : heure locale)	Tijd in UTC tonen (uitgeschakeld: lokale tijd)
+Niveau automatique du spectre (une fois)	Automatisch spectrumniveau (eenmalig)
+Réception	Ontvangst
+Mode à régler	In te stellen modus
+Filtre du mode	Modusfilter
+Bord bas (distance à la porteuse)	Onderrand (afstand tot de draaggolf)
+Bord haut (AM, SAM, FM : demi-largeur)	Bovenrand (AM, SAM, FM: halve breedte)
+Pente du filtre : ordre (4 à 16)	Filterflank: orde (4 tot 16)
+4 filtres rapides (boutons sous le S-mètre)	4 snelfilters (knoppen onder de S-meter)
+Filtre %d : bord bas	Filter %d: onderrand
+Filtre %d : bord haut	Filter %d: bovenrand
+AGC du mode	AGC van de modus
+Vitesse de l'AGC	AGC-snelheid
+Désactivé (gain fixe = seuil)	Uitgeschakeld (vaste gain = drempel)
+Rapide	Snel
+Moyen	Middel
+Lent	Langzaam
+Seuil / gain AGC	AGC-drempel / gain
+%s : attaque	%s: attack
+%s : décroissance	%s: decay
+%s : maintien	%s: hold
+Squelch, notch, bruit	Squelch, notch, ruis
+Squelch (−140 = désactivé)	Squelch (−140 = uitgeschakeld)
+Fréquence du notch manuel	Frequentie van de handmatige notch
+Seuil du blanker NB (× niveau moyen)	Drempel van de NB-blanker (× gemiddeld niveau)
+Réduction de bruit NR (0 à 1)	Ruisonderdrukking NR (0 tot 1)
+Sortie audio	Audio-uitvoer
+Mode exclusif (latence minimale, bloque les autres sons)	Exclusieve modus (minimale latentie, blokkeert andere geluiden)
+Couper le son pendant mon émission (lu via HamRadioLink)	Geluid dempen tijdens mijn zenden (gelezen via HamRadioLink)
+Égaliseur	Equalizer
+Égaliseur 10 bandes…	Equalizer met 10 banden…
+Poste	Transceiver
+HamRadioLink (fréquence et mode du poste)	HamRadioLink (frequentie en modus van de transceiver)
+Se connecter à HamRadioLink pour suivre le poste	Verbinden met HamRadioLink om de transceiver te volgen
+Piloter le poste (envoyer fréquence et mode)	De transceiver besturen (frequentie en modus sturen)
+Adresse du serveur	Serveradres
+Port	Poort
+Clé	Dongle
+SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: IQ-samplerate, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibratie (IF, offsets, spiegeling, herafstemming)… (sluit dit venster)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	De kalibratie wordt alleen hier gewijzigd (of in Options > Kalibratie).
+Gain de réception par bande (spectre, S-mètre et son)	Ontvangstgain per band (spectrum, S-meter en geluid)
+Bande actuelle : %s — gain appliqué : %+.1f dB	Huidige band: %s — toegepaste gain: %+.1f dB
+Réglage automatique	Automatische instelling
+Niveau de bruit visé	Doel-ruisniveau
+Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)	Hier gemeten ruisniveau: %.1f dBFS (huidige gain %+.1f dB)
+Régler la bande actuelle (mesure de 6 s)	Huidige band instellen (meting van 6 s)
+Régler toutes les bandes (commande le poste)	Alle banden instellen (bestuurt de transceiver)
+Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,	Alle banden: de transceiver wordt op elke band afgestemd, u stelt de antennetuner af,
+puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.	daarna bevestigt u; het programma zendt nooit. Hetzelfde doel-ruisniveau op elke band.
+Radiodiffusion voisine : gain de la bande amateur la plus proche.	Naburige omroep: gain van de dichtstbijzijnde amateurband.
+Diagnostic	Diagnose
+Journal de diagnostic	Diagnoselogboek
+Exporter le journal de diagnostic…	Diagnoselogboek exporteren…
+Crée un fichier texte : version, Windows, matériel USB, réglages, événements.	Maakt een tekstbestand: versie, Windows, USB-hardware, instellingen, gebeurtenissen.
+Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.	Er is geen apparaat geopend. Bestand in Documenten\\ColibrinanoLink.
+Récepteurs SDR	SDR-ontvangers
+Matériel USB détecté sur ce PC…	Op deze pc gedetecteerde USB-hardware…
+Récepteurs SDR connus et état de prise en charge…	Bekende SDR-ontvangers en ondersteuningsstatus…
+Mémoires	Geheugens
+Fréquences et bandes	Frequenties en banden
+Mémoires de fréquences…	Frequentiegeheugens…
+Gestionnaire de bandes (FreqMgr)…	Bandenbeheer (FreqMgr)…
+Réglages ColibrinanoLink	Instellingen ColibrinanoLink
+Calibration de la ColibriNANO	Kalibratie van de ColibriNANO
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	De dongle zit op de IF-uitgang van de transceiver (weergave = frequentie van de transceiver)
+Fréquence FI	IF-frequentie
+Décalage global	Globale offset
+Décalages par mode (Hz) :	Offsets per modus (Hz):
+CW (bande haute)	CW (hoge band)
+CW (bande basse, CW-R)	CW (lage band, CW-R)
+DIG (bande haute, PKT-U)	DIG (hoge band, PKT-U)
+DIG (bande basse, PKT-L)	DIG (lage band, PKT-L)
+Inverser le signe des décalages de mode	Teken van de modusoffsets omkeren
+Miroir du spectre RF en général (inversion de spectre)	RF-spectrum algemeen spiegelen (spectrumomkering)
+Miroir seulement à partir d'une fréquence :	Alleen spiegelen vanaf een frequentie:
+… fréquence limite	… grensfrequentie
+Horloge du convertisseur de la clé	Klok van de dongle-omzetter
+Niveau correspondant à S9	Niveau overeenkomend met S9
+Valeurs d'origine et alignement	Oorspronkelijke waarden en uitlijning
+Réinit : valeurs d'origine de cette clé	Reset: oorspronkelijke waarden van deze dongle
+Réalignement automatique (tous les modes, commande le poste)	Automatische herafstemming (alle modi, bestuurt de transceiver)
+Réalignement rapide (mode en cours seulement)	Snelle herafstemming (alleen huidige modus)
+Calibration	Kalibratie
+Bande passante — mode %s	Bandbreedte — modus %s
+Hauteur du son CW	CW-toonhoogte
+Largeur du filtre	Filterbreedte
+Bord haut	Bovenrand
+Largeur totale du filtre	Totale filterbreedte
+Ordre du filtre (4 à 16)	Filterorde (4 tot 16)
+Bande passante et AGC	Bandbreedte en AGC
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO-ontvangst met lage latentie\n\n• Klikken in de waterfall of het spectrum: afstemmen. Muiswiel: afstemmen (Shift = ×10, Ctrl = zoom).\n• De gele lijnen van het spectrum slepen: bandbreedte. Rechtsklik + slepen: zoom. Middelklik: offset wissen.\n• Cijfers van de frequentie: klik boven = +, klik onder = −, of muiswiel.\n• Geen sneltoetsen: alles wordt met de muis bediend.\n• SDR-Device: IQ-samplerate en ATT/Preamp (−31,5 tot +6 dB, Auto-modus). Options > Kalibratie: dongle-instellingen (enige plek).\n• IF radio: de dongle zit op de IF-uitgang van de transceiver; HamRadioLink volgt frequentie en modus van de transceiver (Besturen: stuurt ze ook).\n• REC: neemt audio op als MP3 in Documenten\\ColibrinanoLink. Sluiten tijdens een REC vraagt of de QSO wordt opgenomen.\n\nAlle instellingen worden op het scherm gedaan en automatisch onthouden.
+Aide	Help
++6 dB (préampli)	+6 dB (preamp)
+SDR-Device : clé ColibriNANO	SDR-Device: ColibriNANO-dongle
+Cadence d'échantillonnage IQ	IQ-samplerate
+Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: de demping volgt het niveau van de omzetter (overstuurd = meer demping)
+Valeur actuelle de la clé : 	Huidige waarde van de dongle: 
+Autres récepteurs SDR : liste et état de prise en charge…	Andere SDR-ontvangers: lijst en ondersteuningsstatus…
+Soundcard : sortie audio	Soundcard: audio-uitvoer
+Réglages…  (onglets)	Instellingen…  (tabbladen)
+Calibration…	Kalibratie…
+Maintien des crêtes (Peak hold)	Piekhouden (Peak hold)
+Afficher l'heure en UTC	Tijd in UTC tonen
+Démarrage automatique	Automatisch starten
+Égaliseur…	Equalizer…
+Niveau automatique du spectre	Automatisch spectrumniveau
+Lissage du S-mètre (moyennage dans le temps)	S-meter-demping (middeling in de tijd)
+Lissage du S-mètre : 	S-meter-demping: 
+Fenêtre du spectre (du moins précis au plus précis)	Spectrumvenster (van minst naar meest nauwkeurig)
+Fenêtre du spectre : 	Spectrumvenster: 
+Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Vast spectrum: het venster beweegt niet, de frequentie (en de transceiver) verplaatsen zich erin
+Fréquence fixe au centre : le spectre défile autour de la fréquence	Vaste frequentie in het midden: het spectrum schuift rond de frequentie
+Mem : 	Mem: 
+ mémorisée	 opgeslagen
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT: HamRadioLink niet verbonden of «De transceiver besturen» uitgeschakeld
+PTT : retour en réception	PTT: terug naar ontvangst
+PTT : émission	PTT: zenden
+Émission arrêtée automatiquement après 	Zenden automatisch gestopt na 
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (veiligheidstijd, rechtsklik op PTT om te wijzigen)
+Délai de sécurité TX (bouton PTT)	TX-veiligheidstijd (PTT-knop)
+Délai de sécurité TX : 	TX-veiligheidstijd: 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Aangepaste breedte: sleep de gele lijnen van het spectrum, of Options > Instellingen > Ontvangst
+Filtre 	Filter 
+Latence mini : mode exclusif activé (bloque les autres sons)	Min. latentie: exclusieve modus actief (blokkeert andere geluiden)
+Latence mini désactivée : mode partagé	Min. latentie uitgeschakeld: gedeelde modus
+VFO B : accord = VFO B du poste	VFO B: afstemming = VFO B van de transceiver
+VFO A : accord = VFO A du poste	VFO A: afstemming = VFO A van de transceiver
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync: de ontvangst neemt frequentie en modus van de zender over
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync uit: vrije afstemming, er wordt niets naar de zender gestuurd
+Flux interrompu	Stroom onderbroken
+Auto gain (le seuil suit le bruit de fond)	Auto gain (de drempel volgt de ruisvloer)
+Dossier des enregistrements	Map met opnamen
+Dossier des enregistrements : 	Map met opnamen: 
+Notchs manuels effacés	Handmatige notches gewist
+Largeur des notchs	Breedte van de notches
+Largeur des notchs : %.0f Hz	Breedte van de notches: %.0f Hz
+Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	Er is een opname bezig.\nQSO opslaan voordat u sluit?\n\nJa = opslaan (MP3), Nee = opname verwerpen, Annuleren = blijven.
+Annuler	Annuleren
+Mémoires de fréquences	Frequentiegeheugens
+Nom de la nouvelle mémoire :	Naam van het nieuwe geheugen:
+Rappeler	Oproepen
+Ajouter l'actuelle	Huidige toevoegen
+Supprimer	Verwijderen
+Fermer	Sluiten
+Égaliseur audio de réception	Audio-equalizer ontvangst
+Égaliseur actif	Equalizer actief
+Tout à 0 dB	Alles op 0 dB
+Supprimer toutes les entrées ?	Alle items verwijderen?
+Gestionnaire de fréquences	Frequentiebeheer
+Gestionnaire de fréquences + bandes	Frequentie- en bandenbeheer
+Début	Begin
+Accord	Afstemming
+Mode	Modus
+Ajouter	Toevoegen
+Insérer	Invoegen
+Remplacer	Vervangen
+Monter	Omhoog
+Descendre	Omlaag
+Tout supprimer	Alles verwijderen
+Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Ongeldige frequentie: typ een waarde in kHz, bv. 7074 of 14074.5
+Mémorisée dans les mémoires de fréquences.	Opgeslagen in de frequentiegeheugens.
+Mem — 20 dernières fréquences	Mem — laatste 20 frequenties
+Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Lege lijst: «Store» of automatisch opslaan vullen ze.
+Double-clic : rappeler la fréquence et le mode.	Dubbelklik: frequentie en modus oproepen.
+Mémoriser	Opslaan
+Fréquence (kHz)	Frequentie (kHz)
+USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».	USB 2 FTDI FT232H (0403:6014), USB-naam «ColibriNANO».
+Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.	IQ-samplerate 96 k tot 2,56 M, ATT / preamp, spectrum en audio met lage latentie.
+Réglé et testé : c'est le récepteur de ce logiciel.	Afgesteld en getest: dit is de ontvanger van dit programma.
+RX888 mk2 / mk3 (carte SDDC)	RX888 mk2 / mk3 (SDDC-kaart)
+en préparation (essais par un tiers)	in voorbereiding (tests door een derde)
+USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.	USB 3 Cypress FX3: 04B4:00F3 bij het opstarten, daarna 04B4:00F1 na het laden van de firmware.
+ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.	ADC LTC2208 16 bit, 16-bits stroom tot 135 MS/s; klok en gain via USB-commando's.
+Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.	Gedocumenteerde commando's (MIT): AA start, AB stop, B2 ADC-klok, B6 verzwakker / VGA.
+Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).	Nog niet aangesloten: een test op de echte kaart ontbreekt (gebruik de diagnose-export).
+SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)	12-bits SDR «MSI.SDR» (RSP1-kloon, AliExpress)
+en préparation	in voorbereiding
+Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.	Mirics-chips MSi001 + MSi2500, USB 1DF7:2500, 12 bit, band van 10 MHz.
+10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).	10 kHz tot 2 GHz geadverteerd; meerdere antenne-ingangen afhankelijk van de verkoper (4 of 5).
+Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.	Vrije driver libmirisdr (GPL) of SDRplay-API: kiezen vóór enige ontwikkeling.
+Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.	Een koper meldt een «4 poorten»-advertentie die via USB niet wordt herkend: eerst controleren.
+SDRplay RSP1A / RSPdx (officiels)	SDRplay RSP1A / RSPdx (officieel)
+possible, non prévu	mogelijk, niet gepland
+12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.	12 tot 14 bit, 1 kHz tot 2 GHz, band tot 10 MHz.
+Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).	Vereist de propriëtaire SDRplay-API (DLL en licentie van de fabrikant).
+12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.	12 bit, 24 tot 1800 MHz, band van 10 MHz (R2) of 6 MHz (Mini), USB 1D50:60A1.
+Bibliothèque libairspy sous licence libre (BSD).	Bibliotheek libairspy onder vrije licentie (BSD).
+8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.	8 bit, 1 MHz tot 6 GHz, band tot 20 MHz, USB 1D50:6089.
+Bibliothèque libhackrf sous licence libre (BSD).	Bibliotheek libhackrf onder vrije licentie (BSD).
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.	8 bit, 2,4 MS/s, USB 0BDA:2832 of 0BDA:2838.
+librtlsdr sous licence GPL : à examiner avant toute diffusion.	librtlsdr onder GPL-licentie: te onderzoeken vóór enige verspreiding.
+Récepteurs SDR connus	Bekende SDR-ontvangers
+Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	Alleen de ColibriNANO is actief. De andere zijn gedocumenteerd voor tests.
+La réception de la ColibriNANO n'est pas modifiée par ces entrées.	De ontvangst van de ColibriNANO wordt door deze items niet gewijzigd.
+✔ Détecté sur ce PC	✔ Gedetecteerd op deze pc
+Non détecté sur ce PC	Niet gedetecteerd op deze pc
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	Gedetecteerde USB-hardware (alleen lezen, er wordt niets geopend):\n\n
+Matériel USB	USB-hardware
+Impossible d'écrire le fichier de diagnostic.	Het diagnosebestand kan niet worden geschreven.
+Diagnostic exporté : 	Diagnose geëxporteerd: 
+Journal de diagnostic enregistré :\n\n	Diagnoselogboek opgeslagen:\n\n
+\n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nStuur dit bestand mee met uw testverslag.
+Langue	Taal
+Langue : %s	Taal: %s
+exclusif	exclusief
+pilotage	besturing
+lecture	alleen lezen
+connexion…	verbinden…
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+perdus : %llu	verloren: %llu
+ftd2xx.dll introuvable	ftd2xx.dll niet gevonden
+aucun peripherique FTDI	geen FTDI-apparaat
+la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	de ColibriNANO is al geopend door een ander programma (ExpertSDR3, HDSDR...)
+ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO niet gevonden (controleer de USB-kabel)
+ouverture de la ColibriNANO impossible	ColibriNANO kan niet worden geopend
+clé non ouverte	stick niet geopend
+débit invalide	ongeldige samplefrequentie
+échec d'envoi des commandes à la clé	verzenden van de commando's naar de stick mislukt
+WASAPI : énumérateur indisponible	WASAPI: enumerator niet beschikbaar
+aucune sortie audio par défaut	geen standaard audio-uitgang
+sortie audio inaccessible	audio-uitgang niet toegankelijk
+service de rendu exclusif indisponible	exclusieve weergaveservice niet beschikbaar
+initialisation audio impossible	audio kan niet worden geïnitialiseerd
+service de rendu audio indisponible	audioweergaveservice niet beschikbaar
+actif	actief

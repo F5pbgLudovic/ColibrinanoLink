@@ -1,0 +1,326 @@
+Autres fréquences	Other frequencies
+Classique (bleu, vert, jaune, rouge)	Classic (blue, green, yellow, red)
+Arc-en-ciel	Rainbow
+Chaud (noir, rouge, jaune, blanc)	Hot (black, red, yellow, white)
+Gris (noir et blanc)	Gray (black and white)
+Phosphore vert	Green phosphor
+Glace (bleu et cyan)	Ice (blue and cyan)
+Plasma (violet, orange, jaune)	Plasma (purple, orange, yellow)
+Ambre	Amber
+Classique (vert, jaune, rouge)	Classic (green, yellow, red)
+Bleu glace	Ice blue
+Blanc	White
+Violet	Purple
+Accord verrouillé (Maj+T pour déverrouiller)	Tuning locked (Shift+T to unlock)
+Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Tuning locked on the transceiver: enable "Control" to tune the transceiver from here
+Arrêtée	Stopped
+Erreur clé : 	Dongle error: 
+Erreur audio : 	Audio error: 
+Erreur démarrage : 	Startup error: 
+En marche	Running
+Audio : reprise impossible (	Audio: cannot resume (
+Spectre : bande %s (%.3f à %.3f MHz)	Spectrum: band %s (%.3f to %.3f MHz)
+AGC arrêt	AGC off
+AGC rapide	AGC fast
+AGC moyen	AGC medium
+AGC lent	AGC slow
+Rectangulaire (aucune fenêtre) — lobes −13 dB	Rectangular (no window) — lobes −13 dB
+Hann (défaut) — lobes −31 dB	Hann (default) — lobes −31 dB
+Nuttall (4 termes) — lobes −93 dB	Nuttall (4 terms) — lobes −93 dB
+Blackman-Harris (4 termes) — lobes −92 dB	Blackman-Harris (4 terms) — lobes −92 dB
+Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — lobes −120 dB (very high accuracy)
+Flat-top — niveau exact des raies	Flat-top — exact line level
+Gauss — sans rebonds, raies larges	Gauss — no ringing, wide lines
+Latence mini	Min latency
+IF shift %+.0f Hz (clic milieu = 0)	IF shift %+.0f Hz (middle click = 0)
+Aucun (instantané)	None (instant)
+Très faible (0,15 s)	Very low (0.15 s)
+Faible (0,3 s)	Low (0.3 s)
+Moyen (0,6 s)	Medium (0.6 s)
+Fort (1 s)	High (1 s)
+Très fort (2 s)	Very high (2 s)
+TX — son coupé	TX — sound muted
+AGC moy.	AGC med.
+audio libéré (Mute)	audio released (Mute)
+audio %s %.1f ms, latence ≈ %.0f ms	audio %s %.1f ms, latency ≈ %.0f ms
+partagé	shared
+ (FI)	 (IF)
+ miroir	 mirror
+Enregistrement	Recording
+CPU ColibrinanoLink : %.0f %%	ColibrinanoLink CPU: %.0f %%
+Conversion en MP3…	Converting to MP3…
+Enregistrement MP3 : 	MP3 recording: 
+MP3 indisponible, enregistrement WAV conservé : 	MP3 unavailable, WAV recording kept: 
+REC : démarrer la réception d'abord	REC: start reception first
+REC en cours (MP3 à l'arrêt) : 	REC in progress (MP3 when stopped): 
+Enregistrement IQ terminé : 	IQ recording finished: 
+Enregistrement IQ : 	IQ recording: 
+DIG haut (PKT-U)	DIG high (PKT-U)
+DIG bas (PKT-L)	DIG low (PKT-L)
+Réalignement automatique	Automatic realignment
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Full realignment is not possible: it controls the transceiver. HamRadioLink must be connected, "Control" active, Sync active, VFO A selected, the transceiver in receive and reception started.
+Réalignement complet : accord sur 7,300 MHz…	Full realignment: tuning to 7.300 MHz…
+Réalignement : stabilisation…	Realignment: settling…
+Réalignement interrompu : la réception n'est pas démarrée.	Realignment interrupted: reception is not started.
+Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Interrupted: transmitting or HamRadioLink link lost.\n
+Réalignement complet : mode %s (%d/8)	Full realignment: mode %s (%d/8)
+mode non obtenu sur le poste (ignoré)	mode not obtained on the transceiver (ignored)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Full realignment: returning to the original mode and frequency…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Full realignment finished. Global offset %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG high %.0f, DIG low %.0f, AM %.0f, FM %.0f Hz. Transceiver set back to %.3f kHz.
+Réalignement : mesure %d (%d/6)	Realignment: measurement %d (%d/6)
+pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	not enough broadcast carriers in the visible band (5 kHz grid). Tune the transceiver to a broadcast band (for example 7.3 MHz) and try again.
+la mesure de contrôle n'a pas pu être faite.	the check measurement could not be made.
+déjà aligné (écart %+.1f Hz sur %d porteuses).	already aligned (error %+.1f Hz on %d carriers).
+décalage du mode	mode offset
+décalage global	global offset
+écart %+.1f Hz → %+.1f Hz (%d porteuses).	error %+.1f Hz → %+.1f Hz (%d carriers).
+Gain par bande	Gain per band
+La réception n'est pas démarrée.	Reception is not started.
+Un réalignement est en cours.	A realignment is in progress.
+Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	Adjusting all bands controls the transceiver (receive only, never transmit).\nHamRadioLink must be connected, "Control" active, Sync active, VFO A selected and the transceiver in receive.
+Gain par bande : parcours des bandes…	Gain per band: going through the bands…
+Gain par bande : mesure du bruit sur %s…	Gain per band: measuring noise on %s…
+Réglage du gain interrompu.	Gain adjustment interrupted.
+Gain par bande : %s (%d/11)…	Gain per band: %s (%d/11)…
+Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Band %s: the transceiver is tuned to %.3f MHz.\n\nNow adjust the band (antenna tuner, antenna): that is up to you, the program never transmits.\n\nYes = measure the noise of this band\nNo = skip this band\nCancel = stop and restore the transceiver as before
+Gain par bande : %s (%d/11)	Gain per band: %s (%d/11)
+%s : passée\n	%s: skipped\n
+Arrêté par l'opérateur.\n	Stopped by the operator.\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s: noise %.1f dBFS → gain %+.1f dB\n
+Gain %s : %+.1f dB	Gain %s: %+.1f dB
+Gain par bande : retour à la fréquence d'origine…	Gain per band: returning to the original frequency…
+Terminé. Poste remis sur %.3f kHz.	Done. Transceiver set back to %.3f kHz.
+Sortie par défaut de Windows	Windows default output
+Affichage	Display
+Spectre et cascade	Spectrum and waterfall
+Inverser la position spectre / cascade	Swap spectrum / waterfall position
+Cascade : défilement vers le haut	Waterfall: scroll upwards
+Spectre fixe (la fréquence se balade dessus)	Fixed spectrum (the frequency moves across it)
+Maintien des crêtes (peak hold)	Peak hold
+Fenêtre du spectre (FFT)	Spectrum window (FFT)
+Palette de la cascade	Waterfall palette
+Style du spectre	Spectrum style
+Lissage du S-mètre	S-meter smoothing
+Afficher l'heure en UTC (décoché : heure locale)	Show time in UTC (unchecked: local time)
+Niveau automatique du spectre (une fois)	Automatic spectrum level (once)
+Réception	Reception
+Mode à régler	Mode to adjust
+Filtre du mode	Mode filter
+Bord bas (distance à la porteuse)	Low edge (distance from carrier)
+Bord haut (AM, SAM, FM : demi-largeur)	High edge (AM, SAM, FM: half-width)
+Pente du filtre : ordre (4 à 16)	Filter slope: order (4 to 16)
+4 filtres rapides (boutons sous le S-mètre)	4 quick filters (buttons under the S-meter)
+Filtre %d : bord bas	Filter %d: low edge
+Filtre %d : bord haut	Filter %d: high edge
+AGC du mode	Mode AGC
+Vitesse de l'AGC	AGC speed
+Désactivé (gain fixe = seuil)	Off (fixed gain = threshold)
+Rapide	Fast
+Moyen	Medium
+Lent	Slow
+Seuil / gain AGC	AGC threshold / gain
+%s : attaque	%s: attack
+%s : décroissance	%s: decay
+%s : maintien	%s: hold
+Squelch, notch, bruit	Squelch, notch, noise
+Squelch (−140 = désactivé)	Squelch (−140 = off)
+Fréquence du notch manuel	Manual notch frequency
+Seuil du blanker NB (× niveau moyen)	NB blanker threshold (× average level)
+Réduction de bruit NR (0 à 1)	NR noise reduction (0 to 1)
+Sortie audio	Audio output
+Mode exclusif (latence minimale, bloque les autres sons)	Exclusive mode (minimum latency, blocks other sounds)
+Couper le son pendant mon émission (lu via HamRadioLink)	Mute sound during my transmission (read via HamRadioLink)
+Égaliseur	Equalizer
+Égaliseur 10 bandes…	10-band equalizer…
+Poste	Transceiver
+HamRadioLink (fréquence et mode du poste)	HamRadioLink (transceiver frequency and mode)
+Se connecter à HamRadioLink pour suivre le poste	Connect to HamRadioLink to follow the transceiver
+Piloter le poste (envoyer fréquence et mode)	Control the transceiver (send frequency and mode)
+Adresse du serveur	Server address
+Clé	Dongle
+SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: IQ rate, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Calibration (IF, offsets, mirror, realignment)… (closes this window)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Calibration can only be changed here (or in Options > Calibration).
+Gain de réception par bande (spectre, S-mètre et son)	Receive gain per band (spectrum, S-meter and sound)
+Bande actuelle : %s — gain appliqué : %+.1f dB	Current band: %s — applied gain: %+.1f dB
+Réglage automatique	Automatic adjustment
+Niveau de bruit visé	Target noise level
+Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)	Noise level measured here: %.1f dBFS (current gain %+.1f dB)
+Régler la bande actuelle (mesure de 6 s)	Adjust current band (6 s measurement)
+Régler toutes les bandes (commande le poste)	Adjust all bands (controls the transceiver)
+Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,	All bands: the transceiver is tuned to each band, you adjust the antenna tuner,
+puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.	then you confirm; the program never transmits. Same target noise level on each band.
+Radiodiffusion voisine : gain de la bande amateur la plus proche.	Neighboring broadcast band: gain of the nearest amateur band.
+Diagnostic	Diagnostics
+Journal de diagnostic	Diagnostic log
+Exporter le journal de diagnostic…	Export the diagnostic log…
+Crée un fichier texte : version, Windows, matériel USB, réglages, événements.	Creates a text file: version, Windows, USB hardware, settings, events.
+Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.	No device is opened. File in Documents\\ColibrinanoLink.
+Récepteurs SDR	SDR receivers
+Matériel USB détecté sur ce PC…	USB hardware detected on this PC…
+Récepteurs SDR connus et état de prise en charge…	Known SDR receivers and support status…
+Mémoires	Memories
+Fréquences et bandes	Frequencies and bands
+Mémoires de fréquences…	Frequency memories…
+Gestionnaire de bandes (FreqMgr)…	Band manager (FreqMgr)…
+Réglages ColibrinanoLink	ColibrinanoLink settings
+Calibration de la ColibriNANO	ColibriNANO calibration
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	The dongle is on the transceiver's IF output (display = transceiver frequency)
+Fréquence FI	IF frequency
+Décalage global	Global offset
+Décalages par mode (Hz) :	Offsets per mode (Hz):
+CW (bande haute)	CW (upper sideband)
+CW (bande basse, CW-R)	CW (lower sideband, CW-R)
+DIG (bande haute, PKT-U)	DIG (upper sideband, PKT-U)
+DIG (bande basse, PKT-L)	DIG (lower sideband, PKT-L)
+Inverser le signe des décalages de mode	Invert the sign of the mode offsets
+Miroir du spectre RF en général (inversion de spectre)	RF spectrum mirror in general (spectrum inversion)
+Miroir seulement à partir d'une fréquence :	Mirror only from a frequency:
+… fréquence limite	… limit frequency
+Horloge du convertisseur de la clé	Dongle converter clock
+Niveau correspondant à S9	Level corresponding to S9
+Valeurs d'origine et alignement	Original values and alignment
+Réinit : valeurs d'origine de cette clé	Reset: original values of this dongle
+Réalignement automatique (tous les modes, commande le poste)	Automatic realignment (all modes, controls the transceiver)
+Réalignement rapide (mode en cours seulement)	Quick realignment (current mode only)
+Bande passante — mode %s	Passband — mode %s
+Hauteur du son CW	CW pitch
+Largeur du filtre	Filter width
+Bord haut	High edge
+Largeur totale du filtre	Total filter width
+Ordre du filtre (4 à 16)	Filter order (4 to 16)
+Bande passante et AGC	Passband and AGC
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — low-latency ColibriNANO reception\n\n• Click in the waterfall or spectrum: tune. Wheel: tune (Shift = ×10, Ctrl = zoom).\n• Drag the yellow lines of the spectrum: passband. Right-click + drag: zoom. Middle click: cancels the offset.\n• Frequency digits: click on top = +, click on bottom = −, or wheel.\n• No keyboard shortcuts: everything is controlled with the mouse.\n• SDR-Device: IQ rate and ATT/Preamp (−31.5 to +6 dB, Auto mode). Options > Calibration: dongle settings (only place).\n• Radio IF: the dongle is on the transceiver's IF output; HamRadioLink follows the transceiver's frequency and mode (Control: sends them too).\n• REC: records the audio as MP3 in Documents\\ColibrinanoLink. Closing during a REC asks whether to save the QSO.\n\nAll settings are made on screen and saved automatically.
+Aide	Help
++6 dB (préampli)	+6 dB (preamp)
+SDR-Device : clé ColibriNANO	SDR-Device: ColibriNANO dongle
+Cadence d'échantillonnage IQ	IQ sampling rate
+Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: attenuation follows the converter level (overload = more attenuation)
+Valeur actuelle de la clé : 	Current dongle value: 
+Autres récepteurs SDR : liste et état de prise en charge…	Other SDR receivers: list and support status…
+Soundcard : sortie audio	Soundcard: audio output
+Réglages…  (onglets)	Settings…  (tabs)
+Maintien des crêtes (Peak hold)	Peak hold
+Afficher l'heure en UTC	Show time in UTC
+Démarrage automatique	Automatic start
+Égaliseur…	Equalizer…
+Niveau automatique du spectre	Automatic spectrum level
+Lissage du S-mètre (moyennage dans le temps)	S-meter smoothing (averaging over time)
+Lissage du S-mètre : 	S-meter smoothing: 
+Fenêtre du spectre (du moins précis au plus précis)	Spectrum window (from least to most accurate)
+Fenêtre du spectre : 	Spectrum window: 
+Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Fixed spectrum: the window does not move, the frequency (and the transceiver) moves across it
+Fréquence fixe au centre : le spectre défile autour de la fréquence	Fixed center frequency: the spectrum scrolls around the frequency
+Mem : 	Mem: 
+ mémorisée	 stored
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT: HamRadioLink not connected or "Control the transceiver" disabled
+PTT : retour en réception	PTT: back to receive
+PTT : émission	PTT: transmit
+Émission arrêtée automatiquement après 	Transmission stopped automatically after 
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (safety timeout, right-click on PTT to change it)
+Délai de sécurité TX (bouton PTT)	TX safety timeout (PTT button)
+Délai de sécurité TX : 	TX safety timeout: 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Custom width: drag the yellow lines of the spectrum, or Options > Settings > Reception
+Filtre 	Filter 
+Latence mini : mode exclusif activé (bloque les autres sons)	Min latency: exclusive mode enabled (blocks other sounds)
+Latence mini désactivée : mode partagé	Min latency disabled: shared mode
+VFO B : accord = VFO B du poste	VFO B: tuning = transceiver VFO B
+VFO A : accord = VFO A du poste	VFO A: tuning = transceiver VFO A
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync: reception follows the transmitter's frequency and mode
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync off: free tuning, nothing is sent to the transmitter
+Flux interrompu	Stream interrupted
+Auto gain (le seuil suit le bruit de fond)	Auto gain (the threshold follows the noise floor)
+Dossier des enregistrements	Recordings folder
+Dossier des enregistrements : 	Recordings folder: 
+Notchs manuels effacés	Manual notches cleared
+Largeur des notchs	Notch width
+Largeur des notchs : %.0f Hz	Notch width: %.0f Hz
+Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	A recording is in progress.\nSave the QSO before closing?\n\nYes = save (MP3), No = discard the recording, Cancel = stay.
+Annuler	Cancel
+Mémoires de fréquences	Frequency memories
+Nom de la nouvelle mémoire :	Name of the new memory:
+Rappeler	Recall
+Ajouter l'actuelle	Add current
+Supprimer	Delete
+Fermer	Close
+Égaliseur audio de réception	Receive audio equalizer
+Égaliseur actif	Equalizer active
+Tout à 0 dB	All to 0 dB
+Supprimer toutes les entrées ?	Delete all entries?
+Gestionnaire de fréquences	Frequency manager
+Gestionnaire de fréquences + bandes	Frequency + band manager
+Début	Start
+Accord	Tuning
+Ajouter	Add
+Insérer	Insert
+Remplacer	Replace
+Monter	Move up
+Descendre	Move down
+Tout supprimer	Delete all
+Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Invalid frequency: enter a value in kHz, e.g. 7074 or 14074.5
+Mémorisée dans les mémoires de fréquences.	Stored in the frequency memories.
+Mem — 20 dernières fréquences	Mem — last 20 frequencies
+Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Empty list: "Store" or automatic recording fills it.
+Double-clic : rappeler la fréquence et le mode.	Double-click: recall the frequency and mode.
+Mémoriser	Store
+Fréquence (kHz)	Frequency (kHz)
+USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».	USB 2 FTDI FT232H (0403:6014), USB name "ColibriNANO".
+Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.	IQ rate 96 k to 2.56 M, ATT / preamp, low-latency spectrum and audio.
+Réglé et testé : c'est le récepteur de ce logiciel.	Tuned and tested: this is the receiver of this software.
+RX888 mk2 / mk3 (carte SDDC)	RX888 mk2 / mk3 (SDDC board)
+en préparation (essais par un tiers)	in preparation (testing by a third party)
+USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.	USB 3 Cypress FX3: 04B4:00F3 at startup, then 04B4:00F1 after firmware loading.
+ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.	ADC LTC2208 16-bit, 16-bit stream up to 135 MS/s; clock and gain via USB commands.
+Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.	Documented commands (MIT): AA start, AB stop, B2 ADC clock, B6 attenuator / VGA.
+Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).	Not connected yet: a test on the real board is missing (use the diagnostic export).
+SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)	12-bit SDR "MSI.SDR" (RSP1 clone, AliExpress)
+en préparation	in preparation
+Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.	Mirics MSi001 + MSi2500 chips, USB 1DF7:2500, 12-bit, 10 MHz bandwidth.
+10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).	10 kHz to 2 GHz advertised; several antenna inputs depending on the seller (4 or 5).
+Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.	Free driver libmirisdr (GPL) or SDRplay API: to be chosen before any development.
+Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.	A buyer reports a "4 ports" listing not recognized over USB: to be checked first.
+SDRplay RSP1A / RSPdx (officiels)	SDRplay RSP1A / RSPdx (official)
+possible, non prévu	possible, not planned
+12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.	12 to 14 bits, 1 kHz to 2 GHz, bandwidth up to 10 MHz.
+Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).	Requires the proprietary SDRplay API (DLL and manufacturer's license).
+12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.	12-bit, 24 to 1800 MHz, 10 MHz (R2) or 6 MHz (Mini) bandwidth, USB 1D50:60A1.
+Bibliothèque libairspy sous licence libre (BSD).	libairspy library under a free license (BSD).
+8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.	8-bit, 1 MHz to 6 GHz, bandwidth up to 20 MHz, USB 1D50:6089.
+Bibliothèque libhackrf sous licence libre (BSD).	libhackrf library under a free license (BSD).
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.	8-bit, 2.4 MS/s, USB 0BDA:2832 or 0BDA:2838.
+librtlsdr sous licence GPL : à examiner avant toute diffusion.	librtlsdr under the GPL license: to be reviewed before any distribution.
+Récepteurs SDR connus	Known SDR receivers
+Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	Only the ColibriNANO is active. The others are documented for testing.
+La réception de la ColibriNANO n'est pas modifiée par ces entrées.	ColibriNANO reception is not changed by these entries.
+✔ Détecté sur ce PC	✔ Detected on this PC
+Non détecté sur ce PC	Not detected on this PC
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	USB hardware detected (read-only, nothing is opened):\n\n
+Matériel USB	USB hardware
+Impossible d'écrire le fichier de diagnostic.	Unable to write the diagnostic file.
+Diagnostic exporté : 	Diagnostics exported: 
+Journal de diagnostic enregistré :\n\n	Diagnostic log saved:\n\n
+\n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nSend this file with your test report.
+Langue	Language
+Langue : %s	Language: %s
+exclusif	exclusive
+pilotage	control
+lecture	read-only
+connexion…	connecting…
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+perdus : %llu	lost: %llu
+ftd2xx.dll introuvable	ftd2xx.dll not found
+aucun peripherique FTDI	no FTDI device
+la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	the ColibriNANO is already opened by another program (ExpertSDR3, HDSDR...)
+ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO not found (check the USB cable)
+ouverture de la ColibriNANO impossible	unable to open the ColibriNANO
+clé non ouverte	dongle not open
+débit invalide	invalid sample rate
+échec d'envoi des commandes à la clé	failed to send commands to the dongle
+WASAPI : énumérateur indisponible	WASAPI: enumerator unavailable
+aucune sortie audio par défaut	no default audio output
+sortie audio inaccessible	audio output inaccessible
+service de rendu exclusif indisponible	exclusive render service unavailable
+initialisation audio impossible	unable to initialize audio
+service de rendu audio indisponible	audio render service unavailable
+actif	active

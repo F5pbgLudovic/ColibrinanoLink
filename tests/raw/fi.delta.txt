@@ -1,0 +1,23 @@
+365|yksinomainen
+366|ohjaus
+367|luku
+368|yhdistetään…
+369|HamRadioLink: %s %lld Hz %s
+370|HamRadioLink: %s
+371|menetetty: %llu
+372|ftd2xx.dll ei löytynyt
+373|ei FTDI-laitetta
+374|toinen ohjelma on jo avannut ColibriNANOn (ExpertSDR3, HDSDR...)
+375|ColibriNANOa ei löytynyt (tarkista USB-johto)
+376|ColibriNANOn avaaminen epäonnistui
+377|avainta ei ole avattu
+378|virheellinen näytteenottotaajuus
+379|komentojen lähetys avaimelle epäonnistui
+380|WASAPI: luettelija ei käytettävissä
+381|ei oletusäänilähtöä
+382|äänilähtö ei ole käytettävissä
+383|yksinomainen renderöintipalvelu ei käytettävissä
+384|äänen alustus epäonnistui
+385|äänen renderöintipalvelu ei käytettävissä
+
+386|aktiivinen

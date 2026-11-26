@@ -1,0 +1,344 @@
+Autres fréquences	Egyéb frekvenciák
+Classique (bleu, vert, jaune, rouge)	Klasszikus (kék, zöld, sárga, piros)
+Arc-en-ciel	Szivárvány
+Chaud (noir, rouge, jaune, blanc)	Meleg (fekete, piros, sárga, fehér)
+Gris (noir et blanc)	Szürke (fekete és fehér)
+Phosphore vert	Zöld foszfor
+Glace (bleu et cyan)	Jég (kék és cián)
+Plasma (violet, orange, jaune)	Plazma (lila, narancs, sárga)
+Ambre	Borostyán
+Classique (vert, jaune, rouge)	Klasszikus (zöld, sárga, piros)
+Bleu glace	Jégkék
+Blanc	Fehér
+Violet	Lila
+Accord verrouillé (Maj+T pour déverrouiller)	Hangolás zárolva (Shift+T a feloldáshoz)
+Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Hangolás zárolva az adóvevőn: kapcsolja be a „Vezérlés” opciót, hogy innen hangolja az adóvevőt
+Arrêtée	Leállítva
+Erreur clé : 	Kulcshiba: 
+Erreur audio : 	Hanghiba: 
+Erreur démarrage : 	Indítási hiba: 
+En marche	Fut
+Audio : reprise impossible (	Hang: a folytatás nem lehetséges (
+Spectre : bande %s (%.3f à %.3f MHz)	Spektrum: %s sáv (%.3f – %.3f MHz)
+%d points — RBW %.1f Hz	%d pont — RBW %.1f Hz
+AGC arrêt	AGC ki
+AGC rapide	AGC gyors
+AGC moyen	AGC közepes
+AGC lent	AGC lassú
+Rectangulaire (aucune fenêtre) — lobes −13 dB	Téglalap (ablak nélkül) — oldallebenyek −13 dB
+Hann (défaut) — lobes −31 dB	Hann (alapért.) — oldallebenyek −31 dB
+Hamming — lobes −43 dB	Hamming — oldallebenyek −43 dB
+Blackman — lobes −58 dB	Blackman — oldallebenyek −58 dB
+Nuttall (4 termes) — lobes −93 dB	Nuttall (4 tagú) — oldallebenyek −93 dB
+Blackman-Harris (4 termes) — lobes −92 dB	Blackman-Harris (4 tagú) — oldallebenyek −92 dB
+Blackman-Nuttall — lobes −98 dB	Blackman-Nuttall — oldallebenyek −98 dB
+Kaiser β = 9 — lobes −80 dB	Kaiser β = 9 — oldallebenyek −80 dB
+Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — oldallebenyek −120 dB (nagyon nagy pontosság)
+Flat-top — niveau exact des raies	Flat-top — a vonalak pontos szintje
+Gauss — sans rebonds, raies larges	Gauss — visszaugrás nélkül, széles vonalak
+Options	Opciók
+Volume	Hangerő
+AGC Thresh.	AGC küszöb
+Mute PTT	PTT némítás
+Latence mini	Min. késleltetés
+Mute	Némít
+Waterfall	Vízesés
+Spectrum	Spektrum
+Speed	Sebesség
+IF shift %+.0f Hz (clic milieu = 0)	IF shift %+.0f Hz (középső kattintás = 0)
+Aucun (instantané)	Nincs (azonnali)
+Très faible (0,15 s)	Nagyon gyenge (0,15 s)
+Faible (0,3 s)	Gyenge (0,3 s)
+Moyen (0,6 s)	Közepes (0,6 s)
+Fort (1 s)	Erős (1 s)
+Très fort (2 s)	Nagyon erős (2 s)
+TX — son coupé	TX — hang elnémítva
+AGC moy.	AGC köz.
+audio libéré (Mute)	hang felszabadítva (Mute)
+audio %s %.1f ms, latence ≈ %.0f ms	hang %s %.1f ms, késleltetés ≈ %.0f ms
+partagé	megosztott
+ (FI)	 (KF)
+ miroir	 tükrözött
+Enregistrement	Felvétel
+CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
+Conversion en MP3…	Átalakítás MP3-ba…
+Enregistrement MP3 : 	MP3 felvétel: 
+MP3 indisponible, enregistrement WAV conservé : 	Az MP3 nem érhető el, a WAV felvétel megmaradt: 
+REC : démarrer la réception d'abord	REC: előbb indítsa el a vételt
+REC en cours (MP3 à l'arrêt) : 	REC folyamatban (MP3 leálláskor): 
+Enregistrement IQ terminé : 	IQ felvétel befejezve: 
+Enregistrement IQ : 	IQ felvétel: 
+DIG haut (PKT-U)	DIG felső (PKT-U)
+DIG bas (PKT-L)	DIG alsó (PKT-L)
+Réalignement automatique	Automatikus újraillesztés
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	A teljes újraillesztés nem lehetséges: vezérli az adóvevőt. Szükséges: csatlakoztatott HamRadioLink, aktív „Vezérlés”, aktív Sync, kiválasztott VFO A, vételben lévő adóvevő és elindított vétel.
+Réalignement complet : accord sur 7,300 MHz…	Teljes újraillesztés: hangolás 7,300 MHz-re…
+Réalignement : stabilisation…	Újraillesztés: stabilizálás…
+Réalignement interrompu : la réception n'est pas démarrée.	Újraillesztés megszakítva: a vétel nincs elindítva.
+Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Megszakítva: adás folyik, vagy megszakadt a HamRadioLink kapcsolat.\n
+Réalignement complet : mode %s (%d/8)	Teljes újraillesztés: %s mód (%d/8)
+mode non obtenu sur le poste (ignoré)	a mód nem állítható be az adóvevőn (kihagyva)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Teljes újraillesztés: visszatérés az eredeti módra és frekvenciára…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Teljes újraillesztés kész. Globális eltolás %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG felső %.0f, DIG alsó %.0f, AM %.0f, FM %.0f Hz. Az adóvevő visszaállítva: %.3f kHz.
+Réalignement : mesure %d (%d/6)	Újraillesztés: mérés %d (%d/6)
+pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	nincs elég műsorszóró vivő a látható sávban (5 kHz-es raszter). Hangolja az adóvevőt egy műsorszóró sávra (pl. 7,3 MHz), és ismételje meg.
+la mesure de contrôle n'a pas pu être faite.	az ellenőrző mérést nem sikerült elvégezni.
+déjà aligné (écart %+.1f Hz sur %d porteuses).	már illesztve (eltérés %+.1f Hz, %d vivőn).
+décalage du mode	mód eltolása
+décalage global	globális eltolás
+écart %+.1f Hz → %+.1f Hz (%d porteuses).	eltérés %+.1f Hz → %+.1f Hz (%d vivő).
+Gain par bande	Erősítés sávonként
+La réception n'est pas démarrée.	A vétel nincs elindítva.
+Un réalignement est en cours.	Újraillesztés folyamatban van.
+Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	Az összes sáv beállítása vezérli az adóvevőt (csak vétel, soha adás).\nSzükséges: csatlakoztatott HamRadioLink, aktív „Vezérlés”, aktív Sync, kiválasztott VFO A és vételben lévő adóvevő.
+Gain par bande : parcours des bandes…	Erősítés sávonként: sávok végigjárása…
+Gain par bande : mesure du bruit sur %s…	Erősítés sávonként: zajmérés a(z) %s sávon…
+Réglage du gain interrompu.	Az erősítés beállítása megszakítva.
+Gain par bande : %s (%d/11)…	Erősítés sávonként: %s (%d/11)…
+Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	%s sáv: az adóvevő %.3f MHz-re van hangolva.\n\nÁllítsa be most a sávot (antennahangoló, antenna): ez az Ön dolga, a program soha nem sugároz.\n\nIgen = e sáv zajának mérése\nNem = e sáv kihagyása\nMégse = leállítás és az adóvevő visszaállítása
+Gain par bande : %s (%d/11)	Erősítés sávonként: %s (%d/11)
+%s : passée\n	%s: kihagyva\n
+Arrêté par l'opérateur.\n	Az operátor leállította.\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s: zaj %.1f dBFS → erősítés %+.1f dB\n
+Gain %s : %+.1f dB	%s erősítés: %+.1f dB
+Gain par bande : retour à la fréquence d'origine…	Erősítés sávonként: visszatérés az eredeti frekvenciára…
+Terminé. Poste remis sur %.3f kHz.	Kész. Az adóvevő visszaállítva: %.3f kHz.
+Sortie par défaut de Windows	Windows alapértelmezett kimenete
+Affichage	Megjelenítés
+Spectre et cascade	Spektrum és vízesés
+Inverser la position spectre / cascade	Spektrum / vízesés helyének cseréje
+Cascade : défilement vers le haut	Vízesés: görgetés felfelé
+Spectre fixe (la fréquence se balade dessus)	Rögzített spektrum (a frekvencia mozog rajta)
+Maintien des crêtes (peak hold)	Csúcstartás (peak hold)
+Fenêtre du spectre (FFT)	Spektrumablak (FFT)
+Palette de la cascade	Vízesés palettája
+Style du spectre	Spektrum stílusa
+Lissage du S-mètre	S-mérő simítása
+Afficher l'heure en UTC (décoché : heure locale)	Idő megjelenítése UTC-ben (nincs bejelölve: helyi idő)
+Niveau automatique du spectre (une fois)	Automatikus spektrumszint (egyszer)
+Réception	Vétel
+Mode à régler	Beállítandó mód
+Filtre du mode	Mód szűrője
+Bord bas (distance à la porteuse)	Alsó él (távolság a vivőtől)
+Bord haut (AM, SAM, FM : demi-largeur)	Felső él (AM, SAM, FM: fél sávszélesség)
+Pente du filtre : ordre (4 à 16)	Szűrő meredeksége: rend (4–16)
+4 filtres rapides (boutons sous le S-mètre)	4 gyorsszűrő (az S-mérő alatti gombok)
+Filtre %d : bord bas	%d. szűrő: alsó él
+Filtre %d : bord haut	%d. szűrő: felső él
+AGC du mode	Mód AGC-je
+Vitesse de l'AGC	AGC sebessége
+Désactivé (gain fixe = seuil)	Kikapcsolva (fix erősítés = küszöb)
+Rapide	Gyors
+Moyen	Közepes
+Lent	Lassú
+Seuil / gain AGC	AGC küszöb / erősítés
+%s : attaque	%s: támadás
+%s : décroissance	%s: lecsengés
+%s : maintien	%s: tartás
+Squelch, notch, bruit	Squelch, notch, zaj
+Squelch (−140 = désactivé)	Squelch (−140 = kikapcsolva)
+Fréquence du notch manuel	Kézi notch frekvenciája
+Seuil du blanker NB (× niveau moyen)	NB blanker küszöbe (× átlagszint)
+Réduction de bruit NR (0 à 1)	NR zajcsökkentés (0–1)
+Audio	Hang
+Sortie audio	Hangkimenet
+Mode exclusif (latence minimale, bloque les autres sons)	Kizárólagos mód (minimális késleltetés, blokkolja a többi hangot)
+Couper le son pendant mon émission (lu via HamRadioLink)	Hang némítása az adásom alatt (a HamRadioLinken át olvasva)
+Égaliseur	Ekvalizer
+Égaliseur 10 bandes…	10 sávos ekvalizer…
+Poste	Adóvevő
+HamRadioLink (fréquence et mode du poste)	HamRadioLink (az adóvevő frekvenciája és módja)
+Se connecter à HamRadioLink pour suivre le poste	Csatlakozás a HamRadioLinkhez az adóvevő követéséhez
+Piloter le poste (envoyer fréquence et mode)	Adóvevő vezérlése (frekvencia és mód küldése)
+Adresse du serveur	Szerver címe
+Clé	Kulcs
+SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: IQ sebesség, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibráció (KF, eltolások, tükrözés, újraillesztés)… (bezárja ezt az ablakot)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	A kalibráció csak itt módosítható (vagy az Opciók > Kalibráció alatt).
+Gain de réception par bande (spectre, S-mètre et son)	Vételi erősítés sávonként (spektrum, S-mérő és hang)
+Bande actuelle : %s — gain appliqué : %+.1f dB	Aktuális sáv: %s — alkalmazott erősítés: %+.1f dB
+Réglage automatique	Automatikus beállítás
+Niveau de bruit visé	Célzott zajszint
+Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)	Itt mért zajszint: %.1f dBFS (aktuális erősítés %+.1f dB)
+Régler la bande actuelle (mesure de 6 s)	Aktuális sáv beállítása (6 s mérés)
+Régler toutes les bandes (commande le poste)	Összes sáv beállítása (vezérli az adóvevőt)
+Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,	Összes sáv: az adóvevő minden sávra rá lesz hangolva, Ön beállítja az antennahangolót,
+puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.	majd megerősíti; a program soha nem sugároz. Azonos célzott zajszint minden sávon.
+Radiodiffusion voisine : gain de la bande amateur la plus proche.	Szomszédos műsorszóró sáv: a legközelebbi amatőrsáv erősítése.
+Diagnostic	Diagnosztika
+Journal de diagnostic	Diagnosztikai napló
+Exporter le journal de diagnostic…	Diagnosztikai napló exportálása…
+Crée un fichier texte : version, Windows, matériel USB, réglages, événements.	Szövegfájlt készít: verzió, Windows, USB hardver, beállítások, események.
+Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.	Egyetlen eszköz sincs megnyitva. Fájl: Documents\\ColibrinanoLink.
+Récepteurs SDR	SDR vevők
+Matériel USB détecté sur ce PC…	Ezen a PC-n észlelt USB hardver…
+Récepteurs SDR connus et état de prise en charge…	Ismert SDR vevők és támogatási állapot…
+Mémoires	Memóriák
+Fréquences et bandes	Frekvenciák és sávok
+Mémoires de fréquences…	Frekvenciamemóriák…
+Gestionnaire de bandes (FreqMgr)…	Sávkezelő (FreqMgr)…
+Réglages ColibrinanoLink	ColibrinanoLink beállítások
+Calibration de la ColibriNANO	A ColibriNANO kalibrációja
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	A kulcs az adóvevő KF kimenetén van (kijelzés = az adóvevő frekvenciája)
+Fréquence FI	KF frekvencia
+Décalage global	Globális eltolás
+Décalages par mode (Hz) :	Eltolások módonként (Hz):
+CW (bande haute)	CW (felső sáv)
+CW (bande basse, CW-R)	CW (alsó sáv, CW-R)
+DIG (bande haute, PKT-U)	DIG (felső sáv, PKT-U)
+DIG (bande basse, PKT-L)	DIG (alsó sáv, PKT-L)
+Inverser le signe des décalages de mode	A módeltolások előjelének megfordítása
+Miroir du spectre RF en général (inversion de spectre)	Az RF spektrum általános tükrözése (spektrumcsere)
+Miroir seulement à partir d'une fréquence :	Tükrözés csak egy frekvenciától:
+… fréquence limite	… határfrekvencia
+Horloge du convertisseur de la clé	A kulcs átalakítójának órajele
+Niveau correspondant à S9	Az S9-nek megfelelő szint
+Valeurs d'origine et alignement	Eredeti értékek és illesztés
+Réinit : valeurs d'origine de cette clé	Visszaállítás: a kulcs eredeti értékei
+Réalignement automatique (tous les modes, commande le poste)	Automatikus újraillesztés (minden mód, vezérli az adóvevőt)
+Réalignement rapide (mode en cours seulement)	Gyors újraillesztés (csak az aktuális mód)
+Calibration	Kalibráció
+Bande passante — mode %s	Áteresztő sáv — %s mód
+Hauteur du son CW	CW hangmagasság
+Largeur du filtre	Szűrő szélessége
+Bord haut	Felső él
+Largeur totale du filtre	A szűrő teljes szélessége
+Ordre du filtre (4 à 16)	Szűrő rendje (4–16)
+Bande passante et AGC	Áteresztő sáv és AGC
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — kis késleltetésű ColibriNANO vétel\n\n• Kattintás a vízesésben vagy a spektrumban: hangolás. Görgő: hangolás (Shift = ×10, Ctrl = zoom).\n• A spektrum sárga vonalainak húzása: áteresztő sáv. Jobb gomb + húzás: zoom. Középső kattintás: eltolás törlése.\n• Frekvenciaszámjegyek: fent kattintva = +, lent = −, vagy görgő.\n• Nincsenek billentyűparancsok: minden egérrel vezérelhető.\n• SDR-Device: IQ sebesség és ATT/Preamp (−31,5 – +6 dB, Auto mód). Opciók > Kalibráció: a kulcs beállításai (az egyetlen hely).\n• KF rádió: a kulcs az adóvevő KF kimenetén van; a HamRadioLink követi az adóvevő frekvenciáját és módját (Vezérlés: ezeket is küldi).\n• REC: MP3-ba rögzíti a hangot a Documents\\ColibrinanoLink mappában. REC közbeni bezáráskor a program rákérdez, mentse-e a QSO-t.\n\nMinden beállítás a képernyőn történik, és automatikusan mentődik.
+Aide	Súgó
++6 dB (préampli)	+6 dB (előerősítő)
+SDR-Device : clé ColibriNANO	SDR-Device: ColibriNANO kulcs
+Cadence d'échantillonnage IQ	IQ mintavételi sebesség
+Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: a csillapítás követi az átalakító szintjét (túlvezérlés = több csillapítás)
+Valeur actuelle de la clé : 	A kulcs aktuális értéke: 
+Autres récepteurs SDR : liste et état de prise en charge…	További SDR vevők: lista és támogatási állapot…
+Soundcard : sortie audio	Soundcard: hangkimenet
+Réglages…  (onglets)	Beállítások…  (fülek)
+Calibration…	Kalibráció…
+Maintien des crêtes (Peak hold)	Csúcstartás (Peak hold)
+Afficher l'heure en UTC	Idő megjelenítése UTC-ben
+Démarrage automatique	Automatikus indítás
+Égaliseur…	Ekvalizer…
+Niveau automatique du spectre	Automatikus spektrumszint
+Lissage du S-mètre (moyennage dans le temps)	S-mérő simítása (időbeli átlagolás)
+Lissage du S-mètre : 	S-mérő simítása: 
+Fenêtre du spectre (du moins précis au plus précis)	Spektrumablak (a legkevésbé a legpontosabbig)
+Fenêtre du spectre : 	Spektrumablak: 
+Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Rögzített spektrum: az ablak nem mozog, a frekvencia (és az adóvevő) mozog benne
+Fréquence fixe au centre : le spectre défile autour de la fréquence	Rögzített frekvencia középen: a spektrum a frekvencia körül fut
+Mem : 	Mem: 
+ mémorisée	 elmentve
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT: a HamRadioLink nincs csatlakoztatva, vagy az „Adóvevő vezérlése” ki van kapcsolva
+PTT : retour en réception	PTT: visszatérés vételre
+PTT : émission	PTT: adás
+Émission arrêtée automatiquement après 	Az adás automatikusan leállt ennyi után: 
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (biztonsági időkorlát, jobb kattintás a PTT-n módosítja)
+Délai de sécurité TX (bouton PTT)	TX biztonsági időkorlát (PTT gomb)
+Délai de sécurité TX : 	TX biztonsági időkorlát: 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Egyéni szélesség: húzza a spektrum sárga vonalait, vagy Opciók > Beállítások > Vétel
+Filtre 	Szűrő 
+Latence mini : mode exclusif activé (bloque les autres sons)	Min. késleltetés: kizárólagos mód bekapcsolva (blokkolja a többi hangot)
+Latence mini désactivée : mode partagé	Min. késleltetés kikapcsolva: megosztott mód
+VFO B : accord = VFO B du poste	VFO B: hangolás = az adóvevő VFO B-je
+VFO A : accord = VFO A du poste	VFO A: hangolás = az adóvevő VFO A-ja
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync: a vétel átveszi az adó frekvenciáját és módját
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync kikapcsolva: szabad hangolás, az adónak semmi sem megy el
+Flux interrompu	Adatfolyam megszakadt
+Auto gain (le seuil suit le bruit de fond)	Auto gain (a küszöb követi a háttérzajt)
+Dossier des enregistrements	Felvételek mappája
+Dossier des enregistrements : 	Felvételek mappája: 
+Notchs manuels effacés	Kézi notchok törölve
+Largeur des notchs	Notchok szélessége
+Largeur des notchs : %.0f Hz	Notchok szélessége: %.0f Hz
+Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	Felvétel folyamatban van.\nMenti a QSO-t bezárás előtt?\n\nIgen = mentés (MP3), Nem = felvétel elvetése, Mégse = marad.
+Annuler	Mégse
+Mémoires de fréquences	Frekvenciamemóriák
+Nom de la nouvelle mémoire :	Az új memória neve:
+Rappeler	Előhívás
+Ajouter l'actuelle	Aktuális hozzáadása
+Supprimer	Törlés
+Fermer	Bezárás
+Égaliseur audio de réception	Vételi hang ekvalizer
+Égaliseur actif	Ekvalizer aktív
+Tout à 0 dB	Minden 0 dB
+Supprimer toutes les entrées ?	Törli az összes bejegyzést?
+Gestionnaire de fréquences	Frekvenciakezelő
+Gestionnaire de fréquences + bandes	Frekvencia- és sávkezelő
+Début	Kezdet
+Accord	Hangolás
+Mode	Mód
+Ajouter	Hozzáadás
+Insérer	Beszúrás
+Remplacer	Csere
+Monter	Fel
+Descendre	Le
+Tout supprimer	Összes törlése
+Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Érvénytelen frekvencia: kHz-ben adja meg, pl. 7074 vagy 14074.5
+Auto %d min	Auto %d perc
+Mémorisée dans les mémoires de fréquences.	Elmentve a frekvenciamemóriákba.
+Mem — 20 dernières fréquences	Mem — utolsó 20 frekvencia
+Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Üres lista: a „Store” vagy az automatikus mentés tölti fel.
+Double-clic : rappeler la fréquence et le mode.	Dupla kattintás: frekvencia és mód előhívása.
+Mémoriser	Mentés
+Fréquence (kHz)	Frekvencia (kHz)
+USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».	USB 2 FTDI FT232H (0403:6014), USB név: „ColibriNANO”.
+Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.	IQ sebesség 96 k – 2,56 M, ATT / előerősítő, spektrum és hang kis késleltetéssel.
+Réglé et testé : c'est le récepteur de ce logiciel.	Beállítva és tesztelve: ez a program vevője.
+RX888 mk2 / mk3 (carte SDDC)	RX888 mk2 / mk3 (SDDC kártya)
+en préparation (essais par un tiers)	előkészületben (külső fél tesztel)
+USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.	USB 3 Cypress FX3: 04B4:00F3 indításkor, majd 04B4:00F1 a firmware betöltése után.
+ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.	ADC LTC2208 16 bit, 16 bites adatfolyam 135 MS/s-ig; órajel és erősítés USB parancsokkal.
+Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.	Dokumentált parancsok (MIT): AA indítás, AB leállítás, B2 ADC órajel, B6 csillapító / VGA.
+Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).	Még nincs bekötve: hiányzik a teszt valódi kártyán (használja a diagnosztikai exportot).
+SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)	12 bites SDR „MSI.SDR” (RSP1 klón, AliExpress)
+en préparation	előkészületben
+Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.	Mirics MSi001 + MSi2500 chipek, USB 1DF7:2500, 12 bit, 10 MHz-es sáv.
+10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).	10 kHz – 2 GHz hirdetve; több antennabemenet az eladótól függően (4 vagy 5).
+Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.	Szabad libmirisdr illesztőprogram (GPL) vagy SDRplay API: fejlesztés előtt választani.
+Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.	Egy vásárló „4 portos” hirdetést jelez, amelyet az USB nem ismer fel: először ellenőrizni.
+SDRplay RSP1A / RSPdx (officiels)	SDRplay RSP1A / RSPdx (hivatalos)
+possible, non prévu	lehetséges, nem tervezett
+12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.	12–14 bit, 1 kHz – 2 GHz, sáv legfeljebb 10 MHz.
+Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).	A zárt SDRplay API szükséges (DLL és a gyártó licence).
+12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.	12 bit, 24–1800 MHz, 10 MHz-es sáv (R2) vagy 6 MHz (Mini), USB 1D50:60A1.
+Bibliothèque libairspy sous licence libre (BSD).	A libairspy könyvtár szabad licenc alatt (BSD).
+8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.	8 bit, 1 MHz – 6 GHz, sáv legfeljebb 20 MHz, USB 1D50:6089.
+Bibliothèque libhackrf sous licence libre (BSD).	A libhackrf könyvtár szabad licenc alatt (BSD).
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.	8 bit, 2,4 MS/s, USB 0BDA:2832 vagy 0BDA:2838.
+librtlsdr sous licence GPL : à examiner avant toute diffusion.	A librtlsdr GPL licenc alatt: terjesztés előtt megvizsgálandó.
+Récepteurs SDR connus	Ismert SDR vevők
+Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	Csak a ColibriNANO aktív. A többi tesztelésre van dokumentálva.
+La réception de la ColibriNANO n'est pas modifiée par ces entrées.	A ColibriNANO vételét ezek a bejegyzések nem módosítják.
+✔ Détecté sur ce PC	✔ Észlelve ezen a PC-n
+Non détecté sur ce PC	Nem észlelhető ezen a PC-n
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	Észlelt USB hardver (csak olvasható, semmi sem nyílik meg):\n\n
+Matériel USB	USB hardver
+Impossible d'écrire le fichier de diagnostic.	A diagnosztikai fájl nem írható.
+Diagnostic exporté : 	Diagnosztika exportálva: 
+Journal de diagnostic enregistré :\n\n	Diagnosztikai napló elmentve:\n\n
+\n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nKüldje el ezt a fájlt a tesztjelentésével együtt.
+Langue	Nyelv
+Langue : %s	Nyelv: %s
+exclusif	kizárólagos
+pilotage	vezérlés
+lecture	olvasás
+connexion…	csatlakozás…
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+perdus : %llu	elveszett: %llu
+ftd2xx.dll introuvable	a ftd2xx.dll nem található
+aucun peripherique FTDI	nincs FTDI eszköz
+la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	a ColibriNANO-t már megnyitotta egy másik program (ExpertSDR3, HDSDR...)
+ColibriNANO non trouvee (verifier le cordon USB)	a ColibriNANO nem található (ellenőrizze az USB kábelt)
+ouverture de la ColibriNANO impossible	a ColibriNANO megnyitása sikertelen
+clé non ouverte	a kulcs nincs megnyitva
+débit invalide	érvénytelen mintavételi frekvencia
+échec d'envoi des commandes à la clé	a parancsok küldése a kulcsnak sikertelen
+WASAPI : énumérateur indisponible	WASAPI: felsoroló nem érhető el
+aucune sortie audio par défaut	nincs alapértelmezett hangkimenet
+sortie audio inaccessible	a hangkimenet nem érhető el
+service de rendu exclusif indisponible	a kizárólagos megjelenítési szolgáltatás nem érhető el
+initialisation audio impossible	a hang inicializálása sikertelen
+service de rendu audio indisponible	a hangmegjelenítési szolgáltatás nem érhető el
+actif	aktív

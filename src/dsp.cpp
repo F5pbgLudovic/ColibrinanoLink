@@ -46,9 +46,14 @@ void Receiver::rebuild() {
     chan_.assign(ns, Biquad()); if ((int)sI_.size() != ns) { sI_.assign(ns, BiquadState()); sQ_.assign(ns, BiquadState()); }
     for (int k = 1; k <= ns; k++) { double q = 1.0 / (2.0 * sin((2 * k - 1) * PI / (2.0 * ord))); chan_[k - 1].lowpass(Fi_, fc, q); }
     lastMode_ = m; lastLo_ = lo; lastHi_ = hi; lastShift_ = sh; lastOrder_ = ord;
-    int a = agcMode.load(); lastAgc_ = a;
+    int a = agcMode.load(); lastAgc_ = a; lastAgcVer_ = agcVer.load();
     double att = 0.002, decT = 0.4; int hang = 0;
-    if (a == 1) { decT = 0.08; hang = 0; } else if (a == 2) { decT = 0.4; hang = (int)(0.1 * Fi_); } else if (a == 3) { decT = 2.0; hang = (int)(0.5 * Fi_); }
+    if (a >= 1 && a <= 3) {
+        static const float DEF[3][3] = { { 2, 80, 0 }, { 2, 400, 100 }, { 2, 2000, 500 } };   // attaque, decroissance, maintien (ms)
+        float p[3] = { DEF[a - 1][0], DEF[a - 1][1], DEF[a - 1][2] }; const float* t = agcTab[(m >= 0 && m < M_COUNT) ? m : 0][a - 1];
+        if (t[0] > 0) { p[0] = t[0]; p[1] = t[1]; p[2] = t[2]; }
+        att = std::max(0.00005, p[0] / 1000.0); decT = std::max(0.001, p[1] / 1000.0); hang = (int)(std::max(0.0f, p[2]) / 1000.0 * Fi_);
+    }
     atk_ = 1.0 - exp(-1.0 / (att * Fi_)); dec_ = 1.0 - exp(-1.0 / (decT * Fi_)); hangN_ = hang;
 }
 
@@ -65,14 +70,15 @@ void Receiver::afSnapshot(float* dst, int n) {
 
 void Receiver::process(const float* iq, int n) {
     int m = mode.load(); double off = offsetHz.load();
-    if (m != lastMode_ || bwLo.load() != lastLo_ || bwHi.load() != lastHi_ || ifShift.load() != lastShift_ || filterOrder.load() != lastOrder_ || agcMode.load() != lastAgc_) rebuild();
+    if (m != lastMode_ || bwLo.load() != lastLo_ || bwHi.load() != lastHi_ || ifShift.load() != lastShift_ || filterOrder.load() != lastOrder_ || agcMode.load() != lastAgc_ || agcVer.load() != lastAgcVer_) rebuild();
     if (off != lastOffset_) { lastOffset_ = off; double w = 2 * PI * off / fs_; rotInc_ = cd(cos(w), sin(w)); }
     if (Recorder* r = recIq.load()) r->push(iq, n * 2);
     const bool inv = invert.load(), nb = nbRfOn.load(); const double nbk = (double)nbLevel.load() * nbLevel.load();
     const int T = (int)taps_.size();
     uint32_t w = ringW_.load(std::memory_order_relaxed); const uint32_t mask = (uint32_t)ring_.size() - 1;
+    const float rg = powf(10.0f, rxGainDb.load() / 20.0f);
     for (int i = 0; i < n; i++) {
-        float re = iq[2 * i], im = iq[2 * i + 1];
+        float re = iq[2 * i] * rg, im = iq[2 * i + 1] * rg;
         if (inv) std::swap(re, im);                       // inversion de spectre
         ring_[w & mask] = std::complex<float>(re, im); w++;
         double xr = re, xi = im;
@@ -109,7 +115,10 @@ void Receiver::demodSample(cd y) {
     // NB IF : blanker avant le filtre de canal
     if (nbIfOn.load()) {
         double a = std::abs(z); double k = nbIfLevel.load();
-        if (nbIfAvg_ > 1e-12 && a > k * nbIfAvg_) z = nbHold_; else { nbIfAvg_ += 0.001 * (a - nbIfAvg_); nbHold_ = z; }
+        if (nbIfAvg_ <= 1e-6) nbIfAvg_ = std::max(a, 1e-6) * 1.0001;   // premiere mesure : on part du niveau reel (sinon tout etait coupe)
+        bool imp = a > k * nbIfAvg_;                          // impulsion : on garde l ancien echantillon
+        nbIfAvg_ += 0.001 * (std::min(a, k * nbIfAvg_) - nbIfAvg_);   // la moyenne suit toujours le niveau (limitee), donc ne reste jamais bloquee
+        if (imp) z = nbHold_; else nbHold_ = z;
     }
     double zr = z.real(), zi = z.imag();
     for (size_t k = 0; k < chan_.size(); k++) { zr = bq(chan_[k], sI_[k], zr); zi = bq(chan_[k], sQ_[k], zi); }

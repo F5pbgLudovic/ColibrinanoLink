@@ -203,3 +203,63 @@ CALIBRATION VERROUILLEE + AUDIT DES COMMANDES CACHEES 2026-11-26 14:25
 
 
 [2026-11-26] Options simplifiees, raccourcis reduits (F1 F2 F5 F7 M fleches), heure UTC/locale, fermeture avec REC, aide FR/EN, README bilingue, publication GitHub. Voir REPRISE.md.
+
+[2026-11-26 15:21] Menu Options : reste ouvert apres un choix (menuOptions reboucle sur menuOptionsOnce jusqu'a un clic en dehors). dist mis a jour, NON republie sur GitHub (a faire avec la prochaine version).
+
+[2026-11-26 15:25] Menu Options : 'Select Input' supprime (sans effet). dist a jour (bin\ColibrinanoLink.exe etait en cours d'utilisation : build vers _new.exe).
+
+[2026-11-26 15:30] Options = petite fenetre non modale (OptProc/menuOptions) qui reste visible quand un choix ouvre une fenetre ; se ferme au clic ailleurs. Verifie a l'ecran. dist a jour, pas republie sur GitHub.
+
+[2026-11-26] Options : lignes grisees sans effet supprimees (Recording, DigiMode, DDE, CAT to HDSDR, TX). dist a jour.
+
+[2026-11-26 15:33] Show Time in UTC : les heures de la cascade sont memorisees en UTC et converties a l'affichage (wfShow) donc changent aussitot, lignes deja affichees comprises. dist a jour.
+
+[2026-11-26 15:36] Options : fermeture differee de 30 ms (WM_TIMER dans OptProc) pour que le clic en dehors atteigne la fenetre principale. NON teste par clic (essai refuse). dist a jour.
+[2026-11-26 15:40] Options : le clic qui ferme la fenetre Options est ignore par la fenetre principale (g_optClosed, 400 ms) ; non teste par clic.
+
+[2026-11-26 15:45] AUCUN raccourci clavier (WM_KEYDOWN ignore, onKey inutilise) ; libelles [F2] [F5] [F7] retires des boutons et fenetres ; aide + LISEZMOI + README + REPRISE mis a jour. dist a jour.
+
+[2026-11-26 15:45] AUCUN raccourci clavier (WM_KEYDOWN ignore, onKey inutilise) ; libelles [F2] [F5] [F7] retires des boutons et fenetres ; aide + LISEZMOI + README + REPRISE mis a jour. dist a jour.
+
+[2026-11-26 15:43] SDR-Device et Soundcard s'ouvrent a droite des boutons, a la hauteur du bouton Options (g_formAtOn/X/Y dans forms.cpp, formAtOptions() dans main.cpp). Verifie a l'ecran. dist a jour.
+[2026-11-26 15:48] Options : Echap ferme la fenetre (sondage GetAsyncKeyState 40 ms dans OptProc). Non teste au clavier. dist a jour.
+
+[2026-11-26 15:50] BUG corrige : NB IF coupait tout (moyenne nbIfAvg_ initiale 1e-6, jamais mise a jour tant que le signal etait coupe). dsp.cpp : init au niveau reel + moyenne limitee toujours suivie. Verifie : NB IF actif, AF -53 dBFS, spectre audio normal. dist a jour.
+
+[2026-11-26 16:12] Barre d'enregistrement : lecture, avance/retour rapides et boucle supprimes ; reste REC, pause, stop, icone dossier (ex Dir, B_RECDIR) puis EQ. Verifie a l'ecran. dist a jour.
+
+[2026-11-26 16:15] Sync/Mute PTT descendus (y0+215) ; infos d'enregistrement (Time/Size/FreeSpace, Recording : AF) sous la barre, x=140. Verifie a l'ecran. dist a jour.
+
+[2026-11-26 16:20] Sync/Mute PTT a y0+222, rangees NR/NB a y0+252 et Mute/AGC a y0+276, curseur NR decale de 14. Verifie a l'ecran. dist a jour.
+
+[2026-11-26 16:22] Liste Quicksave 0-9 supprimee (inutile sans les raccourcis Alt/Ctrl+chiffre). dist a jour.
+
+[2026-11-26 16:30] Bouton PTT rouge (B_PTT) a droite de AFC/ANotch (x cx+250, y0+252, 87x44) : 'set button-select TX 1/0' via HamRadioLink (g_pttReq lu par hrlProc), delai de securite clic droit (pttTimeout, 3 min), temps restant dans le bouton, retour RX a la fermeture. JAMAIS teste en emission par moi (l'utilisateur teste). Curseur NR/NB decale a cx+346. dist a jour.
+
+[2026-11-26 16:38] Cascade : trait rouge sous la souris aussi quand la souris est sur la cascade (tous layouts) ; option 'Cascade : defilement vers le haut' (g_wfUp, cle wfUp, RF + AF, pushRow/stamps) sous 'Inverser...' ; menus en francais (Options, AGC, FreqMgr colonnes/boutons). Verifie par PrintWindow. dist a jour.
+
+[2026-11-26 16:25] Mute + mode exclusif : la sortie audio est liberee (g_aud.stop) pendant Mute et rouverte au demute (audioSyncMute, g_audReleased) pour que Discord etc. aient du son. Teste par PostMessage sur la fenetre (Mute puis demute OK, pas de crash) ; liberation reelle du peripherique non mesuree. dist a jour.
+
+[2026-11-26 17:37] Bouton 'Latence mini' (B_LATMIN, a droite de Mute PTT) = bascule du mode exclusif (g_audioExcl), vert si actif, relance l'audio ; titre : 'audio libere (Mute)' au lieu de la latence aberrante pendant Mute. Compile dans bin\ColibrinanoLink_new.exe (instance de l'utilisateur ouverte), copie dans dist ; NON verifie a l'ecran.
+
+[2026-11-26 17:50] Options > 'Affichage : fenetre du spectre (FFT)...' : 11 fenetres (makeWindow/WIN_NAMES, g_winType, cle fftWin) pour spectre RF et AF, RBW affichee = bin x ENBW. Verifie (Kaiser 14 -> RBW 50.7 Hz). Pas de recouvrement ajoute. dist a jour.
+
+[2026-11-26 17:55] Multi-ecrans : fenetre Options (menuOptions) et toutes les fenetres de reglages/dialogues (forms.cpp, fmgr.inc, fkeypad.inc via monWork) se placent sur l'ecran de la fenetre principale (zone de travail du moniteur) au lieu de l'ecran principal. Compile ; essai sur 2e ecran non concluant (instance de l'utilisateur ouverte). dist a jour.
+
+[2026-11-26 18:00] Option Options > 'Mode spectre fixe (la frequence se balade)' (g_specFixed, cle specFixed, id 918) : en mode FI avec HamRadioLink, userTune ne commande plus le poste tant que la frequence reste dans +-0,36 fs de l'axe (setRx -> g_tuneOff) ; au-dela le poste est recentre ; decoche = frequence fixe au centre (comportement d'avant). Compile ; NON teste en accord reel (pas de commande au poste en essai). dist a jour.
+
+[2026-11-26 18:25] Spectre fixe REFAIT : le poste continue de suivre l'accord (Sync) mais ifRecenter() ne recentre plus la fenetre (g_viewC) tant que la frequence reste dans +-0,40 de la largeur affichee ; les donnees (g_lo = dial - decalage) suivent le poste, les zones non couvertes restent vides. Ancienne version (accord sans commander le poste) retiree. Verifie au demarrage ; accord reel non teste. dist a jour.
+
+[2026-11-26 18:40] Spectre fixe : shiftSpecBins() decale g_sm et g_peak (moyenne, maintien des cretes) quand g_lo change (poste accorde, mode) pour que le spectre ne glisse pas. Demarrage verifie ; accord reel non teste. dist a jour.
+
+[2026-11-26 18:45] Spectre fixe plus stable : frequence du poste relue 5 fois plus souvent (4 relectures de 12 ms dans hrlProc), moyenne remplacee pendant 6 images apres un accord (g_avgBoost) pour effacer les mesures mal placees pendant le delai de lecture. Accord reel non teste. dist a jour.
+
+[2026-11-26 18:55] Lissage temporel de g_line pendant 22 images apres un accord (g_smoothFrames, coefficient 0,3 -> 0,8) ; g_avgBoost 6 -> 4. dist a jour.
+
+[2026-11-26 19:00] Options > 'S-metre : lissage des variations...' : 6 niveaux (tau 0 ; 0,15 ; 0,3 ; 0,6 ; 1 ; 2 s), sMeterSmoothed() pour l'aiguille et la lecture, cle sSmooth, defaut 0,3 s. dist a jour.
+[2026-11-26 20:10] Choix d'une bande (liste / FreqMgr) : zoom = cadence/largeur de bande, vue centree sur la bande (bornee a la fenetre de la cle), spectre fixe active. setBand() dans main.cpp. dist a jour.
+[2026-11-26 20:15] Echelle de frequence : liseret rouge sur bandes radioamateurs R1 + CB (drawScale). dist a jour.
+[2026-11-26 20:20] Clic gauche maintenu dans spectre/cascade : la vue est figee pendant le glissement (ifRecenter : fix = specFixed || g_drag==1), recentrage au relachement. dist a jour.
+[2026-11-26 20:55] Reglages a onglets (openSettings : Affichage, Reception, Audio, Poste, Cle, Gain par bande, Memoires ; forms.cpp : FormField::Tab/change, formTop), AGC par mode et vitesse (Receiver::agcTab/agcVer), 4 filtres rapides par mode (boutons B_FPRE sous le S-metre), 8 palettes de cascade (buildPal), 6 styles de spectre, gain par bande (Receiver::rxGainDb, updateBandGain). Menu Options reduit. dist a jour. Tests : tests\tabs.ps1 (COLIBRI_OPENSETTINGS=1, captures des onglets), tests\pw.ps1, tests\mclick.ps1 (clic souris reel sur une fenetre au premier plan).
+[2026-11-26 21:10] Gain par bande automatique (onglet Gain par bande) : gainAutoStart/gainAutoTick dans main.cpp ; bande actuelle = mesure 30e centile du bruit +-25 kHz sur 6 s, cible g_gainTarget (-90 dBFS) ; toutes les bandes = accord du poste sur chaque bande (BAND_CENTER), boite de dialogue Oui/Non/Annuler pour que l'operateur regle la boite de couplage, retour a la frequence d'origine. Teste : bande actuelle seulement (variable COLIBRI_GAINQ=1) ; le parcours de toutes les bandes n'a PAS ete essaye sur le poste. dist a jour.
+[2026-11-26 21:45] Langues : 23 (Options > Langue), traductions dans lang\xx.txt (cle = texte francais exact, TAB, traduction ; \n = saut de ligne), chargees par langLoad/trw (forms.cpp) ; hooks : W(), txt(), drawBtn, CreateWindowExW/AppendMenuW/MessageBoxW (macros dans forms.h). Sources des traductions : tests\master_final.txt (+ tests\raw\xx.txt et xx.delta.txt, convertis par tests\convert_lang.py). Pour ajouter un texte : l'ajouter a master_final.txt, faire traduire (une ligne N|traduction par langue dans tests\raw\xx.delta.txt), relancer convert_lang.py, copier lang\ dans dist\. Diagnostic : src\diag.inc (journal, USB SetupAPI sans ouverture, catalogue SDR_REFS, exportDiag). RX888/MSI.SDR NON implementes (aucun risque pour la ColibriNANO). ATTENTION essais : variable COLIBRI_DATA=dossier pour des reglages isoles (sinon l'exe d'essai lit et ecrit les vrais reglages de l'utilisateur) ; mettre hrlOn=0 et hrlCtl=0 dans l'ini d'essai pour ne pas toucher au poste.

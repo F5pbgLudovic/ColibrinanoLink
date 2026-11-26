@@ -1,0 +1,364 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Andra frekvenser
+13|Klassisk (blå, grön, gul, röd)
+14|Regnbåge
+15|Varm (svart, röd, gul, vit)
+16|Grå (svart och vit)
+17|Grön fosfor
+18|Is (blå och cyan)
+19|Plasma (violett, orange, gul)
+20|Bärnsten
+21|Klassisk (grön, gul, röd)
+22|Isblå
+23|Vit
+24|Violett
+25|Avstämning låst (Skift+T för att låsa upp)
+26|Avstämning låst på transceivern: aktivera «Styr» för att stämma av transceivern härifrån
+27|Stoppad
+28|Dongelfel: 
+29|Ljudfel: 
+30|Startfel: 
+31|Igång
+32|Ljud: kan inte återupptas (
+33|Spektrum: band %s (%.3f till %.3f MHz)
+34|%d punkter — RBW %.1f Hz
+35|AGC av
+36|AGC snabb
+37|AGC medel
+38|AGC långsam
+39|Rektangulär (inget fönster) — sidolober −13 dB
+40|Hann (standard) — sidolober −31 dB
+41|Hamming — sidolober −43 dB
+42|Blackman — sidolober −58 dB
+43|Nuttall (4 termer) — sidolober −93 dB
+44|Blackman-Harris (4 termer) — sidolober −92 dB
+45|Blackman-Nuttall — sidolober −98 dB
+46|Kaiser β = 9 — sidolober −80 dB
+47|Kaiser β = 14 — sidolober −120 dB (mycket hög precision)
+48|Flat-top — exakt nivå på linjerna
+49|Gauss — inga översläng, breda linjer
+50|SDR-Device
+51|Soundcard
+52|Options
+53|Start
+54|FreqMgr
+55|VFO A
+56|Volume
+57|AGC Thresh.
+58|Sync
+59|Mute PTT
+60|Min. latens
+61|NB RF
+62|NB IF
+63|Mute
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Waterfall
+69|Spectrum
+70|Zoom
+71|Speed
+72|IF shift %+.0f Hz (mittenklick = 0)
+73|Ingen (omedelbar)
+74|Mycket svag (0,15 s)
+75|Svag (0,3 s)
+76|Medel (0,6 s)
+77|Stark (1 s)
+78|Mycket stark (2 s)
+79|Squelch
+80|TX — ljud av
+81|VFO B
+82|Stop
+83|AGC med.
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|ljud frigivet (Mute)
+88|ljud %s %.1f ms, latens ≈ %.0f ms
+89|delat
+90| (IF)
+91| spegling
+92|Inspelning
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink: %.0f %%
+95|Konverterar till MP3…
+96|MP3-inspelning: 
+97|MP3 inte tillgängligt, WAV-inspelningen sparad: 
+98|REC: starta mottagningen först
+99|REC pågår (MP3 vid stopp): 
+100|IQ-inspelning klar: 
+101|IQ-inspelning: 
+102|DIG hög (PKT-U)
+103|DIG låg (PKT-L)
+104|Automatisk omjustering
+105|Fullständig omjustering inte möjlig: den styr transceivern. HamRadioLink måste vara ansluten, «Styr» aktivt, Sync aktivt, VFO A vald, transceivern i mottagning och mottagningen startad.
+106|Fullständig omjustering: avstämning på 7,300 MHz…
+107|Omjustering: stabilisering…
+108|Omjustering avbruten: mottagningen är inte startad.
+109|Avbruten: sändning pågår eller HamRadioLink-anslutningen förlorad.\n
+110|Fullständig omjustering: läge %s (%d/8)
+111|läge inte erhållet från transceivern (ignorerat)
+112|Fullständig omjustering: tillbaka till ursprungligt läge och frekvens…
+113|Fullständig omjustering klar. Global offset %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG hög %.0f, DIG låg %.0f, AM %.0f, FM %.0f Hz. Transceivern återställd till %.3f kHz.
+114|Omjustering: mätning %d (%d/6)
+115|för få rundradiobärvågor i det synliga bandet (5 kHz-raster). Stäm av transceivern mot ett rundradioband (till exempel 7,3 MHz) och börja om.
+116|kontrollmätningen kunde inte utföras.
+117|redan justerad (avvikelse %+.1f Hz på %d bärvågor).
+118|lägesoffset
+119|global offset
+120|avvikelse %+.1f Hz → %+.1f Hz (%d bärvågor).
+121|Förstärkning per band
+122|Mottagningen är inte startad.
+123|En omjustering pågår.
+124|Inställning av alla band styr transceivern (endast mottagning, aldrig sändning).\nHamRadioLink måste vara ansluten, «Styr» aktivt, Sync aktivt, VFO A vald och transceivern i mottagning.
+125|Förstärkning per band: går igenom banden…
+126|Förstärkning per band: mäter brus på %s…
+127|Förstärkningsinställningen avbruten.
+128|Förstärkning per band: %s (%d/11)…
+129|Band %s: transceivern är avstämd på %.3f MHz.\n\nJustera nu bandet (antennkopplarens avstämning, antenn): det gör du själv, programmet sänder aldrig.\n\nJa = mät bruset på detta band\nNej = hoppa över detta band\nAvbryt = stoppa och återställ transceivern som förut
+130|Förstärkning per band: %s (%d/11)
+131|%s: överhoppad\n
+132|Stoppad av operatören.\n
+133|%s: brus %.1f dBFS → förstärkning %+.1f dB\n
+134|Förstärkning %s: %+.1f dB
+135|Förstärkning per band: tillbaka till ursprungsfrekvensen…
+136|Klart. Transceivern återställd till %.3f kHz.
+137|Windows standardutgång
+138|Visning
+139|Spektrum och waterfall
+140|Växla plats för spektrum / waterfall
+141|Waterfall: rullning uppåt
+142|Fast spektrum (frekvensen rör sig över det)
+143|Topphållning (peak hold)
+144|Spektrumfönster (FFT)
+145|Waterfall-palett
+146|Spektrumstil
+147|S-mätarens utjämning
+148|Visa tiden i UTC (avmarkerat: lokal tid)
+149|Automatisk spektrumnivå (en gång)
+150|Mottagning
+151|Läge att ställa in
+152|Lägesfilter
+153|Nedre kant (avstånd till bärvågen)
+154|Övre kant (AM, SAM, FM: halv bredd)
+155|Filterbrant: ordning (4 till 16)
+156|4 snabbfilter (knappar under S-mätaren)
+157|Filter %d: nedre kant
+158|Filter %d: övre kant
+159|Lägets AGC
+160|AGC-hastighet
+161|Avstängd (fast förstärkning = tröskel)
+162|Snabb
+163|Medel
+164|Långsam
+165|AGC-tröskel / förstärkning
+166|%s: attack
+167|%s: avklingning
+168|%s: hold
+169|Squelch, notch, brus
+170|Squelch (−140 = avstängd)
+171|Manuell notch-frekvens
+172|Tröskel för NB-blanker (× medelnivå)
+173|Brusreducering NR (0 till 1)
+174|Ljud
+175|Ljudutgång
+176|Exklusivt läge (minimal latens, blockerar andra ljud)
+177|Stäng av ljudet under min sändning (läses via HamRadioLink)
+178|Equalizer
+179|Equalizer med 10 band…
+180|Transceiver
+181|HamRadioLink (transceiverns frekvens och läge)
+182|Anslut till HamRadioLink för att följa transceivern
+183|Styr transceivern (skicka frekvens och läge)
+184|Serveradress
+185|Port
+186|Dongel
+187|ColibriNANO
+188|SDR-Device: IQ-hastighet, ATT / Preamp…
+189|Kalibrering (IF, offset, spegling, omjustering)… (stänger detta fönster)
+190|Kalibreringen ändras endast här (eller i Options > Kalibrering).
+191|Mottagningsförstärkning per band (spektrum, S-mätare och ljud)
+192|Aktuellt band: %s — använd förstärkning: %+.1f dB
+193|Automatisk inställning
+194|Önskad brusnivå
+195|Brusnivå uppmätt här: %.1f dBFS (aktuell förstärkning %+.1f dB)
+196|Ställ in aktuellt band (mätning på 6 s)
+197|Ställ in alla band (styr transceivern)
+198|Alla band: transceivern stäms av på varje band, du justerar antennkopplaren,
+199|sedan bekräftar du; programmet sänder aldrig. Samma önskade brusnivå på varje band.
+200|Närliggande rundradio: förstärkning för närmaste amatörband.
+201|Diagnostik
+202|Diagnostiklogg
+203|Exportera diagnostikloggen…
+204|Skapar en textfil: version, Windows, USB-hårdvara, inställningar, händelser.
+205|Ingen enhet är öppen. Filen finns i Dokument\\ColibrinanoLink.
+206|SDR-mottagare
+207|USB-hårdvara som hittats på denna dator…
+208|Kända SDR-mottagare och supportstatus…
+209|Minnen
+210|Frekvenser och band
+211|Frekvensminnen…
+212|Bandhanterare (FreqMgr)…
+213|Inställningar ColibrinanoLink
+214|Kalibrering av ColibriNANO
+215|Dongeln sitter på transceiverns IF-utgång (visning = transceiverns frekvens)
+216|IF-frekvens
+217|Global offset
+218|Offset per läge (Hz):
+219|AM / SAM
+220|CW (övre band)
+221|CW (nedre band, CW-R)
+222|DIG (övre band, PKT-U)
+223|DIG (nedre band, PKT-L)
+224|Invertera tecknet på lägesoffseten
+225|Spegla RF-spektrumet generellt (spektruminvertering)
+226|Spegla endast från en frekvens:
+227|… gränsfrekvens
+228|Dongelns omvandlarklocka
+229|Nivå motsvarande S9
+230|Ursprungsvärden och justering
+231|Återställ: ursprungsvärden för denna dongel
+232|Automatisk omjustering (alla lägen, styr transceivern)
+233|Snabb omjustering (endast aktuellt läge)
+234|Kalibrering
+235|Bandbredd — läge %s
+236|CW-tonhöjd
+237|Filterbredd
+238|Övre kant
+239|Total filterbredd
+240|Filterordning (4 till 16)
+241|AGC, squelch, notch
+242|Bandbredd och AGC
+243|ColibrinanoLink — ColibriNANO-mottagning med låg latens\n\n• Klicka i waterfall eller spektrum: stäm av. Mushjul: stäm av (Skift = ×10, Ctrl = zoom).\n• Dra de gula linjerna i spektrumet: bandbredd. Högerklick + dra: zoom. Mittenklick: nollställ offset.\n• Frekvensens siffror: klicka upptill = +, nedtill = −, eller mushjul.\n• Inga kortkommandon: allt styrs med musen.\n• SDR-Device: IQ-hastighet och ATT/Preamp (−31,5 till +6 dB, Auto-läge). Options > Kalibrering: dongelns inställningar (enda stället).\n• IF radio: dongeln sitter på transceiverns IF-utgång; HamRadioLink följer transceiverns frekvens och läge (Styr: skickar dem också).\n• REC: spelar in ljudet som MP3 i Dokument\\ColibrinanoLink. Stängning under en REC frågar om QSO:t ska sparas.\n\nAlla inställningar görs på skärmen och sparas automatiskt.
+244|Hjälp
+245|+6 dB (förförstärkare)
+246|ATT / Preamp
+247|SDR-Device: ColibriNANO-dongel
+248|IQ-samplingshastighet
+249|Auto: dämpningen följer omvandlarens nivå (överstyrning = mer dämpning)
+250|Dongelns aktuella värde: 
+251|   (Auto)
+252|Andra SDR-mottagare: lista och supportstatus…
+253|Soundcard: ljudutgång
+254|Inställningar…  (flikar)
+255|Kalibrering…
+256|Topphållning (Peak hold)
+257|Visa tiden i UTC
+258|Automatisk start
+259|Equalizer…
+260|Automatisk spektrumnivå
+261|S-mätarens utjämning (medelvärde över tid)
+262|S-mätarens utjämning: 
+263|Spektrumfönster (från minst till mest exakt)
+264|Spektrumfönster: 
+265|Fast spektrum: fönstret rör sig inte, frekvensen (och transceivern) förflyttas i det
+266|Fast frekvens i mitten: spektrumet rullar runt frekvensen
+267|Mem: 
+268| sparad
+269|PTT: HamRadioLink inte ansluten eller «Styr transceivern» avaktiverat
+270|PTT: tillbaka till mottagning
+271|PTT: sändning
+272|Sändningen stoppades automatiskt efter 
+273| (säkerhetstid, högerklicka på PTT för att ändra)
+274|TX-säkerhetstid (PTT-knapp)
+275|TX-säkerhetstid: 
+276|Anpassad bredd: dra de gula linjerna i spektrumet, eller Options > Inställningar > Mottagning
+277|Filter 
+278|Min. latens: exklusivt läge aktiverat (blockerar andra ljud)
+279|Min. latens avstängd: delat läge
+280|VFO B: avstämning = transceiverns VFO B
+281|VFO A: avstämning = transceiverns VFO A
+282|Sync: mottagningen följer sändarens frekvens och läge
+283|Sync av: fri avstämning, inget skickas till sändaren
+284|Flödet avbrutet
+285|Auto gain (tröskeln följer bruset)
+286|Mapp för inspelningar
+287|Mapp för inspelningar: 
+288|Manuella notchar raderade
+289|Notcharnas bredd
+290|Notcharnas bredd: %.0f Hz
+291|En inspelning pågår.\nSpara QSO:t innan du stänger?\n\nJa = spara (MP3), Nej = avbryt inspelningen, Avbryt = stanna.
+292|Avbryt
+293|Frekvensminnen
+294|Namn på det nya minnet:
+295|Hämta
+296|Lägg till aktuell
+297|Ta bort
+298|Stäng
+299|Ljudequalizer för mottagning
+300|Equalizer aktiv
+301|Allt till 0 dB
+302|Ta bort alla poster?
+303|Frekvenshanterare
+304|Frekvens- och bandhanterare
+305|Start
+306|Avstämning
+307|Läge
+308|Lägg till
+309|Infoga
+310|Ersätt
+311|Flytta upp
+312|Flytta ned
+313|Ta bort allt
+314|Ogiltig frekvens: skriv ett värde i kHz, t.ex. 7074 eller 14074.5
+315|Auto %d min
+316|Sparad i frekvensminnena.
+317|Mem — senaste 20 frekvenserna
+318|Tom lista: «Store» eller automatisk sparning fyller den.
+319|Dubbelklick: hämta frekvens och läge.
+320|Spara
+321|Frekvens (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), USB-namn «ColibriNANO».
+325|IQ-hastighet 96 k till 2,56 M, ATT / förförstärkare, spektrum och ljud med låg latens.
+326|Justerad och testad: det är detta programs mottagare.
+327|RX888 mk2 / mk3 (SDDC-kort)
+328|under utveckling (tester av tredje part)
+329|USB 3 Cypress FX3: 04B4:00F3 vid start, sedan 04B4:00F1 efter att firmware laddats.
+330|ADC LTC2208 16 bit, 16-bitars flöde upp till 135 MS/s; klocka och förstärkning via USB-kommandon.
+331|Dokumenterade kommandon (MIT): AA start, AB stopp, B2 ADC-klocka, B6 dämpare / VGA.
+332|Inte ansluten än: ett test på det riktiga kortet saknas (använd diagnostikexporten).
+333|12-bits SDR «MSI.SDR» (RSP1-klon, AliExpress)
+334|under utveckling
+335|Mirics-chip MSi001 + MSi2500, USB 1DF7:2500, 12 bit, 10 MHz band.
+336|10 kHz till 2 GHz uppges; flera antennintag beroende på säljaren (4 eller 5).
+337|Fri drivrutin libmirisdr (GPL) eller SDRplay-API: ska väljas före all utveckling.
+338|En köpare rapporterar en «4 portar»-annons som inte känns igen via USB: kontrolleras först.
+339|SDRplay RSP1A / RSPdx (officiella)
+340|möjligt, inte planerat
+341|12 till 14 bit, 1 kHz till 2 GHz, band upp till 10 MHz.
+342|Kräver det proprietära SDRplay-API:t (DLL och tillverkarens licens).
+343|Airspy R2 / Mini
+344|12 bit, 24 till 1800 MHz, 10 MHz band (R2) eller 6 MHz (Mini), USB 1D50:60A1.
+345|Biblioteket libairspy under fri licens (BSD).
+346|HackRF One
+347|8 bit, 1 MHz till 6 GHz, band upp till 20 MHz, USB 1D50:6089.
+348|Biblioteket libhackrf under fri licens (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 bit, 2,4 MS/s, USB 0BDA:2832 eller 0BDA:2838.
+351|librtlsdr under GPL-licens: ska granskas före all distribution.
+352|Kända SDR-mottagare
+353|Endast ColibriNANO är aktiv. De andra är dokumenterade för tester.
+354|ColibriNANO-mottagningen påverkas inte av dessa poster.
+355|✔ Hittad på denna dator
+356|Inte hittad på denna dator
+357|USB-hårdvara som hittats (skrivskyddat, inget öppnas):\n\n
+358|USB-hårdvara
+359|Det går inte att skriva diagnostikfilen.
+360|Diagnostik exporterad: 
+361|Diagnostiklogg sparad:\n\n
+362|\n\nSkicka den här filen tillsammans med din testrapport.
+363|Språk
+364|Språk: %s

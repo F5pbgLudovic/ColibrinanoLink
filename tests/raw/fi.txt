@@ -1,0 +1,364 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Muut taajuudet
+13|Klassinen (sininen, vihreä, keltainen, punainen)
+14|Sateenkaari
+15|Lämmin (musta, punainen, keltainen, valkoinen)
+16|Harmaa (musta ja valkoinen)
+17|Vihreä fosfori
+18|Jää (sininen ja syaani)
+19|Plasma (violetti, oranssi, keltainen)
+20|Meripihka
+21|Klassinen (vihreä, keltainen, punainen)
+22|Jäänsininen
+23|Valkoinen
+24|Violetti
+25|Viritys lukittu (Vaihto+T avaa lukituksen)
+26|Viritys lukittu radiossa: ota «Ohjaa» käyttöön viritelläksesi radiota täältä
+27|Pysäytetty
+28|Avainvirhe : 
+29|Äänivirhe : 
+30|Käynnistysvirhe : 
+31|Käynnissä
+32|Ääni: jatkaminen ei onnistu (
+33|Spektri: kaista %s (%.3f – %.3f MHz)
+34|%d pistettä — RBW %.1f Hz
+35|AGC pois
+36|AGC nopea
+37|AGC keskinopea
+38|AGC hidas
+39|Suorakulmio (ei ikkunaa) — sivukeilat −13 dB
+40|Hann (oletus) — sivukeilat −31 dB
+41|Hamming — sivukeilat −43 dB
+42|Blackman — sivukeilat −58 dB
+43|Nuttall (4 termiä) — sivukeilat −93 dB
+44|Blackman-Harris (4 termiä) — sivukeilat −92 dB
+45|Blackman-Nuttall — sivukeilat −98 dB
+46|Kaiser β = 9 — sivukeilat −80 dB
+47|Kaiser β = 14 — sivukeilat −120 dB (erittäin tarkka)
+48|Flat-top — tarkka viivojen taso
+49|Gauss — ei värinää, leveät viivat
+50|SDR-Device
+51|Soundcard
+52|Asetukset
+53|Start
+54|FreqMgr
+55|VFO A
+56|Äänenvoimakkuus
+57|AGC Thresh.
+58|Sync
+59|Mute PTT
+60|Min. viive
+61|NB RF
+62|NB IF
+63|Mute
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Vesiputous
+69|Spektri
+70|Zoom
+71|Nopeus
+72|IF shift %+.0f Hz (keskiklikkaus = 0)
+73|Ei mitään (välitön)
+74|Hyvin heikko (0,15 s)
+75|Heikko (0,3 s)
+76|Keskitaso (0,6 s)
+77|Vahva (1 s)
+78|Hyvin vahva (2 s)
+79|Squelch
+80|TX — ääni pois
+81|VFO B
+82|Stop
+83|AGC keski
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|ääni vapautettu (Mute)
+88|ääni %s %.1f ms, viive ≈ %.0f ms
+89|jaettu
+90| (IF)
+91| peilattu
+92|Tallennus
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink : %.0f %%
+95|Muunnetaan MP3:ksi…
+96|MP3-tallennus : 
+97|MP3 ei käytettävissä, WAV-tallenne säilytetty : 
+98|REC : käynnistä ensin vastaanotto
+99|REC käynnissä (MP3 pysäytettäessä) : 
+100|IQ-tallennus valmis : 
+101|IQ-tallennus : 
+102|DIG ylä (PKT-U)
+103|DIG ala (PKT-L)
+104|Automaattinen kohdistus
+105|Täydellinen kohdistus ei onnistu: se ohjaa radiota. HamRadioLinkin on oltava yhdistetty, «Ohjaa» käytössä, Sync käytössä, VFO A valittu, radion vastaanotolla ja vastaanoton käynnissä.
+106|Täydellinen kohdistus: viritys 7,300 MHz:lle…
+107|Kohdistus: vakautus…
+108|Kohdistus keskeytetty: vastaanottoa ei ole käynnistetty.
+109|Keskeytetty: lähetys käynnissä tai HamRadioLink-yhteys katkennut.\n
+110|Täydellinen kohdistus: mode %s (%d/8)
+111|modea ei saatu radiolta (ohitettu)
+112|Täydellinen kohdistus: palataan alkuperäiseen modeen ja taajuuteen…
+113|Täydellinen kohdistus valmis. Yleinen siirtymä %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG ylä %.0f, DIG ala %.0f, AM %.0f, FM %.0f Hz. Radio palautettu taajuudelle %.3f kHz.
+114|Kohdistus: mittaus %d (%d/6)
+115|liian vähän yleisradiokantoaaltoja näkyvällä kaistalla (5 kHz:n ruudukko). Viritä radio yleisradiokaistalle (esimerkiksi 7,3 MHz) ja yritä uudelleen.
+116|tarkistusmittausta ei voitu tehdä.
+117|jo kohdistettu (poikkeama %+.1f Hz %d kantoaallolla).
+118|moden siirtymä
+119|yleinen siirtymä
+120|poikkeama %+.1f Hz → %+.1f Hz (%d kantoaaltoa).
+121|Vahvistus kaistoittain
+122|Vastaanottoa ei ole käynnistetty.
+123|Kohdistus on käynnissä.
+124|Kaikkien kaistojen säätö ohjaa radiota (vain vastaanotto, ei koskaan lähetystä).\nHamRadioLinkin on oltava yhdistetty, «Ohjaa» käytössä, Sync käytössä, VFO A valittu ja radion vastaanotolla.
+125|Vahvistus kaistoittain: käydään kaistat läpi…
+126|Vahvistus kaistoittain: mitataan kohinaa kaistalla %s…
+127|Vahvistuksen säätö keskeytetty.
+128|Vahvistus kaistoittain: %s (%d/11)…
+129|Kaista %s: radio on viritetty taajuudelle %.3f MHz.\n\nSäädä nyt kaista (antennisovittimen viritys, antenni): se on sinun tehtäväsi, ohjelma ei koskaan lähetä.\n\nKyllä = mittaa tämän kaistan kohina\nEi = ohita tämä kaista\nPeruuta = pysäytä ja palauta radio ennalleen
+130|Vahvistus kaistoittain: %s (%d/11)
+131|%s : ohitettu\n
+132|Käyttäjä pysäytti.\n
+133|%s : kohina %.1f dBFS → vahvistus %+.1f dB\n
+134|Vahvistus %s : %+.1f dB
+135|Vahvistus kaistoittain: palataan alkuperäiselle taajuudelle…
+136|Valmis. Radio palautettu taajuudelle %.3f kHz.
+137|Windowsin oletuslähtö
+138|Näyttö
+139|Spektri ja vesiputous
+140|Vaihda spektrin / vesiputouksen paikat
+141|Vesiputous: vieritys ylöspäin
+142|Kiinteä spektri (taajuus liikkuu sen päällä)
+143|Huippujen pito (peak hold)
+144|Spektri-ikkuna (FFT)
+145|Vesiputouksen paletti
+146|Spektrin tyyli
+147|S-mittarin tasoitus
+148|Näytä kellonaika UTC:nä (ei valittu: paikallinen aika)
+149|Spektrin automaattinen taso (kerran)
+150|Vastaanotto
+151|Säädettävä mode
+152|Moden suodatin
+153|Alareuna (etäisyys kantoaallosta)
+154|Yläreuna (AM, SAM, FM: puolileveys)
+155|Suodattimen jyrkkyys: kertaluku (4–16)
+156|4 pikasuodatinta (S-mittarin alla olevat painikkeet)
+157|Suodatin %d : alareuna
+158|Suodatin %d : yläreuna
+159|Moden AGC
+160|AGC:n nopeus
+161|Pois (kiinteä vahvistus = kynnys)
+162|Nopea
+163|Keskinopea
+164|Hidas
+165|AGC-kynnys / vahvistus
+166|%s : attack
+167|%s : decay
+168|%s : hold
+169|Squelch, notch, kohina
+170|Squelch (−140 = pois)
+171|Manuaalisen notchin taajuus
+172|NB-blankerin kynnys (× keskitaso)
+173|NR-kohinanvaimennus (0–1)
+174|Ääni
+175|Äänilähtö
+176|Yksinoikeustila (pienin viive, estää muut äänet)
+177|Mykistä ääni lähetyksen aikana (luetaan HamRadioLinkin kautta)
+178|Taajuuskorjain
+179|10-kaistainen taajuuskorjain…
+180|Radio
+181|HamRadioLink (radion taajuus ja mode)
+182|Yhdistä HamRadioLinkiin radion seuraamiseksi
+183|Ohjaa radiota (lähetä taajuus ja mode)
+184|Palvelimen osoite
+185|Portti
+186|Avain
+187|ColibriNANO
+188|SDR-Device : IQ-nopeus, ATT / Preamp…
+189|Kalibrointi (IF, siirtymät, peilaus, kohdistus)… (sulkee tämän ikkunan)
+190|Kalibrointia voi muuttaa vain täällä (tai kohdassa Asetukset > Kalibrointi).
+191|Vastaanottovahvistus kaistoittain (spektri, S-mittari ja ääni)
+192|Nykyinen kaista: %s — käytetty vahvistus: %+.1f dB
+193|Automaattinen säätö
+194|Tavoiteltu kohinataso
+195|Tässä mitattu kohinataso: %.1f dBFS (nykyinen vahvistus %+.1f dB)
+196|Säädä nykyinen kaista (6 s:n mittaus)
+197|Säädä kaikki kaistat (ohjaa radiota)
+198|Kaikki kaistat: radio viritetään jokaiselle kaistalle, sinä säädät antennisovittimen,
+199|sitten vahvistat; ohjelma ei koskaan lähetä. Sama tavoiteltu kohinataso jokaisella kaistalla.
+200|Lähellä oleva yleisradio: lähimmän amatöörikaistan vahvistus.
+201|Diagnostiikka
+202|Diagnostiikkaloki
+203|Vie diagnostiikkaloki…
+204|Luo tekstitiedoston: versio, Windows, USB-laitteisto, asetukset, tapahtumat.
+205|Mitään laitetta ei ole avattu. Tiedosto kansiossa Documents\\ColibrinanoLink.
+206|SDR-vastaanottimet
+207|Tältä tietokoneelta löytynyt USB-laitteisto…
+208|Tunnetut SDR-vastaanottimet ja tukitila…
+209|Muistit
+210|Taajuudet ja kaistat
+211|Taajuusmuistit…
+212|Kaistanhallinta (FreqMgr)…
+213|ColibrinanoLink-asetukset
+214|ColibriNANOn kalibrointi
+215|Avain on radion IF-lähdössä (näyttö = radion taajuus)
+216|IF-taajuus
+217|Yleinen siirtymä
+218|Siirtymät modeittain (Hz) :
+219|AM / SAM
+220|CW (yläsivukaista)
+221|CW (alasivukaista, CW-R)
+222|DIG (yläsivukaista, PKT-U)
+223|DIG (alasivukaista, PKT-L)
+224|Käännä modesiirtymien etumerkki
+225|RF-spektrin peilaus yleisesti (spektrin inversio)
+226|Peilaus vain tietystä taajuudesta alkaen :
+227|… rajataajuus
+228|Avaimen muuntimen kello
+229|S9:ää vastaava taso
+230|Alkuperäiset arvot ja kohdistus
+231|Nollaa: tämän avaimen alkuperäiset arvot
+232|Automaattinen kohdistus (kaikki modet, ohjaa radiota)
+233|Pikakohdistus (vain nykyinen mode)
+234|Kalibrointi
+235|Kaistanleveys — mode %s
+236|CW-äänen korkeus
+237|Suodattimen leveys
+238|Yläreuna
+239|Suodattimen kokonaisleveys
+240|Suodattimen kertaluku (4–16)
+241|AGC, squelch, notch
+242|Kaistanleveys ja AGC
+243|ColibrinanoLink — ColibriNANO-vastaanotto pienellä viiveellä\n\n• Napsauta vesiputousta tai spektriä: viritä. Hiiren rulla: viritä (Vaihto = ×10, Ctrl = zoom).\n• Vedä spektrin keltaisia viivoja: kaistanleveys. Oikea painike + veto: zoom. Keskiklikkaus: nollaa siirtymä.\n• Taajuuden numerot: napsautus ylhäällä = +, alhaalla = −, tai hiiren rulla.\n• Ei pikanäppäimiä: kaikkea ohjataan hiirellä.\n• SDR-Device: IQ-nopeus ja ATT/Preamp (−31,5 – +6 dB, Auto-tila). Asetukset > Kalibrointi: avaimen säädöt (ainoa paikka).\n• Radion IF: avain on radion IF-lähdössä; HamRadioLink seuraa radion taajuutta ja modea (Ohjaa: lähettää ne myös).\n• REC: tallentaa äänen MP3-tiedostoksi kansioon Documents\\ColibrinanoLink. Suljettaessa REC:n aikana kysytään, tallennetaanko QSO.\n\nKaikki asetukset tehdään näytöllä ja tallentuvat automaattisesti.
+244|Ohje
+245|+6 dB (esivahvistin)
+246|ATT / Preamp
+247|SDR-Device : ColibriNANO-avain
+248|IQ-näytteenottotaajuus
+249|Auto: vaimennus seuraa muuntimen tasoa (kyllästyminen = enemmän vaimennusta)
+250|Avaimen nykyinen arvo : 
+251|   (Auto)
+252|Muut SDR-vastaanottimet: luettelo ja tukitila…
+253|Soundcard : äänilähtö
+254|Asetukset…  (välilehdet)
+255|Kalibrointi…
+256|Huippujen pito (Peak hold)
+257|Näytä kellonaika UTC:nä
+258|Automaattinen käynnistys
+259|Taajuuskorjain…
+260|Spektrin automaattinen taso
+261|S-mittarin tasoitus (aikakeskiarvo)
+262|S-mittarin tasoitus : 
+263|Spektri-ikkuna (epätarkimmasta tarkimpaan)
+264|Spektri-ikkuna : 
+265|Kiinteä spektri: ikkuna ei liiku, taajuus (ja radio) liikkuu siinä
+266|Kiinteä taajuus keskellä: spektri vierii taajuuden ympärillä
+267|Mem : 
+268| tallennettu
+269|PTT : HamRadioLink ei yhdistetty tai «Ohjaa radiota» pois käytöstä
+270|PTT : paluu vastaanotolle
+271|PTT : lähetys
+272|Lähetys pysäytetty automaattisesti kun oli kulunut 
+273| (turvaviive, vaihda napsauttamalla PTT:tä oikealla painikkeella)
+274|TX-turvaviive (PTT-painike)
+275|TX-turvaviive : 
+276|Oma leveys: vedä spektrin keltaisia viivoja tai Asetukset > Vastaanotto
+277|Suodatin 
+278|Min. viive: yksinoikeustila käytössä (estää muut äänet)
+279|Min. viive pois: jaettu tila
+280|VFO B : viritys = radion VFO B
+281|VFO A : viritys = radion VFO A
+282|Sync : vastaanotto seuraa lähettimen taajuutta ja modea
+283|Sync pois : vapaa viritys, lähettimelle ei lähetetä mitään
+284|Virta keskeytetty
+285|Auto gain (kynnys seuraa taustakohinaa)
+286|Tallennuskansio
+287|Tallennuskansio : 
+288|Manuaaliset notchit poistettu
+289|Notchien leveys
+290|Notchien leveys : %.0f Hz
+291|Tallennus on käynnissä.\nTallennetaanko QSO ennen sulkemista?\n\nKyllä = tallenna (MP3), Ei = hylkää tallennus, Peruuta = jää.
+292|Peruuta
+293|Taajuusmuistit
+294|Uuden muistin nimi :
+295|Hae
+296|Lisää nykyinen
+297|Poista
+298|Sulje
+299|Vastaanoton äänitaajuuskorjain
+300|Taajuuskorjain käytössä
+301|Kaikki 0 dB
+302|Poistetaanko kaikki merkinnät?
+303|Taajuuksien hallinta
+304|Taajuuksien + kaistojen hallinta
+305|Alku
+306|Viritys
+307|Mode
+308|Lisää
+309|Lisää väliin
+310|Korvaa
+311|Ylös
+312|Alas
+313|Poista kaikki
+314|Virheellinen taajuus: kirjoita arvo kHz:nä, esim. 7074 tai 14074.5
+315|Auto %d min
+316|Tallennettu taajuusmuisteihin.
+317|Mem — 20 viimeisintä taajuutta
+318|Tyhjä luettelo: «Store» tai automaattinen tallennus täyttää sen.
+319|Kaksoisnapsautus: hae taajuus ja mode.
+320|Tallenna
+321|Taajuus (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), USB-nimi «ColibriNANO».
+325|IQ-nopeus 96 k – 2,56 M, ATT / esivahvistin, spektri ja ääni pienellä viiveellä.
+326|Säädetty ja testattu: tämä on ohjelman vastaanotin.
+327|RX888 mk2 / mk3 (SDDC-kortti)
+328|valmisteilla (kolmannen osapuolen testit)
+329|USB 3 Cypress FX3: 04B4:00F3 käynnistyksessä, sitten 04B4:00F1 laiteohjelmiston latauksen jälkeen.
+330|ADC LTC2208 16 bittiä, 16-bittinen virta jopa 135 MS/s; kello ja vahvistus USB-komennoilla.
+331|Dokumentoidut komennot (MIT): AA käynnistys, AB pysäytys, B2 ADC-kello, B6 vaimennin / VGA.
+332|Ei vielä kytketty: puuttuu testi oikealla kortilla (käytä diagnostiikkavientiä).
+333|12-bittinen SDR «MSI.SDR» (RSP1-klooni, AliExpress)
+334|valmisteilla
+335|Mirics-piirit MSi001 + MSi2500, USB 1DF7:2500, 12 bittiä, 10 MHz:n kaista.
+336|10 kHz – 2 GHz ilmoitettu; useita antennituloja myyjästä riippuen (4 tai 5).
+337|Vapaa libmirisdr-ajuri (GPL) tai SDRplay API: valittava ennen kehitystä.
+338|Ostaja ilmoittaa «4 porttia» -ilmoituksesta, jota ei tunnisteta USB:llä: tarkistettava ensin.
+339|SDRplay RSP1A / RSPdx (viralliset)
+340|mahdollinen, ei suunniteltu
+341|12–14 bittiä, 1 kHz – 2 GHz, kaista enintään 10 MHz.
+342|Vaatii SDRplayn suljetun API:n (valmistajan DLL ja lisenssi).
+343|Airspy R2 / Mini
+344|12 bittiä, 24–1800 MHz, 10 MHz:n kaista (R2) tai 6 MHz (Mini), USB 1D50:60A1.
+345|libairspy-kirjasto vapaalla lisenssillä (BSD).
+346|HackRF One
+347|8 bittiä, 1 MHz – 6 GHz, kaista enintään 20 MHz, USB 1D50:6089.
+348|libhackrf-kirjasto vapaalla lisenssillä (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 bittiä, 2,4 MS/s, USB 0BDA:2832 tai 0BDA:2838.
+351|librtlsdr GPL-lisenssillä: tarkistettava ennen jakelua.
+352|Tunnetut SDR-vastaanottimet
+353|Vain ColibriNANO on aktiivinen. Muut on dokumentoitu kokeilua varten.
+354|Nämä merkinnät eivät vaikuta ColibriNANOn vastaanottoon.
+355|✔ Löytyi tältä tietokoneelta
+356|Ei löytynyt tältä tietokoneelta
+357|Löydetty USB-laitteisto (vain luku, mitään ei avata) :\n\n
+358|USB-laitteisto
+359|Diagnostiikkatiedostoa ei voi kirjoittaa.
+360|Diagnostiikka viety : 
+361|Diagnostiikkaloki tallennettu :\n\n
+362|\n\nLähetä tämä tiedosto testiraporttisi mukana.
+363|Kieli
+364|Kieli : %s

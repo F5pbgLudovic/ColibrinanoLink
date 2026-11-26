@@ -1,0 +1,364 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Druge frekvence
+13|Klasična (modra, zelena, rumena, rdeča)
+14|Mavrica
+15|Topla (črna, rdeča, rumena, bela)
+16|Siva (črna in bela)
+17|Zeleni fosfor
+18|Led (modra in cian)
+19|Plazma (vijolična, oranžna, rumena)
+20|Jantar
+21|Klasična (zelena, rumena, rdeča)
+22|Ledeno modra
+23|Bela
+24|Vijolična
+25|Uglaševanje zaklenjeno (Shift+T za odklep)
+26|Uglaševanje zaklenjeno na postaji: vklopite „Upravljaj“, da postajo uglašujete od tukaj
+27|Ustavljeno
+28|Napaka ključa: 
+29|Napaka zvoka: 
+30|Napaka zagona: 
+31|Deluje
+32|Zvok: obnovitev ni mogoča (
+33|Spekter: pas %s (%.3f do %.3f MHz)
+34|%d točk — RBW %.1f Hz
+35|AGC izkl.
+36|AGC hiter
+37|AGC srednji
+38|AGC počasen
+39|Pravokotno (brez okna) — stranski listi −13 dB
+40|Hann (privzeto) — stranski listi −31 dB
+41|Hamming — stranski listi −43 dB
+42|Blackman — stranski listi −58 dB
+43|Nuttall (4 členi) — stranski listi −93 dB
+44|Blackman-Harris (4 členi) — stranski listi −92 dB
+45|Blackman-Nuttall — stranski listi −98 dB
+46|Kaiser β = 9 — stranski listi −80 dB
+47|Kaiser β = 14 — stranski listi −120 dB (zelo visoka natančnost)
+48|Flat-top — točna raven črt
+49|Gauss — brez odbojev, široke črte
+50|SDR-Device
+51|Soundcard
+52|Možnosti
+53|Začni
+54|FreqMgr
+55|VFO A
+56|Glasnost
+57|AGC prag
+58|Sync
+59|Utišaj PTT
+60|Min. latenca
+61|NB RF
+62|NB IF
+63|Utišaj
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Slap
+69|Spekter
+70|Zoom
+71|Hitrost
+72|IF shift %+.0f Hz (srednji klik = 0)
+73|Brez (trenutno)
+74|Zelo šibko (0,15 s)
+75|Šibko (0,3 s)
+76|Srednje (0,6 s)
+77|Močno (1 s)
+78|Zelo močno (2 s)
+79|Squelch
+80|TX — zvok izklopljen
+81|VFO B
+82|Stop
+83|AGC sred.
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|zvok sproščen (Mute)
+88|zvok %s %.1f ms, latenca ≈ %.0f ms
+89|deljen
+90| (IF)
+91| zrcalno
+92|Snemanje
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink: %.0f %%
+95|Pretvorba v MP3…
+96|Snemanje MP3: 
+97|MP3 ni na voljo, posnetek WAV ohranjen: 
+98|REC: najprej zaženite sprejem
+99|REC poteka (MP3 ob ustavitvi): 
+100|Snemanje IQ končano: 
+101|Snemanje IQ: 
+102|DIG zgornji (PKT-U)
+103|DIG spodnji (PKT-L)
+104|Samodejna poravnava
+105|Popolna poravnava ni mogoča: upravlja postajo. Potreben je povezan HamRadioLink, aktivno „Upravljaj“, aktiven Sync, izbran VFO A, postaja v sprejemu in zagnan sprejem.
+106|Popolna poravnava: uglasitev na 7,300 MHz…
+107|Poravnava: stabilizacija…
+108|Poravnava prekinjena: sprejem ni zagnan.
+109|Prekinjeno: oddajanje poteka ali je povezava s HamRadioLink izgubljena.\n
+110|Popolna poravnava: način %s (%d/8)
+111|načina na postaji ni bilo mogoče nastaviti (prezrto)
+112|Popolna poravnava: vrnitev na prvotni način in frekvenco…
+113|Popolna poravnava končana. Splošni odmik %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG zgornji %.0f, DIG spodnji %.0f, AM %.0f, FM %.0f Hz. Postaja vrnjena na %.3f kHz.
+114|Poravnava: meritev %d (%d/6)
+115|v vidnem pasu ni dovolj radiodifuznih nosilcev (mreža 5 kHz). Uglasite postajo na radiodifuzni pas (npr. 7,3 MHz) in poskusite znova.
+116|kontrolne meritve ni bilo mogoče opraviti.
+117|že poravnano (odstopanje %+.1f Hz na %d nosilcih).
+118|odmik načina
+119|splošni odmik
+120|odstopanje %+.1f Hz → %+.1f Hz (%d nosilcev).
+121|Ojačenje po pasovih
+122|Sprejem ni zagnan.
+123|Poravnava je v teku.
+124|Nastavitev vseh pasov upravlja postajo (samo sprejem, nikoli oddajanje).\nPotreben je povezan HamRadioLink, aktivno „Upravljaj“, aktiven Sync, izbran VFO A in postaja v sprejemu.
+125|Ojačenje po pasovih: pregled pasov…
+126|Ojačenje po pasovih: merjenje šuma na %s…
+127|Nastavitev ojačenja prekinjena.
+128|Ojačenje po pasovih: %s (%d/11)…
+129|Pas %s: postaja je uglašena na %.3f MHz.\n\nZdaj nastavite pas (uglasitev antenskega usklajevalnika, antena): to storite vi, program nikoli ne oddaja.\n\nDa = izmeri šum tega pasu\nNe = preskoči ta pas\nPrekliči = ustavi in vrni postajo kot prej
+130|Ojačenje po pasovih: %s (%d/11)
+131|%s: preskočeno\n
+132|Ustavil operater.\n
+133|%s: šum %.1f dBFS → ojačenje %+.1f dB\n
+134|Ojačenje %s: %+.1f dB
+135|Ojačenje po pasovih: vrnitev na prvotno frekvenco…
+136|Končano. Postaja vrnjena na %.3f kHz.
+137|Privzeti izhod Windows
+138|Prikaz
+139|Spekter in slap
+140|Zamenjaj položaj spekter / slap
+141|Slap: pomik navzgor
+142|Fiksen spekter (frekvenca se premika po njem)
+143|Zadrževanje vrhov (peak hold)
+144|Okno spektra (FFT)
+145|Paleta slapa
+146|Slog spektra
+147|Glajenje S-metra
+148|Prikaži uro v UTC (neoznačeno: lokalni čas)
+149|Samodejna raven spektra (enkrat)
+150|Sprejem
+151|Način za nastavitev
+152|Filter načina
+153|Spodnji rob (razdalja od nosilca)
+154|Zgornji rob (AM, SAM, FM: polovična širina)
+155|Strmina filtra: red (4 do 16)
+156|4 hitri filtri (gumbi pod S-metrom)
+157|Filter %d: spodnji rob
+158|Filter %d: zgornji rob
+159|AGC načina
+160|Hitrost AGC
+161|Izklopljeno (fiksno ojačenje = prag)
+162|Hitro
+163|Srednje
+164|Počasno
+165|Prag / ojačenje AGC
+166|%s: napad
+167|%s: upadanje
+168|%s: zadrževanje
+169|Squelch, notch, šum
+170|Squelch (−140 = izklopljen)
+171|Frekvenca ročnega notcha
+172|Prag blankerja NB (× povprečna raven)
+173|Zmanjšanje šuma NR (0 do 1)
+174|Zvok
+175|Zvočni izhod
+176|Ekskluzivni način (minimalna latenca, blokira druge zvoke)
+177|Utišaj zvok med mojim oddajanjem (bere prek HamRadioLink)
+178|Izenačevalnik
+179|10-pasovni izenačevalnik…
+180|Postaja
+181|HamRadioLink (frekvenca in način postaje)
+182|Poveži se s HamRadioLink za spremljanje postaje
+183|Upravljaj postajo (pošlji frekvenco in način)
+184|Naslov strežnika
+185|Vrata
+186|Ključ
+187|ColibriNANO
+188|SDR-Device: hitrost IQ, ATT / Preamp…
+189|Kalibracija (IF, odmiki, zrcaljenje, poravnava)… (zapre to okno)
+190|Kalibracijo je mogoče spreminjati samo tukaj (ali v Možnosti > Kalibracija).
+191|Ojačenje sprejema po pasovih (spekter, S-meter in zvok)
+192|Trenutni pas: %s — uporabljeno ojačenje: %+.1f dB
+193|Samodejna nastavitev
+194|Ciljna raven šuma
+195|Tukaj izmerjena raven šuma: %.1f dBFS (trenutno ojačenje %+.1f dB)
+196|Nastavi trenutni pas (meritev 6 s)
+197|Nastavi vse pasove (upravlja postajo)
+198|Vsi pasovi: postaja se uglasi na vsak pas, vi nastavite antenski usklajevalnik,
+199|nato potrdite; program nikoli ne oddaja. Enaka ciljna raven šuma na vsakem pasu.
+200|Sosednji radiodifuzni pas: ojačenje najbližjega radioamaterskega pasu.
+201|Diagnostika
+202|Diagnostični dnevnik
+203|Izvozi diagnostični dnevnik…
+204|Ustvari besedilno datoteko: različica, Windows, USB strojna oprema, nastavitve, dogodki.
+205|Nobena naprava ni odprta. Datoteka v Documents\\ColibrinanoLink.
+206|SDR sprejemniki
+207|USB strojna oprema, zaznana na tem računalniku…
+208|Znani SDR sprejemniki in stanje podpore…
+209|Pomnilniki
+210|Frekvence in pasovi
+211|Pomnilniki frekvenc…
+212|Upravitelj pasov (FreqMgr)…
+213|Nastavitve ColibrinanoLink
+214|Kalibracija ColibriNANO
+215|Ključ je na IF izhodu postaje (prikaz = frekvenca postaje)
+216|Frekvenca IF
+217|Splošni odmik
+218|Odmiki po načinih (Hz):
+219|AM / SAM
+220|CW (zgornji pas)
+221|CW (spodnji pas, CW-R)
+222|DIG (zgornji pas, PKT-U)
+223|DIG (spodnji pas, PKT-L)
+224|Obrni predznak odmikov načinov
+225|Zrcaljenje RF spektra na splošno (inverzija spektra)
+226|Zrcaljenje samo od frekvence:
+227|… mejna frekvenca
+228|Ura pretvornika ključa
+229|Raven, ki ustreza S9
+230|Prvotne vrednosti in poravnava
+231|Ponastavi: prvotne vrednosti tega ključa
+232|Samodejna poravnava (vsi načini, upravlja postajo)
+233|Hitra poravnava (samo trenutni način)
+234|Kalibracija
+235|Prepustni pas — način %s
+236|Višina tona CW
+237|Širina filtra
+238|Zgornji rob
+239|Skupna širina filtra
+240|Red filtra (4 do 16)
+241|AGC, squelch, notch
+242|Prepustni pas in AGC
+243|ColibrinanoLink — sprejem ColibriNANO z nizko latenco\n\n• Klik v slapu ali spektru: uglasitev. Kolešček: uglasitev (Shift = ×10, Ctrl = zoom).\n• Vlečenje rumenih črt spektra: prepustni pas. Desni klik + vlečenje: zoom. Srednji klik: ponastavi odmik.\n• Števke frekvence: klik zgoraj = +, spodaj = −, ali kolešček.\n• Brez tipkovnih bližnjic: vse se upravlja z miško.\n• SDR-Device: hitrost IQ in ATT/Preamp (−31,5 do +6 dB, način Auto). Možnosti > Kalibracija: nastavitve ključa (edino mesto).\n• IF radio: ključ je na IF izhodu postaje; HamRadioLink spremlja frekvenco in način postaje (Upravljaj: pošilja ju tudi).\n• REC: snema zvok v MP3 v Documents\\ColibrinanoLink. Ob zaprtju med REC program vpraša, ali shraniti QSO.\n\nVse nastavitve se opravijo na zaslonu in se shranijo samodejno.
+244|Pomoč
+245|+6 dB (predojačevalnik)
+246|ATT / Preamp
+247|SDR-Device: ključ ColibriNANO
+248|Vzorčna hitrost IQ
+249|Auto: slabljenje sledi ravni pretvornika (preobremenitev = več slabljenja)
+250|Trenutna vrednost ključa: 
+251|   (Auto)
+252|Drugi SDR sprejemniki: seznam in stanje podpore…
+253|Soundcard: zvočni izhod
+254|Nastavitve…  (zavihki)
+255|Kalibracija…
+256|Zadrževanje vrhov (Peak hold)
+257|Prikaži uro v UTC
+258|Samodejni zagon
+259|Izenačevalnik…
+260|Samodejna raven spektra
+261|Glajenje S-metra (povprečenje v času)
+262|Glajenje S-metra: 
+263|Okno spektra (od najmanj do najbolj natančnega)
+264|Okno spektra: 
+265|Fiksen spekter: okno miruje, frekvenca (in postaja) se premika po njem
+266|Fiksna frekvenca na sredini: spekter drsi okoli frekvence
+267|Mem: 
+268| shranjeno
+269|PTT: HamRadioLink ni povezan ali je „Upravljaj postajo“ izklopljeno
+270|PTT: vrnitev na sprejem
+271|PTT: oddajanje
+272|Oddajanje samodejno ustavljeno po 
+273| (varnostna omejitev, desni klik na PTT jo spremeni)
+274|Varnostna omejitev TX (gumb PTT)
+275|Varnostna omejitev TX: 
+276|Poljubna širina: vlecite rumene črte spektra ali Možnosti > Nastavitve > Sprejem
+277|Filter 
+278|Min. latenca: ekskluzivni način vklopljen (blokira druge zvoke)
+279|Min. latenca izklopljena: deljeni način
+280|VFO B: uglasitev = VFO B postaje
+281|VFO A: uglasitev = VFO A postaje
+282|Sync: sprejem prevzame frekvenco in način oddajnika
+283|Sync izklopljen: prosta uglasitev, oddajniku se nič ne pošilja
+284|Tok prekinjen
+285|Auto gain (prag sledi ozadnemu šumu)
+286|Mapa posnetkov
+287|Mapa posnetkov: 
+288|Ročni notchi izbrisani
+289|Širina notchev
+290|Širina notchev: %.0f Hz
+291|Snemanje poteka.\nShraniti QSO pred zaprtjem?\n\nDa = shrani (MP3), Ne = opusti snemanje, Prekliči = ostani.
+292|Prekliči
+293|Pomnilniki frekvenc
+294|Ime novega pomnilnika:
+295|Prikliči
+296|Dodaj trenutno
+297|Izbriši
+298|Zapri
+299|Izenačevalnik zvoka sprejema
+300|Izenačevalnik aktiven
+301|Vse na 0 dB
+302|Izbrisati vse vnose?
+303|Upravitelj frekvenc
+304|Upravitelj frekvenc + pasov
+305|Začetek
+306|Uglasitev
+307|Način
+308|Dodaj
+309|Vstavi
+310|Zamenjaj
+311|Navzgor
+312|Navzdol
+313|Izbriši vse
+314|Neveljavna frekvenca: vnesite vrednost v kHz, npr. 7074 ali 14074.5
+315|Auto %d min
+316|Shranjeno v pomnilnike frekvenc.
+317|Mem — zadnjih 20 frekvenc
+318|Prazen seznam: polnita ga „Store“ ali samodejno shranjevanje.
+319|Dvojni klik: prikliči frekvenco in način.
+320|Shrani
+321|Frekvenca (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), ime USB „ColibriNANO“.
+325|Hitrost IQ 96 k do 2,56 M, ATT / predojačevalnik, spekter in zvok z nizko latenco.
+326|Nastavljeno in preizkušeno: to je sprejemnik te programske opreme.
+327|RX888 mk2 / mk3 (kartica SDDC)
+328|v pripravi (preizkusi tretje osebe)
+329|USB 3 Cypress FX3: 04B4:00F3 ob zagonu, nato 04B4:00F1 po nalaganju vdelane programske opreme.
+330|ADC LTC2208 16 bit, tok 16 bit do 135 MS/s; ura in ojačenje prek ukazov USB.
+331|Dokumentirani ukazi (MIT): AA zagon, AB ustavitev, B2 ura ADC, B6 slabilnik / VGA.
+332|Še ni priključeno: manjka preizkus na pravi kartici (uporabite izvoz diagnostike).
+333|12-bitni SDR „MSI.SDR“ (klon RSP1, AliExpress)
+334|v pripravi
+335|Čipa Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bit, pas 10 MHz.
+336|Napovedanih 10 kHz do 2 GHz; več antenskih vhodov glede na prodajalca (4 ali 5).
+337|Prosti gonilnik libmirisdr (GPL) ali SDRplay API: izbrati pred razvojem.
+338|Kupec poroča o ponudbi „4 vrata“, ki je USB ne prepozna: najprej preveriti.
+339|SDRplay RSP1A / RSPdx (uradna)
+340|mogoče, ni predvideno
+341|12 do 14 bit, 1 kHz do 2 GHz, pas do 10 MHz.
+342|Zahteva lastniški SDRplay API (DLL in licenca proizvajalca).
+343|Airspy R2 / Mini
+344|12 bit, 24 do 1800 MHz, pas 10 MHz (R2) ali 6 MHz (Mini), USB 1D50:60A1.
+345|Knjižnica libairspy s prosto licenco (BSD).
+346|HackRF One
+347|8 bit, 1 MHz do 6 GHz, pas do 20 MHz, USB 1D50:6089.
+348|Knjižnica libhackrf s prosto licenco (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 bit, 2,4 MS/s, USB 0BDA:2832 ali 0BDA:2838.
+351|librtlsdr z licenco GPL: preveriti pred kakršnim koli razširjanjem.
+352|Znani SDR sprejemniki
+353|Aktiven je samo ColibriNANO. Ostali so dokumentirani za preizkuse.
+354|Sprejem ColibriNANO se s temi vnosi ne spremeni.
+355|✔ Zaznano na tem računalniku
+356|Ni zaznano na tem računalniku
+357|Zaznana USB strojna oprema (samo branje, nič se ne odpre):\n\n
+358|USB strojna oprema
+359|Diagnostične datoteke ni bilo mogoče zapisati.
+360|Diagnostika izvožena: 
+361|Diagnostični dnevnik shranjen:\n\n
+362|\n\nPošljite to datoteko skupaj s poročilom o preizkusu.
+363|Jezik
+364|Jezik: %s

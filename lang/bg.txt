@@ -1,0 +1,335 @@
+Autres fréquences	Други честоти
+Classique (bleu, vert, jaune, rouge)	Класическа (синьо, зелено, жълто, червено)
+Arc-en-ciel	Дъга
+Chaud (noir, rouge, jaune, blanc)	Топла (черно, червено, жълто, бяло)
+Gris (noir et blanc)	Сива (черно и бяло)
+Phosphore vert	Зелен фосфор
+Glace (bleu et cyan)	Лед (синьо и циан)
+Plasma (violet, orange, jaune)	Плазма (виолетово, оранжево, жълто)
+Ambre	Кехлибар
+Classique (vert, jaune, rouge)	Класическа (зелено, жълто, червено)
+Bleu glace	Ледено синьо
+Blanc	Бяло
+Violet	Виолетово
+Accord verrouillé (Maj+T pour déverrouiller)	Настройката е заключена (Shift+T за отключване)
+Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Настройката е заключена на трансивъра: включете „Управление“, за да настройвате трансивъра оттук
+Arrêtée	Спряно
+Erreur clé : 	Грешка на ключа : 
+Erreur audio : 	Грешка в звука : 
+Erreur démarrage : 	Грешка при стартиране : 
+En marche	Работи
+Audio : reprise impossible (	Звук : невъзможно възобновяване (
+Spectre : bande %s (%.3f à %.3f MHz)	Спектър : диапазон %s (%.3f до %.3f MHz)
+%d points — RBW %.1f Hz	%d точки — RBW %.1f Hz
+AGC arrêt	AGC изкл.
+AGC rapide	AGC бърз
+AGC moyen	AGC среден
+AGC lent	AGC бавен
+Rectangulaire (aucune fenêtre) — lobes −13 dB	Правоъгълен (без прозорец) — лобове −13 dB
+Hann (défaut) — lobes −31 dB	Hann (по подразбиране) — лобове −31 dB
+Hamming — lobes −43 dB	Hamming — лобове −43 dB
+Blackman — lobes −58 dB	Blackman — лобове −58 dB
+Nuttall (4 termes) — lobes −93 dB	Nuttall (4 члена) — лобове −93 dB
+Blackman-Harris (4 termes) — lobes −92 dB	Blackman-Harris (4 члена) — лобове −92 dB
+Blackman-Nuttall — lobes −98 dB	Blackman-Nuttall — лобове −98 dB
+Kaiser β = 9 — lobes −80 dB	Kaiser β = 9 — лобове −80 dB
+Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — лобове −120 dB (много висока точност)
+Flat-top — niveau exact des raies	Flat-top — точно ниво на линиите
+Gauss — sans rebonds, raies larges	Gauss — без пулсации, широки линии
+Options	Опции
+Volume	Сила на звука
+Latence mini	Мин. латентност
+IF shift %+.0f Hz (clic milieu = 0)	IF shift %+.0f Hz (среден клик = 0)
+Aucun (instantané)	Няма (мигновено)
+Très faible (0,15 s)	Много слабо (0,15 s)
+Faible (0,3 s)	Слабо (0,3 s)
+Moyen (0,6 s)	Средно (0,6 s)
+Fort (1 s)	Силно (1 s)
+Très fort (2 s)	Много силно (2 s)
+TX — son coupé	TX — звукът е заглушен
+AGC moy.	AGC сред.
+audio libéré (Mute)	звукът е освободен (Mute)
+audio %s %.1f ms, latence ≈ %.0f ms	звук %s %.1f ms, латентност ≈ %.0f ms
+partagé	споделен
+ (FI)	 (IF)
+ miroir	 огледално
+Enregistrement	Запис
+Conversion en MP3…	Преобразуване в MP3…
+Enregistrement MP3 : 	MP3 запис : 
+MP3 indisponible, enregistrement WAV conservé : 	MP3 не е наличен, WAV записът е запазен : 
+REC : démarrer la réception d'abord	REC : първо стартирайте приема
+REC en cours (MP3 à l'arrêt) : 	REC в ход (MP3 при спиране) : 
+Enregistrement IQ terminé : 	IQ записът е завършен : 
+Enregistrement IQ : 	IQ запис : 
+DIG haut (PKT-U)	DIG горна (PKT-U)
+DIG bas (PKT-L)	DIG долна (PKT-L)
+Réalignement automatique	Автоматично пренастройване
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Пълното пренастройване е невъзможно: то управлява трансивъра. Необходими са свързан HamRadioLink, активно „Управление“, активен Sync, избран VFO A, трансивър в приемане и стартиран прием.
+Réalignement complet : accord sur 7,300 MHz…	Пълно пренастройване : настройка на 7,300 MHz…
+Réalignement : stabilisation…	Пренастройване : стабилизиране…
+Réalignement interrompu : la réception n'est pas démarrée.	Пренастройването е прекъснато : приемът не е стартиран.
+Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Прекъснато : предаване в ход или загубена връзка с HamRadioLink.\n
+Réalignement complet : mode %s (%d/8)	Пълно пренастройване : режим %s (%d/8)
+mode non obtenu sur le poste (ignoré)	режимът не е получен на трансивъра (пропуснат)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Пълно пренастройване : връщане към първоначалния режим и честота…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Пълното пренастройване е завършено. Общо отместване %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG горна %.0f, DIG долна %.0f, AM %.0f, FM %.0f Hz. Трансивърът е върнат на %.3f kHz.
+Réalignement : mesure %d (%d/6)	Пренастройване : измерване %d (%d/6)
+pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	няма достатъчно радиоразпръскващи носещи във видимия диапазон (мрежа от 5 kHz). Настройте трансивъра на радиоразпръскващ диапазон (например 7,3 MHz) и опитайте отново.
+la mesure de contrôle n'a pas pu être faite.	контролното измерване не можа да бъде направено.
+déjà aligné (écart %+.1f Hz sur %d porteuses).	вече е изравнено (отклонение %+.1f Hz при %d носещи).
+décalage du mode	отместване на режима
+décalage global	общо отместване
+écart %+.1f Hz → %+.1f Hz (%d porteuses).	отклонение %+.1f Hz → %+.1f Hz (%d носещи).
+Gain par bande	Усилване по диапазони
+La réception n'est pas démarrée.	Приемът не е стартиран.
+Un réalignement est en cours.	Пренастройване е в ход.
+Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	Настройката на всички диапазони управлява трансивъра (само приемане, никога предаване).\nНеобходими са свързан HamRadioLink, активно „Управление“, активен Sync, избран VFO A и трансивър в приемане.
+Gain par bande : parcours des bandes…	Усилване по диапазони : обхождане на диапазоните…
+Gain par bande : mesure du bruit sur %s…	Усилване по диапазони : измерване на шума на %s…
+Réglage du gain interrompu.	Настройката на усилването е прекъсната.
+Gain par bande : %s (%d/11)…	Усилване по диапазони : %s (%d/11)…
+Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Диапазон %s : трансивърът е настроен на %.3f MHz.\n\nНастройте диапазона сега (антенен тунер, антена) : това е ваша работа, програмата никога не предава.\n\nДа = измерване на шума на този диапазон\nНе = пропускане на този диапазон\nОтказ = спиране и връщане на трансивъра както преди
+Gain par bande : %s (%d/11)	Усилване по диапазони : %s (%d/11)
+%s : passée\n	%s : пропуснат\n
+Arrêté par l'opérateur.\n	Спряно от оператора.\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s : шум %.1f dBFS → усилване %+.1f dB\n
+Gain %s : %+.1f dB	Усилване %s : %+.1f dB
+Gain par bande : retour à la fréquence d'origine…	Усилване по диапазони : връщане към първоначалната честота…
+Terminé. Poste remis sur %.3f kHz.	Готово. Трансивърът е върнат на %.3f kHz.
+Sortie par défaut de Windows	Изход по подразбиране на Windows
+Affichage	Изглед
+Spectre et cascade	Спектър и waterfall
+Inverser la position spectre / cascade	Размяна на позицията спектър / waterfall
+Cascade : défilement vers le haut	Waterfall : движение нагоре
+Spectre fixe (la fréquence se balade dessus)	Фиксиран спектър (честотата се движи по него)
+Maintien des crêtes (peak hold)	Задържане на пиковете (peak hold)
+Fenêtre du spectre (FFT)	Прозорец на спектъра (FFT)
+Palette de la cascade	Палитра на waterfall
+Style du spectre	Стил на спектъра
+Lissage du S-mètre	Изглаждане на S-метъра
+Afficher l'heure en UTC (décoché : heure locale)	Показване на часа в UTC (без отметка : местно време)
+Niveau automatique du spectre (une fois)	Автоматично ниво на спектъра (веднъж)
+Réception	Приемане
+Mode à régler	Режим за настройка
+Filtre du mode	Филтър на режима
+Bord bas (distance à la porteuse)	Долен край (разстояние до носещата)
+Bord haut (AM, SAM, FM : demi-largeur)	Горен край (AM, SAM, FM : половин ширина)
+Pente du filtre : ordre (4 à 16)	Наклон на филтъра : порядък (4 до 16)
+4 filtres rapides (boutons sous le S-mètre)	4 бързи филтъра (бутоните под S-метъра)
+Filtre %d : bord bas	Филтър %d : долен край
+Filtre %d : bord haut	Филтър %d : горен край
+AGC du mode	AGC на режима
+Vitesse de l'AGC	Скорост на AGC
+Désactivé (gain fixe = seuil)	Изключен (фиксирано усилване = праг)
+Rapide	Бърз
+Moyen	Среден
+Lent	Бавен
+Seuil / gain AGC	Праг / усилване на AGC
+%s : attaque	%s : атака
+%s : décroissance	%s : спад
+%s : maintien	%s : задържане
+Squelch, notch, bruit	Squelch, notch, шум
+Squelch (−140 = désactivé)	Squelch (−140 = изключен)
+Fréquence du notch manuel	Честота на ръчния notch
+Seuil du blanker NB (× niveau moyen)	Праг на blanker NB (× средно ниво)
+Réduction de bruit NR (0 à 1)	Шумопотискане NR (0 до 1)
+Audio	Звук
+Sortie audio	Аудио изход
+Mode exclusif (latence minimale, bloque les autres sons)	Изключителен режим (минимална латентност, блокира останалите звуци)
+Couper le son pendant mon émission (lu via HamRadioLink)	Заглушаване по време на моето предаване (чете се през HamRadioLink)
+Égaliseur	Еквалайзер
+Égaliseur 10 bandes…	10-лентов еквалайзер…
+Poste	Трансивър
+HamRadioLink (fréquence et mode du poste)	HamRadioLink (честота и режим на трансивъра)
+Se connecter à HamRadioLink pour suivre le poste	Свързване с HamRadioLink за следене на трансивъра
+Piloter le poste (envoyer fréquence et mode)	Управление на трансивъра (изпращане на честота и режим)
+Adresse du serveur	Адрес на сървъра
+Port	Порт
+Clé	Ключ
+SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device : IQ скорост, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Калибриране (IF, отмествания, огледало, пренастройване)… (затваря този прозорец)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Калибрирането се променя само тук (или в Опции > Калибриране).
+Gain de réception par bande (spectre, S-mètre et son)	Усилване при приемане по диапазони (спектър, S-метър и звук)
+Bande actuelle : %s — gain appliqué : %+.1f dB	Текущ диапазон : %s — приложено усилване : %+.1f dB
+Réglage automatique	Автоматична настройка
+Niveau de bruit visé	Целево ниво на шума
+Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)	Измерено тук ниво на шума : %.1f dBFS (текущо усилване %+.1f dB)
+Régler la bande actuelle (mesure de 6 s)	Настройка на текущия диапазон (измерване 6 s)
+Régler toutes les bandes (commande le poste)	Настройка на всички диапазони (управлява трансивъра)
+Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,	Всички диапазони : трансивърът се настройва на всеки диапазон, вие настройвате антенния тунер,
+puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.	след това потвърждавате ; програмата никога не предава. Едно и също целево ниво на шума за всеки диапазон.
+Radiodiffusion voisine : gain de la bande amateur la plus proche.	Съседна радиоразпръсквана станция : усилването на най-близкия любителски диапазон.
+Diagnostic	Диагностика
+Journal de diagnostic	Диагностичен журнал
+Exporter le journal de diagnostic…	Експорт на диагностичния журнал…
+Crée un fichier texte : version, Windows, matériel USB, réglages, événements.	Създава текстов файл : версия, Windows, USB хардуер, настройки, събития.
+Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.	Няма отворено устройство. Файл в Documents\\ColibrinanoLink.
+Récepteurs SDR	SDR приемници
+Matériel USB détecté sur ce PC…	Открит USB хардуер на този компютър…
+Récepteurs SDR connus et état de prise en charge…	Известни SDR приемници и състояние на поддръжката…
+Mémoires	Памети
+Fréquences et bandes	Честоти и диапазони
+Mémoires de fréquences…	Памети за честоти…
+Gestionnaire de bandes (FreqMgr)…	Мениджър на диапазони (FreqMgr)…
+Réglages ColibrinanoLink	Настройки на ColibrinanoLink
+Calibration de la ColibriNANO	Калибриране на ColibriNANO
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Ключът е на IF изхода на трансивъра (показва се честотата на трансивъра)
+Fréquence FI	IF честота
+Décalage global	Общо отместване
+Décalages par mode (Hz) :	Отмествания по режими (Hz) :
+CW (bande haute)	CW (горна лента)
+CW (bande basse, CW-R)	CW (долна лента, CW-R)
+DIG (bande haute, PKT-U)	DIG (горна лента, PKT-U)
+DIG (bande basse, PKT-L)	DIG (долна лента, PKT-L)
+Inverser le signe des décalages de mode	Обръщане на знака на отместванията по режими
+Miroir du spectre RF en général (inversion de spectre)	Огледално RF спектър като цяло (инверсия на спектъра)
+Miroir seulement à partir d'une fréquence :	Огледално само от определена честота :
+… fréquence limite	… гранична честота
+Horloge du convertisseur de la clé	Такт на преобразувателя на ключа
+Niveau correspondant à S9	Ниво, съответстващо на S9
+Valeurs d'origine et alignement	Първоначални стойности и изравняване
+Réinit : valeurs d'origine de cette clé	Reset : първоначални стойности на този ключ
+Réalignement automatique (tous les modes, commande le poste)	Автоматично пренастройване (всички режими, управлява трансивъра)
+Réalignement rapide (mode en cours seulement)	Бързо пренастройване (само текущият режим)
+Calibration	Калибриране
+Bande passante — mode %s	Лента на пропускане — режим %s
+Hauteur du son CW	Тон на CW
+Largeur du filtre	Ширина на филтъра
+Bord haut	Горен край
+Largeur totale du filtre	Обща ширина на филтъра
+Ordre du filtre (4 à 16)	Порядък на филтъра (4 до 16)
+Bande passante et AGC	Лента на пропускане и AGC
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — приемане с ColibriNANO с ниска латентност\n\n• Клик във waterfall или спектъра : настройка. Колело : настройка (Shift = ×10, Ctrl = zoom).\n• Дърпане на жълтите линии на спектъра : лента на пропускане. Десен клик + дърпане : zoom. Среден клик : нулира отместването.\n• Цифри на честотата : клик отгоре = +, клик отдолу = −, или колело.\n• Няма клавишни комбинации : всичко се управлява с мишката.\n• SDR-Device : IQ скорост и ATT/Preamp (−31,5 до +6 dB, режим Auto). Опции > Калибриране : настройки на ключа (единственото място).\n• IF радио : ключът е на IF изхода на трансивъра ; HamRadioLink следи честотата и режима на трансивъра (Управление : изпраща и тях).\n• REC : записва звука в MP3 в Documents\\ColibrinanoLink. При затваряне по време на REC се пита дали QSO да се запише.\n\nВсички настройки се правят на екрана и се запомнят автоматично.
+Aide	Помощ
++6 dB (préampli)	+6 dB (preamp)
+SDR-Device : clé ColibriNANO	SDR-Device : ключ ColibriNANO
+Cadence d'échantillonnage IQ	IQ честота на дискретизация
+Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto : затихването следва нивото на преобразувателя (претоварване = повече затихване)
+Valeur actuelle de la clé : 	Текуща стойност на ключа : 
+Autres récepteurs SDR : liste et état de prise en charge…	Други SDR приемници : списък и състояние на поддръжката…
+Soundcard : sortie audio	Soundcard : аудио изход
+Réglages…  (onglets)	Настройки…  (раздели)
+Calibration…	Калибриране…
+Maintien des crêtes (Peak hold)	Задържане на пиковете (Peak hold)
+Afficher l'heure en UTC	Показване на часа в UTC
+Démarrage automatique	Автоматичен старт
+Égaliseur…	Еквалайзер…
+Niveau automatique du spectre	Автоматично ниво на спектъра
+Lissage du S-mètre (moyennage dans le temps)	Изглаждане на S-метъра (усредняване във времето)
+Lissage du S-mètre : 	Изглаждане на S-метъра : 
+Fenêtre du spectre (du moins précis au plus précis)	Прозорец на спектъра (от най-неточния към най-точния)
+Fenêtre du spectre : 	Прозорец на спектъра : 
+Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Фиксиран спектър : прозорецът не се движи, честотата (и трансивърът) се движат по него
+Fréquence fixe au centre : le spectre défile autour de la fréquence	Фиксирана честота в центъра : спектърът се движи около честотата
+ mémorisée	 запомнено
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT : HamRadioLink не е свързан или „Управление на трансивъра“ е изключено
+PTT : retour en réception	PTT : връщане в приемане
+PTT : émission	PTT : предаване
+Émission arrêtée automatiquement après 	Предаването е спряно автоматично след 
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (предпазно време, десен клик върху PTT за промяна)
+Délai de sécurité TX (bouton PTT)	Предпазно време на TX (бутон PTT)
+Délai de sécurité TX : 	Предпазно време на TX : 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Лична ширина : дърпайте жълтите линии на спектъра или Опции > Настройки > Приемане
+Filtre 	Филтър 
+Latence mini : mode exclusif activé (bloque les autres sons)	Мин. латентност : изключителният режим е включен (блокира останалите звуци)
+Latence mini désactivée : mode partagé	Мин. латентност изключена : споделен режим
+VFO B : accord = VFO B du poste	VFO B : настройка = VFO B на трансивъра
+VFO A : accord = VFO A du poste	VFO A : настройка = VFO A на трансивъра
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync : приемът следва честотата и режима на предавателя
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync изключен : свободна настройка, нищо не се изпраща към предавателя
+Flux interrompu	Потокът е прекъснат
+Auto gain (le seuil suit le bruit de fond)	Auto gain (прагът следва фоновия шум)
+Dossier des enregistrements	Папка със записите
+Dossier des enregistrements : 	Папка със записите : 
+Notchs manuels effacés	Ръчните notch са изтрити
+Largeur des notchs	Ширина на notch
+Largeur des notchs : %.0f Hz	Ширина на notch : %.0f Hz
+Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	Записът е в ход.\nДа се запише ли QSO преди затваряне ?\n\nДа = запис (MP3), Не = отказ от записа, Отказ = остани.
+Annuler	Отказ
+Mémoires de fréquences	Памети за честоти
+Nom de la nouvelle mémoire :	Име на новата памет :
+Rappeler	Извикване
+Ajouter l'actuelle	Добавяне на текущата
+Supprimer	Изтриване
+Fermer	Затваряне
+Égaliseur audio de réception	Приемен аудио еквалайзер
+Égaliseur actif	Еквалайзерът е активен
+Tout à 0 dB	Всичко на 0 dB
+Supprimer toutes les entrées ?	Да се изтрият ли всички записи ?
+Gestionnaire de fréquences	Мениджър на честоти
+Gestionnaire de fréquences + bandes	Мениджър на честоти + диапазони
+Début	Начало
+Accord	Настройка
+Mode	Режим
+Ajouter	Добавяне
+Insérer	Вмъкване
+Remplacer	Замяна
+Monter	Нагоре
+Descendre	Надолу
+Tout supprimer	Изтриване на всичко
+Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Невалидна честота : въведете стойност в kHz, напр. 7074 или 14074.5
+Auto %d min	Auto %d мин
+Mémorisée dans les mémoires de fréquences.	Запомнено в паметите за честоти.
+Mem — 20 dernières fréquences	Mem — последни 20 честоти
+Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Празен списък : „Store“ или автоматичният запис го попълват.
+Double-clic : rappeler la fréquence et le mode.	Двойно щракване : извиква честотата и режима.
+Mémoriser	Запомняне
+Fréquence (kHz)	Честота (kHz)
+USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».	USB 2 FTDI FT232H (0403:6014), USB име „ColibriNANO“.
+Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.	IQ скорост от 96 k до 2,56 M, ATT / preamp, спектър и звук с ниска латентност.
+Réglé et testé : c'est le récepteur de ce logiciel.	Настроен и тестван : това е приемникът на тази програма.
+RX888 mk2 / mk3 (carte SDDC)	RX888 mk2 / mk3 (платка SDDC)
+en préparation (essais par un tiers)	в подготовка (тестове от трета страна)
+USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.	USB 3 Cypress FX3 : 04B4:00F3 при стартиране, после 04B4:00F1 след зареждане на фърмуера.
+ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.	ADC LTC2208 16 бита, 16-битов поток до 135 MS/s ; тактова честота и усилване чрез USB команди.
+Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.	Документирани команди (MIT) : AA старт, AB стоп, B2 тактова честота на ADC, B6 атенюатор / VGA.
+Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).	Още не е свързан : липсва тест на истинската платка (използвайте експорта на диагностика).
+SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)	12-битов SDR „MSI.SDR“ (клонинг на RSP1, AliExpress)
+en préparation	в подготовка
+Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.	Чипове Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 бита, лента 10 MHz.
+10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).	Обявени 10 kHz до 2 GHz ; няколко антенни входа според продавача (4 или 5).
+Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.	Свободен драйвер libmirisdr (GPL) или API на SDRplay : да се избере преди всяка разработка.
+Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.	Купувач съобщава за обява „4 порта“, непозната по USB : да се провери първо.
+SDRplay RSP1A / RSPdx (officiels)	SDRplay RSP1A / RSPdx (официални)
+possible, non prévu	възможно, непланирано
+12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.	12 до 14 бита, 1 kHz до 2 GHz, лента до 10 MHz.
+Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).	Изисква собствения API на SDRplay (DLL и лиценз на производителя).
+12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.	12 бита, 24 до 1800 MHz, лента 10 MHz (R2) или 6 MHz (Mini), USB 1D50:60A1.
+Bibliothèque libairspy sous licence libre (BSD).	Библиотеката libairspy е със свободен лиценз (BSD).
+8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.	8 бита, 1 MHz до 6 GHz, лента до 20 MHz, USB 1D50:6089.
+Bibliothèque libhackrf sous licence libre (BSD).	Библиотеката libhackrf е със свободен лиценз (BSD).
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.	8 бита, 2,4 MS/s, USB 0BDA:2832 или 0BDA:2838.
+librtlsdr sous licence GPL : à examiner avant toute diffusion.	librtlsdr е с лиценз GPL : да се прецени преди всяко разпространение.
+Récepteurs SDR connus	Известни SDR приемници
+Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	Само ColibriNANO е активен. Останалите са документирани за тестове.
+La réception de la ColibriNANO n'est pas modifiée par ces entrées.	Приемът на ColibriNANO не се променя от тези записи.
+✔ Détecté sur ce PC	✔ Открит на този компютър
+Non détecté sur ce PC	Не е открит на този компютър
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	Открит USB хардуер (само за четене, нищо не се отваря) :\n\n
+Matériel USB	USB хардуер
+Impossible d'écrire le fichier de diagnostic.	Не може да се запише диагностичният файл.
+Diagnostic exporté : 	Диагностиката е експортирана : 
+Journal de diagnostic enregistré :\n\n	Диагностичният журнал е записан :\n\n
+\n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nИзпратете този файл заедно с вашия отчет от теста.
+Langue	Език
+Langue : %s	Език : %s
+exclusif	изключителен
+pilotage	управление
+lecture	четене
+connexion…	свързване…
+perdus : %llu	загубени : %llu
+ftd2xx.dll introuvable	ftd2xx.dll не е намерен
+aucun peripherique FTDI	няма устройство FTDI
+la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	ColibriNANO вече е отворена от друга програма (ExpertSDR3, HDSDR...)
+ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO не е намерена (проверете USB кабела)
+ouverture de la ColibriNANO impossible	не може да се отвори ColibriNANO
+clé non ouverte	ключът не е отворен
+débit invalide	невалидна честота на дискретизация
+échec d'envoi des commandes à la clé	неуспешно изпращане на команди към ключа
+WASAPI : énumérateur indisponible	WASAPI : енумераторът не е наличен
+aucune sortie audio par défaut	няма аудио изход по подразбиране
+sortie audio inaccessible	аудио изходът е недостъпен
+service de rendu exclusif indisponible	услугата за изключително възпроизвеждане не е налична
+initialisation audio impossible	аудио инициализацията е невъзможна
+service de rendu audio indisponible	услугата за аудио възпроизвеждане не е налична
+actif	активен

@@ -175,6 +175,9 @@ public:
     std::atomic<float> bwLo{300}, bwHi{2700};  // bande passante (distance a la porteuse) ; AM/SAM/FM : demi-largeur = bwHi
     std::atomic<float> ifShift{0};             // decalage de la bande passante (Hz)
     std::atomic<int> agcMode{2};               // 0 off, 1 rapide, 2 moyen, 3 lent
+    float agcTab[M_COUNT][3][3] = {};          // reglages AGC par mode et par vitesse (rapide, moyen, lent) : attaque, decroissance, maintien en ms ; 0 = valeurs par defaut
+    std::atomic<int> agcVer{0};                // a incrementer apres modification de agcTab
+    std::atomic<float> rxGainDb{0};            // gain de reception de la bande en cours (spectre, S-metre et son)
     std::atomic<float> agcThreshDb{-90};
     std::atomic<bool> agcAuto{false}; std::atomic<float> agcSnrDb{28}, agcAutoDb{-100};   // CAG auto : seuil = fond de bruit + S/N (comme ExpertSDR3)       // seuil (dBFS) : gain maximal limite
     std::atomic<float> volume{0.7f};
@@ -211,7 +214,7 @@ private:
     // decimateur FIR polyphase
     std::vector<double> taps_; std::vector<double> dI_, dQ_; int dPos_ = 0, dPhase_ = 0;
     // filtre de canal
-    int lastMode_ = -1; float lastLo_ = -1, lastHi_ = -1, lastShift_ = -9999; int lastOrder_ = -1, lastAgc_ = -1;
+    int lastMode_ = -1; float lastLo_ = -1, lastHi_ = -1, lastShift_ = -9999; int lastOrder_ = -1, lastAgc_ = -1, lastAgcVer_ = -1;
     std::vector<Biquad> chan_; std::vector<BiquadState> sI_, sQ_;
     double fcen_ = 0, fout_ = 0; double phC_ = 0, phO_ = 0, wC_ = 0, wO_ = 0;
     bool conj_ = false;

@@ -1,0 +1,386 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Autres fréquences
+13|Classique (bleu, vert, jaune, rouge)
+14|Arc-en-ciel
+15|Chaud (noir, rouge, jaune, blanc)
+16|Gris (noir et blanc)
+17|Phosphore vert
+18|Glace (bleu et cyan)
+19|Plasma (violet, orange, jaune)
+20|Ambre
+21|Classique (vert, jaune, rouge)
+22|Bleu glace
+23|Blanc
+24|Violet
+25|Accord verrouillé (Maj+T pour déverrouiller)
+26|Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici
+27|Arrêtée
+28|Erreur clé : 
+29|Erreur audio : 
+30|Erreur démarrage : 
+31|En marche
+32|Audio : reprise impossible (
+33|Spectre : bande %s (%.3f à %.3f MHz)
+34|%d points — RBW %.1f Hz
+35|AGC arrêt
+36|AGC rapide
+37|AGC moyen
+38|AGC lent
+39|Rectangulaire (aucune fenêtre) — lobes −13 dB
+40|Hann (défaut) — lobes −31 dB
+41|Hamming — lobes −43 dB
+42|Blackman — lobes −58 dB
+43|Nuttall (4 termes) — lobes −93 dB
+44|Blackman-Harris (4 termes) — lobes −92 dB
+45|Blackman-Nuttall — lobes −98 dB
+46|Kaiser β = 9 — lobes −80 dB
+47|Kaiser β = 14 — lobes −120 dB (très haute précision)
+48|Flat-top — niveau exact des raies
+49|Gauss — sans rebonds, raies larges
+50|SDR-Device
+51|Soundcard
+52|Options
+53|Start
+54|FreqMgr
+55|VFO A
+56|Volume
+57|AGC Thresh.
+58|Sync
+59|Mute PTT
+60|Latence mini
+61|NB RF
+62|NB IF
+63|Mute
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Waterfall
+69|Spectrum
+70|Zoom
+71|Speed
+72|IF shift %+.0f Hz (clic milieu = 0)
+73|Aucun (instantané)
+74|Très faible (0,15 s)
+75|Faible (0,3 s)
+76|Moyen (0,6 s)
+77|Fort (1 s)
+78|Très fort (2 s)
+79|Squelch
+80|TX — son coupé
+81|VFO B
+82|Stop
+83|AGC moy.
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|audio libéré (Mute)
+88|audio %s %.1f ms, latence ≈ %.0f ms
+89|partagé
+90| (FI)
+91| miroir
+92|Enregistrement
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink : %.0f %%
+95|Conversion en MP3…
+96|Enregistrement MP3 : 
+97|MP3 indisponible, enregistrement WAV conservé : 
+98|REC : démarrer la réception d'abord
+99|REC en cours (MP3 à l'arrêt) : 
+100|Enregistrement IQ terminé : 
+101|Enregistrement IQ : 
+102|DIG haut (PKT-U)
+103|DIG bas (PKT-L)
+104|Réalignement automatique
+105|Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.
+106|Réalignement complet : accord sur 7,300 MHz…
+107|Réalignement : stabilisation…
+108|Réalignement interrompu : la réception n'est pas démarrée.
+109|Interrompu : émission en cours ou liaison HamRadioLink perdue.\n
+110|Réalignement complet : mode %s (%d/8)
+111|mode non obtenu sur le poste (ignoré)
+112|Réalignement complet : retour au mode et à la fréquence d'origine…
+113|Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.
+114|Réalignement : mesure %d (%d/6)
+115|pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.
+116|la mesure de contrôle n'a pas pu être faite.
+117|déjà aligné (écart %+.1f Hz sur %d porteuses).
+118|décalage du mode
+119|décalage global
+120|écart %+.1f Hz → %+.1f Hz (%d porteuses).
+121|Gain par bande
+122|La réception n'est pas démarrée.
+123|Un réalignement est en cours.
+124|Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.
+125|Gain par bande : parcours des bandes…
+126|Gain par bande : mesure du bruit sur %s…
+127|Réglage du gain interrompu.
+128|Gain par bande : %s (%d/11)…
+129|Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant
+130|Gain par bande : %s (%d/11)
+131|%s : passée\n
+132|Arrêté par l'opérateur.\n
+133|%s : bruit %.1f dBFS → gain %+.1f dB\n
+134|Gain %s : %+.1f dB
+135|Gain par bande : retour à la fréquence d'origine…
+136|Terminé. Poste remis sur %.3f kHz.
+137|Sortie par défaut de Windows
+138|Affichage
+139|Spectre et cascade
+140|Inverser la position spectre / cascade
+141|Cascade : défilement vers le haut
+142|Spectre fixe (la fréquence se balade dessus)
+143|Maintien des crêtes (peak hold)
+144|Fenêtre du spectre (FFT)
+145|Palette de la cascade
+146|Style du spectre
+147|Lissage du S-mètre
+148|Afficher l'heure en UTC (décoché : heure locale)
+149|Niveau automatique du spectre (une fois)
+150|Réception
+151|Mode à régler
+152|Filtre du mode
+153|Bord bas (distance à la porteuse)
+154|Bord haut (AM, SAM, FM : demi-largeur)
+155|Pente du filtre : ordre (4 à 16)
+156|4 filtres rapides (boutons sous le S-mètre)
+157|Filtre %d : bord bas
+158|Filtre %d : bord haut
+159|AGC du mode
+160|Vitesse de l'AGC
+161|Désactivé (gain fixe = seuil)
+162|Rapide
+163|Moyen
+164|Lent
+165|Seuil / gain AGC
+166|%s : attaque
+167|%s : décroissance
+168|%s : maintien
+169|Squelch, notch, bruit
+170|Squelch (−140 = désactivé)
+171|Fréquence du notch manuel
+172|Seuil du blanker NB (× niveau moyen)
+173|Réduction de bruit NR (0 à 1)
+174|Audio
+175|Sortie audio
+176|Mode exclusif (latence minimale, bloque les autres sons)
+177|Couper le son pendant mon émission (lu via HamRadioLink)
+178|Égaliseur
+179|Égaliseur 10 bandes…
+180|Poste
+181|HamRadioLink (fréquence et mode du poste)
+182|Se connecter à HamRadioLink pour suivre le poste
+183|Piloter le poste (envoyer fréquence et mode)
+184|Adresse du serveur
+185|Port
+186|Clé
+187|ColibriNANO
+188|SDR-Device : cadence IQ, ATT / Preamp…
+189|Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)
+190|La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).
+191|Gain de réception par bande (spectre, S-mètre et son)
+192|Bande actuelle : %s — gain appliqué : %+.1f dB
+193|Réglage automatique
+194|Niveau de bruit visé
+195|Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)
+196|Régler la bande actuelle (mesure de 6 s)
+197|Régler toutes les bandes (commande le poste)
+198|Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,
+199|puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.
+200|Radiodiffusion voisine : gain de la bande amateur la plus proche.
+201|Diagnostic
+202|Journal de diagnostic
+203|Exporter le journal de diagnostic…
+204|Crée un fichier texte : version, Windows, matériel USB, réglages, événements.
+205|Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.
+206|Récepteurs SDR
+207|Matériel USB détecté sur ce PC…
+208|Récepteurs SDR connus et état de prise en charge…
+209|Mémoires
+210|Fréquences et bandes
+211|Mémoires de fréquences…
+212|Gestionnaire de bandes (FreqMgr)…
+213|Réglages ColibrinanoLink
+214|Calibration de la ColibriNANO
+215|La clé est sur la sortie FI du poste (affichage = fréquence du poste)
+216|Fréquence FI
+217|Décalage global
+218|Décalages par mode (Hz) :
+219|AM / SAM
+220|CW (bande haute)
+221|CW (bande basse, CW-R)
+222|DIG (bande haute, PKT-U)
+223|DIG (bande basse, PKT-L)
+224|Inverser le signe des décalages de mode
+225|Miroir du spectre RF en général (inversion de spectre)
+226|Miroir seulement à partir d'une fréquence :
+227|… fréquence limite
+228|Horloge du convertisseur de la clé
+229|Niveau correspondant à S9
+230|Valeurs d'origine et alignement
+231|Réinit : valeurs d'origine de cette clé
+232|Réalignement automatique (tous les modes, commande le poste)
+233|Réalignement rapide (mode en cours seulement)
+234|Calibration
+235|Bande passante — mode %s
+236|Hauteur du son CW
+237|Largeur du filtre
+238|Bord haut
+239|Largeur totale du filtre
+240|Ordre du filtre (4 à 16)
+241|AGC, squelch, notch
+242|Bande passante et AGC
+243|ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.
+244|Aide
+245|+6 dB (préampli)
+246|ATT / Preamp
+247|SDR-Device : clé ColibriNANO
+248|Cadence d'échantillonnage IQ
+249|Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)
+250|Valeur actuelle de la clé : 
+251|   (Auto)
+252|Autres récepteurs SDR : liste et état de prise en charge…
+253|Soundcard : sortie audio
+254|Réglages…  (onglets)
+255|Calibration…
+256|Maintien des crêtes (Peak hold)
+257|Afficher l'heure en UTC
+258|Démarrage automatique
+259|Égaliseur…
+260|Niveau automatique du spectre
+261|Lissage du S-mètre (moyennage dans le temps)
+262|Lissage du S-mètre : 
+263|Fenêtre du spectre (du moins précis au plus précis)
+264|Fenêtre du spectre : 
+265|Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent
+266|Fréquence fixe au centre : le spectre défile autour de la fréquence
+267|Mem : 
+268| mémorisée
+269|PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé
+270|PTT : retour en réception
+271|PTT : émission
+272|Émission arrêtée automatiquement après 
+273| (délai de sécurité, clic droit sur PTT pour le changer)
+274|Délai de sécurité TX (bouton PTT)
+275|Délai de sécurité TX : 
+276|Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception
+277|Filtre 
+278|Latence mini : mode exclusif activé (bloque les autres sons)
+279|Latence mini désactivée : mode partagé
+280|VFO B : accord = VFO B du poste
+281|VFO A : accord = VFO A du poste
+282|Sync : la réception reprend la fréquence et le mode de l'émetteur
+283|Sync coupé : accord libre, rien n'est envoyé à l'émetteur
+284|Flux interrompu
+285|Auto gain (le seuil suit le bruit de fond)
+286|Dossier des enregistrements
+287|Dossier des enregistrements : 
+288|Notchs manuels effacés
+289|Largeur des notchs
+290|Largeur des notchs : %.0f Hz
+291|Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.
+292|Annuler
+293|Mémoires de fréquences
+294|Nom de la nouvelle mémoire :
+295|Rappeler
+296|Ajouter l'actuelle
+297|Supprimer
+298|Fermer
+299|Égaliseur audio de réception
+300|Égaliseur actif
+301|Tout à 0 dB
+302|Supprimer toutes les entrées ?
+303|Gestionnaire de fréquences
+304|Gestionnaire de fréquences + bandes
+305|Début
+306|Accord
+307|Mode
+308|Ajouter
+309|Insérer
+310|Remplacer
+311|Monter
+312|Descendre
+313|Tout supprimer
+314|Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5
+315|Auto %d min
+316|Mémorisée dans les mémoires de fréquences.
+317|Mem — 20 dernières fréquences
+318|Liste vide : « Store » ou l'enregistrement automatique l'alimentent.
+319|Double-clic : rappeler la fréquence et le mode.
+320|Mémoriser
+321|Fréquence (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».
+325|Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.
+326|Réglé et testé : c'est le récepteur de ce logiciel.
+327|RX888 mk2 / mk3 (carte SDDC)
+328|en préparation (essais par un tiers)
+329|USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.
+330|ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.
+331|Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.
+332|Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).
+333|SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)
+334|en préparation
+335|Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.
+336|10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).
+337|Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.
+338|Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.
+339|SDRplay RSP1A / RSPdx (officiels)
+340|possible, non prévu
+341|12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.
+342|Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).
+343|Airspy R2 / Mini
+344|12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.
+345|Bibliothèque libairspy sous licence libre (BSD).
+346|HackRF One
+347|8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.
+348|Bibliothèque libhackrf sous licence libre (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.
+351|librtlsdr sous licence GPL : à examiner avant toute diffusion.
+352|Récepteurs SDR connus
+353|Seule la ColibriNANO est active. Les autres sont documentées pour des essais.
+354|La réception de la ColibriNANO n'est pas modifiée par ces entrées.
+355|✔ Détecté sur ce PC
+356|Non détecté sur ce PC
+357|Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n
+358|Matériel USB
+359|Impossible d'écrire le fichier de diagnostic.
+360|Diagnostic exporté : 
+361|Journal de diagnostic enregistré :\n\n
+362|\n\nEnvoyez ce fichier avec votre compte rendu d'essai.
+363|Langue
+364|Langue : %s
+365|exclusif
+366|pilotage
+367|lecture
+368|connexion…
+369|HamRadioLink : %s %lld Hz %s
+370|HamRadioLink : %s
+371|perdus : %llu
+372|ftd2xx.dll introuvable
+373|aucun peripherique FTDI
+374|la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)
+375|ColibriNANO non trouvee (verifier le cordon USB)
+376|ouverture de la ColibriNANO impossible
+377|clé non ouverte
+378|débit invalide
+379|échec d'envoi des commandes à la clé
+380|WASAPI : énumérateur indisponible
+381|aucune sortie audio par défaut
+382|sortie audio inaccessible
+383|service de rendu exclusif indisponible
+384|initialisation audio impossible
+385|service de rendu audio indisponible
+386|actif

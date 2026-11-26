@@ -1,4 +1,4 @@
-﻿ColibrinanoLink 1.00 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
+ColibrinanoLink 1.01 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
 =============================================================================
 
 === FRANCAIS ===
@@ -9,20 +9,28 @@ LANCEMENT
 - Fermer HDSDR et ExpertSDR3 (la cle n'a qu'un utilisateur a la fois), puis lancer ColibrinanoLink.exe (ftd2xx.dll a cote).
 - Seul le peripherique FTDI nomme « ColibriNANO » est ouvert : les autres adaptateurs USB (CAT d'un poste...) ne sont jamais touches.
 
-TOUCHES (les seules) : ← → accord, ↑ ↓ pas, F1 aide, F2 marche/arret, F5 sortie audio, M muet, F7 menu Options.
+AUCUN RACCOURCI CLAVIER : tout se commande a la souris.
 
-BOUTONS DE GAUCHE : SDR-Device, Soundcard [F5], Options [F7], Start/Stop [F2].
+BOUTONS DE GAUCHE : SDR-Device, Soundcard, Options, Start/Stop.
 - SDR-Device : cadence IQ (96 k a 2,56 M) et ATT / Preamp : menu deroulant +6 dB (preampli), 0 dB, puis -0,5 a -31,5 dB (attenuateur). Case Auto :
   l'attenuation suit le niveau du convertisseur (sature = plus d'attenuation, signal faible = on relache puis preampli) ; la valeur reelle s'affiche en direct dans la fenetre.
-- Soundcard [F5] : sortie audio, mode exclusif (latence ≈ 9 ms au total, bloque les autres sons de Windows).
-- Menu Options [F7] : Select Input, Visualization (seulement « Swap Spectrum/Waterfall position »), Reglages divers, Calibration, Misc Options
-  (Autostart ; Show Time in UTC : coche = heure UTC, decoche = heure locale, en bas et dans la cascade), Memoires, Equalizer, Filtres/AGC/squelch, Peak hold, Auto level.
+- Soundcard : sortie audio, mode exclusif (latence ≈ 9 ms au total, bloque les autres sons de Windows).
+- Menu Options (reste visible quand il ouvre une fenetre) : Inverser la position spectre / cascade, Cascade : defilement vers le haut (ou vers le bas), Spectre fixe (coche : la fenetre du spectre ne bouge pas, la frequence et le poste s y deplacent, la fenetre se recentre quand la frequence en sort ; decoche : frequence fixe au centre, le spectre defile autour), S-metre : lissage des variations (6 niveaux de moyennage dans le temps, de aucun a 2 s) ; Affichage : fenetre du spectre (11 fenetres FFT, de Rectangulaire a Kaiser 14 et Blackman-Harris ; Hann par defaut ; la RBW affichee suit la fenetre), Reglages divers, Calibration, Demarrage automatique, Afficher l'heure en UTC
+  (Demarrage automatique ; Afficher l'heure en UTC : coche = heure UTC, decoche = heure locale, en bas et dans la cascade), Memoires, Egaliseur, Filtres/AGC/squelch, Maintien des cretes, Niveau automatique du spectre.
 - Reglages divers : HamRadioLink (serveur, port, suivre / piloter le poste, couper le son pendant mon emission), sortie audio, seuil NB, reduction NR.
 
 AFFICHAGE ET COMMANDES
 - Cascade RF avec heures, spectre RF, spectre et cascade audio (AF), S-metre, frequence a chiffres cliquables (clic haut +1, bas −1, molette).
+- REGLAGES A ONGLETS (Options > Reglages) : Affichage (position spectre/cascade, defilement, spectre fixe, peak hold, fenetre FFT, 8 palettes de cascade, 6 styles de spectre, lissage du S-metre, heure UTC), Reception (par mode : filtre, 4 filtres rapides, AGC rapide/moyen/lent avec attaque, decroissance et maintien en ms, squelch, notch, NB, NR), Audio (sortie, exclusif, egaliseur), Poste (HamRadioLink), Cle (SDR-Device, Calibration), Gain par bande (160 m a 6 m + autres, en dB, applique au spectre, au S-metre et au son), Memoires (frequences, bandes).
+- 4 boutons de filtres rapides sous le S-metre (largeurs du mode en cours) + USER (largeur personnalisee, traits jaunes) : aucun retard ajoute (filtres recursifs).
+- Gain par bande, reglage automatique : « Regler la bande actuelle » mesure le bruit (6 s) et regle le gain pour atteindre le niveau de bruit vise ; « Regler toutes les bandes » (HamRadioLink, Piloter et Sync actifs) accorde le poste sur chaque bande, vous demande de regler la boite de couplage (Oui = mesurer, Non = passer, Annuler = arreter), puis remet le poste comme avant. Le programme n'emet jamais.
+- LANGUE (Options > Langue) : 23 langues comme SDRLink (francais, anglais, bulgare, tcheque, danois, allemand, grec, espagnol, estonien, finnois, croate, hongrois, italien, lituanien, letton, norvegien, neerlandais, polonais, portugais, roumain, slovaque, slovene, suedois). Au premier lancement, la langue de Windows est choisie si elle est dans la liste, sinon l'anglais. Les traductions sont dans le dossier « lang » a cote de l'exe (un fichier par langue) ; sans ce dossier, l'interface reste en francais. Les messages d'aide detailles restent en francais ou en anglais.
+- DIAGNOSTIC (Options > Reglages > Diagnostic) : « Exporter le journal de diagnostic » ecrit un fichier texte dans Documents\ColibrinanoLink (version, Windows, materiel USB present, reglages, evenements) a envoyer avec un compte rendu d'essai. Aucun peripherique n'est ouvert pour cela. « Recepteurs SDR connus » liste, avec leur etat, la ColibriNANO (active), le RX888 mk2/mk3, les cles 12 bits MSI.SDR (clone RSP1), SDRplay, Airspy, HackRF et RTL-SDR ; seule la ColibriNANO est prise en charge, les autres sont documentees pour de futurs essais (la liste est aussi dans SDR-Device).
+- Echelle de frequence : le liseret est rouge sur les portions de bandes radioamateurs (region 1) et sur la CB (26,965 a 27,405 MHz), vert ailleurs.
+- Liste des bandes (80m, 15m...) : le spectre affiche la bande entiere (80m = 3500 a 3800 kHz, 15m = 21000 a 21450 kHz...) si la cle le permet (cadence IQ assez large), sinon le plus large possible ; le spectre passe en mode fixe.
 - Clic cascade/spectre : accord (poste + SDR). Molette : accord (Maj x10, Ctrl zoom). Clic droit + glisser : zoom. Traits jaunes : bande passante.
 - Modes LSB USB CW DIG AM SAM FM ; VFO A / B (le mode se change sur le VFO choisi) ; Sync (suivre / commander le poste) ; Mute PTT.
+- Gros bouton rouge PTT (a droite de AFC / ANotch) : un clic = emission, un second clic = reception (par HamRadioLink, « Piloter » actif). Clic droit : delai de securite TX (Off, 30 s, 1 a 55 min ; 3 min par defaut), retour automatique en reception a l expiration ; le temps restant s affiche dans le bouton. Le poste revient en reception si on ferme le logiciel pendant cette emission.
 - AGC (clic = Fast/Med/Slow, clic droit sur « AGC Thresh. » = AGC auto) ; NR / NB RF / NB IF (curseur de niveau) ; AFC ; Notch manuel ; ANotch (auto) ; squelch ; egaliseur 10 bandes.
 - REC : audio -> MP3 dans Documents\ColibrinanoLink (pause, stop, bouton dossier ; clic droit sur le bouton dossier = choisir la destination).
   Fermer la fenetre pendant un REC demande : Oui = enregistrer le QSO (MP3), Non = abandonner, Annuler = rester.
@@ -48,20 +56,28 @@ All settings are made on screen and saved automatically (%APPDATA%\ColibrinanoLi
 START: close HDSDR and ExpertSDR3 (one user at a time), run ColibrinanoLink.exe (ftd2xx.dll beside it).
 Only the FTDI device named "ColibriNANO" is opened; other USB adapters (e.g. a radio CAT interface) are never touched.
 
-KEYS (the only ones): Left/Right tune, Up/Down step, F1 help, F2 start/stop, F5 audio output, M mute, F7 Options menu.
+NO KEYBOARD SHORTCUTS: everything is done with the mouse.
 
-LEFT BUTTONS: SDR-Device, Soundcard [F5], Options [F7], Start/Stop [F2].
+LEFT BUTTONS: SDR-Device, Soundcard, Options, Start/Stop.
 - SDR-Device: IQ rate (96 k to 2.56 M) and ATT / Preamp drop-down: +6 dB (preamp), 0 dB, then -0.5 to -31.5 dB (attenuator). Auto: attenuation follows the converter level
   (clipping = more attenuation, weak signal = release then preamp); the real value is shown live in the window.
-- Soundcard [F5]: audio output, exclusive mode (≈ 9 ms total latency, blocks other Windows sounds).
-- Options menu [F7]: Select Input, Visualization (only "Swap Spectrum/Waterfall position"), Misc settings ("Réglages divers"), Calibration, Misc Options
+- Soundcard: audio output, exclusive mode (≈ 9 ms total latency, blocks other Windows sounds).
+- Options menu (stays visible when it opens a window; labels are in French): swap spectrum/waterfall position, waterfall scroll up (or down), fixed spectrum (ticked: the spectrum window stays still and the frequency and the radio move inside it, the window recentres when the frequency leaves it; unticked: frequency fixed in the middle, the spectrum scrolls around it), S-meter smoothing (6 averaging levels, none to 2 s), spectrum window (11 FFT windows from Rectangular to Kaiser 14 and Blackman-Harris; Hann by default; the displayed RBW follows the window), "Réglages divers" (misc settings), Calibration, autostart, show time in UTC
   (Autostart; Show Time in UTC: checked = UTC, unchecked = local time, at the bottom and in the waterfall), Memories, Equalizer, Filters/AGC/squelch, Peak hold, Auto level.
 - "Réglages divers": HamRadioLink (server, port, follow / control the radio, mute while I transmit), audio output, NB threshold, NR amount.
 
 DISPLAY AND CONTROLS
 - RF waterfall with time stamps, RF spectrum, AF spectrum and waterfall, S-meter, clickable frequency digits (click top +1, bottom -1, wheel).
+- TABBED SETTINGS (Options > Reglages): Display (spectrum/waterfall position, scroll, fixed spectrum, peak hold, FFT window, 8 waterfall palettes, 6 spectrum styles, S-meter smoothing, UTC time), Reception (per mode: filter, 4 quick filters, AGC fast/medium/slow with attack, decay and hang in ms, squelch, notch, NB, NR), Audio (output, exclusive, equalizer), Radio (HamRadioLink), Key (SDR-Device, Calibration), Gain per band (160 m to 6 m + others, in dB, applied to spectrum, S-meter and audio), Memories (frequencies, bands).
+- 4 quick filter buttons under the S-meter (widths of the current mode) + USER (custom width, yellow lines): no added delay (recursive filters).
+- Gain per band, automatic setting: "Set current band" measures the noise (6 s) and sets the gain to reach the target noise level; "Set all bands" (HamRadioLink, Control and Sync on) tunes the radio to each band, asks you to adjust the antenna tuner (Yes = measure, No = skip, Cancel = stop), then restores the radio. The program never transmits.
+- LANGUAGE (Options > Langue): 23 languages like SDRLink (French, English, Bulgarian, Czech, Danish, German, Greek, Spanish, Estonian, Finnish, Croatian, Hungarian, Italian, Lithuanian, Latvian, Norwegian, Dutch, Polish, Portuguese, Romanian, Slovak, Slovenian, Swedish). At first start the Windows language is used if it is in the list, otherwise English. Translations are in the "lang" folder next to the exe (one file per language); without this folder the interface stays in French. The detailed help text stays in French or English.
+- DIAGNOSTIC (Options > Reglages > Diagnostic): "Export diagnostic log" writes a text file in Documents\ColibrinanoLink (version, Windows, USB hardware present, settings, events) to send with a test report. No device is opened for this. "Known SDR receivers" lists, with their status, the ColibriNANO (active), RX888 mk2/mk3, 12-bit MSI.SDR keys (RSP1 clone), SDRplay, Airspy, HackRF and RTL-SDR; only the ColibriNANO is supported, the others are documented for future tests (the list is also in SDR-Device).
+- Frequency scale: the strip is red over amateur-band portions (IARU region 1) and the CB band (26.965-27.405 MHz), green elsewhere.
+- Band list (80m, 15m...): the spectrum shows the whole band (80m = 3500-3800 kHz, 15m = 21000-21450 kHz...) when the key's IQ rate allows it, otherwise as wide as possible; the spectrum switches to fixed mode.
 - Click waterfall/spectrum: tune (radio + SDR). Wheel: tune (Shift x10, Ctrl zoom). Right-click + drag: zoom. Yellow lines: passband.
 - Modes LSB USB CW DIG AM SAM FM; VFO A / B (mode changes apply to the selected VFO); Sync (follow / command the radio); Mute PTT.
+- Big red PTT button (right of AFC / ANotch): one click = transmit, second click = receive (through HamRadioLink, Control on). Right-click: TX safety timeout (Off, 30 s, 1 to 55 min; 3 min by default), automatic return to receive when it expires; the remaining time is shown in the button. The radio returns to receive if you close the program during this transmission.
 - AGC (click = Fast/Med/Slow, right-click on "AGC Thresh." = auto AGC); NR / NB RF / NB IF (level slider); AFC; manual Notch; ANotch (auto); squelch; 10-band equalizer.
 - REC: audio -> MP3 in Documents\ColibrinanoLink (pause, stop, folder button; right-click the folder button to choose the destination).
   Closing the window during a REC asks: Yes = save the QSO (MP3), No = discard, Cancel = stay.
@@ -79,5 +95,8 @@ PRINCIPLE: shortwave broadcasters transmit on a 5 kHz grid. The program finds na
 clusters these residuals (5 Hz histogram, ±27 Hz window, median), then corrects: residual < 150 Hz = global offset (key clock), larger = mode offset.
 It re-measures 4.5 s later and flips the sign if it does not converge. Broadcasters must be in the visible band (not below 1.6 MHz nor on amateur-only bands).
 First full run (2026-11-26): global -6.8 Hz; LSB 1520; USB -1400; CW and CW-R 60; PKT-U -1440; PKT-L 1560; AM and FM 60; every mode within 0.3 Hz of the grid.
+
+Autres recepteurs (RX888, MSI.SDR...) : voir ESSAIS-AUTRES-RECEPTEURS.md sur GitHub, rapport a f5pbg29@gmail.com
+Other receivers (RX888, MSI.SDR...): see ESSAIS-AUTRES-RECEPTEURS.md on GitHub, report to f5pbg29@gmail.com
 
 73 de F5PBG

@@ -1,0 +1,23 @@
+365|išskirtinis
+366|valdymas
+367|skaitymas
+368|jungiamasi…
+369|HamRadioLink : %s %lld Hz %s
+370|HamRadioLink : %s
+371|prarasta : %llu
+372|ftd2xx.dll nerasta
+373|nėra FTDI įrenginio
+374|ColibriNANO jau atidaryta kitos programos (ExpertSDR3, HDSDR...)
+375|ColibriNANO nerasta (patikrinkite USB laidą)
+376|nepavyksta atidaryti ColibriNANO
+377|raktas neatidarytas
+378|neteisingas diskretizavimo dažnis
+379|nepavyko išsiųsti komandų raktui
+380|WASAPI : išvardiklis nepasiekiamas
+381|nėra numatytosios garso išvesties
+382|garso išvestis nepasiekiama
+383|išskirtinio atkūrimo paslauga nepasiekiama
+384|nepavyksta inicializuoti garso
+385|garso atkūrimo paslauga nepasiekiama
+
+386|aktyvus

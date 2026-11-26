@@ -1,0 +1,23 @@
+365|ekskluzīvs
+366|vadība
+367|lasīšana
+368|savienojas…
+369|HamRadioLink : %s %lld Hz %s
+370|HamRadioLink : %s
+371|zaudēti : %llu
+372|ftd2xx.dll nav atrasta
+373|nav FTDI ierīces
+374|ColibriNANO jau ir atvērta citā programmā (ExpertSDR3, HDSDR...)
+375|ColibriNANO nav atrasta (pārbaudiet USB kabeli)
+376|nevar atvērt ColibriNANO
+377|atslēga nav atvērta
+378|nederīgs diskretizācijas biežums
+379|neizdevās nosūtīt komandas atslēgai
+380|WASAPI : uzskaitītājs nav pieejams
+381|nav noklusējuma audio izvades
+382|audio izvade nav pieejama
+383|ekskluzīvās atskaņošanas pakalpojums nav pieejams
+384|nevar inicializēt audio
+385|audio atskaņošanas pakalpojums nav pieejams
+
+386|aktīvs

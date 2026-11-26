@@ -1,0 +1,364 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Altre frequenze
+13|Classica (blu, verde, giallo, rosso)
+14|Arcobaleno
+15|Caldo (nero, rosso, giallo, bianco)
+16|Grigio (nero e bianco)
+17|Fosforo verde
+18|Ghiaccio (blu e ciano)
+19|Plasma (viola, arancione, giallo)
+20|Ambra
+21|Classica (verde, giallo, rosso)
+22|Blu ghiaccio
+23|Bianco
+24|Viola
+25|Sintonia bloccata (Maiusc+T per sbloccare)
+26|Sintonia bloccata sul ricetrasmettitore: attivare «Controlla» per sintonizzarlo da qui
+27|Fermo
+28|Errore chiave: 
+29|Errore audio: 
+30|Errore di avvio: 
+31|In funzione
+32|Audio: ripresa impossibile (
+33|Spettro: banda %s (da %.3f a %.3f MHz)
+34|%d punti — RBW %.1f Hz
+35|AGC off
+36|AGC veloce
+37|AGC medio
+38|AGC lento
+39|Rettangolare (nessuna finestra) — lobi −13 dB
+40|Hann (predefinita) — lobi −31 dB
+41|Hamming — lobi −43 dB
+42|Blackman — lobi −58 dB
+43|Nuttall (4 termini) — lobi −93 dB
+44|Blackman-Harris (4 termini) — lobi −92 dB
+45|Blackman-Nuttall — lobi −98 dB
+46|Kaiser β = 9 — lobi −80 dB
+47|Kaiser β = 14 — lobi −120 dB (precisione molto alta)
+48|Flat-top — livello esatto delle righe
+49|Gauss — senza rimbalzi, righe larghe
+50|SDR-Device
+51|Soundcard
+52|Options
+53|Start
+54|FreqMgr
+55|VFO A
+56|Volume
+57|AGC Thresh.
+58|Sync
+59|Mute PTT
+60|Latenza min.
+61|NB RF
+62|NB IF
+63|Mute
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Waterfall
+69|Spectrum
+70|Zoom
+71|Speed
+72|IF shift %+.0f Hz (clic centrale = 0)
+73|Nessuno (istantaneo)
+74|Molto debole (0,15 s)
+75|Debole (0,3 s)
+76|Medio (0,6 s)
+77|Forte (1 s)
+78|Molto forte (2 s)
+79|Squelch
+80|TX — audio disattivato
+81|VFO B
+82|Stop
+83|AGC med.
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|audio rilasciato (Mute)
+88|audio %s %.1f ms, latenza ≈ %.0f ms
+89|condiviso
+90| (IF)
+91| specchio
+92|Registrazione
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink: %.0f %%
+95|Conversione in MP3…
+96|Registrazione MP3: 
+97|MP3 non disponibile, registrazione WAV conservata: 
+98|REC: avviare prima la ricezione
+99|REC in corso (MP3 all'arresto): 
+100|Registrazione IQ terminata: 
+101|Registrazione IQ: 
+102|DIG alto (PKT-U)
+103|DIG basso (PKT-L)
+104|Riallineamento automatico
+105|Riallineamento completo impossibile: comanda il ricetrasmettitore. Servono HamRadioLink connesso, «Controlla» attivo, Sync attivo, VFO A scelto, ricetrasmettitore in ricezione e ricezione avviata.
+106|Riallineamento completo: sintonia su 7,300 MHz…
+107|Riallineamento: stabilizzazione…
+108|Riallineamento interrotto: la ricezione non è avviata.
+109|Interrotto: trasmissione in corso o collegamento HamRadioLink perso.\n
+110|Riallineamento completo: modo %s (%d/8)
+111|modo non ottenuto sul ricetrasmettitore (ignorato)
+112|Riallineamento completo: ritorno al modo e alla frequenza originali…
+113|Riallineamento completo terminato. Offset globale %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG alto %.0f, DIG basso %.0f, AM %.0f, FM %.0f Hz. Ricetrasmettitore riportato su %.3f kHz.
+114|Riallineamento: misura %d (%d/6)
+115|portanti di radiodiffusione insufficienti nella banda visibile (griglia di 5 kHz). Sintonizzare il ricetrasmettitore su una banda di radiodiffusione (ad esempio 7,3 MHz) e ricominciare.
+116|impossibile eseguire la misura di controllo.
+117|già allineato (scarto %+.1f Hz su %d portanti).
+118|offset del modo
+119|offset globale
+120|scarto %+.1f Hz → %+.1f Hz (%d portanti).
+121|Guadagno per banda
+122|La ricezione non è avviata.
+123|Un riallineamento è in corso.
+124|La regolazione di tutte le bande comanda il ricetrasmettitore (solo ricezione, mai trasmissione).\nServono HamRadioLink connesso, «Controlla» attivo, Sync attivo, VFO A scelto e ricetrasmettitore in ricezione.
+125|Guadagno per banda: scansione delle bande…
+126|Guadagno per banda: misura del rumore su %s…
+127|Regolazione del guadagno interrotta.
+128|Guadagno per banda: %s (%d/11)…
+129|Banda %s: il ricetrasmettitore è sintonizzato su %.3f MHz.\n\nRegolate ora la banda (accordatore d'antenna, antenna): spetta a voi, il programma non trasmette mai.\n\nSì = misurare il rumore di questa banda\nNo = saltare questa banda\nAnnulla = fermare e rimettere il ricetrasmettitore come prima
+130|Guadagno per banda: %s (%d/11)
+131|%s: saltata\n
+132|Interrotto dall'operatore.\n
+133|%s: rumore %.1f dBFS → guadagno %+.1f dB\n
+134|Guadagno %s: %+.1f dB
+135|Guadagno per banda: ritorno alla frequenza originale…
+136|Terminato. Ricetrasmettitore riportato su %.3f kHz.
+137|Uscita predefinita di Windows
+138|Visualizzazione
+139|Spettro e cascata
+140|Invertire la posizione spettro / cascata
+141|Cascata: scorrimento verso l'alto
+142|Spettro fisso (la frequenza si muove su di esso)
+143|Mantenimento dei picchi (peak hold)
+144|Finestra dello spettro (FFT)
+145|Palette della cascata
+146|Stile dello spettro
+147|Smussamento dell'S-meter
+148|Mostra l'ora in UTC (deselezionato: ora locale)
+149|Livello automatico dello spettro (una volta)
+150|Ricezione
+151|Modo da regolare
+152|Filtro del modo
+153|Bordo inferiore (distanza dalla portante)
+154|Bordo superiore (AM, SAM, FM: semilarghezza)
+155|Pendenza del filtro: ordine (da 4 a 16)
+156|4 filtri rapidi (pulsanti sotto l'S-meter)
+157|Filtro %d: bordo inferiore
+158|Filtro %d: bordo superiore
+159|AGC del modo
+160|Velocità dell'AGC
+161|Disattivato (guadagno fisso = soglia)
+162|Veloce
+163|Medio
+164|Lento
+165|Soglia / guadagno AGC
+166|%s: attacco
+167|%s: rilascio
+168|%s: mantenimento
+169|Squelch, notch, rumore
+170|Squelch (−140 = disattivato)
+171|Frequenza del notch manuale
+172|Soglia del blanker NB (× livello medio)
+173|Riduzione del rumore NR (da 0 a 1)
+174|Audio
+175|Uscita audio
+176|Modo esclusivo (latenza minima, blocca gli altri suoni)
+177|Silenziare l'audio durante la mia trasmissione (letto via HamRadioLink)
+178|Equalizzatore
+179|Equalizzatore a 10 bande…
+180|Ricetrasmettitore
+181|HamRadioLink (frequenza e modo del ricetrasmettitore)
+182|Connettersi a HamRadioLink per seguire il ricetrasmettitore
+183|Controllare il ricetrasmettitore (inviare frequenza e modo)
+184|Indirizzo del server
+185|Porta
+186|Chiave
+187|ColibriNANO
+188|SDR-Device: frequenza IQ, ATT / Preamp…
+189|Calibrazione (IF, offset, specchio, riallineamento)… (chiude questa finestra)
+190|La calibrazione si modifica solo qui (o in Options > Calibrazione).
+191|Guadagno di ricezione per banda (spettro, S-meter e audio)
+192|Banda attuale: %s — guadagno applicato: %+.1f dB
+193|Regolazione automatica
+194|Livello di rumore obiettivo
+195|Livello di rumore misurato qui: %.1f dBFS (guadagno attuale %+.1f dB)
+196|Regolare la banda attuale (misura di 6 s)
+197|Regolare tutte le bande (comanda il ricetrasmettitore)
+198|Tutte le bande: il ricetrasmettitore viene sintonizzato su ogni banda, voi regolate l'accordatore d'antenna,
+199|poi confermate; il programma non trasmette mai. Stesso livello di rumore obiettivo su ogni banda.
+200|Radiodiffusione vicina: guadagno della banda radioamatoriale più vicina.
+201|Diagnostica
+202|Registro di diagnostica
+203|Esporta il registro di diagnostica…
+204|Crea un file di testo: versione, Windows, hardware USB, impostazioni, eventi.
+205|Nessun dispositivo è aperto. File in Documents\\ColibrinanoLink.
+206|Ricevitori SDR
+207|Hardware USB rilevato su questo PC…
+208|Ricevitori SDR noti e stato del supporto…
+209|Memorie
+210|Frequenze e bande
+211|Memorie di frequenza…
+212|Gestore delle bande (FreqMgr)…
+213|Impostazioni di ColibrinanoLink
+214|Calibrazione della ColibriNANO
+215|La chiave è sull'uscita IF del ricetrasmettitore (display = frequenza del ricetrasmettitore)
+216|Frequenza IF
+217|Offset globale
+218|Offset per modo (Hz):
+219|AM / SAM
+220|CW (banda alta)
+221|CW (banda bassa, CW-R)
+222|DIG (banda alta, PKT-U)
+223|DIG (banda bassa, PKT-L)
+224|Invertire il segno degli offset di modo
+225|Specchio dello spettro RF in generale (inversione di spettro)
+226|Specchio solo da una frequenza:
+227|… frequenza limite
+228|Clock del convertitore della chiave
+229|Livello corrispondente a S9
+230|Valori originali e allineamento
+231|Reset: valori originali di questa chiave
+232|Riallineamento automatico (tutti i modi, comanda il ricetrasmettitore)
+233|Riallineamento rapido (solo modo attuale)
+234|Calibrazione
+235|Banda passante — modo %s
+236|Tono CW
+237|Larghezza del filtro
+238|Bordo superiore
+239|Larghezza totale del filtro
+240|Ordine del filtro (da 4 a 16)
+241|AGC, squelch, notch
+242|Banda passante e AGC
+243|ColibrinanoLink — ricezione ColibriNANO a bassa latenza\n\n• Clic nella cascata o nello spettro: sintonizzare. Rotellina: sintonizzare (Maiusc = ×10, Ctrl = zoom).\n• Trascinare le linee gialle dello spettro: banda passante. Clic destro + trascinamento: zoom. Clic centrale: annulla l'offset.\n• Cifre della frequenza: clic in alto = +, clic in basso = −, oppure rotellina.\n• Nessuna scorciatoia da tastiera: tutto si comanda con il mouse.\n• SDR-Device: frequenza IQ e ATT/Preamp (da −31,5 a +6 dB, modo Auto). Options > Calibrazione: impostazioni della chiave (unico posto).\n• IF radio: la chiave è sull'uscita IF del ricetrasmettitore; HamRadioLink segue la frequenza e il modo del ricetrasmettitore (Controlla: li invia anche).\n• REC: registra l'audio in MP3 in Documents\\ColibrinanoLink. Chiudendo durante un REC viene chiesto se salvare il QSO.\n\nTutte le impostazioni si fanno a schermo e vengono memorizzate automaticamente.
+244|Aiuto
+245|+6 dB (preamplificatore)
+246|ATT / Preamp
+247|SDR-Device: chiave ColibriNANO
+248|Frequenza di campionamento IQ
+249|Auto: l'attenuazione segue il livello del convertitore (saturazione = più attenuazione)
+250|Valore attuale della chiave: 
+251|   (Auto)
+252|Altri ricevitori SDR: elenco e stato del supporto…
+253|Soundcard: uscita audio
+254|Impostazioni…  (schede)
+255|Calibrazione…
+256|Mantenimento dei picchi (Peak hold)
+257|Mostra l'ora in UTC
+258|Avvio automatico
+259|Equalizzatore…
+260|Livello automatico dello spettro
+261|Smussamento dell'S-meter (media nel tempo)
+262|Smussamento dell'S-meter: 
+263|Finestra dello spettro (dalla meno alla più precisa)
+264|Finestra dello spettro: 
+265|Spettro fisso: la finestra non si muove, la frequenza (e il ricetrasmettitore) vi si sposta
+266|Frequenza fissa al centro: lo spettro scorre attorno alla frequenza
+267|Mem: 
+268| memorizzata
+269|PTT: HamRadioLink non connesso o «Controllare il ricetrasmettitore» disattivato
+270|PTT: ritorno in ricezione
+271|PTT: trasmissione
+272|Trasmissione interrotta automaticamente dopo 
+273| (ritardo di sicurezza, clic destro su PTT per cambiarlo)
+274|Ritardo di sicurezza TX (pulsante PTT)
+275|Ritardo di sicurezza TX: 
+276|Larghezza personalizzata: trascinare le linee gialle dello spettro, oppure Options > Impostazioni > Ricezione
+277|Filtro 
+278|Latenza min.: modo esclusivo attivato (blocca gli altri suoni)
+279|Latenza min. disattivata: modo condiviso
+280|VFO B: sintonia = VFO B del ricetrasmettitore
+281|VFO A: sintonia = VFO A del ricetrasmettitore
+282|Sync: la ricezione riprende la frequenza e il modo del trasmettitore
+283|Sync disattivato: sintonia libera, nulla viene inviato al trasmettitore
+284|Flusso interrotto
+285|Auto gain (la soglia segue il rumore di fondo)
+286|Cartella delle registrazioni
+287|Cartella delle registrazioni: 
+288|Notch manuali cancellati
+289|Larghezza dei notch
+290|Larghezza dei notch: %.0f Hz
+291|Una registrazione è in corso.\nSalvare il QSO prima di chiudere?\n\nSì = salvare (MP3), No = scartare la registrazione, Annulla = restare.
+292|Annulla
+293|Memorie di frequenza
+294|Nome della nuova memoria:
+295|Richiama
+296|Aggiungi l'attuale
+297|Elimina
+298|Chiudi
+299|Equalizzatore audio di ricezione
+300|Equalizzatore attivo
+301|Tutto a 0 dB
+302|Eliminare tutte le voci?
+303|Gestore delle frequenze
+304|Gestore delle frequenze e bande
+305|Inizio
+306|Sintonia
+307|Modo
+308|Aggiungi
+309|Inserisci
+310|Sostituisci
+311|Su
+312|Giù
+313|Elimina tutto
+314|Frequenza non valida: digitare un valore in kHz, ad es. 7074 o 14074.5
+315|Auto %d min
+316|Memorizzata nelle memorie di frequenza.
+317|Mem — ultime 20 frequenze
+318|Elenco vuoto: «Store» o la registrazione automatica lo riempiono.
+319|Doppio clic: richiama la frequenza e il modo.
+320|Memorizza
+321|Frequenza (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), nome USB «ColibriNANO».
+325|Frequenza IQ da 96 k a 2,56 M, ATT / preamplificatore, spettro e audio a bassa latenza.
+326|Messo a punto e testato: è il ricevitore di questo software.
+327|RX888 mk2 / mk3 (scheda SDDC)
+328|in preparazione (prove da parte di terzi)
+329|USB 3 Cypress FX3: 04B4:00F3 all'avvio, poi 04B4:00F1 dopo il caricamento del firmware.
+330|ADC LTC2208 a 16 bit, flusso a 16 bit fino a 135 MS/s; clock e guadagno tramite comandi USB.
+331|Comandi documentati (MIT): AA avvio, AB arresto, B2 clock ADC, B6 attenuatore / VGA.
+332|Non ancora collegato: manca una prova sulla scheda reale (usare l'esportazione di diagnostica).
+333|SDR a 12 bit «MSI.SDR» (clone dell'RSP1, AliExpress)
+334|in preparazione
+335|Chip Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bit, banda di 10 MHz.
+336|Da 10 kHz a 2 GHz dichiarati; più ingressi d'antenna secondo il venditore (4 o 5).
+337|Driver libero libmirisdr (GPL) o API SDRplay: da scegliere prima di qualsiasi sviluppo.
+338|Un acquirente segnala un annuncio «4 porte» non riconosciuto via USB: da verificare prima.
+339|SDRplay RSP1A / RSPdx (ufficiali)
+340|possibile, non previsto
+341|Da 12 a 14 bit, da 1 kHz a 2 GHz, banda fino a 10 MHz.
+342|Richiede l'API proprietaria SDRplay (DLL e licenza del produttore).
+343|Airspy R2 / Mini
+344|12 bit, da 24 a 1800 MHz, banda di 10 MHz (R2) o 6 MHz (Mini), USB 1D50:60A1.
+345|Libreria libairspy con licenza libera (BSD).
+346|HackRF One
+347|8 bit, da 1 MHz a 6 GHz, banda fino a 20 MHz, USB 1D50:6089.
+348|Libreria libhackrf con licenza libera (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 bit, 2,4 MS/s, USB 0BDA:2832 o 0BDA:2838.
+351|librtlsdr con licenza GPL: da esaminare prima di qualsiasi distribuzione.
+352|Ricevitori SDR noti
+353|Solo la ColibriNANO è attiva. Gli altri sono documentati per le prove.
+354|La ricezione della ColibriNANO non viene modificata da queste voci.
+355|✔ Rilevato su questo PC
+356|Non rilevato su questo PC
+357|Hardware USB rilevato (sola lettura, nulla viene aperto):\n\n
+358|Hardware USB
+359|Impossibile scrivere il file di diagnostica.
+360|Diagnostica esportata: 
+361|Registro di diagnostica salvato:\n\n
+362|\n\nInviare questo file con il resoconto delle prove.
+363|Lingua
+364|Lingua: %s

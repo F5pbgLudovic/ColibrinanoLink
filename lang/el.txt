@@ -1,0 +1,335 @@
+Autres fréquences	Άλλες συχνότητες
+Classique (bleu, vert, jaune, rouge)	Κλασική (μπλε, πράσινο, κίτρινο, κόκκινο)
+Arc-en-ciel	Ουράνιο τόξο
+Chaud (noir, rouge, jaune, blanc)	Θερμή (μαύρο, κόκκινο, κίτρινο, λευκό)
+Gris (noir et blanc)	Γκρι (ασπρόμαυρο)
+Phosphore vert	Πράσινος φώσφορος
+Glace (bleu et cyan)	Πάγος (μπλε και κυανό)
+Plasma (violet, orange, jaune)	Πλάσμα (βιολετί, πορτοκαλί, κίτρινο)
+Ambre	Κεχριμπάρι
+Classique (vert, jaune, rouge)	Κλασική (πράσινο, κίτρινο, κόκκινο)
+Bleu glace	Γαλάζιο πάγου
+Blanc	Λευκό
+Violet	Βιολετί
+Accord verrouillé (Maj+T pour déverrouiller)	Το κούρδισμα είναι κλειδωμένο (Shift+T για ξεκλείδωμα)
+Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Κούρδισμα κλειδωμένο στον πομποδέκτη: ενεργοποιήστε το «Έλεγχος» για να κουρδίζετε τον πομποδέκτη από εδώ
+Arrêtée	Σταματημένο
+Erreur clé : 	Σφάλμα κλειδιού : 
+Erreur audio : 	Σφάλμα ήχου : 
+Erreur démarrage : 	Σφάλμα εκκίνησης : 
+En marche	Σε λειτουργία
+Audio : reprise impossible (	Ήχος : αδύνατη επανεκκίνηση (
+Spectre : bande %s (%.3f à %.3f MHz)	Φάσμα : ζώνη %s (%.3f έως %.3f MHz)
+%d points — RBW %.1f Hz	%d σημεία — RBW %.1f Hz
+AGC arrêt	AGC off
+AGC rapide	AGC γρήγορο
+AGC moyen	AGC μέτριο
+AGC lent	AGC αργό
+Rectangulaire (aucune fenêtre) — lobes −13 dB	Ορθογώνιο (χωρίς παράθυρο) — λοβοί −13 dB
+Hann (défaut) — lobes −31 dB	Hann (προεπιλογή) — λοβοί −31 dB
+Hamming — lobes −43 dB	Hamming — λοβοί −43 dB
+Blackman — lobes −58 dB	Blackman — λοβοί −58 dB
+Nuttall (4 termes) — lobes −93 dB	Nuttall (4 όροι) — λοβοί −93 dB
+Blackman-Harris (4 termes) — lobes −92 dB	Blackman-Harris (4 όροι) — λοβοί −92 dB
+Blackman-Nuttall — lobes −98 dB	Blackman-Nuttall — λοβοί −98 dB
+Kaiser β = 9 — lobes −80 dB	Kaiser β = 9 — λοβοί −80 dB
+Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — λοβοί −120 dB (πολύ υψηλή ακρίβεια)
+Flat-top — niveau exact des raies	Flat-top — ακριβές επίπεδο των γραμμών
+Gauss — sans rebonds, raies larges	Gauss — χωρίς κυμάτωση, φαρδιές γραμμές
+Options	Επιλογές
+Volume	Ένταση
+Latence mini	Ελάχ. καθυστέρηση
+IF shift %+.0f Hz (clic milieu = 0)	IF shift %+.0f Hz (μεσαίο κλικ = 0)
+Aucun (instantané)	Κανένα (άμεσο)
+Très faible (0,15 s)	Πολύ ασθενές (0,15 s)
+Faible (0,3 s)	Ασθενές (0,3 s)
+Moyen (0,6 s)	Μέτριο (0,6 s)
+Fort (1 s)	Ισχυρό (1 s)
+Très fort (2 s)	Πολύ ισχυρό (2 s)
+TX — son coupé	TX — ήχος σε σίγαση
+AGC moy.	AGC μετ.
+audio libéré (Mute)	ο ήχος απελευθερώθηκε (Mute)
+audio %s %.1f ms, latence ≈ %.0f ms	ήχος %s %.1f ms, καθυστέρηση ≈ %.0f ms
+partagé	κοινόχρηστο
+ (FI)	 (IF)
+ miroir	 κατοπτρικό
+Enregistrement	Εγγραφή
+Conversion en MP3…	Μετατροπή σε MP3…
+Enregistrement MP3 : 	Εγγραφή MP3 : 
+MP3 indisponible, enregistrement WAV conservé : 	Το MP3 δεν είναι διαθέσιμο, η εγγραφή WAV διατηρήθηκε : 
+REC : démarrer la réception d'abord	REC : ξεκινήστε πρώτα τη λήψη
+REC en cours (MP3 à l'arrêt) : 	REC σε εξέλιξη (MP3 κατά τη διακοπή) : 
+Enregistrement IQ terminé : 	Η εγγραφή IQ ολοκληρώθηκε : 
+Enregistrement IQ : 	Εγγραφή IQ : 
+DIG haut (PKT-U)	DIG άνω (PKT-U)
+DIG bas (PKT-L)	DIG κάτω (PKT-L)
+Réalignement automatique	Αυτόματη επανευθυγράμμιση
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Η πλήρης επανευθυγράμμιση είναι αδύνατη: ελέγχει τον πομποδέκτη. Απαιτούνται συνδεδεμένο HamRadioLink, ενεργό «Έλεγχος», ενεργό Sync, επιλεγμένο VFO A, πομποδέκτης σε λήψη και ξεκινημένη λήψη.
+Réalignement complet : accord sur 7,300 MHz…	Πλήρης επανευθυγράμμιση : κούρδισμα στα 7,300 MHz…
+Réalignement : stabilisation…	Επανευθυγράμμιση : σταθεροποίηση…
+Réalignement interrompu : la réception n'est pas démarrée.	Η επανευθυγράμμιση διακόπηκε : η λήψη δεν έχει ξεκινήσει.
+Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Διακόπηκε : εκπομπή σε εξέλιξη ή χάθηκε η σύνδεση HamRadioLink.\n
+Réalignement complet : mode %s (%d/8)	Πλήρης επανευθυγράμμιση : λειτουργία %s (%d/8)
+mode non obtenu sur le poste (ignoré)	η λειτουργία δεν επιτεύχθηκε στον πομποδέκτη (παραλείφθηκε)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Πλήρης επανευθυγράμμιση : επιστροφή στην αρχική λειτουργία και συχνότητα…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Η πλήρης επανευθυγράμμιση ολοκληρώθηκε. Γενική απόκλιση %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG άνω %.0f, DIG κάτω %.0f, AM %.0f, FM %.0f Hz. Ο πομποδέκτης επανήλθε στα %.3f kHz.
+Réalignement : mesure %d (%d/6)	Επανευθυγράμμιση : μέτρηση %d (%d/6)
+pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	δεν υπάρχουν αρκετοί φορείς ραδιοφωνικής εκπομπής στην ορατή ζώνη (πλέγμα 5 kHz). Κουρδίστε τον πομποδέκτη σε ζώνη ραδιοφωνικής εκπομπής (π.χ. 7,3 MHz) και ξαναδοκιμάστε.
+la mesure de contrôle n'a pas pu être faite.	δεν ήταν δυνατή η μέτρηση ελέγχου.
+déjà aligné (écart %+.1f Hz sur %d porteuses).	ήδη ευθυγραμμισμένο (απόκλιση %+.1f Hz σε %d φορείς).
+décalage du mode	απόκλιση λειτουργίας
+décalage global	γενική απόκλιση
+écart %+.1f Hz → %+.1f Hz (%d porteuses).	απόκλιση %+.1f Hz → %+.1f Hz (%d φορείς).
+Gain par bande	Κέρδος ανά ζώνη
+La réception n'est pas démarrée.	Η λήψη δεν έχει ξεκινήσει.
+Un réalignement est en cours.	Μια επανευθυγράμμιση βρίσκεται σε εξέλιξη.
+Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	Η ρύθμιση όλων των ζωνών ελέγχει τον πομποδέκτη (μόνο λήψη, ποτέ εκπομπή).\nΑπαιτούνται συνδεδεμένο HamRadioLink, ενεργό «Έλεγχος», ενεργό Sync, επιλεγμένο VFO A και πομποδέκτης σε λήψη.
+Gain par bande : parcours des bandes…	Κέρδος ανά ζώνη : διάσχιση των ζωνών…
+Gain par bande : mesure du bruit sur %s…	Κέρδος ανά ζώνη : μέτρηση θορύβου στα %s…
+Réglage du gain interrompu.	Η ρύθμιση κέρδους διακόπηκε.
+Gain par bande : %s (%d/11)…	Κέρδος ανά ζώνη : %s (%d/11)…
+Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Ζώνη %s : ο πομποδέκτης είναι κουρδισμένος στα %.3f MHz.\n\nΡυθμίστε τώρα τη ζώνη (ρύθμιση του ATU, κεραία) : είναι δική σας δουλειά, το πρόγραμμα δεν εκπέμπει ποτέ.\n\nΝαι = μέτρηση θορύβου αυτής της ζώνης\nΌχι = παράλειψη αυτής της ζώνης\nΑκύρωση = διακοπή και επαναφορά του πομποδέκτη όπως πριν
+Gain par bande : %s (%d/11)	Κέρδος ανά ζώνη : %s (%d/11)
+%s : passée\n	%s : παραλείφθηκε\n
+Arrêté par l'opérateur.\n	Διακόπηκε από τον χειριστή.\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s : θόρυβος %.1f dBFS → κέρδος %+.1f dB\n
+Gain %s : %+.1f dB	Κέρδος %s : %+.1f dB
+Gain par bande : retour à la fréquence d'origine…	Κέρδος ανά ζώνη : επιστροφή στην αρχική συχνότητα…
+Terminé. Poste remis sur %.3f kHz.	Τέλος. Ο πομποδέκτης επανήλθε στα %.3f kHz.
+Sortie par défaut de Windows	Προεπιλεγμένη έξοδος των Windows
+Affichage	Προβολή
+Spectre et cascade	Φάσμα και waterfall
+Inverser la position spectre / cascade	Εναλλαγή θέσης φάσματος / waterfall
+Cascade : défilement vers le haut	Waterfall : κύλιση προς τα πάνω
+Spectre fixe (la fréquence se balade dessus)	Σταθερό φάσμα (η συχνότητα κινείται πάνω του)
+Maintien des crêtes (peak hold)	Διατήρηση κορυφών (peak hold)
+Fenêtre du spectre (FFT)	Παράθυρο φάσματος (FFT)
+Palette de la cascade	Παλέτα του waterfall
+Style du spectre	Στυλ του φάσματος
+Lissage du S-mètre	Εξομάλυνση του S-meter
+Afficher l'heure en UTC (décoché : heure locale)	Εμφάνιση ώρας UTC (χωρίς τσεκ : τοπική ώρα)
+Niveau automatique du spectre (une fois)	Αυτόματο επίπεδο φάσματος (μία φορά)
+Réception	Λήψη
+Mode à régler	Λειτουργία προς ρύθμιση
+Filtre du mode	Φίλτρο της λειτουργίας
+Bord bas (distance à la porteuse)	Κάτω άκρο (απόσταση από τον φορέα)
+Bord haut (AM, SAM, FM : demi-largeur)	Άνω άκρο (AM, SAM, FM : μισό πλάτος)
+Pente du filtre : ordre (4 à 16)	Κλίση του φίλτρου : τάξη (4 έως 16)
+4 filtres rapides (boutons sous le S-mètre)	4 γρήγορα φίλτρα (κουμπιά κάτω από το S-meter)
+Filtre %d : bord bas	Φίλτρο %d : κάτω άκρο
+Filtre %d : bord haut	Φίλτρο %d : άνω άκρο
+AGC du mode	AGC της λειτουργίας
+Vitesse de l'AGC	Ταχύτητα του AGC
+Désactivé (gain fixe = seuil)	Απενεργοποιημένο (σταθερό κέρδος = κατώφλι)
+Rapide	Γρήγορο
+Moyen	Μέτριο
+Lent	Αργό
+Seuil / gain AGC	Κατώφλι / κέρδος AGC
+%s : attaque	%s : επίθεση
+%s : décroissance	%s : αποκατάσταση
+%s : maintien	%s : διατήρηση
+Squelch, notch, bruit	Squelch, notch, θόρυβος
+Squelch (−140 = désactivé)	Squelch (−140 = απενεργοποιημένο)
+Fréquence du notch manuel	Συχνότητα του χειροκίνητου notch
+Seuil du blanker NB (× niveau moyen)	Κατώφλι του blanker NB (× μέσο επίπεδο)
+Réduction de bruit NR (0 à 1)	Μείωση θορύβου NR (0 έως 1)
+Audio	Ήχος
+Sortie audio	Έξοδος ήχου
+Mode exclusif (latence minimale, bloque les autres sons)	Αποκλειστική λειτουργία (ελάχιστη καθυστέρηση, μπλοκάρει τους άλλους ήχους)
+Couper le son pendant mon émission (lu via HamRadioLink)	Σίγαση κατά την εκπομπή μου (ανάγνωση μέσω HamRadioLink)
+Égaliseur	Ισοσταθμιστής
+Égaliseur 10 bandes…	Ισοσταθμιστής 10 ζωνών…
+Poste	Πομποδέκτης
+HamRadioLink (fréquence et mode du poste)	HamRadioLink (συχνότητα και λειτουργία του πομποδέκτη)
+Se connecter à HamRadioLink pour suivre le poste	Σύνδεση στο HamRadioLink για παρακολούθηση του πομποδέκτη
+Piloter le poste (envoyer fréquence et mode)	Έλεγχος του πομποδέκτη (αποστολή συχνότητας και λειτουργίας)
+Adresse du serveur	Διεύθυνση διακομιστή
+Port	Θύρα
+Clé	Κλειδί
+SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device : ρυθμός IQ, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Βαθμονόμηση (IF, αποκλίσεις, κατοπτρικό, επανευθυγράμμιση)… (κλείνει αυτό το παράθυρο)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Η βαθμονόμηση αλλάζει μόνο εδώ (ή στο Επιλογές > Βαθμονόμηση).
+Gain de réception par bande (spectre, S-mètre et son)	Κέρδος λήψης ανά ζώνη (φάσμα, S-meter και ήχος)
+Bande actuelle : %s — gain appliqué : %+.1f dB	Τρέχουσα ζώνη : %s — εφαρμοζόμενο κέρδος : %+.1f dB
+Réglage automatique	Αυτόματη ρύθμιση
+Niveau de bruit visé	Στοχευμένο επίπεδο θορύβου
+Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)	Επίπεδο θορύβου που μετρήθηκε εδώ : %.1f dBFS (τρέχον κέρδος %+.1f dB)
+Régler la bande actuelle (mesure de 6 s)	Ρύθμιση της τρέχουσας ζώνης (μέτρηση 6 s)
+Régler toutes les bandes (commande le poste)	Ρύθμιση όλων των ζωνών (ελέγχει τον πομποδέκτη)
+Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,	Όλες οι ζώνες : ο πομποδέκτης κουρδίζεται σε κάθε ζώνη, εσείς ρυθμίζετε το ATU,
+puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.	και μετά επιβεβαιώνετε ; το πρόγραμμα δεν εκπέμπει ποτέ. Ίδιο στοχευμένο επίπεδο θορύβου σε κάθε ζώνη.
+Radiodiffusion voisine : gain de la bande amateur la plus proche.	Γειτονική ραδιοφωνική εκπομπή : κέρδος της πλησιέστερης ζώνης ραδιοερασιτεχνών.
+Diagnostic	Διάγνωση
+Journal de diagnostic	Αρχείο καταγραφής διάγνωσης
+Exporter le journal de diagnostic…	Εξαγωγή του αρχείου καταγραφής διάγνωσης…
+Crée un fichier texte : version, Windows, matériel USB, réglages, événements.	Δημιουργεί αρχείο κειμένου : έκδοση, Windows, υλικό USB, ρυθμίσεις, συμβάντα.
+Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.	Καμία συσκευή δεν είναι ανοιχτή. Αρχείο στο Documents\\ColibrinanoLink.
+Récepteurs SDR	Δέκτες SDR
+Matériel USB détecté sur ce PC…	Υλικό USB που εντοπίστηκε σε αυτόν τον υπολογιστή…
+Récepteurs SDR connus et état de prise en charge…	Γνωστοί δέκτες SDR και κατάσταση υποστήριξης…
+Mémoires	Μνήμες
+Fréquences et bandes	Συχνότητες και ζώνες
+Mémoires de fréquences…	Μνήμες συχνοτήτων…
+Gestionnaire de bandes (FreqMgr)…	Διαχειριστής ζωνών (FreqMgr)…
+Réglages ColibrinanoLink	Ρυθμίσεις ColibrinanoLink
+Calibration de la ColibriNANO	Βαθμονόμηση του ColibriNANO
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Το κλειδί είναι στην έξοδο IF του πομποδέκτη (εμφάνιση = συχνότητα του πομποδέκτη)
+Fréquence FI	Συχνότητα IF
+Décalage global	Γενική απόκλιση
+Décalages par mode (Hz) :	Αποκλίσεις ανά λειτουργία (Hz) :
+CW (bande haute)	CW (άνω πλευρική)
+CW (bande basse, CW-R)	CW (κάτω πλευρική, CW-R)
+DIG (bande haute, PKT-U)	DIG (άνω πλευρική, PKT-U)
+DIG (bande basse, PKT-L)	DIG (κάτω πλευρική, PKT-L)
+Inverser le signe des décalages de mode	Αντιστροφή προσήμου των αποκλίσεων λειτουργίας
+Miroir du spectre RF en général (inversion de spectre)	Κατοπτρικό φάσμα RF γενικά (αναστροφή φάσματος)
+Miroir seulement à partir d'une fréquence :	Κατοπτρικό μόνο από μια συχνότητα και πάνω :
+… fréquence limite	… συχνότητα ορίου
+Horloge du convertisseur de la clé	Ρολόι του μετατροπέα του κλειδιού
+Niveau correspondant à S9	Επίπεδο που αντιστοιχεί σε S9
+Valeurs d'origine et alignement	Αρχικές τιμές και ευθυγράμμιση
+Réinit : valeurs d'origine de cette clé	Reset : αρχικές τιμές αυτού του κλειδιού
+Réalignement automatique (tous les modes, commande le poste)	Αυτόματη επανευθυγράμμιση (όλες οι λειτουργίες, ελέγχει τον πομποδέκτη)
+Réalignement rapide (mode en cours seulement)	Γρήγορη επανευθυγράμμιση (μόνο η τρέχουσα λειτουργία)
+Calibration	Βαθμονόμηση
+Bande passante — mode %s	Ζώνη διέλευσης — λειτουργία %s
+Hauteur du son CW	Τόνος CW
+Largeur du filtre	Πλάτος φίλτρου
+Bord haut	Άνω άκρο
+Largeur totale du filtre	Συνολικό πλάτος φίλτρου
+Ordre du filtre (4 à 16)	Τάξη φίλτρου (4 έως 16)
+Bande passante et AGC	Ζώνη διέλευσης και AGC
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — λήψη ColibriNANO με χαμηλή καθυστέρηση\n\n• Κλικ στο waterfall ή στο φάσμα : κούρδισμα. Ροδέλα : κούρδισμα (Shift = ×10, Ctrl = zoom).\n• Σύρετε τις κίτρινες γραμμές του φάσματος : ζώνη διέλευσης. Δεξί κλικ + σύρσιμο : zoom. Μεσαίο κλικ : μηδενίζει την απόκλιση.\n• Ψηφία της συχνότητας : κλικ πάνω = +, κλικ κάτω = −, ή ροδέλα.\n• Χωρίς συντομεύσεις πληκτρολογίου : όλα ελέγχονται με το ποντίκι.\n• SDR-Device : ρυθμός IQ και ATT/Preamp (−31,5 έως +6 dB, λειτουργία Auto). Επιλογές > Βαθμονόμηση : ρυθμίσεις του κλειδιού (μοναδικό σημείο).\n• Ράδιο IF : το κλειδί είναι στην έξοδο IF του πομποδέκτη ; το HamRadioLink παρακολουθεί τη συχνότητα και τη λειτουργία του πομποδέκτη (Έλεγχος : τις στέλνει επίσης).\n• REC : εγγράφει τον ήχο σε MP3 στο Documents\\ColibrinanoLink. Το κλείσιμο κατά τη διάρκεια REC ρωτά αν θα αποθηκευτεί το QSO.\n\nΌλες οι ρυθμίσεις γίνονται στην οθόνη και αποθηκεύονται αυτόματα.
+Aide	Βοήθεια
++6 dB (préampli)	+6 dB (preamp)
+SDR-Device : clé ColibriNANO	SDR-Device : κλειδί ColibriNANO
+Cadence d'échantillonnage IQ	Ρυθμός δειγματοληψίας IQ
+Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto : η εξασθένηση ακολουθεί το επίπεδο του μετατροπέα (κορεσμός = περισσότερη εξασθένηση)
+Valeur actuelle de la clé : 	Τρέχουσα τιμή του κλειδιού : 
+Autres récepteurs SDR : liste et état de prise en charge…	Άλλοι δέκτες SDR : λίστα και κατάσταση υποστήριξης…
+Soundcard : sortie audio	Soundcard : έξοδος ήχου
+Réglages…  (onglets)	Ρυθμίσεις…  (καρτέλες)
+Calibration…	Βαθμονόμηση…
+Maintien des crêtes (Peak hold)	Διατήρηση κορυφών (Peak hold)
+Afficher l'heure en UTC	Εμφάνιση ώρας UTC
+Démarrage automatique	Αυτόματη εκκίνηση
+Égaliseur…	Ισοσταθμιστής…
+Niveau automatique du spectre	Αυτόματο επίπεδο φάσματος
+Lissage du S-mètre (moyennage dans le temps)	Εξομάλυνση του S-meter (μέσος όρος στον χρόνο)
+Lissage du S-mètre : 	Εξομάλυνση του S-meter : 
+Fenêtre du spectre (du moins précis au plus précis)	Παράθυρο φάσματος (από το λιγότερο στο πιο ακριβές)
+Fenêtre du spectre : 	Παράθυρο φάσματος : 
+Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Σταθερό φάσμα : το παράθυρο δεν κινείται, η συχνότητα (και ο πομποδέκτης) κινούνται πάνω του
+Fréquence fixe au centre : le spectre défile autour de la fréquence	Σταθερή συχνότητα στο κέντρο : το φάσμα κυλά γύρω από τη συχνότητα
+ mémorisée	 αποθηκεύτηκε
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT : το HamRadioLink δεν είναι συνδεδεμένο ή ο «Έλεγχος του πομποδέκτη» είναι απενεργοποιημένος
+PTT : retour en réception	PTT : επιστροφή σε λήψη
+PTT : émission	PTT : εκπομπή
+Émission arrêtée automatiquement après 	Η εκπομπή σταμάτησε αυτόματα μετά από 
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (χρονικό όριο ασφαλείας, δεξί κλικ στο PTT για αλλαγή)
+Délai de sécurité TX (bouton PTT)	Χρονικό όριο ασφαλείας TX (κουμπί PTT)
+Délai de sécurité TX : 	Χρονικό όριο ασφαλείας TX : 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Προσαρμοσμένο πλάτος : σύρετε τις κίτρινες γραμμές του φάσματος ή Επιλογές > Ρυθμίσεις > Λήψη
+Filtre 	Φίλτρο 
+Latence mini : mode exclusif activé (bloque les autres sons)	Ελάχ. καθυστέρηση : η αποκλειστική λειτουργία ενεργοποιήθηκε (μπλοκάρει τους άλλους ήχους)
+Latence mini désactivée : mode partagé	Ελάχ. καθυστέρηση απενεργοποιημένη : κοινόχρηστη λειτουργία
+VFO B : accord = VFO B du poste	VFO B : κούρδισμα = VFO B του πομποδέκτη
+VFO A : accord = VFO A du poste	VFO A : κούρδισμα = VFO A του πομποδέκτη
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync : η λήψη παίρνει τη συχνότητα και τη λειτουργία του πομπού
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync off : ελεύθερο κούρδισμα, τίποτα δεν στέλνεται στον πομπό
+Flux interrompu	Η ροή διακόπηκε
+Auto gain (le seuil suit le bruit de fond)	Auto gain (το κατώφλι ακολουθεί τον θόρυβο υποβάθρου)
+Dossier des enregistrements	Φάκελος εγγραφών
+Dossier des enregistrements : 	Φάκελος εγγραφών : 
+Notchs manuels effacés	Τα χειροκίνητα notch διαγράφηκαν
+Largeur des notchs	Πλάτος των notch
+Largeur des notchs : %.0f Hz	Πλάτος των notch : %.0f Hz
+Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	Μια εγγραφή βρίσκεται σε εξέλιξη.\nΝα αποθηκευτεί το QSO πριν το κλείσιμο ;\n\nΝαι = αποθήκευση (MP3), Όχι = εγκατάλειψη της εγγραφής, Ακύρωση = παραμονή.
+Annuler	Ακύρωση
+Mémoires de fréquences	Μνήμες συχνοτήτων
+Nom de la nouvelle mémoire :	Όνομα της νέας μνήμης :
+Rappeler	Ανάκληση
+Ajouter l'actuelle	Προσθήκη της τρέχουσας
+Supprimer	Διαγραφή
+Fermer	Κλείσιμο
+Égaliseur audio de réception	Ισοσταθμιστής ήχου λήψης
+Égaliseur actif	Ενεργός ισοσταθμιστής
+Tout à 0 dB	Όλα στα 0 dB
+Supprimer toutes les entrées ?	Να διαγραφούν όλες οι εγγραφές ;
+Gestionnaire de fréquences	Διαχειριστής συχνοτήτων
+Gestionnaire de fréquences + bandes	Διαχειριστής συχνοτήτων + ζωνών
+Début	Αρχή
+Accord	Κούρδισμα
+Mode	Λειτουργία
+Ajouter	Προσθήκη
+Insérer	Εισαγωγή
+Remplacer	Αντικατάσταση
+Monter	Μετακίνηση πάνω
+Descendre	Μετακίνηση κάτω
+Tout supprimer	Διαγραφή όλων
+Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Μη έγκυρη συχνότητα : πληκτρολογήστε τιμή σε kHz, π.χ. 7074 ή 14074.5
+Auto %d min	Auto %d λεπτά
+Mémorisée dans les mémoires de fréquences.	Αποθηκεύτηκε στις μνήμες συχνοτήτων.
+Mem — 20 dernières fréquences	Mem — τελευταίες 20 συχνότητες
+Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Κενή λίστα : το «Store» ή η αυτόματη εγγραφή τη γεμίζουν.
+Double-clic : rappeler la fréquence et le mode.	Διπλό κλικ : ανάκληση της συχνότητας και της λειτουργίας.
+Mémoriser	Αποθήκευση
+Fréquence (kHz)	Συχνότητα (kHz)
+USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».	USB 2 FTDI FT232H (0403:6014), όνομα USB «ColibriNANO».
+Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.	Ρυθμός IQ από 96 k έως 2,56 M, ATT / preamp, φάσμα και ήχος με χαμηλή καθυστέρηση.
+Réglé et testé : c'est le récepteur de ce logiciel.	Ρυθμισμένο και δοκιμασμένο : είναι ο δέκτης αυτού του προγράμματος.
+RX888 mk2 / mk3 (carte SDDC)	RX888 mk2 / mk3 (πλακέτα SDDC)
+en préparation (essais par un tiers)	υπό προετοιμασία (δοκιμές από τρίτο)
+USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.	USB 3 Cypress FX3 : 04B4:00F3 κατά την εκκίνηση, μετά 04B4:00F1 μετά τη φόρτωση του firmware.
+ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.	ADC LTC2208 16 bit, ροή 16 bit έως 135 MS/s ; ρολόι και κέρδος με εντολές USB.
+Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.	Τεκμηριωμένες εντολές (MIT) : AA εκκίνηση, AB διακοπή, B2 ρολόι ADC, B6 εξασθενητής / VGA.
+Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).	Δεν έχει συνδεθεί ακόμη : λείπει δοκιμή στην πραγματική πλακέτα (χρησιμοποιήστε την εξαγωγή διάγνωσης).
+SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)	SDR 12 bit «MSI.SDR» (κλώνος RSP1, AliExpress)
+en préparation	υπό προετοιμασία
+Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.	Τσιπ Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bit, ζώνη 10 MHz.
+10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).	Ανακοινώνονται 10 kHz έως 2 GHz ; πολλές είσοδοι κεραίας ανάλογα με τον πωλητή (4 ή 5).
+Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.	Ελεύθερο πρόγραμμα οδήγησης libmirisdr (GPL) ή API SDRplay : να επιλεγεί πριν από κάθε ανάπτυξη.
+Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.	Αγοραστής αναφέρει αγγελία «4 θύρες» που δεν αναγνωρίζεται μέσω USB : να ελεγχθεί πρώτα.
+SDRplay RSP1A / RSPdx (officiels)	SDRplay RSP1A / RSPdx (επίσημα)
+possible, non prévu	πιθανό, μη προγραμματισμένο
+12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.	12 έως 14 bit, 1 kHz έως 2 GHz, ζώνη έως 10 MHz.
+Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).	Απαιτεί το ιδιόκτητο API της SDRplay (DLL και άδεια του κατασκευαστή).
+12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.	12 bit, 24 έως 1800 MHz, ζώνη 10 MHz (R2) ή 6 MHz (Mini), USB 1D50:60A1.
+Bibliothèque libairspy sous licence libre (BSD).	Η βιβλιοθήκη libairspy με ελεύθερη άδεια (BSD).
+8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.	8 bit, 1 MHz έως 6 GHz, ζώνη έως 20 MHz, USB 1D50:6089.
+Bibliothèque libhackrf sous licence libre (BSD).	Η βιβλιοθήκη libhackrf με ελεύθερη άδεια (BSD).
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.	8 bit, 2,4 MS/s, USB 0BDA:2832 ή 0BDA:2838.
+librtlsdr sous licence GPL : à examiner avant toute diffusion.	Το librtlsdr με άδεια GPL : να εξεταστεί πριν από κάθε διάθεση.
+Récepteurs SDR connus	Γνωστοί δέκτες SDR
+Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	Μόνο το ColibriNANO είναι ενεργό. Οι υπόλοιποι τεκμηριώνονται για δοκιμές.
+La réception de la ColibriNANO n'est pas modifiée par ces entrées.	Η λήψη του ColibriNANO δεν τροποποιείται από αυτές τις εγγραφές.
+✔ Détecté sur ce PC	✔ Εντοπίστηκε σε αυτόν τον υπολογιστή
+Non détecté sur ce PC	Δεν εντοπίστηκε σε αυτόν τον υπολογιστή
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	Υλικό USB που εντοπίστηκε (μόνο ανάγνωση, τίποτα δεν ανοίγει) :\n\n
+Matériel USB	Υλικό USB
+Impossible d'écrire le fichier de diagnostic.	Αδύνατη η εγγραφή του αρχείου διάγνωσης.
+Diagnostic exporté : 	Η διάγνωση εξήχθη : 
+Journal de diagnostic enregistré :\n\n	Το αρχείο καταγραφής διάγνωσης αποθηκεύτηκε :\n\n
+\n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nΣτείλτε αυτό το αρχείο μαζί με την αναφορά της δοκιμής σας.
+Langue	Γλώσσα
+Langue : %s	Γλώσσα : %s
+exclusif	αποκλειστική
+pilotage	έλεγχος
+lecture	ανάγνωση
+connexion…	σύνδεση…
+perdus : %llu	χαμένα : %llu
+ftd2xx.dll introuvable	το ftd2xx.dll δεν βρέθηκε
+aucun peripherique FTDI	καμία συσκευή FTDI
+la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	το ColibriNANO είναι ήδη ανοιχτό από άλλο πρόγραμμα (ExpertSDR3, HDSDR...)
+ColibriNANO non trouvee (verifier le cordon USB)	το ColibriNANO δεν βρέθηκε (ελέγξτε το καλώδιο USB)
+ouverture de la ColibriNANO impossible	αδύνατο άνοιγμα του ColibriNANO
+clé non ouverte	το κλειδί δεν είναι ανοιχτό
+débit invalide	μη έγκυρος ρυθμός δειγματοληψίας
+échec d'envoi des commandes à la clé	αποτυχία αποστολής εντολών στο κλειδί
+WASAPI : énumérateur indisponible	WASAPI : ο απαριθμητής δεν είναι διαθέσιμος
+aucune sortie audio par défaut	δεν υπάρχει προεπιλεγμένη έξοδος ήχου
+sortie audio inaccessible	η έξοδος ήχου δεν είναι προσβάσιμη
+service de rendu exclusif indisponible	η υπηρεσία αποκλειστικής αναπαραγωγής δεν είναι διαθέσιμη
+initialisation audio impossible	αδύνατη αρχικοποίηση ήχου
+service de rendu audio indisponible	η υπηρεσία αναπαραγωγής ήχου δεν είναι διαθέσιμη
+actif	ενεργό

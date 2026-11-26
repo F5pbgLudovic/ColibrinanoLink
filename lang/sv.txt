@@ -1,0 +1,335 @@
+Autres fréquences	Andra frekvenser
+Classique (bleu, vert, jaune, rouge)	Klassisk (blå, grön, gul, röd)
+Arc-en-ciel	Regnbåge
+Chaud (noir, rouge, jaune, blanc)	Varm (svart, röd, gul, vit)
+Gris (noir et blanc)	Grå (svart och vit)
+Phosphore vert	Grön fosfor
+Glace (bleu et cyan)	Is (blå och cyan)
+Plasma (violet, orange, jaune)	Plasma (violett, orange, gul)
+Ambre	Bärnsten
+Classique (vert, jaune, rouge)	Klassisk (grön, gul, röd)
+Bleu glace	Isblå
+Blanc	Vit
+Violet	Violett
+Accord verrouillé (Maj+T pour déverrouiller)	Avstämning låst (Skift+T för att låsa upp)
+Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Avstämning låst på transceivern: aktivera «Styr» för att stämma av transceivern härifrån
+Arrêtée	Stoppad
+Erreur clé : 	Dongelfel: 
+Erreur audio : 	Ljudfel: 
+Erreur démarrage : 	Startfel: 
+En marche	Igång
+Audio : reprise impossible (	Ljud: kan inte återupptas (
+Spectre : bande %s (%.3f à %.3f MHz)	Spektrum: band %s (%.3f till %.3f MHz)
+%d points — RBW %.1f Hz	%d punkter — RBW %.1f Hz
+AGC arrêt	AGC av
+AGC rapide	AGC snabb
+AGC moyen	AGC medel
+AGC lent	AGC långsam
+Rectangulaire (aucune fenêtre) — lobes −13 dB	Rektangulär (inget fönster) — sidolober −13 dB
+Hann (défaut) — lobes −31 dB	Hann (standard) — sidolober −31 dB
+Hamming — lobes −43 dB	Hamming — sidolober −43 dB
+Blackman — lobes −58 dB	Blackman — sidolober −58 dB
+Nuttall (4 termes) — lobes −93 dB	Nuttall (4 termer) — sidolober −93 dB
+Blackman-Harris (4 termes) — lobes −92 dB	Blackman-Harris (4 termer) — sidolober −92 dB
+Blackman-Nuttall — lobes −98 dB	Blackman-Nuttall — sidolober −98 dB
+Kaiser β = 9 — lobes −80 dB	Kaiser β = 9 — sidolober −80 dB
+Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — sidolober −120 dB (mycket hög precision)
+Flat-top — niveau exact des raies	Flat-top — exakt nivå på linjerna
+Gauss — sans rebonds, raies larges	Gauss — inga översläng, breda linjer
+Latence mini	Min. latens
+IF shift %+.0f Hz (clic milieu = 0)	IF shift %+.0f Hz (mittenklick = 0)
+Aucun (instantané)	Ingen (omedelbar)
+Très faible (0,15 s)	Mycket svag (0,15 s)
+Faible (0,3 s)	Svag (0,3 s)
+Moyen (0,6 s)	Medel (0,6 s)
+Fort (1 s)	Stark (1 s)
+Très fort (2 s)	Mycket stark (2 s)
+TX — son coupé	TX — ljud av
+AGC moy.	AGC med.
+audio libéré (Mute)	ljud frigivet (Mute)
+audio %s %.1f ms, latence ≈ %.0f ms	ljud %s %.1f ms, latens ≈ %.0f ms
+partagé	delat
+ (FI)	 (IF)
+ miroir	 spegling
+Enregistrement	Inspelning
+CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
+Conversion en MP3…	Konverterar till MP3…
+Enregistrement MP3 : 	MP3-inspelning: 
+MP3 indisponible, enregistrement WAV conservé : 	MP3 inte tillgängligt, WAV-inspelningen sparad: 
+REC : démarrer la réception d'abord	REC: starta mottagningen först
+REC en cours (MP3 à l'arrêt) : 	REC pågår (MP3 vid stopp): 
+Enregistrement IQ terminé : 	IQ-inspelning klar: 
+Enregistrement IQ : 	IQ-inspelning: 
+DIG haut (PKT-U)	DIG hög (PKT-U)
+DIG bas (PKT-L)	DIG låg (PKT-L)
+Réalignement automatique	Automatisk omjustering
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Fullständig omjustering inte möjlig: den styr transceivern. HamRadioLink måste vara ansluten, «Styr» aktivt, Sync aktivt, VFO A vald, transceivern i mottagning och mottagningen startad.
+Réalignement complet : accord sur 7,300 MHz…	Fullständig omjustering: avstämning på 7,300 MHz…
+Réalignement : stabilisation…	Omjustering: stabilisering…
+Réalignement interrompu : la réception n'est pas démarrée.	Omjustering avbruten: mottagningen är inte startad.
+Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Avbruten: sändning pågår eller HamRadioLink-anslutningen förlorad.\n
+Réalignement complet : mode %s (%d/8)	Fullständig omjustering: läge %s (%d/8)
+mode non obtenu sur le poste (ignoré)	läge inte erhållet från transceivern (ignorerat)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Fullständig omjustering: tillbaka till ursprungligt läge och frekvens…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Fullständig omjustering klar. Global offset %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG hög %.0f, DIG låg %.0f, AM %.0f, FM %.0f Hz. Transceivern återställd till %.3f kHz.
+Réalignement : mesure %d (%d/6)	Omjustering: mätning %d (%d/6)
+pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	för få rundradiobärvågor i det synliga bandet (5 kHz-raster). Stäm av transceivern mot ett rundradioband (till exempel 7,3 MHz) och börja om.
+la mesure de contrôle n'a pas pu être faite.	kontrollmätningen kunde inte utföras.
+déjà aligné (écart %+.1f Hz sur %d porteuses).	redan justerad (avvikelse %+.1f Hz på %d bärvågor).
+décalage du mode	lägesoffset
+décalage global	global offset
+écart %+.1f Hz → %+.1f Hz (%d porteuses).	avvikelse %+.1f Hz → %+.1f Hz (%d bärvågor).
+Gain par bande	Förstärkning per band
+La réception n'est pas démarrée.	Mottagningen är inte startad.
+Un réalignement est en cours.	En omjustering pågår.
+Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	Inställning av alla band styr transceivern (endast mottagning, aldrig sändning).\nHamRadioLink måste vara ansluten, «Styr» aktivt, Sync aktivt, VFO A vald och transceivern i mottagning.
+Gain par bande : parcours des bandes…	Förstärkning per band: går igenom banden…
+Gain par bande : mesure du bruit sur %s…	Förstärkning per band: mäter brus på %s…
+Réglage du gain interrompu.	Förstärkningsinställningen avbruten.
+Gain par bande : %s (%d/11)…	Förstärkning per band: %s (%d/11)…
+Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Band %s: transceivern är avstämd på %.3f MHz.\n\nJustera nu bandet (antennkopplarens avstämning, antenn): det gör du själv, programmet sänder aldrig.\n\nJa = mät bruset på detta band\nNej = hoppa över detta band\nAvbryt = stoppa och återställ transceivern som förut
+Gain par bande : %s (%d/11)	Förstärkning per band: %s (%d/11)
+%s : passée\n	%s: överhoppad\n
+Arrêté par l'opérateur.\n	Stoppad av operatören.\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s: brus %.1f dBFS → förstärkning %+.1f dB\n
+Gain %s : %+.1f dB	Förstärkning %s: %+.1f dB
+Gain par bande : retour à la fréquence d'origine…	Förstärkning per band: tillbaka till ursprungsfrekvensen…
+Terminé. Poste remis sur %.3f kHz.	Klart. Transceivern återställd till %.3f kHz.
+Sortie par défaut de Windows	Windows standardutgång
+Affichage	Visning
+Spectre et cascade	Spektrum och waterfall
+Inverser la position spectre / cascade	Växla plats för spektrum / waterfall
+Cascade : défilement vers le haut	Waterfall: rullning uppåt
+Spectre fixe (la fréquence se balade dessus)	Fast spektrum (frekvensen rör sig över det)
+Maintien des crêtes (peak hold)	Topphållning (peak hold)
+Fenêtre du spectre (FFT)	Spektrumfönster (FFT)
+Palette de la cascade	Waterfall-palett
+Style du spectre	Spektrumstil
+Lissage du S-mètre	S-mätarens utjämning
+Afficher l'heure en UTC (décoché : heure locale)	Visa tiden i UTC (avmarkerat: lokal tid)
+Niveau automatique du spectre (une fois)	Automatisk spektrumnivå (en gång)
+Réception	Mottagning
+Mode à régler	Läge att ställa in
+Filtre du mode	Lägesfilter
+Bord bas (distance à la porteuse)	Nedre kant (avstånd till bärvågen)
+Bord haut (AM, SAM, FM : demi-largeur)	Övre kant (AM, SAM, FM: halv bredd)
+Pente du filtre : ordre (4 à 16)	Filterbrant: ordning (4 till 16)
+4 filtres rapides (boutons sous le S-mètre)	4 snabbfilter (knappar under S-mätaren)
+Filtre %d : bord bas	Filter %d: nedre kant
+Filtre %d : bord haut	Filter %d: övre kant
+AGC du mode	Lägets AGC
+Vitesse de l'AGC	AGC-hastighet
+Désactivé (gain fixe = seuil)	Avstängd (fast förstärkning = tröskel)
+Rapide	Snabb
+Moyen	Medel
+Lent	Långsam
+Seuil / gain AGC	AGC-tröskel / förstärkning
+%s : attaque	%s: attack
+%s : décroissance	%s: avklingning
+%s : maintien	%s: hold
+Squelch, notch, bruit	Squelch, notch, brus
+Squelch (−140 = désactivé)	Squelch (−140 = avstängd)
+Fréquence du notch manuel	Manuell notch-frekvens
+Seuil du blanker NB (× niveau moyen)	Tröskel för NB-blanker (× medelnivå)
+Réduction de bruit NR (0 à 1)	Brusreducering NR (0 till 1)
+Audio	Ljud
+Sortie audio	Ljudutgång
+Mode exclusif (latence minimale, bloque les autres sons)	Exklusivt läge (minimal latens, blockerar andra ljud)
+Couper le son pendant mon émission (lu via HamRadioLink)	Stäng av ljudet under min sändning (läses via HamRadioLink)
+Égaliseur	Equalizer
+Égaliseur 10 bandes…	Equalizer med 10 band…
+Poste	Transceiver
+HamRadioLink (fréquence et mode du poste)	HamRadioLink (transceiverns frekvens och läge)
+Se connecter à HamRadioLink pour suivre le poste	Anslut till HamRadioLink för att följa transceivern
+Piloter le poste (envoyer fréquence et mode)	Styr transceivern (skicka frekvens och läge)
+Adresse du serveur	Serveradress
+Clé	Dongel
+SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: IQ-hastighet, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibrering (IF, offset, spegling, omjustering)… (stänger detta fönster)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Kalibreringen ändras endast här (eller i Options > Kalibrering).
+Gain de réception par bande (spectre, S-mètre et son)	Mottagningsförstärkning per band (spektrum, S-mätare och ljud)
+Bande actuelle : %s — gain appliqué : %+.1f dB	Aktuellt band: %s — använd förstärkning: %+.1f dB
+Réglage automatique	Automatisk inställning
+Niveau de bruit visé	Önskad brusnivå
+Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)	Brusnivå uppmätt här: %.1f dBFS (aktuell förstärkning %+.1f dB)
+Régler la bande actuelle (mesure de 6 s)	Ställ in aktuellt band (mätning på 6 s)
+Régler toutes les bandes (commande le poste)	Ställ in alla band (styr transceivern)
+Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,	Alla band: transceivern stäms av på varje band, du justerar antennkopplaren,
+puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.	sedan bekräftar du; programmet sänder aldrig. Samma önskade brusnivå på varje band.
+Radiodiffusion voisine : gain de la bande amateur la plus proche.	Närliggande rundradio: förstärkning för närmaste amatörband.
+Diagnostic	Diagnostik
+Journal de diagnostic	Diagnostiklogg
+Exporter le journal de diagnostic…	Exportera diagnostikloggen…
+Crée un fichier texte : version, Windows, matériel USB, réglages, événements.	Skapar en textfil: version, Windows, USB-hårdvara, inställningar, händelser.
+Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.	Ingen enhet är öppen. Filen finns i Dokument\\ColibrinanoLink.
+Récepteurs SDR	SDR-mottagare
+Matériel USB détecté sur ce PC…	USB-hårdvara som hittats på denna dator…
+Récepteurs SDR connus et état de prise en charge…	Kända SDR-mottagare och supportstatus…
+Mémoires	Minnen
+Fréquences et bandes	Frekvenser och band
+Mémoires de fréquences…	Frekvensminnen…
+Gestionnaire de bandes (FreqMgr)…	Bandhanterare (FreqMgr)…
+Réglages ColibrinanoLink	Inställningar ColibrinanoLink
+Calibration de la ColibriNANO	Kalibrering av ColibriNANO
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Dongeln sitter på transceiverns IF-utgång (visning = transceiverns frekvens)
+Fréquence FI	IF-frekvens
+Décalage global	Global offset
+Décalages par mode (Hz) :	Offset per läge (Hz):
+CW (bande haute)	CW (övre band)
+CW (bande basse, CW-R)	CW (nedre band, CW-R)
+DIG (bande haute, PKT-U)	DIG (övre band, PKT-U)
+DIG (bande basse, PKT-L)	DIG (nedre band, PKT-L)
+Inverser le signe des décalages de mode	Invertera tecknet på lägesoffseten
+Miroir du spectre RF en général (inversion de spectre)	Spegla RF-spektrumet generellt (spektruminvertering)
+Miroir seulement à partir d'une fréquence :	Spegla endast från en frekvens:
+… fréquence limite	… gränsfrekvens
+Horloge du convertisseur de la clé	Dongelns omvandlarklocka
+Niveau correspondant à S9	Nivå motsvarande S9
+Valeurs d'origine et alignement	Ursprungsvärden och justering
+Réinit : valeurs d'origine de cette clé	Återställ: ursprungsvärden för denna dongel
+Réalignement automatique (tous les modes, commande le poste)	Automatisk omjustering (alla lägen, styr transceivern)
+Réalignement rapide (mode en cours seulement)	Snabb omjustering (endast aktuellt läge)
+Calibration	Kalibrering
+Bande passante — mode %s	Bandbredd — läge %s
+Hauteur du son CW	CW-tonhöjd
+Largeur du filtre	Filterbredd
+Bord haut	Övre kant
+Largeur totale du filtre	Total filterbredd
+Ordre du filtre (4 à 16)	Filterordning (4 till 16)
+Bande passante et AGC	Bandbredd och AGC
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO-mottagning med låg latens\n\n• Klicka i waterfall eller spektrum: stäm av. Mushjul: stäm av (Skift = ×10, Ctrl = zoom).\n• Dra de gula linjerna i spektrumet: bandbredd. Högerklick + dra: zoom. Mittenklick: nollställ offset.\n• Frekvensens siffror: klicka upptill = +, nedtill = −, eller mushjul.\n• Inga kortkommandon: allt styrs med musen.\n• SDR-Device: IQ-hastighet och ATT/Preamp (−31,5 till +6 dB, Auto-läge). Options > Kalibrering: dongelns inställningar (enda stället).\n• IF radio: dongeln sitter på transceiverns IF-utgång; HamRadioLink följer transceiverns frekvens och läge (Styr: skickar dem också).\n• REC: spelar in ljudet som MP3 i Dokument\\ColibrinanoLink. Stängning under en REC frågar om QSO:t ska sparas.\n\nAlla inställningar görs på skärmen och sparas automatiskt.
+Aide	Hjälp
++6 dB (préampli)	+6 dB (förförstärkare)
+SDR-Device : clé ColibriNANO	SDR-Device: ColibriNANO-dongel
+Cadence d'échantillonnage IQ	IQ-samplingshastighet
+Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: dämpningen följer omvandlarens nivå (överstyrning = mer dämpning)
+Valeur actuelle de la clé : 	Dongelns aktuella värde: 
+Autres récepteurs SDR : liste et état de prise en charge…	Andra SDR-mottagare: lista och supportstatus…
+Soundcard : sortie audio	Soundcard: ljudutgång
+Réglages…  (onglets)	Inställningar…  (flikar)
+Calibration…	Kalibrering…
+Maintien des crêtes (Peak hold)	Topphållning (Peak hold)
+Afficher l'heure en UTC	Visa tiden i UTC
+Démarrage automatique	Automatisk start
+Égaliseur…	Equalizer…
+Niveau automatique du spectre	Automatisk spektrumnivå
+Lissage du S-mètre (moyennage dans le temps)	S-mätarens utjämning (medelvärde över tid)
+Lissage du S-mètre : 	S-mätarens utjämning: 
+Fenêtre du spectre (du moins précis au plus précis)	Spektrumfönster (från minst till mest exakt)
+Fenêtre du spectre : 	Spektrumfönster: 
+Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Fast spektrum: fönstret rör sig inte, frekvensen (och transceivern) förflyttas i det
+Fréquence fixe au centre : le spectre défile autour de la fréquence	Fast frekvens i mitten: spektrumet rullar runt frekvensen
+Mem : 	Mem: 
+ mémorisée	 sparad
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT: HamRadioLink inte ansluten eller «Styr transceivern» avaktiverat
+PTT : retour en réception	PTT: tillbaka till mottagning
+PTT : émission	PTT: sändning
+Émission arrêtée automatiquement après 	Sändningen stoppades automatiskt efter 
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (säkerhetstid, högerklicka på PTT för att ändra)
+Délai de sécurité TX (bouton PTT)	TX-säkerhetstid (PTT-knapp)
+Délai de sécurité TX : 	TX-säkerhetstid: 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Anpassad bredd: dra de gula linjerna i spektrumet, eller Options > Inställningar > Mottagning
+Filtre 	Filter 
+Latence mini : mode exclusif activé (bloque les autres sons)	Min. latens: exklusivt läge aktiverat (blockerar andra ljud)
+Latence mini désactivée : mode partagé	Min. latens avstängd: delat läge
+VFO B : accord = VFO B du poste	VFO B: avstämning = transceiverns VFO B
+VFO A : accord = VFO A du poste	VFO A: avstämning = transceiverns VFO A
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync: mottagningen följer sändarens frekvens och läge
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync av: fri avstämning, inget skickas till sändaren
+Flux interrompu	Flödet avbrutet
+Auto gain (le seuil suit le bruit de fond)	Auto gain (tröskeln följer bruset)
+Dossier des enregistrements	Mapp för inspelningar
+Dossier des enregistrements : 	Mapp för inspelningar: 
+Notchs manuels effacés	Manuella notchar raderade
+Largeur des notchs	Notcharnas bredd
+Largeur des notchs : %.0f Hz	Notcharnas bredd: %.0f Hz
+Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	En inspelning pågår.\nSpara QSO:t innan du stänger?\n\nJa = spara (MP3), Nej = avbryt inspelningen, Avbryt = stanna.
+Annuler	Avbryt
+Mémoires de fréquences	Frekvensminnen
+Nom de la nouvelle mémoire :	Namn på det nya minnet:
+Rappeler	Hämta
+Ajouter l'actuelle	Lägg till aktuell
+Supprimer	Ta bort
+Fermer	Stäng
+Égaliseur audio de réception	Ljudequalizer för mottagning
+Égaliseur actif	Equalizer aktiv
+Tout à 0 dB	Allt till 0 dB
+Supprimer toutes les entrées ?	Ta bort alla poster?
+Gestionnaire de fréquences	Frekvenshanterare
+Gestionnaire de fréquences + bandes	Frekvens- och bandhanterare
+Début	Start
+Accord	Avstämning
+Mode	Läge
+Ajouter	Lägg till
+Insérer	Infoga
+Remplacer	Ersätt
+Monter	Flytta upp
+Descendre	Flytta ned
+Tout supprimer	Ta bort allt
+Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Ogiltig frekvens: skriv ett värde i kHz, t.ex. 7074 eller 14074.5
+Mémorisée dans les mémoires de fréquences.	Sparad i frekvensminnena.
+Mem — 20 dernières fréquences	Mem — senaste 20 frekvenserna
+Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Tom lista: «Store» eller automatisk sparning fyller den.
+Double-clic : rappeler la fréquence et le mode.	Dubbelklick: hämta frekvens och läge.
+Mémoriser	Spara
+Fréquence (kHz)	Frekvens (kHz)
+USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».	USB 2 FTDI FT232H (0403:6014), USB-namn «ColibriNANO».
+Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.	IQ-hastighet 96 k till 2,56 M, ATT / förförstärkare, spektrum och ljud med låg latens.
+Réglé et testé : c'est le récepteur de ce logiciel.	Justerad och testad: det är detta programs mottagare.
+RX888 mk2 / mk3 (carte SDDC)	RX888 mk2 / mk3 (SDDC-kort)
+en préparation (essais par un tiers)	under utveckling (tester av tredje part)
+USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.	USB 3 Cypress FX3: 04B4:00F3 vid start, sedan 04B4:00F1 efter att firmware laddats.
+ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.	ADC LTC2208 16 bit, 16-bitars flöde upp till 135 MS/s; klocka och förstärkning via USB-kommandon.
+Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.	Dokumenterade kommandon (MIT): AA start, AB stopp, B2 ADC-klocka, B6 dämpare / VGA.
+Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).	Inte ansluten än: ett test på det riktiga kortet saknas (använd diagnostikexporten).
+SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)	12-bits SDR «MSI.SDR» (RSP1-klon, AliExpress)
+en préparation	under utveckling
+Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.	Mirics-chip MSi001 + MSi2500, USB 1DF7:2500, 12 bit, 10 MHz band.
+10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).	10 kHz till 2 GHz uppges; flera antennintag beroende på säljaren (4 eller 5).
+Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.	Fri drivrutin libmirisdr (GPL) eller SDRplay-API: ska väljas före all utveckling.
+Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.	En köpare rapporterar en «4 portar»-annons som inte känns igen via USB: kontrolleras först.
+SDRplay RSP1A / RSPdx (officiels)	SDRplay RSP1A / RSPdx (officiella)
+possible, non prévu	möjligt, inte planerat
+12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.	12 till 14 bit, 1 kHz till 2 GHz, band upp till 10 MHz.
+Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).	Kräver det proprietära SDRplay-API:t (DLL och tillverkarens licens).
+12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.	12 bit, 24 till 1800 MHz, 10 MHz band (R2) eller 6 MHz (Mini), USB 1D50:60A1.
+Bibliothèque libairspy sous licence libre (BSD).	Biblioteket libairspy under fri licens (BSD).
+8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.	8 bit, 1 MHz till 6 GHz, band upp till 20 MHz, USB 1D50:6089.
+Bibliothèque libhackrf sous licence libre (BSD).	Biblioteket libhackrf under fri licens (BSD).
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.	8 bit, 2,4 MS/s, USB 0BDA:2832 eller 0BDA:2838.
+librtlsdr sous licence GPL : à examiner avant toute diffusion.	librtlsdr under GPL-licens: ska granskas före all distribution.
+Récepteurs SDR connus	Kända SDR-mottagare
+Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	Endast ColibriNANO är aktiv. De andra är dokumenterade för tester.
+La réception de la ColibriNANO n'est pas modifiée par ces entrées.	ColibriNANO-mottagningen påverkas inte av dessa poster.
+✔ Détecté sur ce PC	✔ Hittad på denna dator
+Non détecté sur ce PC	Inte hittad på denna dator
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	USB-hårdvara som hittats (skrivskyddat, inget öppnas):\n\n
+Matériel USB	USB-hårdvara
+Impossible d'écrire le fichier de diagnostic.	Det går inte att skriva diagnostikfilen.
+Diagnostic exporté : 	Diagnostik exporterad: 
+Journal de diagnostic enregistré :\n\n	Diagnostiklogg sparad:\n\n
+\n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nSkicka den här filen tillsammans med din testrapport.
+Langue	Språk
+Langue : %s	Språk: %s
+exclusif	exklusivt
+pilotage	styrning
+lecture	skrivskyddat
+connexion…	ansluter…
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+perdus : %llu	förlorade: %llu
+ftd2xx.dll introuvable	ftd2xx.dll hittades inte
+aucun peripherique FTDI	ingen FTDI-enhet
+la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	ColibriNANO är redan öppnad av ett annat program (ExpertSDR3, HDSDR...)
+ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO hittades inte (kontrollera USB-kabeln)
+ouverture de la ColibriNANO impossible	kan inte öppna ColibriNANO
+clé non ouverte	nyckeln är inte öppnad
+débit invalide	ogiltig samplingshastighet
+échec d'envoi des commandes à la clé	kunde inte skicka kommandona till nyckeln
+WASAPI : énumérateur indisponible	WASAPI: uppräknare otillgänglig
+aucune sortie audio par défaut	ingen standardljudutgång
+sortie audio inaccessible	ljudutgången är oåtkomlig
+service de rendu exclusif indisponible	exklusiv renderingstjänst otillgänglig
+initialisation audio impossible	kan inte initiera ljudet
+service de rendu audio indisponible	ljudrenderingstjänsten är otillgänglig
+actif	aktiv

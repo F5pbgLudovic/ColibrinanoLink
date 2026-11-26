@@ -1,0 +1,23 @@
+365|výhradní
+366|řízení
+367|čtení
+368|připojování…
+369|HamRadioLink: %s %lld Hz %s
+370|HamRadioLink: %s
+371|ztraceno: %llu
+372|ftd2xx.dll nenalezena
+373|žádné zařízení FTDI
+374|ColibriNANO je již otevřena jiným programem (ExpertSDR3, HDSDR...)
+375|ColibriNANO nenalezena (zkontrolujte USB kabel)
+376|ColibriNANO nelze otevřít
+377|klíč není otevřen
+378|neplatná vzorkovací frekvence
+379|odeslání příkazů do klíče selhalo
+380|WASAPI: enumerátor není dostupný
+381|žádný výchozí zvukový výstup
+382|zvukový výstup není dostupný
+383|služba výhradního vykreslování není dostupná
+384|inicializace zvuku se nezdařila
+385|služba vykreslování zvuku není dostupná
+
+386|aktivní

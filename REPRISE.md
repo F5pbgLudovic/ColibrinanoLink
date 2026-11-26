@@ -1,34 +1,38 @@
-# REPRISE RAPIDE — ColibrinanoLink (lire ceci seulement ; REPRENDRE.txt = journal historique, 30 Ko, à ne lire que pour un point précis)
+# REPRISE RAPIDE — ColibrinanoLink (lire ceci seulement ; REPRENDRE.txt = journal historique, ~40 Ko, à ne lire que pour un point précis)
 
 ## État (2026-11-26)
-ColibrinanoLink 1.00 complet. GitHub : F5pbgLudovic/ColibrinanoLink (public, MIT). Livrable : `dist\ColibrinanoLink.exe` + `ftd2xx.dll` + `LISEZMOI.txt` (FR+EN) ; `README.md` bilingue ; aide intégrée (F1) FR/EN selon la langue Windows.
-Prochaine version : 1.01 (changer `APP_TITLE` dans `src\main.cpp`).
+**ColibrinanoLink 1.01** (publiée sur GitHub F5pbgLudovic/ColibrinanoLink, MIT). Livrable : `dist\ColibrinanoLink.exe` + `ftd2xx.dll` + `LISEZMOI.txt` (FR+EN) + dossier `dist\lang\` (22 fichiers) ; zip `dist\ColibrinanoLink-1.01.zip`. Prochaine version : 1.02 (changer `APP_TITLE` dans `src\main.cpp`).
+Récepteur actif : **ColibriNANO seulement**. RX888 / clé « MSI.SDR » (clone RSP1, AliExpress) = **NON implémentés** (catalogue + diagnostic seulement, voir ci-dessous).
 
-## Build / test
-- `cmd /c "call .\build.bat"` (MSVC x86) → `bin\ColibrinanoLink.exe` ; chercher les erreurs avec `Select-String 'erreur|error'` (sortie en français). Copier l'exe dans `dist\` + régénérer le zip (exe, ftd2xx.dll, LISEZMOI.txt).
-- Sauvegarde avant gros changement : `src\main.cpp.bakNN` (ignorés par git).
-- Déclencheurs d'essai (variables d'environnement) : `COLIBRI_PEAKS=fichier`, `COLIBRI_ALIGN=fichier`, `COLIBRI_OPENSETTINGS=1|2|3` (réglages / calibration / SDR-Device, ferme après 9 s).
-- Python/heredoc : le shell transforme `\n` — utiliser `chr(92)` pour écrire un antislash dans un patch ; `Write` pour les scripts.
+## Build / test / publication
+- Build : `cmd /c "call .\build.bat"` (MSVC x86) → `bin\ColibrinanoLink.exe` ; erreurs : `Select-String 'erreur|error|LNK'`. Copier l'exe dans `dist\`, copier `lang\` dans `dist\lang\`, régénérer le zip (exe, ftd2xx.dll, LISEZMOI.txt, lang).
+- Fermer d'abord ColibrinanoLink s'il tourne (droit permanent de l'utilisateur ; `CloseMainWindow`, `Stop-Process` seulement si une fenêtre modale bloque).
+- **Essais : toujours** `COLIBRI_DATA=<dossier isolé>` (sinon l'exe lit/écrit les VRAIS réglages et suit le poste) + dans `<dossier>\ColibrinanoLink\reglages.ini` : `[General]` `lang=xx` `hrlOn=0` `hrlCtl=0`. Jamais d'ordre au poste pour un essai.
+- Déclencheurs d'essai (variables d'environnement) : `COLIBRI_OPENSETTINGS=1|2|3|4` (réglages / calibration / SDR-Device / catalogue SDR, ferme après 9 s), `COLIBRI_GAINQ=1` (mesure du gain de la bande), `COLIBRI_DIAG=1` (exporte le diagnostic), `COLIBRI_PEAKS`, `COLIBRI_ALIGN`.
+- Outils : `tests\pwpid.ps1 -procId N -out f.png` (capture PrintWindow d'une fenêtre), `tests\tabs.ps1` (onglets des réglages), `tests\optshot.ps1`, `tests\formshot.ps1`, `tests\mclick.ps1` (clic souris réel sur une fenêtre au premier plan). Scripts Python/heredoc : le shell transforme `\n` → créer le script avec l'outil Write, ou `chr(92)`.
+- Publication : PATH `C:\Program Files\Git\cmd`, `C:\Program Files\GitHub CLI`. `git add -A`, message dans un fichier (`git commit -F`, ligne Co-Authored-By), `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main` (idem tag), `gh release create vX.Y dist\ColibrinanoLink.exe dist\ColibrinanoLink-X.Y.zip --repo F5pbgLudovic/ColibrinanoLink --title "ColibrinanoLink VX.Y" --notes-file release-notes.md --latest`. Publier seulement sur demande.
 
 ## Règles de sécurité de l'utilisateur
-- JAMAIS lancer HDSDR (il le lance lui-même). Ne pas tuer son HamRadioLink. Pas de clic à l'aveugle (fenêtre visible, Sync coupé, rien envoyé au poste pour un essai). Essais sur copie isolée, TX = 0.
-- Ne jamais ouvrir un FTDI autre que « Colibri* » (l'adaptateur CAT de l'IC-7000 passerait en émission).
-- Calibration modifiable UNIQUEMENT dans Options > Calibration (`calibration.ini` + somme FNV, repli sur `FACTORY` dans l'exe).
+- JAMAIS lancer HDSDR. Ne pas tuer son HamRadioLink. Pas de clic à l'aveugle (fenêtre visible, Sync coupé, rien envoyé au poste). Ne jamais ouvrir un FTDI autre que « Colibri* » (l'adaptateur CAT de l'IC-7000 passerait en émission). La calibration ne se modifie que dans Options > Calibration (somme FNV, repli sur `FACTORY`).
+- Priorité : latence minimale (≈ 3,3 ms audio exclusif, ≈ 11–15 ms total) : ne rien ajouter dans le chemin de réception (`dsp.cpp`, `colibri.cpp`, `audio.cpp`) sans mesurer. « Si moindre risque, ne rien faire. »
 
 ## Fichiers
-`src\colibri.*` pilote USB D2XX · `src\dsp.*` DSP (AGC auto, AutoNotch FFT 4096, NR/NB, égaliseur) · `src\audio.*` WASAPI · `src\main.cpp` interface GDI+, HamRadioLink, calibration, réalignement auto, ATT · `src\forms.*` fenêtres (Live/liveSel = rafraîchissement 300 ms) · `src\keys.inc` (seuls F1 F2 F5 F7 M flèches) · `src\fmgr.inc` FreqMgr · `src\fkeypad.inc` clavier de fréquence · `src\rec.h`, `src\mp3.h` REC + MP3 (Media Foundation) · `tests\` scripts d'essai, proxy ftd2xx (x86/x64).
+`src\main.cpp` interface GDI+, HamRadioLink, réglages, réalignement, gain par bande, langue · `src\forms.*` fenêtres de réglages (onglets `FormField::Tab`, `change`, `formTop`), traduction (`trw`, `langLoad`, macros CreateWindowExW/AppendMenuW/MessageBoxW) · `src\diag.inc` journal d'événements, liste USB (SetupAPI, rien n'est ouvert), catalogue `SDR_REFS`, `exportDiag` · `src\dsp.*` DSP (AGC par mode/vitesse `agcTab`, `rxGainDb`) · `src\colibri.*` pilote D2XX · `src\audio.*` WASAPI · `src\fmgr.inc`, `fkeypad.inc`, `keys.inc` (inutilisé) · `lang\xx.txt` traductions · `tests\` outils.
 
-## Protocole de la clé
-Trames 11 octets `55×5 01 cmd d0 d1 d2 d3` : 01 = fréquence f·2³²/122,88 MHz ; 02 = contrôle (d0 cadence 1..7 = 96k..2,56M, d2 = 0x02 si ≥1,5M | 0x08 marche | 0x01 si LO>55 MHz, d3 impulsions 0x40/0x80) ; 03 = registre ADC (d0 valeur, d1 reg ; préampli +6 dB = `03 C0 25`, arrêt `03 00 25`) ; **04 d0 = 2×|dB|** atténuation 0..−31,5 dB. Flux : paquets de 512 o, 84 échantillons I24/Q24 (126 I16/Q16 si cadence ≥ 1,5M). ATT relevé avec un mandataire ftd2xx 64 bits sur ExpertSDR3 (`tests\proxy64.cpp`).
+## Fonctions 1.01 (depuis 1.00)
+Réglages à onglets (Options > Réglages : Affichage, Réception, Audio, Poste, Clé, Gain par bande, Diagnostic, Mémoires) · AGC et 4 filtres rapides par mode (boutons sous le S-mètre + USER) · 8 palettes de cascade, 6 styles de spectre · gain de réception par bande (160 m–6 m + autres) avec réglage automatique (bande actuelle ; toutes les bandes : l'opérateur règle la boîte de couplage avant chaque mesure, le programme n'émet jamais) · bande entière affichée au choix d'une bande · liseret rouge bandes amateurs/CB · clic gauche maintenu = vue figée · spectre fixe · lissage S-mètre · PTT rouge avec délai de sécurité · Mute libère la carte son · 23 langues · diagnostic exportable.
 
-## Mode FI du poste (FT-2000)
-Clé sur sortie FI 69,450 MHz, miroir actif, LO matériel fixe 69 450 000 Hz + décalage global (−6,8 Hz) ; décalages de mode déplacent l'axe (LSB 1520, USB −1400, CW/CW-R 60, PKT-U −1440, PKT-L 1560, AM/FM 60). HamRadioLink TCP 7809 : `get frequencies`, `set frequency-hz`, `Mode`/`Mode2` (HRL ≥ 1.22 pour le CW/CW-R correct).
+## Langues (23, comme SDRLink)
+Clé = texte français exact (littéral C++), valeur = traduction ; fichiers `lang\xx.txt` (`clé<TAB>traduction`, `\n` = saut de ligne, `\\` = antislash) à côté de l'exe ; français = rien à charger. Crochets : `W()`, `txt()`, `drawBtn`, macros dans `forms.h`. Langue de Windows au 1er lancement, sinon anglais ; choix dans Options > Langue (`g_langCode`, ini `[General] lang`).
+Sources : `tests\master_final.txt` (lignes `N|français`), traductions brutes `tests\raw\xx.txt` + `xx.delta.txt` (lignes `N|traduction`), conversion/validation `python tests\convert_lang.py` (écrit `lang\xx.txt`). Pour ajouter un texte : l'ajouter à `master_final.txt` (nouveau N), faire traduire dans `tests\raw\xx.delta.txt`, relancer le convertisseur, copier `lang\` dans `dist\lang\`. Textes composés par concaténation : envelopper chaque morceau dans `trw(L"...")`.
 
-## Changements du 2026-11-26 (fin)
-ATT/Preamp dans SDR-Device (menu dB + Auto + valeur live) ; F8/F6/F3/F4/F11 et tous les raccourcis cachés supprimés ; boutons Full Screen/Minimize/Exit supprimés ; Options : Visualization = Swap seul, canaux In/Out, Mouse Wheel, CAT, About, Record IQ supprimés ; « RF Front-End Configuration » → « Réglages divers » (cadence IQ retirée, redondante avec SDR-Device) ; « Calibration Settings » → « Calibration » ; Misc Options = Autostart + Show Time in UTC (décoché = heure locale en bas et dans la cascade) ; fermeture pendant un REC = demande d'enregistrer le QSO.
+## Diagnostic et autres récepteurs
+- Options > Réglages > Diagnostic : « Exporter le journal » écrit `Documents\ColibrinanoLink\diagnostic-AAAAMMJJ-HHMMSS.txt` (version, Windows, USB présents avec VID:PID, réglages, événements) ; rapport à renvoyer à **f5pbg29@gmail.com**. Procédure complète pour l'essayeur : `ESSAIS-AUTRES-RECEPTEURS.md`.
+- Recherches 2026-11-26 : RX888 mk2/mk3 = Cypress FX3 USB3, VID:PID 04B4:00F3 (boot) → 04B4:00F1 (firmware chargé à chaque démarrage depuis le PC), LTC2208 16 bits jusqu'à 135 MS/s, bulk IN 0x81, int16 réel ; commandes vendeur 0xAA STARTFX3, 0xAB STOPFX3, 0xAC TESTFX3, 0xAD GPIOFX3, 0xAE/0xAF I2C, 0xB2 STARTADC (Hz uint32), 0xB6 SETARGFX3 (wIndex 10 DAT31_ATT 0–63, 11 AD8370_VGA) ; firmware MIT (github.com/ringof/rx888-firmware, github.com/ik1xpv/ExtIO_sddc). Clé AliExpress « 12 bits 4 ports » = très probablement clone MSI.SDR : Mirics MSi001+MSi2500, USB 1DF7:2500, libmirisdr (GPL). Chargement du firmware RX888 et gains de la carte **non vérifiés**.
+- Suite prévue seulement après réception d'un diagnostic du collègue : pilote séparé (jamais dans le chemin ColibriNANO), décimation plus lourde, tests à deux.
 
-## À vérifier par l'utilisateur
-Effet du préampli +6 dB (mesure peu nette), mode ATT Auto sur signaux réels, clavier de fréquence, ligne curseur cascade, zoom clic droit, zoom AF 10 kHz, menus Options après simplification.
+## Idées ExpertSDR3 non faites (inventaire du 2026-11-26)
+Spots sur le spectre, stations mémorisées avec import/export, RIT/XIT, enregistreur I/Q (+ lecture), filtres notch de bande multiples, filtre de crêtes audio, binaural/RX2, profils complets, base EiBi (horaires radiodiffusion). Les plus utiles pour l'utilisateur : RIT, profils, spots (palettes déjà faites).
 
-## Publication (méthode)
-PATH : `C:\Program Files\Git\cmd`, `C:\Program Files\GitHub CLI`. Push : `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main` (idem tag). Release : `gh release create vX.Y dist\ColibrinanoLink.exe dist\ColibrinanoLink-X.Y.zip --repo F5pbgLudovic/ColibrinanoLink --title "ColibrinanoLink VX.Y" --notes-file notes.md --latest`. Commit : message dans un fichier (`git commit -F`).
+## À vérifier par l'utilisateur (non testé en réel)
+Réalignement/gain « toutes les bandes » sur le poste (non essayé), PTT en émission, Mute et carte son pour Discord, double écran, qualité des traductions (automatiques), préampli +6 dB.

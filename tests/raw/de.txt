@@ -1,0 +1,364 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Weitere Frequenzen
+13|Klassisch (blau, grün, gelb, rot)
+14|Regenbogen
+15|Warm (schwarz, rot, gelb, weiß)
+16|Grau (schwarz und weiß)
+17|Grüner Phosphor
+18|Eis (blau und cyan)
+19|Plasma (violett, orange, gelb)
+20|Bernstein
+21|Klassisch (grün, gelb, rot)
+22|Eisblau
+23|Weiß
+24|Violett
+25|Abstimmung gesperrt (Umschalt+T zum Entsperren)
+26|Abstimmung am Transceiver gesperrt: „Steuern“ aktivieren, um den Transceiver von hier abzustimmen
+27|Gestoppt
+28|Fehler Stick: 
+29|Audiofehler: 
+30|Startfehler: 
+31|Läuft
+32|Audio: Fortsetzen nicht möglich (
+33|Spektrum: Band %s (%.3f bis %.3f MHz)
+34|%d Punkte — RBW %.1f Hz
+35|AGC aus
+36|AGC schnell
+37|AGC mittel
+38|AGC langsam
+39|Rechteck (kein Fenster) — Nebenkeulen −13 dB
+40|Hann (Standard) — Nebenkeulen −31 dB
+41|Hamming — Nebenkeulen −43 dB
+42|Blackman — Nebenkeulen −58 dB
+43|Nuttall (4 Terme) — Nebenkeulen −93 dB
+44|Blackman-Harris (4 Terme) — Nebenkeulen −92 dB
+45|Blackman-Nuttall — Nebenkeulen −98 dB
+46|Kaiser β = 9 — Nebenkeulen −80 dB
+47|Kaiser β = 14 — Nebenkeulen −120 dB (sehr hohe Genauigkeit)
+48|Flat-top — exakter Linienpegel
+49|Gauss — ohne Überschwinger, breite Linien
+50|SDR-Device
+51|Soundcard
+52|Options
+53|Start
+54|FreqMgr
+55|VFO A
+56|Volume
+57|AGC Thresh.
+58|Sync
+59|Mute PTT
+60|Min. Latenz
+61|NB RF
+62|NB IF
+63|Mute
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Waterfall
+69|Spectrum
+70|Zoom
+71|Speed
+72|IF shift %+.0f Hz (Mittelklick = 0)
+73|Keine (sofort)
+74|Sehr schwach (0,15 s)
+75|Schwach (0,3 s)
+76|Mittel (0,6 s)
+77|Stark (1 s)
+78|Sehr stark (2 s)
+79|Squelch
+80|TX — Ton aus
+81|VFO B
+82|Stop
+83|AGC mittel
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|Audio freigegeben (Mute)
+88|Audio %s %.1f ms, Latenz ≈ %.0f ms
+89|gemeinsam
+90| (ZF)
+91| gespiegelt
+92|Aufnahme
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink: %.0f %%
+95|Umwandlung in MP3…
+96|MP3-Aufnahme: 
+97|MP3 nicht verfügbar, WAV-Aufnahme bleibt erhalten: 
+98|REC: zuerst den Empfang starten
+99|REC läuft (MP3 beim Stoppen): 
+100|IQ-Aufnahme beendet: 
+101|IQ-Aufnahme: 
+102|DIG oben (PKT-U)
+103|DIG unten (PKT-L)
+104|Automatischer Abgleich
+105|Vollständiger Abgleich nicht möglich: Er steuert den Transceiver. HamRadioLink muss verbunden, „Steuern“ aktiv, Sync aktiv, VFO A gewählt, der Transceiver im Empfang und der Empfang gestartet sein.
+106|Vollständiger Abgleich: Abstimmung auf 7,300 MHz…
+107|Abgleich: Stabilisierung…
+108|Abgleich abgebrochen: Der Empfang ist nicht gestartet.
+109|Abgebrochen: Sendebetrieb oder HamRadioLink-Verbindung verloren.\n
+110|Vollständiger Abgleich: Modus %s (%d/8)
+111|Modus am Transceiver nicht erhalten (ignoriert)
+112|Vollständiger Abgleich: Rückkehr zu ursprünglichem Modus und Frequenz…
+113|Vollständiger Abgleich beendet. Globaler Versatz %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG oben %.0f, DIG unten %.0f, AM %.0f, FM %.0f Hz. Transceiver zurück auf %.3f kHz.
+114|Abgleich: Messung %d (%d/6)
+115|nicht genügend Rundfunkträger im sichtbaren Band (5-kHz-Raster). Stimmen Sie den Transceiver auf ein Rundfunkband ab (z. B. 7,3 MHz) und starten Sie neu.
+116|die Kontrollmessung konnte nicht durchgeführt werden.
+117|bereits abgeglichen (Abweichung %+.1f Hz bei %d Trägern).
+118|Modusversatz
+119|globaler Versatz
+120|Abweichung %+.1f Hz → %+.1f Hz (%d Träger).
+121|Gain pro Band
+122|Der Empfang ist nicht gestartet.
+123|Ein Abgleich läuft.
+124|Die Einstellung aller Bänder steuert den Transceiver (nur Empfang, niemals Senden).\nHamRadioLink muss verbunden, „Steuern“ aktiv, Sync aktiv, VFO A gewählt und der Transceiver im Empfang sein.
+125|Gain pro Band: Bänder werden durchlaufen…
+126|Gain pro Band: Rauschmessung auf %s…
+127|Gain-Einstellung abgebrochen.
+128|Gain pro Band: %s (%d/11)…
+129|Band %s: Der Transceiver ist auf %.3f MHz abgestimmt.\n\nStellen Sie jetzt das Band ein (Antennentuner, Antenne): Das müssen Sie selbst tun, das Programm sendet nie.\n\nJa = Rauschen dieses Bandes messen\nNein = dieses Band überspringen\nAbbrechen = beenden und Transceiver wie vorher einstellen
+130|Gain pro Band: %s (%d/11)
+131|%s: übersprungen\n
+132|Vom Bediener gestoppt.\n
+133|%s: Rauschen %.1f dBFS → Gain %+.1f dB\n
+134|Gain %s: %+.1f dB
+135|Gain pro Band: Rückkehr zur ursprünglichen Frequenz…
+136|Fertig. Transceiver zurück auf %.3f kHz.
+137|Windows-Standardausgabe
+138|Anzeige
+139|Spektrum und Wasserfall
+140|Position von Spektrum / Wasserfall tauschen
+141|Wasserfall: Bildlauf nach oben
+142|Festes Spektrum (die Frequenz wandert darüber)
+143|Spitzenwerthaltung (Peak Hold)
+144|Spektrumfenster (FFT)
+145|Wasserfall-Palette
+146|Spektrumstil
+147|S-Meter-Glättung
+148|Uhrzeit in UTC anzeigen (nicht markiert: Ortszeit)
+149|Automatischer Spektrumpegel (einmalig)
+150|Empfang
+151|Einzustellender Modus
+152|Modusfilter
+153|Untere Kante (Abstand zum Träger)
+154|Obere Kante (AM, SAM, FM: halbe Breite)
+155|Filterflanke: Ordnung (4 bis 16)
+156|4 Schnellfilter (Tasten unter dem S-Meter)
+157|Filter %d: untere Kante
+158|Filter %d: obere Kante
+159|AGC des Modus
+160|AGC-Geschwindigkeit
+161|Aus (fester Gain = Schwelle)
+162|Schnell
+163|Mittel
+164|Langsam
+165|AGC-Schwelle / Gain
+166|%s: Attack
+167|%s: Decay
+168|%s: Hold
+169|Squelch, Notch, Rauschen
+170|Squelch (−140 = aus)
+171|Frequenz des manuellen Notch
+172|Schwelle des NB-Blankers (× mittlerer Pegel)
+173|Rauschminderung NR (0 bis 1)
+174|Audio
+175|Audioausgang
+176|Exklusivmodus (minimale Latenz, blockiert andere Töne)
+177|Ton beim Senden stummschalten (über HamRadioLink gelesen)
+178|Equalizer
+179|10-Band-Equalizer…
+180|Transceiver
+181|HamRadioLink (Frequenz und Modus des Transceivers)
+182|Mit HamRadioLink verbinden, um dem Transceiver zu folgen
+183|Transceiver steuern (Frequenz und Modus senden)
+184|Serveradresse
+185|Port
+186|Stick
+187|ColibriNANO
+188|SDR-Device: IQ-Rate, ATT / Preamp…
+189|Kalibrierung (ZF, Versätze, Spiegelung, Abgleich)… (schließt dieses Fenster)
+190|Die Kalibrierung lässt sich nur hier ändern (oder unter Options > Kalibrierung).
+191|Empfangs-Gain pro Band (Spektrum, S-Meter und Ton)
+192|Aktuelles Band: %s — angewendeter Gain: %+.1f dB
+193|Automatische Einstellung
+194|Ziel-Rauschpegel
+195|Hier gemessener Rauschpegel: %.1f dBFS (aktueller Gain %+.1f dB)
+196|Aktuelles Band einstellen (6-s-Messung)
+197|Alle Bänder einstellen (steuert den Transceiver)
+198|Alle Bänder: Der Transceiver wird auf jedes Band abgestimmt, Sie stellen den Antennentuner ein,
+199|dann bestätigen Sie; das Programm sendet nie. Gleicher Ziel-Rauschpegel auf jedem Band.
+200|Benachbartes Rundfunkband: Gain des nächstgelegenen Amateurbandes.
+201|Diagnose
+202|Diagnoseprotokoll
+203|Diagnoseprotokoll exportieren…
+204|Erstellt eine Textdatei: Version, Windows, USB-Hardware, Einstellungen, Ereignisse.
+205|Kein Gerät ist geöffnet. Datei in Documents\\ColibrinanoLink.
+206|SDR-Empfänger
+207|Auf diesem PC erkannte USB-Hardware…
+208|Bekannte SDR-Empfänger und Unterstützungsstatus…
+209|Speicher
+210|Frequenzen und Bänder
+211|Frequenzspeicher…
+212|Bandverwaltung (FreqMgr)…
+213|ColibrinanoLink-Einstellungen
+214|Kalibrierung des ColibriNANO
+215|Der Stick hängt am ZF-Ausgang des Transceivers (Anzeige = Frequenz des Transceivers)
+216|ZF-Frequenz
+217|Globaler Versatz
+218|Versätze pro Modus (Hz):
+219|AM / SAM
+220|CW (oberes Seitenband)
+221|CW (unteres Seitenband, CW-R)
+222|DIG (oberes Seitenband, PKT-U)
+223|DIG (unteres Seitenband, PKT-L)
+224|Vorzeichen der Modusversätze umkehren
+225|HF-Spektrum generell spiegeln (Spektruminversion)
+226|Spiegelung erst ab einer Frequenz:
+227|… Grenzfrequenz
+228|Wandlertakt des Sticks
+229|Pegel für S9
+230|Ursprungswerte und Abgleich
+231|Reset: Ursprungswerte dieses Sticks
+232|Automatischer Abgleich (alle Modi, steuert den Transceiver)
+233|Schneller Abgleich (nur aktueller Modus)
+234|Kalibrierung
+235|Bandbreite — Modus %s
+236|CW-Tonhöhe
+237|Filterbreite
+238|Obere Kante
+239|Gesamte Filterbreite
+240|Filterordnung (4 bis 16)
+241|AGC, Squelch, Notch
+242|Bandbreite und AGC
+243|ColibrinanoLink — ColibriNANO-Empfang mit geringer Latenz\n\n• Klick in den Wasserfall oder das Spektrum: abstimmen. Mausrad: abstimmen (Umschalt = ×10, Strg = Zoom).\n• Gelbe Linien im Spektrum ziehen: Bandbreite. Rechtsklick + ziehen: Zoom. Mittelklick: hebt den Versatz auf.\n• Frequenzziffern: Klick oben = +, Klick unten = −, oder Mausrad.\n• Keine Tastenkürzel: alles wird mit der Maus bedient.\n• SDR-Device: IQ-Rate und ATT/Preamp (−31,5 bis +6 dB, Auto-Modus). Options > Kalibrierung: Einstellungen des Sticks (einziger Ort).\n• Radio-ZF: Der Stick hängt am ZF-Ausgang des Transceivers; HamRadioLink folgt Frequenz und Modus des Transceivers (Steuern: sendet sie auch).\n• REC: nimmt das Audio als MP3 in Documents\\ColibrinanoLink auf. Beim Schließen während einer REC wird gefragt, ob das QSO gespeichert werden soll.\n\nAlle Einstellungen erfolgen auf dem Bildschirm und werden automatisch gespeichert.
+244|Hilfe
+245|+6 dB (Preamp)
+246|ATT / Preamp
+247|SDR-Device: ColibriNANO-Stick
+248|IQ-Abtastrate
+249|Auto: Die Dämpfung folgt dem Wandlerpegel (Übersteuerung = mehr Dämpfung)
+250|Aktueller Wert des Sticks: 
+251|   (Auto)
+252|Weitere SDR-Empfänger: Liste und Unterstützungsstatus…
+253|Soundcard: Audioausgang
+254|Einstellungen…  (Reiter)
+255|Kalibrierung…
+256|Spitzenwerthaltung (Peak Hold)
+257|Uhrzeit in UTC anzeigen
+258|Automatischer Start
+259|Equalizer…
+260|Automatischer Spektrumpegel
+261|S-Meter-Glättung (zeitliche Mittelung)
+262|S-Meter-Glättung: 
+263|Spektrumfenster (von der ungenauesten zur genauesten)
+264|Spektrumfenster: 
+265|Festes Spektrum: Das Fenster bewegt sich nicht, die Frequenz (und der Transceiver) wandert darin
+266|Feste Mittenfrequenz: Das Spektrum läuft um die Frequenz herum
+267|Mem: 
+268| gespeichert
+269|PTT: HamRadioLink nicht verbunden oder „Transceiver steuern“ deaktiviert
+270|PTT: zurück auf Empfang
+271|PTT: Senden
+272|Senden automatisch gestoppt nach 
+273| (Sicherheitsverzögerung, Rechtsklick auf PTT zum Ändern)
+274|TX-Sicherheitsverzögerung (PTT-Taste)
+275|TX-Sicherheitsverzögerung: 
+276|Benutzerdefinierte Breite: gelbe Linien im Spektrum ziehen, oder Options > Einstellungen > Empfang
+277|Filter 
+278|Min. Latenz: Exklusivmodus aktiviert (blockiert andere Töne)
+279|Min. Latenz deaktiviert: gemeinsamer Modus
+280|VFO B: Abstimmung = VFO B des Transceivers
+281|VFO A: Abstimmung = VFO A des Transceivers
+282|Sync: Der Empfang übernimmt Frequenz und Modus des Senders
+283|Sync aus: freie Abstimmung, nichts wird an den Sender gesendet
+284|Datenstrom unterbrochen
+285|Auto-Gain (die Schwelle folgt dem Grundrauschen)
+286|Ordner für Aufnahmen
+287|Ordner für Aufnahmen: 
+288|Manuelle Notches gelöscht
+289|Notch-Breite
+290|Notch-Breite: %.0f Hz
+291|Eine Aufnahme läuft.\nQSO vor dem Schließen speichern?\n\nJa = speichern (MP3), Nein = Aufnahme verwerfen, Abbrechen = bleiben.
+292|Abbrechen
+293|Frequenzspeicher
+294|Name des neuen Speichers:
+295|Abrufen
+296|Aktuelle hinzufügen
+297|Löschen
+298|Schließen
+299|Audio-Equalizer für den Empfang
+300|Equalizer aktiv
+301|Alle auf 0 dB
+302|Alle Einträge löschen?
+303|Frequenzverwaltung
+304|Frequenz- und Bandverwaltung
+305|Anfang
+306|Abstimmung
+307|Modus
+308|Hinzufügen
+309|Einfügen
+310|Ersetzen
+311|Nach oben
+312|Nach unten
+313|Alle löschen
+314|Ungültige Frequenz: Wert in kHz eingeben, z. B. 7074 oder 14074.5
+315|Auto %d min
+316|In den Frequenzspeichern gespeichert.
+317|Mem — letzte 20 Frequenzen
+318|Leere Liste: „Store“ oder die automatische Aufzeichnung füllen sie.
+319|Doppelklick: Frequenz und Modus abrufen.
+320|Speichern
+321|Frequenz (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), USB-Name „ColibriNANO“.
+325|IQ-Rate 96 k bis 2,56 M, ATT / Preamp, Spektrum und Audio mit geringer Latenz.
+326|Abgestimmt und getestet: Das ist der Empfänger dieser Software.
+327|RX888 mk2 / mk3 (SDDC-Platine)
+328|in Vorbereitung (Tests durch Dritte)
+329|USB 3 Cypress FX3: 04B4:00F3 beim Start, dann 04B4:00F1 nach dem Laden der Firmware.
+330|ADC LTC2208 16 Bit, 16-Bit-Datenstrom bis 135 MS/s; Takt und Gain über USB-Befehle.
+331|Dokumentierte Befehle (MIT): AA Start, AB Stopp, B2 ADC-Takt, B6 Abschwächer / VGA.
+332|Noch nicht angebunden: Ein Test auf der echten Platine fehlt (Diagnoseexport verwenden).
+333|12-Bit-SDR „MSI.SDR“ (RSP1-Klon, AliExpress)
+334|in Vorbereitung
+335|Chips Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 Bit, 10 MHz Bandbreite.
+336|10 kHz bis 2 GHz angegeben; je nach Verkäufer mehrere Antenneneingänge (4 oder 5).
+337|Freier Treiber libmirisdr (GPL) oder SDRplay-API: vor jeder Entwicklung zu wählen.
+338|Ein Käufer meldet ein „4-Port“-Angebot, das per USB nicht erkannt wird: zuerst prüfen.
+339|SDRplay RSP1A / RSPdx (offiziell)
+340|möglich, nicht geplant
+341|12 bis 14 Bit, 1 kHz bis 2 GHz, Bandbreite bis 10 MHz.
+342|Benötigt die proprietäre SDRplay-API (DLL und Lizenz des Herstellers).
+343|Airspy R2 / Mini
+344|12 Bit, 24 bis 1800 MHz, Bandbreite 10 MHz (R2) oder 6 MHz (Mini), USB 1D50:60A1.
+345|Bibliothek libairspy unter freier Lizenz (BSD).
+346|HackRF One
+347|8 Bit, 1 MHz bis 6 GHz, Bandbreite bis 20 MHz, USB 1D50:6089.
+348|Bibliothek libhackrf unter freier Lizenz (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 Bit, 2,4 MS/s, USB 0BDA:2832 oder 0BDA:2838.
+351|librtlsdr unter GPL-Lizenz: vor jeder Verbreitung zu prüfen.
+352|Bekannte SDR-Empfänger
+353|Nur der ColibriNANO ist aktiv. Die anderen sind für Tests dokumentiert.
+354|Der Empfang des ColibriNANO wird durch diese Einträge nicht verändert.
+355|✔ Auf diesem PC erkannt
+356|Auf diesem PC nicht erkannt
+357|Erkannte USB-Hardware (nur Lesen, nichts wird geöffnet):\n\n
+358|USB-Hardware
+359|Die Diagnosedatei kann nicht geschrieben werden.
+360|Diagnose exportiert: 
+361|Diagnoseprotokoll gespeichert:\n\n
+362|\n\nSenden Sie diese Datei mit Ihrem Testbericht.
+363|Sprache
+364|Sprache: %s

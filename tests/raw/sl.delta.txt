@@ -1,0 +1,23 @@
+365|izključni
+366|krmiljenje
+367|branje
+368|povezovanje…
+369|HamRadioLink: %s %lld Hz %s
+370|HamRadioLink: %s
+371|izgubljeno: %llu
+372|ftd2xx.dll ni najdena
+373|ni naprave FTDI
+374|ColibriNANO je že odprl drug program (ExpertSDR3, HDSDR...)
+375|ColibriNANO ni najden (preverite kabel USB)
+376|ColibriNANO ni mogoče odpreti
+377|ključ ni odprt
+378|neveljavna vzorčna frekvenca
+379|pošiljanje ukazov ključu ni uspelo
+380|WASAPI: naštevalnik ni na voljo
+381|ni privzetega zvočnega izhoda
+382|zvočni izhod ni dostopen
+383|storitev izključnega upodabljanja ni na voljo
+384|inicializacija zvoka ni uspela
+385|storitev upodabljanja zvoka ni na voljo
+
+386|aktiven

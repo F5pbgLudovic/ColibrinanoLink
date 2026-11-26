@@ -1,0 +1,345 @@
+Autres fréquences	Druge frekvence
+Classique (bleu, vert, jaune, rouge)	Klasična (modra, zelena, rumena, rdeča)
+Arc-en-ciel	Mavrica
+Chaud (noir, rouge, jaune, blanc)	Topla (črna, rdeča, rumena, bela)
+Gris (noir et blanc)	Siva (črna in bela)
+Phosphore vert	Zeleni fosfor
+Glace (bleu et cyan)	Led (modra in cian)
+Plasma (violet, orange, jaune)	Plazma (vijolična, oranžna, rumena)
+Ambre	Jantar
+Classique (vert, jaune, rouge)	Klasična (zelena, rumena, rdeča)
+Bleu glace	Ledeno modra
+Blanc	Bela
+Violet	Vijolična
+Accord verrouillé (Maj+T pour déverrouiller)	Uglaševanje zaklenjeno (Shift+T za odklep)
+Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Uglaševanje zaklenjeno na postaji: vklopite „Upravljaj“, da postajo uglašujete od tukaj
+Arrêtée	Ustavljeno
+Erreur clé : 	Napaka ključa: 
+Erreur audio : 	Napaka zvoka: 
+Erreur démarrage : 	Napaka zagona: 
+En marche	Deluje
+Audio : reprise impossible (	Zvok: obnovitev ni mogoča (
+Spectre : bande %s (%.3f à %.3f MHz)	Spekter: pas %s (%.3f do %.3f MHz)
+%d points — RBW %.1f Hz	%d točk — RBW %.1f Hz
+AGC arrêt	AGC izkl.
+AGC rapide	AGC hiter
+AGC moyen	AGC srednji
+AGC lent	AGC počasen
+Rectangulaire (aucune fenêtre) — lobes −13 dB	Pravokotno (brez okna) — stranski listi −13 dB
+Hann (défaut) — lobes −31 dB	Hann (privzeto) — stranski listi −31 dB
+Hamming — lobes −43 dB	Hamming — stranski listi −43 dB
+Blackman — lobes −58 dB	Blackman — stranski listi −58 dB
+Nuttall (4 termes) — lobes −93 dB	Nuttall (4 členi) — stranski listi −93 dB
+Blackman-Harris (4 termes) — lobes −92 dB	Blackman-Harris (4 členi) — stranski listi −92 dB
+Blackman-Nuttall — lobes −98 dB	Blackman-Nuttall — stranski listi −98 dB
+Kaiser β = 9 — lobes −80 dB	Kaiser β = 9 — stranski listi −80 dB
+Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — stranski listi −120 dB (zelo visoka natančnost)
+Flat-top — niveau exact des raies	Flat-top — točna raven črt
+Gauss — sans rebonds, raies larges	Gauss — brez odbojev, široke črte
+Options	Možnosti
+Start	Začni
+Volume	Glasnost
+AGC Thresh.	AGC prag
+Mute PTT	Utišaj PTT
+Latence mini	Min. latenca
+Mute	Utišaj
+Waterfall	Slap
+Spectrum	Spekter
+Speed	Hitrost
+IF shift %+.0f Hz (clic milieu = 0)	IF shift %+.0f Hz (srednji klik = 0)
+Aucun (instantané)	Brez (trenutno)
+Très faible (0,15 s)	Zelo šibko (0,15 s)
+Faible (0,3 s)	Šibko (0,3 s)
+Moyen (0,6 s)	Srednje (0,6 s)
+Fort (1 s)	Močno (1 s)
+Très fort (2 s)	Zelo močno (2 s)
+TX — son coupé	TX — zvok izklopljen
+AGC moy.	AGC sred.
+audio libéré (Mute)	zvok sproščen (Mute)
+audio %s %.1f ms, latence ≈ %.0f ms	zvok %s %.1f ms, latenca ≈ %.0f ms
+partagé	deljen
+ (FI)	 (IF)
+ miroir	 zrcalno
+Enregistrement	Snemanje
+CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
+Conversion en MP3…	Pretvorba v MP3…
+Enregistrement MP3 : 	Snemanje MP3: 
+MP3 indisponible, enregistrement WAV conservé : 	MP3 ni na voljo, posnetek WAV ohranjen: 
+REC : démarrer la réception d'abord	REC: najprej zaženite sprejem
+REC en cours (MP3 à l'arrêt) : 	REC poteka (MP3 ob ustavitvi): 
+Enregistrement IQ terminé : 	Snemanje IQ končano: 
+Enregistrement IQ : 	Snemanje IQ: 
+DIG haut (PKT-U)	DIG zgornji (PKT-U)
+DIG bas (PKT-L)	DIG spodnji (PKT-L)
+Réalignement automatique	Samodejna poravnava
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Popolna poravnava ni mogoča: upravlja postajo. Potreben je povezan HamRadioLink, aktivno „Upravljaj“, aktiven Sync, izbran VFO A, postaja v sprejemu in zagnan sprejem.
+Réalignement complet : accord sur 7,300 MHz…	Popolna poravnava: uglasitev na 7,300 MHz…
+Réalignement : stabilisation…	Poravnava: stabilizacija…
+Réalignement interrompu : la réception n'est pas démarrée.	Poravnava prekinjena: sprejem ni zagnan.
+Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Prekinjeno: oddajanje poteka ali je povezava s HamRadioLink izgubljena.\n
+Réalignement complet : mode %s (%d/8)	Popolna poravnava: način %s (%d/8)
+mode non obtenu sur le poste (ignoré)	načina na postaji ni bilo mogoče nastaviti (prezrto)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Popolna poravnava: vrnitev na prvotni način in frekvenco…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Popolna poravnava končana. Splošni odmik %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG zgornji %.0f, DIG spodnji %.0f, AM %.0f, FM %.0f Hz. Postaja vrnjena na %.3f kHz.
+Réalignement : mesure %d (%d/6)	Poravnava: meritev %d (%d/6)
+pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	v vidnem pasu ni dovolj radiodifuznih nosilcev (mreža 5 kHz). Uglasite postajo na radiodifuzni pas (npr. 7,3 MHz) in poskusite znova.
+la mesure de contrôle n'a pas pu être faite.	kontrolne meritve ni bilo mogoče opraviti.
+déjà aligné (écart %+.1f Hz sur %d porteuses).	že poravnano (odstopanje %+.1f Hz na %d nosilcih).
+décalage du mode	odmik načina
+décalage global	splošni odmik
+écart %+.1f Hz → %+.1f Hz (%d porteuses).	odstopanje %+.1f Hz → %+.1f Hz (%d nosilcev).
+Gain par bande	Ojačenje po pasovih
+La réception n'est pas démarrée.	Sprejem ni zagnan.
+Un réalignement est en cours.	Poravnava je v teku.
+Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	Nastavitev vseh pasov upravlja postajo (samo sprejem, nikoli oddajanje).\nPotreben je povezan HamRadioLink, aktivno „Upravljaj“, aktiven Sync, izbran VFO A in postaja v sprejemu.
+Gain par bande : parcours des bandes…	Ojačenje po pasovih: pregled pasov…
+Gain par bande : mesure du bruit sur %s…	Ojačenje po pasovih: merjenje šuma na %s…
+Réglage du gain interrompu.	Nastavitev ojačenja prekinjena.
+Gain par bande : %s (%d/11)…	Ojačenje po pasovih: %s (%d/11)…
+Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Pas %s: postaja je uglašena na %.3f MHz.\n\nZdaj nastavite pas (uglasitev antenskega usklajevalnika, antena): to storite vi, program nikoli ne oddaja.\n\nDa = izmeri šum tega pasu\nNe = preskoči ta pas\nPrekliči = ustavi in vrni postajo kot prej
+Gain par bande : %s (%d/11)	Ojačenje po pasovih: %s (%d/11)
+%s : passée\n	%s: preskočeno\n
+Arrêté par l'opérateur.\n	Ustavil operater.\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s: šum %.1f dBFS → ojačenje %+.1f dB\n
+Gain %s : %+.1f dB	Ojačenje %s: %+.1f dB
+Gain par bande : retour à la fréquence d'origine…	Ojačenje po pasovih: vrnitev na prvotno frekvenco…
+Terminé. Poste remis sur %.3f kHz.	Končano. Postaja vrnjena na %.3f kHz.
+Sortie par défaut de Windows	Privzeti izhod Windows
+Affichage	Prikaz
+Spectre et cascade	Spekter in slap
+Inverser la position spectre / cascade	Zamenjaj položaj spekter / slap
+Cascade : défilement vers le haut	Slap: pomik navzgor
+Spectre fixe (la fréquence se balade dessus)	Fiksen spekter (frekvenca se premika po njem)
+Maintien des crêtes (peak hold)	Zadrževanje vrhov (peak hold)
+Fenêtre du spectre (FFT)	Okno spektra (FFT)
+Palette de la cascade	Paleta slapa
+Style du spectre	Slog spektra
+Lissage du S-mètre	Glajenje S-metra
+Afficher l'heure en UTC (décoché : heure locale)	Prikaži uro v UTC (neoznačeno: lokalni čas)
+Niveau automatique du spectre (une fois)	Samodejna raven spektra (enkrat)
+Réception	Sprejem
+Mode à régler	Način za nastavitev
+Filtre du mode	Filter načina
+Bord bas (distance à la porteuse)	Spodnji rob (razdalja od nosilca)
+Bord haut (AM, SAM, FM : demi-largeur)	Zgornji rob (AM, SAM, FM: polovična širina)
+Pente du filtre : ordre (4 à 16)	Strmina filtra: red (4 do 16)
+4 filtres rapides (boutons sous le S-mètre)	4 hitri filtri (gumbi pod S-metrom)
+Filtre %d : bord bas	Filter %d: spodnji rob
+Filtre %d : bord haut	Filter %d: zgornji rob
+AGC du mode	AGC načina
+Vitesse de l'AGC	Hitrost AGC
+Désactivé (gain fixe = seuil)	Izklopljeno (fiksno ojačenje = prag)
+Rapide	Hitro
+Moyen	Srednje
+Lent	Počasno
+Seuil / gain AGC	Prag / ojačenje AGC
+%s : attaque	%s: napad
+%s : décroissance	%s: upadanje
+%s : maintien	%s: zadrževanje
+Squelch, notch, bruit	Squelch, notch, šum
+Squelch (−140 = désactivé)	Squelch (−140 = izklopljen)
+Fréquence du notch manuel	Frekvenca ročnega notcha
+Seuil du blanker NB (× niveau moyen)	Prag blankerja NB (× povprečna raven)
+Réduction de bruit NR (0 à 1)	Zmanjšanje šuma NR (0 do 1)
+Audio	Zvok
+Sortie audio	Zvočni izhod
+Mode exclusif (latence minimale, bloque les autres sons)	Ekskluzivni način (minimalna latenca, blokira druge zvoke)
+Couper le son pendant mon émission (lu via HamRadioLink)	Utišaj zvok med mojim oddajanjem (bere prek HamRadioLink)
+Égaliseur	Izenačevalnik
+Égaliseur 10 bandes…	10-pasovni izenačevalnik…
+Poste	Postaja
+HamRadioLink (fréquence et mode du poste)	HamRadioLink (frekvenca in način postaje)
+Se connecter à HamRadioLink pour suivre le poste	Poveži se s HamRadioLink za spremljanje postaje
+Piloter le poste (envoyer fréquence et mode)	Upravljaj postajo (pošlji frekvenco in način)
+Adresse du serveur	Naslov strežnika
+Port	Vrata
+Clé	Ključ
+SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: hitrost IQ, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibracija (IF, odmiki, zrcaljenje, poravnava)… (zapre to okno)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Kalibracijo je mogoče spreminjati samo tukaj (ali v Možnosti > Kalibracija).
+Gain de réception par bande (spectre, S-mètre et son)	Ojačenje sprejema po pasovih (spekter, S-meter in zvok)
+Bande actuelle : %s — gain appliqué : %+.1f dB	Trenutni pas: %s — uporabljeno ojačenje: %+.1f dB
+Réglage automatique	Samodejna nastavitev
+Niveau de bruit visé	Ciljna raven šuma
+Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)	Tukaj izmerjena raven šuma: %.1f dBFS (trenutno ojačenje %+.1f dB)
+Régler la bande actuelle (mesure de 6 s)	Nastavi trenutni pas (meritev 6 s)
+Régler toutes les bandes (commande le poste)	Nastavi vse pasove (upravlja postajo)
+Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,	Vsi pasovi: postaja se uglasi na vsak pas, vi nastavite antenski usklajevalnik,
+puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.	nato potrdite; program nikoli ne oddaja. Enaka ciljna raven šuma na vsakem pasu.
+Radiodiffusion voisine : gain de la bande amateur la plus proche.	Sosednji radiodifuzni pas: ojačenje najbližjega radioamaterskega pasu.
+Diagnostic	Diagnostika
+Journal de diagnostic	Diagnostični dnevnik
+Exporter le journal de diagnostic…	Izvozi diagnostični dnevnik…
+Crée un fichier texte : version, Windows, matériel USB, réglages, événements.	Ustvari besedilno datoteko: različica, Windows, USB strojna oprema, nastavitve, dogodki.
+Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.	Nobena naprava ni odprta. Datoteka v Documents\\ColibrinanoLink.
+Récepteurs SDR	SDR sprejemniki
+Matériel USB détecté sur ce PC…	USB strojna oprema, zaznana na tem računalniku…
+Récepteurs SDR connus et état de prise en charge…	Znani SDR sprejemniki in stanje podpore…
+Mémoires	Pomnilniki
+Fréquences et bandes	Frekvence in pasovi
+Mémoires de fréquences…	Pomnilniki frekvenc…
+Gestionnaire de bandes (FreqMgr)…	Upravitelj pasov (FreqMgr)…
+Réglages ColibrinanoLink	Nastavitve ColibrinanoLink
+Calibration de la ColibriNANO	Kalibracija ColibriNANO
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Ključ je na IF izhodu postaje (prikaz = frekvenca postaje)
+Fréquence FI	Frekvenca IF
+Décalage global	Splošni odmik
+Décalages par mode (Hz) :	Odmiki po načinih (Hz):
+CW (bande haute)	CW (zgornji pas)
+CW (bande basse, CW-R)	CW (spodnji pas, CW-R)
+DIG (bande haute, PKT-U)	DIG (zgornji pas, PKT-U)
+DIG (bande basse, PKT-L)	DIG (spodnji pas, PKT-L)
+Inverser le signe des décalages de mode	Obrni predznak odmikov načinov
+Miroir du spectre RF en général (inversion de spectre)	Zrcaljenje RF spektra na splošno (inverzija spektra)
+Miroir seulement à partir d'une fréquence :	Zrcaljenje samo od frekvence:
+… fréquence limite	… mejna frekvenca
+Horloge du convertisseur de la clé	Ura pretvornika ključa
+Niveau correspondant à S9	Raven, ki ustreza S9
+Valeurs d'origine et alignement	Prvotne vrednosti in poravnava
+Réinit : valeurs d'origine de cette clé	Ponastavi: prvotne vrednosti tega ključa
+Réalignement automatique (tous les modes, commande le poste)	Samodejna poravnava (vsi načini, upravlja postajo)
+Réalignement rapide (mode en cours seulement)	Hitra poravnava (samo trenutni način)
+Calibration	Kalibracija
+Bande passante — mode %s	Prepustni pas — način %s
+Hauteur du son CW	Višina tona CW
+Largeur du filtre	Širina filtra
+Bord haut	Zgornji rob
+Largeur totale du filtre	Skupna širina filtra
+Ordre du filtre (4 à 16)	Red filtra (4 do 16)
+Bande passante et AGC	Prepustni pas in AGC
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — sprejem ColibriNANO z nizko latenco\n\n• Klik v slapu ali spektru: uglasitev. Kolešček: uglasitev (Shift = ×10, Ctrl = zoom).\n• Vlečenje rumenih črt spektra: prepustni pas. Desni klik + vlečenje: zoom. Srednji klik: ponastavi odmik.\n• Števke frekvence: klik zgoraj = +, spodaj = −, ali kolešček.\n• Brez tipkovnih bližnjic: vse se upravlja z miško.\n• SDR-Device: hitrost IQ in ATT/Preamp (−31,5 do +6 dB, način Auto). Možnosti > Kalibracija: nastavitve ključa (edino mesto).\n• IF radio: ključ je na IF izhodu postaje; HamRadioLink spremlja frekvenco in način postaje (Upravljaj: pošilja ju tudi).\n• REC: snema zvok v MP3 v Documents\\ColibrinanoLink. Ob zaprtju med REC program vpraša, ali shraniti QSO.\n\nVse nastavitve se opravijo na zaslonu in se shranijo samodejno.
+Aide	Pomoč
++6 dB (préampli)	+6 dB (predojačevalnik)
+SDR-Device : clé ColibriNANO	SDR-Device: ključ ColibriNANO
+Cadence d'échantillonnage IQ	Vzorčna hitrost IQ
+Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: slabljenje sledi ravni pretvornika (preobremenitev = več slabljenja)
+Valeur actuelle de la clé : 	Trenutna vrednost ključa: 
+Autres récepteurs SDR : liste et état de prise en charge…	Drugi SDR sprejemniki: seznam in stanje podpore…
+Soundcard : sortie audio	Soundcard: zvočni izhod
+Réglages…  (onglets)	Nastavitve…  (zavihki)
+Calibration…	Kalibracija…
+Maintien des crêtes (Peak hold)	Zadrževanje vrhov (Peak hold)
+Afficher l'heure en UTC	Prikaži uro v UTC
+Démarrage automatique	Samodejni zagon
+Égaliseur…	Izenačevalnik…
+Niveau automatique du spectre	Samodejna raven spektra
+Lissage du S-mètre (moyennage dans le temps)	Glajenje S-metra (povprečenje v času)
+Lissage du S-mètre : 	Glajenje S-metra: 
+Fenêtre du spectre (du moins précis au plus précis)	Okno spektra (od najmanj do najbolj natančnega)
+Fenêtre du spectre : 	Okno spektra: 
+Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Fiksen spekter: okno miruje, frekvenca (in postaja) se premika po njem
+Fréquence fixe au centre : le spectre défile autour de la fréquence	Fiksna frekvenca na sredini: spekter drsi okoli frekvence
+Mem : 	Mem: 
+ mémorisée	 shranjeno
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT: HamRadioLink ni povezan ali je „Upravljaj postajo“ izklopljeno
+PTT : retour en réception	PTT: vrnitev na sprejem
+PTT : émission	PTT: oddajanje
+Émission arrêtée automatiquement après 	Oddajanje samodejno ustavljeno po 
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (varnostna omejitev, desni klik na PTT jo spremeni)
+Délai de sécurité TX (bouton PTT)	Varnostna omejitev TX (gumb PTT)
+Délai de sécurité TX : 	Varnostna omejitev TX: 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Poljubna širina: vlecite rumene črte spektra ali Možnosti > Nastavitve > Sprejem
+Filtre 	Filter 
+Latence mini : mode exclusif activé (bloque les autres sons)	Min. latenca: ekskluzivni način vklopljen (blokira druge zvoke)
+Latence mini désactivée : mode partagé	Min. latenca izklopljena: deljeni način
+VFO B : accord = VFO B du poste	VFO B: uglasitev = VFO B postaje
+VFO A : accord = VFO A du poste	VFO A: uglasitev = VFO A postaje
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync: sprejem prevzame frekvenco in način oddajnika
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync izklopljen: prosta uglasitev, oddajniku se nič ne pošilja
+Flux interrompu	Tok prekinjen
+Auto gain (le seuil suit le bruit de fond)	Auto gain (prag sledi ozadnemu šumu)
+Dossier des enregistrements	Mapa posnetkov
+Dossier des enregistrements : 	Mapa posnetkov: 
+Notchs manuels effacés	Ročni notchi izbrisani
+Largeur des notchs	Širina notchev
+Largeur des notchs : %.0f Hz	Širina notchev: %.0f Hz
+Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	Snemanje poteka.\nShraniti QSO pred zaprtjem?\n\nDa = shrani (MP3), Ne = opusti snemanje, Prekliči = ostani.
+Annuler	Prekliči
+Mémoires de fréquences	Pomnilniki frekvenc
+Nom de la nouvelle mémoire :	Ime novega pomnilnika:
+Rappeler	Prikliči
+Ajouter l'actuelle	Dodaj trenutno
+Supprimer	Izbriši
+Fermer	Zapri
+Égaliseur audio de réception	Izenačevalnik zvoka sprejema
+Égaliseur actif	Izenačevalnik aktiven
+Tout à 0 dB	Vse na 0 dB
+Supprimer toutes les entrées ?	Izbrisati vse vnose?
+Gestionnaire de fréquences	Upravitelj frekvenc
+Gestionnaire de fréquences + bandes	Upravitelj frekvenc + pasov
+Début	Začetek
+Accord	Uglasitev
+Mode	Način
+Ajouter	Dodaj
+Insérer	Vstavi
+Remplacer	Zamenjaj
+Monter	Navzgor
+Descendre	Navzdol
+Tout supprimer	Izbriši vse
+Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Neveljavna frekvenca: vnesite vrednost v kHz, npr. 7074 ali 14074.5
+Mémorisée dans les mémoires de fréquences.	Shranjeno v pomnilnike frekvenc.
+Mem — 20 dernières fréquences	Mem — zadnjih 20 frekvenc
+Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Prazen seznam: polnita ga „Store“ ali samodejno shranjevanje.
+Double-clic : rappeler la fréquence et le mode.	Dvojni klik: prikliči frekvenco in način.
+Mémoriser	Shrani
+Fréquence (kHz)	Frekvenca (kHz)
+USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».	USB 2 FTDI FT232H (0403:6014), ime USB „ColibriNANO“.
+Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.	Hitrost IQ 96 k do 2,56 M, ATT / predojačevalnik, spekter in zvok z nizko latenco.
+Réglé et testé : c'est le récepteur de ce logiciel.	Nastavljeno in preizkušeno: to je sprejemnik te programske opreme.
+RX888 mk2 / mk3 (carte SDDC)	RX888 mk2 / mk3 (kartica SDDC)
+en préparation (essais par un tiers)	v pripravi (preizkusi tretje osebe)
+USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.	USB 3 Cypress FX3: 04B4:00F3 ob zagonu, nato 04B4:00F1 po nalaganju vdelane programske opreme.
+ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.	ADC LTC2208 16 bit, tok 16 bit do 135 MS/s; ura in ojačenje prek ukazov USB.
+Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.	Dokumentirani ukazi (MIT): AA zagon, AB ustavitev, B2 ura ADC, B6 slabilnik / VGA.
+Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).	Še ni priključeno: manjka preizkus na pravi kartici (uporabite izvoz diagnostike).
+SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)	12-bitni SDR „MSI.SDR“ (klon RSP1, AliExpress)
+en préparation	v pripravi
+Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.	Čipa Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bit, pas 10 MHz.
+10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).	Napovedanih 10 kHz do 2 GHz; več antenskih vhodov glede na prodajalca (4 ali 5).
+Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.	Prosti gonilnik libmirisdr (GPL) ali SDRplay API: izbrati pred razvojem.
+Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.	Kupec poroča o ponudbi „4 vrata“, ki je USB ne prepozna: najprej preveriti.
+SDRplay RSP1A / RSPdx (officiels)	SDRplay RSP1A / RSPdx (uradna)
+possible, non prévu	mogoče, ni predvideno
+12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.	12 do 14 bit, 1 kHz do 2 GHz, pas do 10 MHz.
+Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).	Zahteva lastniški SDRplay API (DLL in licenca proizvajalca).
+12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.	12 bit, 24 do 1800 MHz, pas 10 MHz (R2) ali 6 MHz (Mini), USB 1D50:60A1.
+Bibliothèque libairspy sous licence libre (BSD).	Knjižnica libairspy s prosto licenco (BSD).
+8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.	8 bit, 1 MHz do 6 GHz, pas do 20 MHz, USB 1D50:6089.
+Bibliothèque libhackrf sous licence libre (BSD).	Knjižnica libhackrf s prosto licenco (BSD).
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.	8 bit, 2,4 MS/s, USB 0BDA:2832 ali 0BDA:2838.
+librtlsdr sous licence GPL : à examiner avant toute diffusion.	librtlsdr z licenco GPL: preveriti pred kakršnim koli razširjanjem.
+Récepteurs SDR connus	Znani SDR sprejemniki
+Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	Aktiven je samo ColibriNANO. Ostali so dokumentirani za preizkuse.
+La réception de la ColibriNANO n'est pas modifiée par ces entrées.	Sprejem ColibriNANO se s temi vnosi ne spremeni.
+✔ Détecté sur ce PC	✔ Zaznano na tem računalniku
+Non détecté sur ce PC	Ni zaznano na tem računalniku
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	Zaznana USB strojna oprema (samo branje, nič se ne odpre):\n\n
+Matériel USB	USB strojna oprema
+Impossible d'écrire le fichier de diagnostic.	Diagnostične datoteke ni bilo mogoče zapisati.
+Diagnostic exporté : 	Diagnostika izvožena: 
+Journal de diagnostic enregistré :\n\n	Diagnostični dnevnik shranjen:\n\n
+\n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nPošljite to datoteko skupaj s poročilom o preizkusu.
+Langue	Jezik
+Langue : %s	Jezik: %s
+exclusif	izključni
+pilotage	krmiljenje
+lecture	branje
+connexion…	povezovanje…
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+perdus : %llu	izgubljeno: %llu
+ftd2xx.dll introuvable	ftd2xx.dll ni najdena
+aucun peripherique FTDI	ni naprave FTDI
+la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	ColibriNANO je že odprl drug program (ExpertSDR3, HDSDR...)
+ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO ni najden (preverite kabel USB)
+ouverture de la ColibriNANO impossible	ColibriNANO ni mogoče odpreti
+clé non ouverte	ključ ni odprt
+débit invalide	neveljavna vzorčna frekvenca
+échec d'envoi des commandes à la clé	pošiljanje ukazov ključu ni uspelo
+WASAPI : énumérateur indisponible	WASAPI: naštevalnik ni na voljo
+aucune sortie audio par défaut	ni privzetega zvočnega izhoda
+sortie audio inaccessible	zvočni izhod ni dostopen
+service de rendu exclusif indisponible	storitev izključnega upodabljanja ni na voljo
+initialisation audio impossible	inicializacija zvoka ni uspela
+service de rendu audio indisponible	storitev upodabljanja zvoka ni na voljo
+actif	aktiven

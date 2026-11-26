@@ -1,0 +1,91 @@
+// ColibrinanoLink - journal d'evenements, detection USB (sans ouvrir aucun peripherique), export de diagnostic, liste des recepteurs SDR connus.
+// Inclus par main.cpp. Rien ici ne touche au chemin de reception de la ColibriNANO : aucun peripherique n'est ouvert (SetupAPI ne fait que lire la liste).
+#include <setupapi.h>
+#pragma comment(lib, "setupapi.lib")
+
+static std::mutex g_evMu; static std::vector<std::wstring> g_ev;
+static void logEv(const std::wstring& m) {
+    SYSTEMTIME st; GetLocalTime(&st); std::wstring t = W(L"%02d:%02d:%02d  ", st.wHour, st.wMinute, st.wSecond) + m;
+    std::lock_guard<std::mutex> l(g_evMu); g_ev.push_back(t); if (g_ev.size() > 500) g_ev.erase(g_ev.begin(), g_ev.begin() + 100);
+}
+static void evTick() { static std::wstring last; if (g_status != last) { last = g_status; if (!last.empty()) logEv(last); } }   // chaque message d'etat est garde dans le journal
+
+struct UsbDev { std::wstring id, desc, mfg, svc; unsigned vid = 0, pid = 0; };
+static std::wstring devProp(HDEVINFO h, SP_DEVINFO_DATA& d, DWORD prop) { wchar_t b[300] = {}; DWORD ty = 0, n = 0; if (SetupDiGetDeviceRegistryPropertyW(h, &d, prop, &ty, (PBYTE)b, sizeof b - 2, &n)) return b; return L""; }
+static std::vector<UsbDev> usbEnum() {      // liste des peripheriques USB presents (lecture seule : aucun n'est ouvert)
+    std::vector<UsbDev> v; HDEVINFO h = SetupDiGetClassDevsW(nullptr, L"USB", nullptr, DIGCF_PRESENT | DIGCF_ALLCLASSES); if (h == INVALID_HANDLE_VALUE) return v;
+    for (DWORD i = 0;; i++) {
+        SP_DEVINFO_DATA d = {}; d.cbSize = sizeof d; if (!SetupDiEnumDeviceInfo(h, i, &d)) break;
+        wchar_t id[400] = {}; if (!SetupDiGetDeviceInstanceIdW(h, &d, id, 400, nullptr)) continue;
+        UsbDev u; u.id = id; u.desc = devProp(h, d, SPDRP_FRIENDLYNAME); if (u.desc.empty()) u.desc = devProp(h, d, SPDRP_DEVICEDESC); u.mfg = devProp(h, d, SPDRP_MFG); u.svc = devProp(h, d, SPDRP_SERVICE);
+        std::wstring up = u.id; for (auto& c : up) c = towupper(c); size_t a = up.find(L"VID_"), b = up.find(L"PID_"); if (a != std::wstring::npos) u.vid = (unsigned)wcstoul(up.c_str() + a + 4, nullptr, 16); if (b != std::wstring::npos) u.pid = (unsigned)wcstoul(up.c_str() + b + 4, nullptr, 16);
+        v.push_back(u);
+    }
+    SetupDiDestroyDeviceInfoList(h); return v;
+}
+static bool usbHas(const std::vector<UsbDev>& v, unsigned vid, unsigned pid) { for (auto& u : v) if (u.vid == vid && u.pid == pid) return true; return false; }
+static std::wstring readTextFile(const std::wstring& p, size_t maxBytes = 70000) {
+    FILE* f = _wfopen(p.c_str(), L"rb"); if (!f) return L""; std::string b; char buf[4096]; size_t n; while ((n = fread(buf, 1, sizeof buf, f)) > 0 && b.size() < maxBytes) b.append(buf, n); fclose(f);
+    if (b.size() >= 2 && (unsigned char)b[0] == 0xFF && (unsigned char)b[1] == 0xFE) return std::wstring((const wchar_t*)(b.data() + 2), (b.size() - 2) / 2);
+    int k = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, b.data(), (int)b.size(), nullptr, 0); UINT cp = k > 0 ? CP_UTF8 : CP_ACP; k = MultiByteToWideChar(cp, 0, b.data(), (int)b.size(), nullptr, 0);
+    std::wstring w(k > 0 ? k : 0, 0); if (k > 0) MultiByteToWideChar(cp, 0, b.data(), (int)b.size(), &w[0], k); return w;
+}
+
+// ---- recepteurs SDR connus (documentation consultee le 26/11/2026) ----
+struct SdrRef { const wchar_t* name; const wchar_t* state; const wchar_t* l[4]; unsigned vp[3][2]; };
+static const SdrRef SDR_REFS[] = {
+    { L"ColibriNANO (Sunsdr)", L"actif", { L"USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».", L"Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.", L"Réglé et testé : c'est le récepteur de ce logiciel.", L"" }, { { 0x0403, 0x6014 }, { 0, 0 }, { 0, 0 } } },
+    { L"RX888 mk2 / mk3 (carte SDDC)", L"en préparation (essais par un tiers)", { L"USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.", L"ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.", L"Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.", L"Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic)." }, { { 0x04B4, 0x00F3 }, { 0x04B4, 0x00F1 }, { 0, 0 } } },
+    { L"SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)", L"en préparation", { L"Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.", L"10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).", L"Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.", L"Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord." }, { { 0x1DF7, 0x2500 }, { 0, 0 }, { 0, 0 } } },
+    { L"SDRplay RSP1A / RSPdx (officiels)", L"possible, non prévu", { L"12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.", L"Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).", L"", L"" }, { { 0, 0 }, { 0, 0 }, { 0, 0 } } },
+    { L"Airspy R2 / Mini", L"possible, non prévu", { L"12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.", L"Bibliothèque libairspy sous licence libre (BSD).", L"", L"" }, { { 0x1D50, 0x60A1 }, { 0, 0 }, { 0, 0 } } },
+    { L"HackRF One", L"possible, non prévu", { L"8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.", L"Bibliothèque libhackrf sous licence libre (BSD).", L"", L"" }, { { 0x1D50, 0x6089 }, { 0, 0 }, { 0, 0 } } },
+    { L"RTL-SDR (RTL2832U)", L"possible, non prévu", { L"8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.", L"librtlsdr sous licence GPL : à examiner avant toute diffusion.", L"", L"" }, { { 0x0BDA, 0x2832 }, { 0x0BDA, 0x2838 }, { 0, 0 } } } };
+
+static void openSdrCatalog() {
+    std::vector<UsbDev> usb = usbEnum(); std::vector<FormField> F;
+    F.push_back(FormField::Section(L"Récepteurs SDR connus"));
+    F.push_back(FormField::Label(L"Seule la ColibriNANO est active. Les autres sont documentées pour des essais."));
+    F.push_back(FormField::Label(L"La réception de la ColibriNANO n'est pas modifiée par ces entrées."));
+    for (auto& r : SDR_REFS) {
+        bool det = false; for (auto& p : r.vp) if (p[0] && usbHas(usb, p[0], p[1])) det = true;
+        F.push_back(FormField::Section(trw(r.name) + L"  —  " + trw(r.state)));
+        for (auto* ln : r.l) if (ln[0]) F.push_back(FormField::Label(ln));
+        F.push_back(FormField::Label(det ? L"✔ Détecté sur ce PC" : L"Non détecté sur ce PC"));
+    }
+    runForm(formTop(g_hwnd), L"Récepteurs SDR", F);
+}
+static void showUsbList() {
+    std::vector<UsbDev> usb = usbEnum(); std::wstring t = L"Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n"; int n = 0;
+    for (auto& u : usb) { if (u.id.find(L"&MI_") != std::wstring::npos) continue; if (++n > 36) { t += L"…\n"; break; } t += W(L"%04X:%04X  ", u.vid, u.pid) + u.desc + (u.svc.empty() ? L"" : L"  [" + u.svc + L"]") + L"\n"; }
+    MessageBoxW(formTop(g_hwnd), t.c_str(), L"Matériel USB", MB_OK | MB_ICONINFORMATION);
+}
+static std::wstring winVersion() {
+    typedef LONG(WINAPI* RtlGV)(OSVERSIONINFOW*); OSVERSIONINFOW v = {}; v.dwOSVersionInfoSize = sizeof v; HMODULE nt = GetModuleHandleW(L"ntdll.dll"); RtlGV f = nt ? (RtlGV)GetProcAddress(nt, "RtlGetVersion") : nullptr;
+    if (f) f(&v); return W(L"Windows %lu.%lu build %lu", v.dwMajorVersion, v.dwMinorVersion, v.dwBuildNumber);
+}
+static void exportDiag() {      // ecrit un fichier texte a envoyer avec un compte rendu d'essai (en anglais : lisible par tout developpeur)
+    std::wstring o; SYSTEMTIME st; GetLocalTime(&st); SYSTEMTIME su; GetSystemTime(&su);
+    o += std::wstring(L"=== ") + APP_TITLE + L" - diagnostic report ===\r\n";
+    o += W(L"Local time %04d-%02d-%02d %02d:%02d:%02d   UTC %02d:%02d\r\n", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond, su.wHour, su.wMinute);
+    SYSTEM_INFO si; GetNativeSystemInfo(&si); MEMORYSTATUSEX ms = { sizeof ms }; GlobalMemoryStatusEx(&ms);
+    o += winVersion() + W(L"   CPUs %lu   RAM %.1f GB   UI language %ls\r\n", si.dwNumberOfProcessors, ms.ullTotalPhys / 1073741824.0, g_langCode.c_str());
+    o += L"\r\n--- Receiver (active: ColibriNANO) ---\r\n";
+    o += W(L"Running %d   IF mode %d   IQ rate code %d (%.0f Hz)   LO %.1f Hz   RX %.1f Hz\r\n", g_running ? 1 : 0, g_ifMode ? 1 : 0, g_rateCode, (double)ColibriDevice::rateHz(g_rateCode), g_lo, g_rxHz);
+    o += W(L"ATT %.1f dB (auto %d)   exclusive audio %d   overruns %d   lost base %d\r\n", g_attDb, g_attAuto ? 1 : 0, g_audioExcl ? 1 : 0, (int)g_dev.overruns(), (int)g_lostBase);
+    o += W(L"HamRadioLink: enabled %d connected %d control %d   host %hs port %.0f\r\n", g_hrlOn ? 1 : 0, g_hrlConn.load() ? 1 : 0, g_hrlCtl ? 1 : 0, g_hrlHost.c_str(), g_hrlPort);
+    o += std::wstring(L"Status: ") + g_status + L"\r\nWindow title: " + [] { wchar_t b[400] = {}; GetWindowTextW(g_hwnd, b, 400); return std::wstring(b); }() + L"\r\n";
+    o += L"\r\n--- USB devices present (read only, none opened) ---\r\n";
+    std::vector<UsbDev> usb = usbEnum();
+    for (auto& u : usb) { if (u.id.find(L"&MI_") != std::wstring::npos) continue; std::wstring known; for (auto& r : SDR_REFS) for (auto& p : r.vp) if (p[0] && p[0] == u.vid && p[1] == u.pid) known = std::wstring(L"   <== ") + r.name; o += W(L"%04X:%04X  ", u.vid, u.pid) + u.desc + L"  | " + u.mfg + L"  | service " + u.svc + L"  | " + u.id + known + L"\r\n"; }
+    o += L"\r\n--- Audio outputs ---\r\n"; for (auto& d : AudioOut::listDevices()) o += d.second + L"\r\n";
+    o += L"\r\n--- Settings (reglages.ini) ---\r\n" + readTextFile(g_ini) + L"\r\n";
+    o += L"\r\n--- Events (latest) ---\r\n"; { std::lock_guard<std::mutex> l(g_evMu); for (auto& e : g_ev) o += e + L"\r\n"; }
+    std::wstring name = g_docDir + W(L"\\diagnostic-%04d%02d%02d-%02d%02d%02d.txt", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
+    FILE* f = _wfopen(name.c_str(), L"wb");
+    if (!f) { MessageBoxW(formTop(g_hwnd), L"Impossible d'écrire le fichier de diagnostic.", L"Diagnostic", MB_OK | MB_ICONWARNING); return; }
+    const unsigned char bom[3] = { 0xEF, 0xBB, 0xBF }; fwrite(bom, 1, 3, f); int n = WideCharToMultiByte(CP_UTF8, 0, o.c_str(), (int)o.size(), nullptr, 0, nullptr, nullptr); std::string u8(n, 0); WideCharToMultiByte(CP_UTF8, 0, o.c_str(), (int)o.size(), &u8[0], n, nullptr, nullptr); fwrite(u8.data(), 1, u8.size(), f); fclose(f);
+    logEv(L"Diagnostic exporté : " + name);
+    MessageBoxW(formTop(g_hwnd), (trw(L"Journal de diagnostic enregistré :\n\n") + name + trw(L"\n\nEnvoyez ce fichier avec votre compte rendu d'essai.") + L"\n\nf5pbg29@gmail.com").c_str(), L"Diagnostic", MB_OK | MB_ICONINFORMATION);
+    wchar_t tst[4] = {}; if (!GetEnvironmentVariableW(L"COLIBRI_DIAG", tst, 4)) ShellExecuteW(nullptr, L"open", L"explorer.exe", (L"/select,\"" + name + L"\"").c_str(), nullptr, SW_SHOWNORMAL);
+}

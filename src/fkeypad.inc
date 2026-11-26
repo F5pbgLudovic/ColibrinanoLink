@@ -26,10 +26,10 @@ static void kpKey(KpState* s, wchar_t k) {
 }
 static void kpOk(KpState* s) {
     double hz = kpParse(s->txt);
-    if (hz < 1000 || hz > 99999999999.0) { SetWindowTextW(s->preview, L"Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5"); return; }
+    if (hz < 1000 || hz > 99999999999.0) { SetWindowTextW(s->preview, trw(L"Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5").c_str()); return; }
     s->outHz = hz; s->result = 1; s->done = true;
 }
-static void kpAutoText(KpState* s) { wchar_t b[32]; swprintf(b, 32, L"Auto %d min", s->host->autoMin ? *s->host->autoMin : 0); SetWindowTextW(s->btnAuto, b); }
+static void kpAutoText(KpState* s) { wchar_t b[32]; swprintf(b, 32, trw(L"Auto %d min").c_str(), s->host->autoMin ? *s->host->autoMin : 0); SetWindowTextW(s->btnAuto, b); }
 // ---- liste « Mem » : les 20 dernieres frequences ----
 struct MlState { KeypadHost* host; HWND list = nullptr; bool done = false; int result = 0; KeypadMem chosen; };
 enum { ML_LIST = 200, ML_RECALL, ML_COPY, ML_DEL, ML_CLOSE };
@@ -55,7 +55,7 @@ static bool runMemList(HWND parent, KeypadHost& host, KeypadMem& chosen, int px,
     if (!reg) { WNDCLASSW wc = {}; wc.lpfnWndProc = MlProc; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"CLMemList"; wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1); wc.hCursor = LoadCursor(nullptr, IDC_ARROW); RegisterClassW(&wc); reg = true; }
     MlState st; st.host = &host; const int cw = 430, ch = 460;
     RECT wr = { 0, 0, cw, ch }; AdjustWindowRect(&wr, WS_POPUP | WS_CAPTION | WS_SYSMENU, FALSE); int ww = wr.right - wr.left, wh = wr.bottom - wr.top;
-    int sx = GetSystemMetrics(SM_CXSCREEN), sy = GetSystemMetrics(SM_CYSCREEN); int wx = std::max(0, std::min(sx - ww, px)), wy = std::max(0, std::min(sy - wh, py));
+    RECT MW = monWork(parent); int sx = MW.right, sy = MW.bottom; int wx = std::max((int)MW.left, std::min(sx - ww, px)), wy = std::max((int)MW.top, std::min(sy - wh, py));
     HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLMemList", L"Mem — 20 dernières fréquences", WS_POPUP | WS_CAPTION | WS_SYSMENU, wx, wy, ww, wh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
     SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st);
     st.list = CreateWindowExW(WS_EX_CLIENTEDGE, L"LISTBOX", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT, 10, 10, cw - 20, ch - 100, h, (HMENU)ML_LIST, nullptr, nullptr); setFont(st.list);
@@ -96,8 +96,8 @@ int runFreqKeypad(HWND parent, double startHz, KeypadHost& host, double& outHz, 
     int cw = width + 2 * pad, ch = pad + 58 + 24 + gap + 4 * (kh + gap) + 42 + gap + 8 + 42 + pad;
     RECT pr = { 0, 0, 800, 600 }; if (parent) GetWindowRect(parent, &pr);
     RECT wr = { 0, 0, cw, ch }; AdjustWindowRect(&wr, WS_POPUP | WS_CAPTION | WS_SYSMENU, FALSE); int ww = wr.right - wr.left, wh = wr.bottom - wr.top;
-    int sx = GetSystemMetrics(SM_CXSCREEN), sy = GetSystemMetrics(SM_CYSCREEN);
-    int wx = std::max(0, std::min(sx - ww, (int)(pr.left + 40))), wy = std::max(0, std::min(sy - wh, (int)(pr.top + 80)));
+    RECT MW = monWork(parent); int sx = MW.right, sy = MW.bottom;
+    int wx = std::max((int)MW.left, std::min(sx - ww, (int)(pr.left + 40))), wy = std::max((int)MW.top, std::min(sy - wh, (int)(pr.top + 80)));
     HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLKeypad", L"Fréquence (kHz)", WS_POPUP | WS_CAPTION | WS_SYSMENU, wx, wy, ww, wh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
     st.wnd = h; SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st);
     LOGFONTW lf = {}; lf.lfHeight = -36; lf.lfWeight = FW_BOLD; wcscpy_s(lf.lfFaceName, L"Consolas"); lf.lfQuality = CLEARTYPE_QUALITY; st.big = CreateFontIndirectW(&lf);

@@ -1,0 +1,364 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Muud sagedused
+13|Klassikaline (sinine, roheline, kollane, punane)
+14|Vikerkaar
+15|Soe (must, punane, kollane, valge)
+16|Hall (must ja valge)
+17|Roheline fosfor
+18|Jää (sinine ja tsüaan)
+19|Plasma (lilla, oranž, kollane)
+20|Merevaik
+21|Klassikaline (roheline, kollane, punane)
+22|Jäänsinine
+23|Valge
+24|Lilla
+25|Häälestus lukus (Shift+T avamiseks)
+26|Häälestus transiiveril lukus: aktiveerige „Juhi“, et transiiverit siit häälestada
+27|Peatatud
+28|Võtme viga: 
+29|Heliviga: 
+30|Käivitusviga: 
+31|Töötab
+32|Heli: jätkamine ebaõnnestus (
+33|Spekter: riba %s (%.3f kuni %.3f MHz)
+34|%d punkti — RBW %.1f Hz
+35|AGC väljas
+36|AGC kiire
+37|AGC keskmine
+38|AGC aeglane
+39|Ristkülik (aken puudub) — külgsagarad −13 dB
+40|Hann (vaikimisi) — külgsagarad −31 dB
+41|Hamming — külgsagarad −43 dB
+42|Blackman — külgsagarad −58 dB
+43|Nuttall (4 liiget) — külgsagarad −93 dB
+44|Blackman-Harris (4 liiget) — külgsagarad −92 dB
+45|Blackman-Nuttall — külgsagarad −98 dB
+46|Kaiser β = 9 — külgsagarad −80 dB
+47|Kaiser β = 14 — külgsagarad −120 dB (väga kõrge täpsus)
+48|Flat-top — joonte täpne tase
+49|Gauss — ilma põrgeteta, laiad jooned
+50|SDR-Device
+51|Soundcard
+52|Valikud
+53|Start
+54|FreqMgr
+55|VFO A
+56|Helitugevus
+57|AGC lävi
+58|Sync
+59|Vaigista PTT
+60|Min. latentsus
+61|NB RF
+62|NB IF
+63|Vaigista
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Joonvoog
+69|Spekter
+70|Suum
+71|Kiirus
+72|IF nihe %+.0f Hz (keskklõps = 0)
+73|Puudub (kohene)
+74|Väga nõrk (0,15 s)
+75|Nõrk (0,3 s)
+76|Keskmine (0,6 s)
+77|Tugev (1 s)
+78|Väga tugev (2 s)
+79|Squelch
+80|TX — heli vaigistatud
+81|VFO B
+82|Stop
+83|AGC kesk.
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|heli vabastatud (Mute)
+88|heli %s %.1f ms, latentsus ≈ %.0f ms
+89|jagatud
+90| (IF)
+91| peegel
+92|Salvestus
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink: %.0f %%
+95|Teisendamine MP3-ks…
+96|MP3 salvestus: 
+97|MP3 pole saadaval, WAV-salvestus säilitatud: 
+98|REC: alustage esmalt vastuvõttu
+99|REC käib (MP3 peatamisel): 
+100|IQ salvestus lõpetatud: 
+101|IQ salvestus: 
+102|DIG kõrge (PKT-U)
+103|DIG madal (PKT-L)
+104|Automaatne uuestijoondus
+105|Täielik uuestijoondus pole võimalik: see juhib transiiverit. Vaja on ühendatud HamRadioLinki, aktiivset „Juhi“, aktiivset Synci, valitud VFO A, vastuvõtul transiiverit ja käivitatud vastuvõttu.
+106|Täielik uuestijoondus: häälestus 7,300 MHz-le…
+107|Uuestijoondus: stabiliseerimine…
+108|Uuestijoondus katkestatud: vastuvõtt pole käivitatud.
+109|Katkestatud: käib saatmine või HamRadioLinki ühendus katkes.\n
+110|Täielik uuestijoondus: režiim %s (%d/8)
+111|režiimi ei saadud transiiverilt (vahele jäetud)
+112|Täielik uuestijoondus: naasmine algsele režiimile ja sagedusele…
+113|Täielik uuestijoondus lõppenud. Üldnihe %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG kõrge %.0f, DIG madal %.0f, AM %.0f, FM %.0f Hz. Transiiver taastatud sagedusele %.3f kHz.
+114|Uuestijoondus: mõõtmine %d (%d/6)
+115|nähtavas ribas pole piisavalt ringhäälingu kandjaid (5 kHz ruudustik). Häälestage transiiver ringhäälinguribale (nt 7,3 MHz) ja alustage uuesti.
+116|kontrollmõõtmist ei õnnestunud teha.
+117|juba joondatud (hälve %+.1f Hz %d kandjal).
+118|režiimi nihe
+119|üldnihe
+120|hälve %+.1f Hz → %+.1f Hz (%d kandjat).
+121|Võimendus ribade kaupa
+122|Vastuvõtt pole käivitatud.
+123|Uuestijoondus on käimas.
+124|Kõigi ribade seadistamine juhib transiiverit (ainult vastuvõtt, mitte kunagi saatmine).\nVaja on ühendatud HamRadioLinki, aktiivset „Juhi“, aktiivset Synci, valitud VFO A ja vastuvõtul transiiverit.
+125|Võimendus ribade kaupa: ribade läbimine…
+126|Võimendus ribade kaupa: müra mõõtmine %s peal…
+127|Võimenduse seadistamine katkestatud.
+128|Võimendus ribade kaupa: %s (%d/11)…
+129|Riba %s: transiiver on häälestatud sagedusele %.3f MHz.\n\nSeadistage nüüd riba (antennisobiti häälestus, antenn): see on teie ülesanne, programm ei saada kunagi.\n\nJah = mõõda selle riba müra\nEi = jäta riba vahele\nTühista = peata ja taasta transiiveri varasem olek
+130|Võimendus ribade kaupa: %s (%d/11)
+131|%s: vahele jäetud\n
+132|Operaatori poolt peatatud.\n
+133|%s: müra %.1f dBFS → võimendus %+.1f dB\n
+134|Võimendus %s: %+.1f dB
+135|Võimendus ribade kaupa: naasmine algsagedusele…
+136|Lõpetatud. Transiiver taastatud sagedusele %.3f kHz.
+137|Windowsi vaikeväljund
+138|Kuva
+139|Spekter ja joonvoog
+140|Vaheta spektri / joonvoo asukohta
+141|Joonvoog: kerimine ülespoole
+142|Fikseeritud spekter (sagedus liigub selle peal)
+143|Tippude hoidmine (peak hold)
+144|Spektri aken (FFT)
+145|Joonvoo palett
+146|Spektri stiil
+147|S-meetri silumine
+148|Kuva aega UTC-s (märkimata: kohalik aeg)
+149|Spektri automaattase (üks kord)
+150|Vastuvõtt
+151|Seadistatav režiim
+152|Režiimi filter
+153|Alumine serv (kaugus kandjast)
+154|Ülemine serv (AM, SAM, FM: pool laiust)
+155|Filtri järsus: järk (4 kuni 16)
+156|4 kiirfiltrit (nupud S-meetri all)
+157|Filter %d: alumine serv
+158|Filter %d: ülemine serv
+159|Režiimi AGC
+160|AGC kiirus
+161|Väljas (fikseeritud võimendus = lävi)
+162|Kiire
+163|Keskmine
+164|Aeglane
+165|AGC lävi / võimendus
+166|%s: rünne
+167|%s: vaibumine
+168|%s: hoidmine
+169|Squelch, notch, müra
+170|Squelch (−140 = väljas)
+171|Käsitsi notchi sagedus
+172|NB blankeri lävi (× keskmine tase)
+173|NR müravähendus (0 kuni 1)
+174|Heli
+175|Heli väljund
+176|Ainukasutusrežiim (minimaalne latentsus, blokeerib muud helid)
+177|Vaigista heli saatmise ajal (loetakse HamRadioLinkist)
+178|Ekvalaiser
+179|10-ribaline ekvalaiser…
+180|Transiiver
+181|HamRadioLink (transiiveri sagedus ja režiim)
+182|Ühendu HamRadioLinkiga transiiveri jälgimiseks
+183|Juhi transiiverit (saada sagedus ja režiim)
+184|Serveri aadress
+185|Port
+186|Võti
+187|ColibriNANO
+188|SDR-Device: IQ kiirus, ATT / Preamp…
+189|Kalibreerimine (IF, nihked, peegel, uuestijoondus)… (sulgeb selle akna)
+190|Kalibreerimist saab muuta ainult siin (või menüüs Valikud > Kalibreerimine).
+191|Vastuvõtu võimendus ribade kaupa (spekter, S-meeter ja heli)
+192|Praegune riba: %s — rakendatud võimendus: %+.1f dB
+193|Automaatne seadistus
+194|Sihtmüratase
+195|Siin mõõdetud müratase: %.1f dBFS (praegune võimendus %+.1f dB)
+196|Seadista praegune riba (6 s mõõtmine)
+197|Seadista kõik ribad (juhib transiiverit)
+198|Kõik ribad: transiiver häälestatakse igale ribale, teie seadistate antennisobitit,
+199|seejärel kinnitate; programm ei saada kunagi. Igal ribal sama sihtmüratase.
+200|Naaberringhääling: lähima amatöörriba võimendus.
+201|Diagnostika
+202|Diagnostikalogi
+203|Ekspordi diagnostikalogi…
+204|Loob tekstifaili: versioon, Windows, USB-riistvara, seaded, sündmused.
+205|Ühtegi seadet pole avatud. Fail kaustas Documents\\ColibrinanoLink.
+206|SDR-vastuvõtjad
+207|Sellest arvutist leitud USB-riistvara…
+208|Tuntud SDR-vastuvõtjad ja toe olek…
+209|Mälud
+210|Sagedused ja ribad
+211|Sageduste mälud…
+212|Ribahaldur (FreqMgr)…
+213|ColibrinanoLinki seaded
+214|ColibriNANO kalibreerimine
+215|Võti on transiiveri IF-väljundil (kuva = transiiveri sagedus)
+216|IF sagedus
+217|Üldnihe
+218|Režiiminihked (Hz):
+219|AM / SAM
+220|CW (ülemine külgriba)
+221|CW (alumine külgriba, CW-R)
+222|DIG (ülemine, PKT-U)
+223|DIG (alumine, PKT-L)
+224|Pööra režiiminihete märk
+225|RF-spektri peegeldus üldiselt (spektri inversioon)
+226|Peegel ainult alates sagedusest:
+227|… piirsagedus
+228|Võtme muunduri kell
+229|S9-le vastav tase
+230|Algväärtused ja joondus
+231|Lähtesta: selle võtme algväärtused
+232|Automaatne uuestijoondus (kõik režiimid, juhib transiiverit)
+233|Kiire uuestijoondus (ainult praegune režiim)
+234|Kalibreerimine
+235|Läbilaskeriba — režiim %s
+236|CW helikõrgus
+237|Filtri laius
+238|Ülemine serv
+239|Filtri kogulaius
+240|Filtri järk (4 kuni 16)
+241|AGC, squelch, notch
+242|Läbilaskeriba ja AGC
+243|ColibrinanoLink — ColibriNANO vastuvõtt madala latentsusega\n\n• Klõps joonvoos või spektris: häälestus. Hiirerullik: häälestus (Shift = ×10, Ctrl = suum).\n• Lohistage spektri kollaseid jooni: läbilaskeriba. Paremklõps + lohistamine: suum. Keskklõps: nullib nihke.\n• Sageduse numbrid: klõps ülal = +, klõps all = −, või hiirerullik.\n• Klaviatuuri kiirklahve pole: kõike juhitakse hiirega.\n• SDR-Device: IQ kiirus ja ATT/Preamp (−31,5 kuni +6 dB, Auto režiim). Valikud > Kalibreerimine: võtme seaded (ainus koht).\n• IF raadio: võti on transiiveri IF-väljundil; HamRadioLink jälgib transiiveri sagedust ja režiimi (Juhi: saadab neid ka).\n• REC: salvestab heli MP3-na kausta Documents\\ColibrinanoLink. Sulgemisel REC ajal küsitakse, kas QSO salvestada.\n\nKõik seaded tehakse ekraanil ja jäävad automaatselt meelde.
+244|Abi
+245|+6 dB (preamp)
+246|ATT / Preamp
+247|SDR-Device: ColibriNANO võti
+248|IQ diskreetimissagedus
+249|Auto: sumbuvus järgib muunduri taset (küllastumisel rohkem sumbuvust)
+250|Võtme praegune väärtus: 
+251|   (Auto)
+252|Muud SDR-vastuvõtjad: loend ja toe olek…
+253|Soundcard: heliväljund
+254|Seaded…  (sakid)
+255|Kalibreerimine…
+256|Tippude hoidmine (Peak hold)
+257|Kuva aega UTC-s
+258|Automaatne käivitus
+259|Ekvalaiser…
+260|Spektri automaattase
+261|S-meetri silumine (keskmistamine ajas)
+262|S-meetri silumine: 
+263|Spektri aken (vähem täpsest täpseimani)
+264|Spektri aken: 
+265|Fikseeritud spekter: aken ei liigu, sagedus (ja transiiver) liigub selles
+266|Fikseeritud sagedus keskel: spekter liigub sageduse ümber
+267|Mem: 
+268| salvestatud
+269|PTT: HamRadioLink pole ühendatud või „Juhi transiiverit“ on keelatud
+270|PTT: tagasi vastuvõtule
+271|PTT: saatmine
+272|Saatmine peatati automaatselt pärast 
+273| (ohutusviivitus, muutmiseks tehke PTT-l paremklõps)
+274|TX ohutusviivitus (PTT nupp)
+275|TX ohutusviivitus: 
+276|Kohandatud laius: lohistage spektri kollaseid jooni või Valikud > Seaded > Vastuvõtt
+277|Filter 
+278|Min. latentsus: ainukasutusrežiim sees (blokeerib muud helid)
+279|Min. latentsus väljas: jagatud režiim
+280|VFO B: häälestus = transiiveri VFO B
+281|VFO A: häälestus = transiiveri VFO A
+282|Sync: vastuvõtt võtab saatja sageduse ja režiimi
+283|Sync väljas: vaba häälestus, saatjale ei saadeta midagi
+284|Voog katkenud
+285|Auto gain (lävi järgib taustamüra)
+286|Salvestuste kaust
+287|Salvestuste kaust: 
+288|Käsitsi notchid kustutatud
+289|Notchide laius
+290|Notchide laius: %.0f Hz
+291|Käib salvestus.\nKas salvestada QSO enne sulgemist?\n\nJah = salvesta (MP3), Ei = loobu salvestusest, Tühista = jää.
+292|Tühista
+293|Sageduste mälud
+294|Uue mälu nimi:
+295|Kutsu
+296|Lisa praegune
+297|Kustuta
+298|Sulge
+299|Vastuvõtu heli ekvalaiser
+300|Ekvalaiser aktiivne
+301|Kõik 0 dB
+302|Kustutada kõik kirjed?
+303|Sageduste haldur
+304|Sageduste + ribade haldur
+305|Algus
+306|Häälestus
+307|Režiim
+308|Lisa
+309|Sisesta
+310|Asenda
+311|Üles
+312|Alla
+313|Kustuta kõik
+314|Vigane sagedus: sisestage väärtus kHz-des, nt 7074 või 14074.5
+315|Auto %d min
+316|Salvestatud sageduste mällu.
+317|Mem — 20 viimast sagedust
+318|Loend on tühi: „Store“ või automaatsalvestus täidavad seda.
+319|Topeltklõps: kutsu sagedus ja režiim.
+320|Salvesta
+321|Sagedus (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), USB nimi „ColibriNANO“.
+325|IQ kiirus 96 k kuni 2,56 M, ATT / preamp, spekter ja heli madala latentsusega.
+326|Seadistatud ja testitud: see on selle tarkvara vastuvõtja.
+327|RX888 mk2 / mk3 (SDDC plaat)
+328|ettevalmistamisel (kolmanda osapoole testid)
+329|USB 3 Cypress FX3: 04B4:00F3 käivitamisel, seejärel 04B4:00F1 püsivara laadimise järel.
+330|ADC LTC2208 16 bitti, 16-bitine voog kuni 135 MS/s; kell ja võimendus USB käskudega.
+331|Dokumenteeritud käsud (MIT): AA start, AB stopp, B2 ADC kell, B6 sumbuti / VGA.
+332|Veel ühendamata: puudub test päris plaadiga (kasutage diagnostika eksporti).
+333|12-bitine SDR „MSI.SDR“ (RSP1 koopia, AliExpress)
+334|ettevalmistamisel
+335|Mirics MSi001 + MSi2500 kiibid, USB 1DF7:2500, 12 bitti, 10 MHz riba.
+336|10 kHz kuni 2 GHz väidetavalt; mitu antennisisendit müüja järgi (4 või 5).
+337|Vaba draiver libmirisdr (GPL) või SDRplay API: valida enne igasugust arendust.
+338|Üks ostja teatab „4 pordiga“ kuulutusest, mida USB-s ei tuvastata: kontrollida esmalt.
+339|SDRplay RSP1A / RSPdx (ametlikud)
+340|võimalik, kuid ei ole kavas
+341|12 kuni 14 bitti, 1 kHz kuni 2 GHz, riba kuni 10 MHz.
+342|Vajab SDRplay omandiõigusega API-t (tootja DLL ja litsents).
+343|Airspy R2 / Mini
+344|12 bitti, 24 kuni 1800 MHz, riba 10 MHz (R2) või 6 MHz (Mini), USB 1D50:60A1.
+345|Teek libairspy vaba litsentsi all (BSD).
+346|HackRF One
+347|8 bitti, 1 MHz kuni 6 GHz, riba kuni 20 MHz, USB 1D50:6089.
+348|Teek libhackrf vaba litsentsi all (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 bitti, 2,4 MS/s, USB 0BDA:2832 või 0BDA:2838.
+351|librtlsdr GPL litsentsi all: kontrollida enne igasugust levitamist.
+352|Tuntud SDR-vastuvõtjad
+353|Ainult ColibriNANO on aktiivne. Teised on dokumenteeritud katseteks.
+354|ColibriNANO vastuvõttu need kirjed ei muuda.
+355|✔ Sellest arvutist leitud
+356|Sellest arvutist ei leitud
+357|Tuvastatud USB-riistvara (ainult lugemine, midagi ei avata):\n\n
+358|USB-riistvara
+359|Diagnostikafaili kirjutamine ebaõnnestus.
+360|Diagnostika eksporditud: 
+361|Diagnostikalogi salvestatud:\n\n
+362|\n\nSaatke see fail koos oma katsearuandega.
+363|Keel
+364|Keel: %s

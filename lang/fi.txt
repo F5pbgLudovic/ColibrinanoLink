@@ -1,0 +1,338 @@
+Autres fréquences	Muut taajuudet
+Classique (bleu, vert, jaune, rouge)	Klassinen (sininen, vihreä, keltainen, punainen)
+Arc-en-ciel	Sateenkaari
+Chaud (noir, rouge, jaune, blanc)	Lämmin (musta, punainen, keltainen, valkoinen)
+Gris (noir et blanc)	Harmaa (musta ja valkoinen)
+Phosphore vert	Vihreä fosfori
+Glace (bleu et cyan)	Jää (sininen ja syaani)
+Plasma (violet, orange, jaune)	Plasma (violetti, oranssi, keltainen)
+Ambre	Meripihka
+Classique (vert, jaune, rouge)	Klassinen (vihreä, keltainen, punainen)
+Bleu glace	Jäänsininen
+Blanc	Valkoinen
+Violet	Violetti
+Accord verrouillé (Maj+T pour déverrouiller)	Viritys lukittu (Vaihto+T avaa lukituksen)
+Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Viritys lukittu radiossa: ota «Ohjaa» käyttöön viritelläksesi radiota täältä
+Arrêtée	Pysäytetty
+Erreur clé : 	Avainvirhe : 
+Erreur audio : 	Äänivirhe : 
+Erreur démarrage : 	Käynnistysvirhe : 
+En marche	Käynnissä
+Audio : reprise impossible (	Ääni: jatkaminen ei onnistu (
+Spectre : bande %s (%.3f à %.3f MHz)	Spektri: kaista %s (%.3f – %.3f MHz)
+%d points — RBW %.1f Hz	%d pistettä — RBW %.1f Hz
+AGC arrêt	AGC pois
+AGC rapide	AGC nopea
+AGC moyen	AGC keskinopea
+AGC lent	AGC hidas
+Rectangulaire (aucune fenêtre) — lobes −13 dB	Suorakulmio (ei ikkunaa) — sivukeilat −13 dB
+Hann (défaut) — lobes −31 dB	Hann (oletus) — sivukeilat −31 dB
+Hamming — lobes −43 dB	Hamming — sivukeilat −43 dB
+Blackman — lobes −58 dB	Blackman — sivukeilat −58 dB
+Nuttall (4 termes) — lobes −93 dB	Nuttall (4 termiä) — sivukeilat −93 dB
+Blackman-Harris (4 termes) — lobes −92 dB	Blackman-Harris (4 termiä) — sivukeilat −92 dB
+Blackman-Nuttall — lobes −98 dB	Blackman-Nuttall — sivukeilat −98 dB
+Kaiser β = 9 — lobes −80 dB	Kaiser β = 9 — sivukeilat −80 dB
+Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — sivukeilat −120 dB (erittäin tarkka)
+Flat-top — niveau exact des raies	Flat-top — tarkka viivojen taso
+Gauss — sans rebonds, raies larges	Gauss — ei värinää, leveät viivat
+Options	Asetukset
+Volume	Äänenvoimakkuus
+Latence mini	Min. viive
+Waterfall	Vesiputous
+Spectrum	Spektri
+Speed	Nopeus
+IF shift %+.0f Hz (clic milieu = 0)	IF shift %+.0f Hz (keskiklikkaus = 0)
+Aucun (instantané)	Ei mitään (välitön)
+Très faible (0,15 s)	Hyvin heikko (0,15 s)
+Faible (0,3 s)	Heikko (0,3 s)
+Moyen (0,6 s)	Keskitaso (0,6 s)
+Fort (1 s)	Vahva (1 s)
+Très fort (2 s)	Hyvin vahva (2 s)
+TX — son coupé	TX — ääni pois
+AGC moy.	AGC keski
+audio libéré (Mute)	ääni vapautettu (Mute)
+audio %s %.1f ms, latence ≈ %.0f ms	ääni %s %.1f ms, viive ≈ %.0f ms
+partagé	jaettu
+ (FI)	 (IF)
+ miroir	 peilattu
+Enregistrement	Tallennus
+Conversion en MP3…	Muunnetaan MP3:ksi…
+Enregistrement MP3 : 	MP3-tallennus : 
+MP3 indisponible, enregistrement WAV conservé : 	MP3 ei käytettävissä, WAV-tallenne säilytetty : 
+REC : démarrer la réception d'abord	REC : käynnistä ensin vastaanotto
+REC en cours (MP3 à l'arrêt) : 	REC käynnissä (MP3 pysäytettäessä) : 
+Enregistrement IQ terminé : 	IQ-tallennus valmis : 
+Enregistrement IQ : 	IQ-tallennus : 
+DIG haut (PKT-U)	DIG ylä (PKT-U)
+DIG bas (PKT-L)	DIG ala (PKT-L)
+Réalignement automatique	Automaattinen kohdistus
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Täydellinen kohdistus ei onnistu: se ohjaa radiota. HamRadioLinkin on oltava yhdistetty, «Ohjaa» käytössä, Sync käytössä, VFO A valittu, radion vastaanotolla ja vastaanoton käynnissä.
+Réalignement complet : accord sur 7,300 MHz…	Täydellinen kohdistus: viritys 7,300 MHz:lle…
+Réalignement : stabilisation…	Kohdistus: vakautus…
+Réalignement interrompu : la réception n'est pas démarrée.	Kohdistus keskeytetty: vastaanottoa ei ole käynnistetty.
+Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Keskeytetty: lähetys käynnissä tai HamRadioLink-yhteys katkennut.\n
+Réalignement complet : mode %s (%d/8)	Täydellinen kohdistus: mode %s (%d/8)
+mode non obtenu sur le poste (ignoré)	modea ei saatu radiolta (ohitettu)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Täydellinen kohdistus: palataan alkuperäiseen modeen ja taajuuteen…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Täydellinen kohdistus valmis. Yleinen siirtymä %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG ylä %.0f, DIG ala %.0f, AM %.0f, FM %.0f Hz. Radio palautettu taajuudelle %.3f kHz.
+Réalignement : mesure %d (%d/6)	Kohdistus: mittaus %d (%d/6)
+pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	liian vähän yleisradiokantoaaltoja näkyvällä kaistalla (5 kHz:n ruudukko). Viritä radio yleisradiokaistalle (esimerkiksi 7,3 MHz) ja yritä uudelleen.
+la mesure de contrôle n'a pas pu être faite.	tarkistusmittausta ei voitu tehdä.
+déjà aligné (écart %+.1f Hz sur %d porteuses).	jo kohdistettu (poikkeama %+.1f Hz %d kantoaallolla).
+décalage du mode	moden siirtymä
+décalage global	yleinen siirtymä
+écart %+.1f Hz → %+.1f Hz (%d porteuses).	poikkeama %+.1f Hz → %+.1f Hz (%d kantoaaltoa).
+Gain par bande	Vahvistus kaistoittain
+La réception n'est pas démarrée.	Vastaanottoa ei ole käynnistetty.
+Un réalignement est en cours.	Kohdistus on käynnissä.
+Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	Kaikkien kaistojen säätö ohjaa radiota (vain vastaanotto, ei koskaan lähetystä).\nHamRadioLinkin on oltava yhdistetty, «Ohjaa» käytössä, Sync käytössä, VFO A valittu ja radion vastaanotolla.
+Gain par bande : parcours des bandes…	Vahvistus kaistoittain: käydään kaistat läpi…
+Gain par bande : mesure du bruit sur %s…	Vahvistus kaistoittain: mitataan kohinaa kaistalla %s…
+Réglage du gain interrompu.	Vahvistuksen säätö keskeytetty.
+Gain par bande : %s (%d/11)…	Vahvistus kaistoittain: %s (%d/11)…
+Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Kaista %s: radio on viritetty taajuudelle %.3f MHz.\n\nSäädä nyt kaista (antennisovittimen viritys, antenni): se on sinun tehtäväsi, ohjelma ei koskaan lähetä.\n\nKyllä = mittaa tämän kaistan kohina\nEi = ohita tämä kaista\nPeruuta = pysäytä ja palauta radio ennalleen
+Gain par bande : %s (%d/11)	Vahvistus kaistoittain: %s (%d/11)
+%s : passée\n	%s : ohitettu\n
+Arrêté par l'opérateur.\n	Käyttäjä pysäytti.\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s : kohina %.1f dBFS → vahvistus %+.1f dB\n
+Gain %s : %+.1f dB	Vahvistus %s : %+.1f dB
+Gain par bande : retour à la fréquence d'origine…	Vahvistus kaistoittain: palataan alkuperäiselle taajuudelle…
+Terminé. Poste remis sur %.3f kHz.	Valmis. Radio palautettu taajuudelle %.3f kHz.
+Sortie par défaut de Windows	Windowsin oletuslähtö
+Affichage	Näyttö
+Spectre et cascade	Spektri ja vesiputous
+Inverser la position spectre / cascade	Vaihda spektrin / vesiputouksen paikat
+Cascade : défilement vers le haut	Vesiputous: vieritys ylöspäin
+Spectre fixe (la fréquence se balade dessus)	Kiinteä spektri (taajuus liikkuu sen päällä)
+Maintien des crêtes (peak hold)	Huippujen pito (peak hold)
+Fenêtre du spectre (FFT)	Spektri-ikkuna (FFT)
+Palette de la cascade	Vesiputouksen paletti
+Style du spectre	Spektrin tyyli
+Lissage du S-mètre	S-mittarin tasoitus
+Afficher l'heure en UTC (décoché : heure locale)	Näytä kellonaika UTC:nä (ei valittu: paikallinen aika)
+Niveau automatique du spectre (une fois)	Spektrin automaattinen taso (kerran)
+Réception	Vastaanotto
+Mode à régler	Säädettävä mode
+Filtre du mode	Moden suodatin
+Bord bas (distance à la porteuse)	Alareuna (etäisyys kantoaallosta)
+Bord haut (AM, SAM, FM : demi-largeur)	Yläreuna (AM, SAM, FM: puolileveys)
+Pente du filtre : ordre (4 à 16)	Suodattimen jyrkkyys: kertaluku (4–16)
+4 filtres rapides (boutons sous le S-mètre)	4 pikasuodatinta (S-mittarin alla olevat painikkeet)
+Filtre %d : bord bas	Suodatin %d : alareuna
+Filtre %d : bord haut	Suodatin %d : yläreuna
+AGC du mode	Moden AGC
+Vitesse de l'AGC	AGC:n nopeus
+Désactivé (gain fixe = seuil)	Pois (kiinteä vahvistus = kynnys)
+Rapide	Nopea
+Moyen	Keskinopea
+Lent	Hidas
+Seuil / gain AGC	AGC-kynnys / vahvistus
+%s : attaque	%s : attack
+%s : décroissance	%s : decay
+%s : maintien	%s : hold
+Squelch, notch, bruit	Squelch, notch, kohina
+Squelch (−140 = désactivé)	Squelch (−140 = pois)
+Fréquence du notch manuel	Manuaalisen notchin taajuus
+Seuil du blanker NB (× niveau moyen)	NB-blankerin kynnys (× keskitaso)
+Réduction de bruit NR (0 à 1)	NR-kohinanvaimennus (0–1)
+Audio	Ääni
+Sortie audio	Äänilähtö
+Mode exclusif (latence minimale, bloque les autres sons)	Yksinoikeustila (pienin viive, estää muut äänet)
+Couper le son pendant mon émission (lu via HamRadioLink)	Mykistä ääni lähetyksen aikana (luetaan HamRadioLinkin kautta)
+Égaliseur	Taajuuskorjain
+Égaliseur 10 bandes…	10-kaistainen taajuuskorjain…
+Poste	Radio
+HamRadioLink (fréquence et mode du poste)	HamRadioLink (radion taajuus ja mode)
+Se connecter à HamRadioLink pour suivre le poste	Yhdistä HamRadioLinkiin radion seuraamiseksi
+Piloter le poste (envoyer fréquence et mode)	Ohjaa radiota (lähetä taajuus ja mode)
+Adresse du serveur	Palvelimen osoite
+Port	Portti
+Clé	Avain
+SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device : IQ-nopeus, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibrointi (IF, siirtymät, peilaus, kohdistus)… (sulkee tämän ikkunan)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Kalibrointia voi muuttaa vain täällä (tai kohdassa Asetukset > Kalibrointi).
+Gain de réception par bande (spectre, S-mètre et son)	Vastaanottovahvistus kaistoittain (spektri, S-mittari ja ääni)
+Bande actuelle : %s — gain appliqué : %+.1f dB	Nykyinen kaista: %s — käytetty vahvistus: %+.1f dB
+Réglage automatique	Automaattinen säätö
+Niveau de bruit visé	Tavoiteltu kohinataso
+Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)	Tässä mitattu kohinataso: %.1f dBFS (nykyinen vahvistus %+.1f dB)
+Régler la bande actuelle (mesure de 6 s)	Säädä nykyinen kaista (6 s:n mittaus)
+Régler toutes les bandes (commande le poste)	Säädä kaikki kaistat (ohjaa radiota)
+Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,	Kaikki kaistat: radio viritetään jokaiselle kaistalle, sinä säädät antennisovittimen,
+puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.	sitten vahvistat; ohjelma ei koskaan lähetä. Sama tavoiteltu kohinataso jokaisella kaistalla.
+Radiodiffusion voisine : gain de la bande amateur la plus proche.	Lähellä oleva yleisradio: lähimmän amatöörikaistan vahvistus.
+Diagnostic	Diagnostiikka
+Journal de diagnostic	Diagnostiikkaloki
+Exporter le journal de diagnostic…	Vie diagnostiikkaloki…
+Crée un fichier texte : version, Windows, matériel USB, réglages, événements.	Luo tekstitiedoston: versio, Windows, USB-laitteisto, asetukset, tapahtumat.
+Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.	Mitään laitetta ei ole avattu. Tiedosto kansiossa Documents\\ColibrinanoLink.
+Récepteurs SDR	SDR-vastaanottimet
+Matériel USB détecté sur ce PC…	Tältä tietokoneelta löytynyt USB-laitteisto…
+Récepteurs SDR connus et état de prise en charge…	Tunnetut SDR-vastaanottimet ja tukitila…
+Mémoires	Muistit
+Fréquences et bandes	Taajuudet ja kaistat
+Mémoires de fréquences…	Taajuusmuistit…
+Gestionnaire de bandes (FreqMgr)…	Kaistanhallinta (FreqMgr)…
+Réglages ColibrinanoLink	ColibrinanoLink-asetukset
+Calibration de la ColibriNANO	ColibriNANOn kalibrointi
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Avain on radion IF-lähdössä (näyttö = radion taajuus)
+Fréquence FI	IF-taajuus
+Décalage global	Yleinen siirtymä
+Décalages par mode (Hz) :	Siirtymät modeittain (Hz) :
+CW (bande haute)	CW (yläsivukaista)
+CW (bande basse, CW-R)	CW (alasivukaista, CW-R)
+DIG (bande haute, PKT-U)	DIG (yläsivukaista, PKT-U)
+DIG (bande basse, PKT-L)	DIG (alasivukaista, PKT-L)
+Inverser le signe des décalages de mode	Käännä modesiirtymien etumerkki
+Miroir du spectre RF en général (inversion de spectre)	RF-spektrin peilaus yleisesti (spektrin inversio)
+Miroir seulement à partir d'une fréquence :	Peilaus vain tietystä taajuudesta alkaen :
+… fréquence limite	… rajataajuus
+Horloge du convertisseur de la clé	Avaimen muuntimen kello
+Niveau correspondant à S9	S9:ää vastaava taso
+Valeurs d'origine et alignement	Alkuperäiset arvot ja kohdistus
+Réinit : valeurs d'origine de cette clé	Nollaa: tämän avaimen alkuperäiset arvot
+Réalignement automatique (tous les modes, commande le poste)	Automaattinen kohdistus (kaikki modet, ohjaa radiota)
+Réalignement rapide (mode en cours seulement)	Pikakohdistus (vain nykyinen mode)
+Calibration	Kalibrointi
+Bande passante — mode %s	Kaistanleveys — mode %s
+Hauteur du son CW	CW-äänen korkeus
+Largeur du filtre	Suodattimen leveys
+Bord haut	Yläreuna
+Largeur totale du filtre	Suodattimen kokonaisleveys
+Ordre du filtre (4 à 16)	Suodattimen kertaluku (4–16)
+Bande passante et AGC	Kaistanleveys ja AGC
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO-vastaanotto pienellä viiveellä\n\n• Napsauta vesiputousta tai spektriä: viritä. Hiiren rulla: viritä (Vaihto = ×10, Ctrl = zoom).\n• Vedä spektrin keltaisia viivoja: kaistanleveys. Oikea painike + veto: zoom. Keskiklikkaus: nollaa siirtymä.\n• Taajuuden numerot: napsautus ylhäällä = +, alhaalla = −, tai hiiren rulla.\n• Ei pikanäppäimiä: kaikkea ohjataan hiirellä.\n• SDR-Device: IQ-nopeus ja ATT/Preamp (−31,5 – +6 dB, Auto-tila). Asetukset > Kalibrointi: avaimen säädöt (ainoa paikka).\n• Radion IF: avain on radion IF-lähdössä; HamRadioLink seuraa radion taajuutta ja modea (Ohjaa: lähettää ne myös).\n• REC: tallentaa äänen MP3-tiedostoksi kansioon Documents\\ColibrinanoLink. Suljettaessa REC:n aikana kysytään, tallennetaanko QSO.\n\nKaikki asetukset tehdään näytöllä ja tallentuvat automaattisesti.
+Aide	Ohje
++6 dB (préampli)	+6 dB (esivahvistin)
+SDR-Device : clé ColibriNANO	SDR-Device : ColibriNANO-avain
+Cadence d'échantillonnage IQ	IQ-näytteenottotaajuus
+Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: vaimennus seuraa muuntimen tasoa (kyllästyminen = enemmän vaimennusta)
+Valeur actuelle de la clé : 	Avaimen nykyinen arvo : 
+Autres récepteurs SDR : liste et état de prise en charge…	Muut SDR-vastaanottimet: luettelo ja tukitila…
+Soundcard : sortie audio	Soundcard : äänilähtö
+Réglages…  (onglets)	Asetukset…  (välilehdet)
+Calibration…	Kalibrointi…
+Maintien des crêtes (Peak hold)	Huippujen pito (Peak hold)
+Afficher l'heure en UTC	Näytä kellonaika UTC:nä
+Démarrage automatique	Automaattinen käynnistys
+Égaliseur…	Taajuuskorjain…
+Niveau automatique du spectre	Spektrin automaattinen taso
+Lissage du S-mètre (moyennage dans le temps)	S-mittarin tasoitus (aikakeskiarvo)
+Lissage du S-mètre : 	S-mittarin tasoitus : 
+Fenêtre du spectre (du moins précis au plus précis)	Spektri-ikkuna (epätarkimmasta tarkimpaan)
+Fenêtre du spectre : 	Spektri-ikkuna : 
+Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Kiinteä spektri: ikkuna ei liiku, taajuus (ja radio) liikkuu siinä
+Fréquence fixe au centre : le spectre défile autour de la fréquence	Kiinteä taajuus keskellä: spektri vierii taajuuden ympärillä
+ mémorisée	 tallennettu
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT : HamRadioLink ei yhdistetty tai «Ohjaa radiota» pois käytöstä
+PTT : retour en réception	PTT : paluu vastaanotolle
+PTT : émission	PTT : lähetys
+Émission arrêtée automatiquement après 	Lähetys pysäytetty automaattisesti kun oli kulunut 
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (turvaviive, vaihda napsauttamalla PTT:tä oikealla painikkeella)
+Délai de sécurité TX (bouton PTT)	TX-turvaviive (PTT-painike)
+Délai de sécurité TX : 	TX-turvaviive : 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Oma leveys: vedä spektrin keltaisia viivoja tai Asetukset > Vastaanotto
+Filtre 	Suodatin 
+Latence mini : mode exclusif activé (bloque les autres sons)	Min. viive: yksinoikeustila käytössä (estää muut äänet)
+Latence mini désactivée : mode partagé	Min. viive pois: jaettu tila
+VFO B : accord = VFO B du poste	VFO B : viritys = radion VFO B
+VFO A : accord = VFO A du poste	VFO A : viritys = radion VFO A
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync : vastaanotto seuraa lähettimen taajuutta ja modea
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync pois : vapaa viritys, lähettimelle ei lähetetä mitään
+Flux interrompu	Virta keskeytetty
+Auto gain (le seuil suit le bruit de fond)	Auto gain (kynnys seuraa taustakohinaa)
+Dossier des enregistrements	Tallennuskansio
+Dossier des enregistrements : 	Tallennuskansio : 
+Notchs manuels effacés	Manuaaliset notchit poistettu
+Largeur des notchs	Notchien leveys
+Largeur des notchs : %.0f Hz	Notchien leveys : %.0f Hz
+Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	Tallennus on käynnissä.\nTallennetaanko QSO ennen sulkemista?\n\nKyllä = tallenna (MP3), Ei = hylkää tallennus, Peruuta = jää.
+Annuler	Peruuta
+Mémoires de fréquences	Taajuusmuistit
+Nom de la nouvelle mémoire :	Uuden muistin nimi :
+Rappeler	Hae
+Ajouter l'actuelle	Lisää nykyinen
+Supprimer	Poista
+Fermer	Sulje
+Égaliseur audio de réception	Vastaanoton äänitaajuuskorjain
+Égaliseur actif	Taajuuskorjain käytössä
+Tout à 0 dB	Kaikki 0 dB
+Supprimer toutes les entrées ?	Poistetaanko kaikki merkinnät?
+Gestionnaire de fréquences	Taajuuksien hallinta
+Gestionnaire de fréquences + bandes	Taajuuksien + kaistojen hallinta
+Début	Alku
+Accord	Viritys
+Ajouter	Lisää
+Insérer	Lisää väliin
+Remplacer	Korvaa
+Monter	Ylös
+Descendre	Alas
+Tout supprimer	Poista kaikki
+Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Virheellinen taajuus: kirjoita arvo kHz:nä, esim. 7074 tai 14074.5
+Mémorisée dans les mémoires de fréquences.	Tallennettu taajuusmuisteihin.
+Mem — 20 dernières fréquences	Mem — 20 viimeisintä taajuutta
+Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Tyhjä luettelo: «Store» tai automaattinen tallennus täyttää sen.
+Double-clic : rappeler la fréquence et le mode.	Kaksoisnapsautus: hae taajuus ja mode.
+Mémoriser	Tallenna
+Fréquence (kHz)	Taajuus (kHz)
+USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».	USB 2 FTDI FT232H (0403:6014), USB-nimi «ColibriNANO».
+Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.	IQ-nopeus 96 k – 2,56 M, ATT / esivahvistin, spektri ja ääni pienellä viiveellä.
+Réglé et testé : c'est le récepteur de ce logiciel.	Säädetty ja testattu: tämä on ohjelman vastaanotin.
+RX888 mk2 / mk3 (carte SDDC)	RX888 mk2 / mk3 (SDDC-kortti)
+en préparation (essais par un tiers)	valmisteilla (kolmannen osapuolen testit)
+USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.	USB 3 Cypress FX3: 04B4:00F3 käynnistyksessä, sitten 04B4:00F1 laiteohjelmiston latauksen jälkeen.
+ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.	ADC LTC2208 16 bittiä, 16-bittinen virta jopa 135 MS/s; kello ja vahvistus USB-komennoilla.
+Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.	Dokumentoidut komennot (MIT): AA käynnistys, AB pysäytys, B2 ADC-kello, B6 vaimennin / VGA.
+Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).	Ei vielä kytketty: puuttuu testi oikealla kortilla (käytä diagnostiikkavientiä).
+SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)	12-bittinen SDR «MSI.SDR» (RSP1-klooni, AliExpress)
+en préparation	valmisteilla
+Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.	Mirics-piirit MSi001 + MSi2500, USB 1DF7:2500, 12 bittiä, 10 MHz:n kaista.
+10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).	10 kHz – 2 GHz ilmoitettu; useita antennituloja myyjästä riippuen (4 tai 5).
+Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.	Vapaa libmirisdr-ajuri (GPL) tai SDRplay API: valittava ennen kehitystä.
+Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.	Ostaja ilmoittaa «4 porttia» -ilmoituksesta, jota ei tunnisteta USB:llä: tarkistettava ensin.
+SDRplay RSP1A / RSPdx (officiels)	SDRplay RSP1A / RSPdx (viralliset)
+possible, non prévu	mahdollinen, ei suunniteltu
+12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.	12–14 bittiä, 1 kHz – 2 GHz, kaista enintään 10 MHz.
+Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).	Vaatii SDRplayn suljetun API:n (valmistajan DLL ja lisenssi).
+12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.	12 bittiä, 24–1800 MHz, 10 MHz:n kaista (R2) tai 6 MHz (Mini), USB 1D50:60A1.
+Bibliothèque libairspy sous licence libre (BSD).	libairspy-kirjasto vapaalla lisenssillä (BSD).
+8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.	8 bittiä, 1 MHz – 6 GHz, kaista enintään 20 MHz, USB 1D50:6089.
+Bibliothèque libhackrf sous licence libre (BSD).	libhackrf-kirjasto vapaalla lisenssillä (BSD).
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.	8 bittiä, 2,4 MS/s, USB 0BDA:2832 tai 0BDA:2838.
+librtlsdr sous licence GPL : à examiner avant toute diffusion.	librtlsdr GPL-lisenssillä: tarkistettava ennen jakelua.
+Récepteurs SDR connus	Tunnetut SDR-vastaanottimet
+Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	Vain ColibriNANO on aktiivinen. Muut on dokumentoitu kokeilua varten.
+La réception de la ColibriNANO n'est pas modifiée par ces entrées.	Nämä merkinnät eivät vaikuta ColibriNANOn vastaanottoon.
+✔ Détecté sur ce PC	✔ Löytyi tältä tietokoneelta
+Non détecté sur ce PC	Ei löytynyt tältä tietokoneelta
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	Löydetty USB-laitteisto (vain luku, mitään ei avata) :\n\n
+Matériel USB	USB-laitteisto
+Impossible d'écrire le fichier de diagnostic.	Diagnostiikkatiedostoa ei voi kirjoittaa.
+Diagnostic exporté : 	Diagnostiikka viety : 
+Journal de diagnostic enregistré :\n\n	Diagnostiikkaloki tallennettu :\n\n
+\n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nLähetä tämä tiedosto testiraporttisi mukana.
+Langue	Kieli
+Langue : %s	Kieli : %s
+exclusif	yksinomainen
+pilotage	ohjaus
+lecture	luku
+connexion…	yhdistetään…
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+perdus : %llu	menetetty: %llu
+ftd2xx.dll introuvable	ftd2xx.dll ei löytynyt
+aucun peripherique FTDI	ei FTDI-laitetta
+la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	toinen ohjelma on jo avannut ColibriNANOn (ExpertSDR3, HDSDR...)
+ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANOa ei löytynyt (tarkista USB-johto)
+ouverture de la ColibriNANO impossible	ColibriNANOn avaaminen epäonnistui
+clé non ouverte	avainta ei ole avattu
+débit invalide	virheellinen näytteenottotaajuus
+échec d'envoi des commandes à la clé	komentojen lähetys avaimelle epäonnistui
+WASAPI : énumérateur indisponible	WASAPI: luettelija ei käytettävissä
+aucune sortie audio par défaut	ei oletusäänilähtöä
+sortie audio inaccessible	äänilähtö ei ole käytettävissä
+service de rendu exclusif indisponible	yksinomainen renderöintipalvelu ei käytettävissä
+initialisation audio impossible	äänen alustus epäonnistui
+service de rendu audio indisponible	äänen renderöintipalvelu ei käytettävissä
+actif	aktiivinen

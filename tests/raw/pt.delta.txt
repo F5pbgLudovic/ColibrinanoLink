@@ -1,0 +1,23 @@
+365|exclusivo
+366|controlo
+367|só leitura
+368|ligação…
+369|HamRadioLink: %s %lld Hz %s
+370|HamRadioLink: %s
+371|perdidas: %llu
+372|ftd2xx.dll não encontrada
+373|nenhum dispositivo FTDI
+374|a ColibriNANO já está aberta por outro programa (ExpertSDR3, HDSDR...)
+375|ColibriNANO não encontrada (verificar o cabo USB)
+376|não foi possível abrir a ColibriNANO
+377|chave não aberta
+378|taxa de amostragem inválida
+379|falha ao enviar os comandos para a chave
+380|WASAPI: enumerador indisponível
+381|nenhuma saída de áudio predefinida
+382|saída de áudio inacessível
+383|serviço de renderização exclusivo indisponível
+384|não foi possível inicializar o áudio
+385|serviço de renderização de áudio indisponível
+
+386|ativo

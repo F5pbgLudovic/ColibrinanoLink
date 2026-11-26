@@ -5,8 +5,25 @@
 #include <vector>
 #include <functional>
 
+// ---- langues : traduction par recherche du texte francais (voir lang\xx.txt). Sans traduction ou en francais, le texte est rendu tel quel.
+std::wstring trw(const std::wstring& s);
+bool langLoad(const std::wstring& dir, const std::wstring& code);   // "fr" ou fichier absent : aucune traduction
+static inline HWND CreateWindowExTr(DWORD ex, LPCWSTR cls, LPCWSTR name, DWORD st, int x, int y, int w, int h, HWND p, HMENU m, HINSTANCE i, LPVOID lp) {
+    if (name && name[0] && cls && !IS_INTRESOURCE(cls) && _wcsicmp(cls, L"EDIT") && _wcsicmp(cls, L"LISTBOX") && _wcsicmp(cls, L"COMBOBOX") && _wcsicmp(cls, L"SysListView32") && _wcsicmp(cls, L"SysTabControl32")) {
+        std::wstring t = trw(name); return CreateWindowExW(ex, cls, t.c_str(), st, x, y, w, h, p, m, i, lp); }
+    return CreateWindowExW(ex, cls, name, st, x, y, w, h, p, m, i, lp);
+}
+static inline BOOL AppendMenuTr(HMENU m, UINT fl, UINT_PTR id, LPCWSTR t) {
+    if (t && !(fl & (MF_BITMAP | MF_OWNERDRAW | MF_SEPARATOR))) { std::wstring s = trw(t); return AppendMenuW(m, fl, id, s.c_str()); }
+    return AppendMenuW(m, fl, id, t);
+}
+static inline int MessageBoxTr(HWND h, LPCWSTR t, LPCWSTR c, UINT fl) { std::wstring a = trw(t ? t : L""), b = trw(c ? c : L""); return MessageBoxW(h, a.c_str(), b.c_str(), fl); }
+#define CreateWindowExW CreateWindowExTr
+#define AppendMenuW AppendMenuTr
+#define MessageBoxW MessageBoxTr
+
 struct FormField {
-    enum Type { SECTION, LABEL, NUM, CHECK, COMBO, TEXT, BUTTON } type = LABEL;
+    enum Type { SECTION, LABEL, NUM, CHECK, COMBO, TEXT, BUTTON, TAB } type = LABEL;   // TAB : debut d'un onglet (le premier champ doit etre un TAB pour avoir des onglets)
     std::wstring label;
     double* d = nullptr; bool* b = nullptr; int* i = nullptr; std::wstring* s = nullptr; std::string* sa = nullptr;
     std::vector<std::wstring> items;      // COMBO
@@ -14,8 +31,10 @@ struct FormField {
     std::wstring hint;                    // info a droite
     std::function<std::wstring()> live;   // LABEL : texte rafraichi toutes les 300 ms
     std::function<int()> liveSel;         // COMBO : selection suivie en direct (renvoie -1 = ne pas toucher)
+    std::function<void()> change;         // COMBO / CHECK : appele quand l'utilisateur change la valeur (les variables sont deja lues ; les controles sont relus ensuite)
     std::function<bool()> action;         // BUTTON : appele au clic (les valeurs saisies sont deja lues) ; renvoie true = fermer la fenetre comme OK
     static FormField Section(const std::wstring& t) { FormField f; f.type = SECTION; f.label = t; return f; }
+    static FormField Tab(const std::wstring& t) { FormField f; f.type = TAB; f.label = t; return f; }
     static FormField Label(const std::wstring& t) { FormField f; f.type = LABEL; f.label = t; return f; }
     static FormField Num(const std::wstring& t, double* p, double mn = -1e18, double mx = 1e18, const std::wstring& hint = L"") { FormField f; f.type = NUM; f.label = t; f.d = p; f.mn = mn; f.mx = mx; f.hint = hint; return f; }
     static FormField Live(const std::function<std::wstring()>& g) { FormField f; f.type = LABEL; f.live = g; return f; }
@@ -26,6 +45,10 @@ struct FormField {
 };
 
 // Affiche la fenetre (modale). Renvoie true si OK (les variables pointees sont alors mises a jour).
+// Position imposee de la prochaine fenetre (ecran) ; remise a zero apres usage
+static inline RECT monWork(HWND p) { MONITORINFO mi = { sizeof mi }; GetMonitorInfoW(MonitorFromWindow(p ? p : GetDesktopWindow(), MONITOR_DEFAULTTONEAREST), &mi); return mi.rcWork; }   // zone de travail de l ecran de la fenetre p
+extern bool g_formAtOn; extern int g_formAtX, g_formAtY;
+HWND formTop(HWND def);   // fenetre de reglages ouverte en dernier (parent a donner a une fenetre ouverte depuis un bouton d'une fenetre)
 bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& fields);
 
 // Liste de memoires : rappel, ajout de l'etat courant, suppression.

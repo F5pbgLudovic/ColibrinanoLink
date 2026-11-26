@@ -1,0 +1,23 @@
+365|ainukasutus
+366|juhtimine
+367|lugemine
+368|ühendamine…
+369|HamRadioLink : %s %lld Hz %s
+370|HamRadioLink : %s
+371|kaotatud : %llu
+372|ftd2xx.dll ei leitud
+373|FTDI seadet pole
+374|ColibriNANO on juba teise programmi poolt avatud (ExpertSDR3, HDSDR...)
+375|ColibriNANO ei leitud (kontrolli USB-kaablit)
+376|ColibriNANO avamine ebaõnnestus
+377|võti pole avatud
+378|vigane diskreetimissagedus
+379|käskude saatmine võtmele ebaõnnestus
+380|WASAPI : loendur pole saadaval
+381|vaikimisi heliväljundit pole
+382|heliväljund pole kättesaadav
+383|ainuesituse teenus pole saadaval
+384|heli lähtestamine ebaõnnestus
+385|heliesituse teenus pole saadaval
+
+386|aktiivne

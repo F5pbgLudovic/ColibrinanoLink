@@ -1,0 +1,364 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Citas frekvences
+13|Klasiskā (zila, zaļa, dzeltena, sarkana)
+14|Varavīksne
+15|Silta (melna, sarkana, dzeltena, balta)
+16|Pelēka (melna un balta)
+17|Zaļais fosfors
+18|Ledus (zila un ciāna)
+19|Plazma (violeta, oranža, dzeltena)
+20|Dzintars
+21|Klasiskā (zaļa, dzeltena, sarkana)
+22|Ledus zils
+23|Balta
+24|Violeta
+25|Uzskaņošana bloķēta (Shift+T atbloķēšanai)
+26|Uzskaņošana bloķēta radiostacijā: ieslēdziet „Vadīt“, lai uzskaņotu radiostaciju no šejienes
+27|Apturēts
+28|Atslēgas kļūda: 
+29|Audio kļūda: 
+30|Startēšanas kļūda: 
+31|Darbojas
+32|Audio: atsākšana neiespējama (
+33|Spektrs: josla %s (no %.3f līdz %.3f MHz)
+34|%d punkti — RBW %.1f Hz
+35|AGC izslēgts
+36|AGC ātrs
+37|AGC vidējs
+38|AGC lēns
+39|Taisnstūra (bez loga) — sānu daivas −13 dB
+40|Hann (noklusējums) — sānu daivas −31 dB
+41|Hamming — sānu daivas −43 dB
+42|Blackman — sānu daivas −58 dB
+43|Nuttall (4 locekļi) — sānu daivas −93 dB
+44|Blackman-Harris (4 locekļi) — sānu daivas −92 dB
+45|Blackman-Nuttall — sānu daivas −98 dB
+46|Kaiser β = 9 — sānu daivas −80 dB
+47|Kaiser β = 14 — sānu daivas −120 dB (ļoti augsta precizitāte)
+48|Flat-top — precīzs līniju līmenis
+49|Gauss — bez atlēcieniem, platas līnijas
+50|SDR-Device
+51|Soundcard
+52|Opcijas
+53|Start
+54|FreqMgr
+55|VFO A
+56|Skaļums
+57|AGC slieksnis
+58|Sync
+59|Apklusināt PTT
+60|Min. aizkave
+61|NB RF
+62|NB IF
+63|Apklusināt
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Ūdenskritums
+69|Spektrs
+70|Tālummaiņa
+71|Ātrums
+72|IF nobīde %+.0f Hz (vidējā poga = 0)
+73|Nav (momentāns)
+74|Ļoti vāja (0,15 s)
+75|Vāja (0,3 s)
+76|Vidēja (0,6 s)
+77|Spēcīga (1 s)
+78|Ļoti spēcīga (2 s)
+79|Squelch
+80|TX — skaņa izslēgta
+81|VFO B
+82|Stop
+83|AGC vid.
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|audio atbrīvots (Mute)
+88|audio %s %.1f ms, aizkave ≈ %.0f ms
+89|koplietots
+90| (IF)
+91| spogulis
+92|Ierakstīšana
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink: %.0f %%
+95|Pārveidošana uz MP3…
+96|MP3 ieraksts: 
+97|MP3 nav pieejams, WAV ieraksts saglabāts: 
+98|REC: vispirms sāciet uztveršanu
+99|REC notiek (MP3 pēc apturēšanas): 
+100|IQ ieraksts pabeigts: 
+101|IQ ieraksts: 
+102|DIG augšējā (PKT-U)
+103|DIG apakšējā (PKT-L)
+104|Automātiska pārlīdzināšana
+105|Pilnīga pārlīdzināšana nav iespējama: tā vada radiostaciju. Nepieciešams pieslēgts HamRadioLink, aktīvs „Vadīt“, aktīvs Sync, izvēlēts VFO A, radiostacija uztveršanā un sākta uztveršana.
+106|Pilnīga pārlīdzināšana: uzskaņošana uz 7,300 MHz…
+107|Pārlīdzināšana: stabilizēšana…
+108|Pārlīdzināšana pārtraukta: uztveršana nav sākta.
+109|Pārtraukts: notiek raidīšana vai zaudēts savienojums ar HamRadioLink.\n
+110|Pilnīga pārlīdzināšana: režīms %s (%d/8)
+111|režīms radiostacijā nav iegūts (izlaists)
+112|Pilnīga pārlīdzināšana: atgriešanās pie sākotnējā režīma un frekvences…
+113|Pilnīga pārlīdzināšana pabeigta. Kopējā nobīde %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG augšējā %.0f, DIG apakšējā %.0f, AM %.0f, FM %.0f Hz. Radiostacija atjaunota uz %.3f kHz.
+114|Pārlīdzināšana: mērījums %d (%d/6)
+115|redzamajā joslā nav pietiekami daudz apraides nesēju (5 kHz režģis). Uzskaņojiet radiostaciju uz apraides joslu (piemēram, 7,3 MHz) un sāciet vēlreiz.
+116|kontrolmērījumu nevarēja veikt.
+117|jau izlīdzināts (novirze %+.1f Hz uz %d nesējiem).
+118|režīma nobīde
+119|kopējā nobīde
+120|novirze %+.1f Hz → %+.1f Hz (%d nesēji).
+121|Pastiprinājums pa joslām
+122|Uztveršana nav sākta.
+123|Pārlīdzināšana jau notiek.
+124|Visu joslu regulēšana vada radiostaciju (tikai uztveršana, nekad raidīšana).\nNepieciešams pieslēgts HamRadioLink, aktīvs „Vadīt“, aktīvs Sync, izvēlēts VFO A un radiostacija uztveršanā.
+125|Pastiprinājums pa joslām: joslu apstaigāšana…
+126|Pastiprinājums pa joslām: trokšņa mērīšana uz %s…
+127|Pastiprinājuma regulēšana pārtraukta.
+128|Pastiprinājums pa joslām: %s (%d/11)…
+129|Josla %s: radiostacija uzskaņota uz %.3f MHz.\n\nTagad noregulējiet joslu (antenas tjūnera uzskaņošana, antena): tas jādara jums, programma nekad neraida.\n\nJā = izmērīt šīs joslas troksni\nNē = izlaist šo joslu\nAtcelt = apturēt un atjaunot radiostacijas iepriekšējo stāvokli
+130|Pastiprinājums pa joslām: %s (%d/11)
+131|%s: izlaista\n
+132|Operatora apturēts.\n
+133|%s: troksnis %.1f dBFS → pastiprinājums %+.1f dB\n
+134|Pastiprinājums %s: %+.1f dB
+135|Pastiprinājums pa joslām: atgriešanās pie sākotnējās frekvences…
+136|Pabeigts. Radiostacija atjaunota uz %.3f kHz.
+137|Windows noklusējuma izeja
+138|Skats
+139|Spektrs un ūdenskritums
+140|Apmainīt spektra / ūdenskrituma vietas
+141|Ūdenskritums: ritināšana uz augšu
+142|Fiksēts spektrs (frekvence pārvietojas pa to)
+143|Maksimumu noturēšana (peak hold)
+144|Spektra logs (FFT)
+145|Ūdenskrituma palete
+146|Spektra stils
+147|S-metra izlīdzināšana
+148|Rādīt laiku UTC (nenoķeksēts: vietējais laiks)
+149|Automātisks spektra līmenis (vienreiz)
+150|Uztveršana
+151|Regulējamais režīms
+152|Režīma filtrs
+153|Apakšējā mala (attālums no nesēja)
+154|Augšējā mala (AM, SAM, FM: pusplatums)
+155|Filtra stāvums: kārta (no 4 līdz 16)
+156|4 ātrie filtri (pogas zem S-metra)
+157|Filtrs %d: apakšējā mala
+158|Filtrs %d: augšējā mala
+159|Režīma AGC
+160|AGC ātrums
+161|Izslēgts (fiksēts pastiprinājums = slieksnis)
+162|Ātrs
+163|Vidējs
+164|Lēns
+165|AGC slieksnis / pastiprinājums
+166|%s: ieslēgšanās
+167|%s: norimšana
+168|%s: noturēšana
+169|Squelch, notch, troksnis
+170|Squelch (−140 = izslēgts)
+171|Manuālā notch frekvence
+172|NB blanker slieksnis (× vidējais līmenis)
+173|NR trokšņu samazināšana (no 0 līdz 1)
+174|Audio
+175|Audio izeja
+176|Ekskluzīvais režīms (minimāla aizkave, bloķē citas skaņas)
+177|Izslēgt skaņu manas raidīšanas laikā (nolasa caur HamRadioLink)
+178|Ekvalaizers
+179|10 joslu ekvalaizers…
+180|Radiostacija
+181|HamRadioLink (radiostacijas frekvence un režīms)
+182|Pieslēgties HamRadioLink, lai sekotu radiostacijai
+183|Vadīt radiostaciju (sūtīt frekvenci un režīmu)
+184|Servera adrese
+185|Ports
+186|Atslēga
+187|ColibriNANO
+188|SDR-Device: IQ ātrums, ATT / Preamp…
+189|Kalibrēšana (IF, nobīdes, spogulis, pārlīdzināšana)… (aizver šo logu)
+190|Kalibrēšanu var mainīt tikai šeit (vai Opcijas > Kalibrēšana).
+191|Uztveršanas pastiprinājums pa joslām (spektrs, S-metrs un skaņa)
+192|Pašreizējā josla: %s — pielietotais pastiprinājums: %+.1f dB
+193|Automātiskā regulēšana
+194|Mērķa trokšņa līmenis
+195|Šeit izmērītais trokšņa līmenis: %.1f dBFS (pašreizējais pastiprinājums %+.1f dB)
+196|Noregulēt pašreizējo joslu (6 s mērījums)
+197|Noregulēt visas joslas (vada radiostaciju)
+198|Visas joslas: radiostacija tiek uzskaņota uz katru joslu, jūs noregulējat antenas tjūneri,
+199|pēc tam to apstiprināt; programma nekad neraida. Viens un tas pats mērķa trokšņa līmenis katrā joslā.
+200|Tuvējā apraide: tuvākās amatieru joslas pastiprinājums.
+201|Diagnostika
+202|Diagnostikas žurnāls
+203|Eksportēt diagnostikas žurnālu…
+204|Izveido teksta failu: versija, Windows, USB aparatūra, iestatījumi, notikumi.
+205|Neviena ierīce nav atvērta. Fails mapē Documents\\ColibrinanoLink.
+206|SDR uztvērēji
+207|Šajā datorā atrastā USB aparatūra…
+208|Zināmie SDR uztvērēji un atbalsta statuss…
+209|Atmiņas
+210|Frekvences un joslas
+211|Frekvenču atmiņas…
+212|Joslu pārvaldnieks (FreqMgr)…
+213|ColibrinanoLink iestatījumi
+214|ColibriNANO kalibrēšana
+215|Atslēga ir pieslēgta radiostacijas IF izejai (displejs = radiostacijas frekvence)
+216|IF frekvence
+217|Kopējā nobīde
+218|Režīmu nobīdes (Hz):
+219|AM / SAM
+220|CW (augšējā josla)
+221|CW (apakšējā josla, CW-R)
+222|DIG (augšējā josla, PKT-U)
+223|DIG (apakšējā josla, PKT-L)
+224|Apgriezt režīmu nobīžu zīmi
+225|RF spektra spogulis kopumā (spektra inversija)
+226|Spogulis tikai no frekvences:
+227|… robežfrekvence
+228|Atslēgas pārveidotāja pulkstenis
+229|Līmenis, kas atbilst S9
+230|Sākotnējās vērtības un līdzināšana
+231|Atiestatīt: šīs atslēgas sākotnējās vērtības
+232|Automātiska pārlīdzināšana (visi režīmi, vada radiostaciju)
+233|Ātrā pārlīdzināšana (tikai pašreizējais režīms)
+234|Kalibrēšana
+235|Caurlaides josla — režīms %s
+236|CW toņa augstums
+237|Filtra platums
+238|Augšējā mala
+239|Filtra kopējais platums
+240|Filtra kārta (no 4 līdz 16)
+241|AGC, squelch, notch
+242|Caurlaides josla un AGC
+243|ColibrinanoLink — ColibriNANO uztveršana ar mazu aizkavi\n\n• Klikšķis ūdenskritumā vai spektrā: uzskaņot. Peles rullītis: uzskaņot (Shift = ×10, Ctrl = tālummaiņa).\n• Velciet spektra dzeltenās līnijas: caurlaides josla. Labā poga + vilkšana: tālummaiņa. Vidējā poga: atceļ nobīdi.\n• Frekvences cipari: klikšķis augšā = +, apakšā = −, vai peles rullītis.\n• Tastatūras īsinājumtaustiņu nav: viss tiek vadīts ar peli.\n• SDR-Device: IQ ātrums un ATT/Preamp (no −31,5 līdz +6 dB, Auto režīms). Opcijas > Kalibrēšana: atslēgas iestatījumi (vienīgā vieta).\n• IF radio: atslēga ir pieslēgta radiostacijas IF izejai; HamRadioLink seko radiostacijas frekvencei un režīmam (Vadīt: sūta tos arī).\n• REC: ieraksta audio MP3 formātā mapē Documents\\ColibrinanoLink. Aizverot REC laikā, tiek jautāts, vai saglabāt QSO.\n\nVisi iestatījumi tiek veikti ekrānā un saglabāti automātiski.
+244|Palīdzība
+245|+6 dB (preamp)
+246|ATT / Preamp
+247|SDR-Device: ColibriNANO atslēga
+248|IQ iztveršanas frekvence
+249|Auto: vājinājums seko pārveidotāja līmenim (piesātinājums = lielāks vājinājums)
+250|Atslēgas pašreizējā vērtība: 
+251|   (Auto)
+252|Citi SDR uztvērēji: saraksts un atbalsta statuss…
+253|Soundcard: audio izeja
+254|Iestatījumi…  (cilnes)
+255|Kalibrēšana…
+256|Maksimumu noturēšana (Peak hold)
+257|Rādīt laiku UTC
+258|Automātiska palaišana
+259|Ekvalaizers…
+260|Automātisks spektra līmenis
+261|S-metra izlīdzināšana (vidējošana laikā)
+262|S-metra izlīdzināšana: 
+263|Spektra logs (no mazāk precīza līdz precīzākajam)
+264|Spektra logs: 
+265|Fiksēts spektrs: logs nekustas, frekvence (un radiostacija) pārvietojas tajā
+266|Fiksēta frekvence centrā: spektrs ritinās ap frekvenci
+267|Mem: 
+268| saglabāta
+269|PTT: HamRadioLink nav pieslēgts vai „Vadīt radiostaciju“ ir izslēgts
+270|PTT: atgriešanās uztveršanā
+271|PTT: raidīšana
+272|Raidīšana automātiski apturēta pēc 
+273| (drošības aizture, lai mainītu, noklikšķiniet uz PTT ar peles labo pogu)
+274|TX drošības aizture (PTT poga)
+275|TX drošības aizture: 
+276|Pielāgots platums: velciet spektra dzeltenās līnijas vai Opcijas > Iestatījumi > Uztveršana
+277|Filtrs 
+278|Min. aizkave: ekskluzīvais režīms ieslēgts (bloķē citas skaņas)
+279|Min. aizkave izslēgta: koplietošanas režīms
+280|VFO B: uzskaņošana = radiostacijas VFO B
+281|VFO A: uzskaņošana = radiostacijas VFO A
+282|Sync: uztveršana pārņem raidītāja frekvenci un režīmu
+283|Sync izslēgts: brīva uzskaņošana, raidītājam nekas netiek sūtīts
+284|Plūsma pārtraukta
+285|Auto gain (slieksnis seko fona troksnim)
+286|Ierakstu mape
+287|Ierakstu mape: 
+288|Manuālie notch izdzēsti
+289|Notch platums
+290|Notch platums: %.0f Hz
+291|Notiek ierakstīšana.\nSaglabāt QSO pirms aizvēršanas?\n\nJā = saglabāt (MP3), Nē = atmest ierakstu, Atcelt = palikt.
+292|Atcelt
+293|Frekvenču atmiņas
+294|Jaunās atmiņas nosaukums:
+295|Izsaukt
+296|Pievienot pašreizējo
+297|Dzēst
+298|Aizvērt
+299|Uztveršanas audio ekvalaizers
+300|Ekvalaizers aktīvs
+301|Visi 0 dB
+302|Dzēst visus ierakstus?
+303|Frekvenču pārvaldnieks
+304|Frekvenču + joslu pārvaldnieks
+305|Sākums
+306|Uzskaņošana
+307|Režīms
+308|Pievienot
+309|Ievietot
+310|Aizstāt
+311|Uz augšu
+312|Uz leju
+313|Dzēst visu
+314|Nederīga frekvence: ievadiet vērtību kHz, piem., 7074 vai 14074.5
+315|Auto %d min
+316|Saglabāta frekvenču atmiņās.
+317|Mem — pēdējās 20 frekvences
+318|Saraksts tukšs: „Store“ vai automātiskā saglabāšana to aizpilda.
+319|Dubultklikšķis: izsaukt frekvenci un režīmu.
+320|Saglabāt
+321|Frekvence (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), USB nosaukums „ColibriNANO“.
+325|IQ ātrums no 96 k līdz 2,56 M, ATT / preamp, spektrs un audio ar mazu aizkavi.
+326|Noregulēts un pārbaudīts: šis ir šīs programmas uztvērējs.
+327|RX888 mk2 / mk3 (SDDC plate)
+328|sagatavošanā (pārbaudes veic trešā puse)
+329|USB 3 Cypress FX3: 04B4:00F3 startējot, pēc tam 04B4:00F1 pēc programmaparatūras ielādes.
+330|ADC LTC2208 16 biti, 16 bitu plūsma līdz 135 MS/s; pulkstenis un pastiprinājums ar USB komandām.
+331|Dokumentētās komandas (MIT): AA starts, AB stop, B2 ADC pulkstenis, B6 vājinātājs / VGA.
+332|Vēl nav pieslēgts: trūkst pārbaudes ar īstu plati (izmantojiet diagnostikas eksportu).
+333|12 bitu SDR „MSI.SDR“ (RSP1 klons, AliExpress)
+334|sagatavošanā
+335|Mirics MSi001 + MSi2500 mikroshēmas, USB 1DF7:2500, 12 biti, 10 MHz josla.
+336|Deklarēts 10 kHz līdz 2 GHz; vairākas antenas ieejas atkarībā no pārdevēja (4 vai 5).
+337|Brīvais draiveris libmirisdr (GPL) vai SDRplay API: jāizvēlas pirms jebkādas izstrādes.
+338|Kāds pircējs ziņo par „4 portu“ sludinājumu, kas netiek atpazīts USB: vispirms jāpārbauda.
+339|SDRplay RSP1A / RSPdx (oficiālie)
+340|iespējams, nav plānots
+341|12 līdz 14 biti, 1 kHz līdz 2 GHz, josla līdz 10 MHz.
+342|Nepieciešams SDRplay slēgtais API (ražotāja DLL un licence).
+343|Airspy R2 / Mini
+344|12 biti, 24 līdz 1800 MHz, 10 MHz josla (R2) vai 6 MHz (Mini), USB 1D50:60A1.
+345|Bibliotēka libairspy ar brīvo licenci (BSD).
+346|HackRF One
+347|8 biti, 1 MHz līdz 6 GHz, josla līdz 20 MHz, USB 1D50:6089.
+348|Bibliotēka libhackrf ar brīvo licenci (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 biti, 2,4 MS/s, USB 0BDA:2832 vai 0BDA:2838.
+351|librtlsdr ar GPL licenci: jāizvērtē pirms jebkādas izplatīšanas.
+352|Zināmie SDR uztvērēji
+353|Aktīvs ir tikai ColibriNANO. Pārējie ir dokumentēti pārbaudēm.
+354|ColibriNANO uztveršanu šie ieraksti nemaina.
+355|✔ Atrasts šajā datorā
+356|Šajā datorā nav atrasts
+357|Atrastā USB aparatūra (tikai lasīšana, nekas netiek atvērts):\n\n
+358|USB aparatūra
+359|Nevar ierakstīt diagnostikas failu.
+360|Diagnostika eksportēta: 
+361|Diagnostikas žurnāls saglabāts:\n\n
+362|\n\nNosūtiet šo failu kopā ar savu pārbaudes ziņojumu.
+363|Valoda
+364|Valoda: %s

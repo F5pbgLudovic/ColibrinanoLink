@@ -1,0 +1,364 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Inne częstotliwości
+13|Klasyczna (niebieski, zielony, żółty, czerwony)
+14|Tęcza
+15|Ciepła (czarny, czerwony, żółty, biały)
+16|Szara (czarny i biały)
+17|Zielony fosfor
+18|Lód (niebieski i cyjan)
+19|Plazma (fioletowy, pomarańczowy, żółty)
+20|Bursztyn
+21|Klasyczna (zielony, żółty, czerwony)
+22|Lodowy błękit
+23|Biały
+24|Fioletowy
+25|Strojenie zablokowane (Shift+T odblokowuje)
+26|Strojenie zablokowane na radiu: włącz „Steruj”, aby stroić radio stąd
+27|Zatrzymano
+28|Błąd klucza : 
+29|Błąd audio : 
+30|Błąd uruchamiania : 
+31|Działa
+32|Audio: nie można wznowić (
+33|Widmo: pasmo %s (%.3f do %.3f MHz)
+34|%d punktów — RBW %.1f Hz
+35|AGC wył.
+36|AGC szybki
+37|AGC średni
+38|AGC wolny
+39|Prostokątne (bez okna) — listki −13 dB
+40|Hann (domyślne) — listki −31 dB
+41|Hamming — listki −43 dB
+42|Blackman — listki −58 dB
+43|Nuttall (4 człony) — listki −93 dB
+44|Blackman-Harris (4 człony) — listki −92 dB
+45|Blackman-Nuttall — listki −98 dB
+46|Kaiser β = 9 — listki −80 dB
+47|Kaiser β = 14 — listki −120 dB (bardzo wysoka dokładność)
+48|Flat-top — dokładny poziom prążków
+49|Gauss — bez odbić, szerokie prążki
+50|SDR-Device
+51|Soundcard
+52|Opcje
+53|Start
+54|FreqMgr
+55|VFO A
+56|Głośność
+57|AGC Thresh.
+58|Sync
+59|Mute PTT
+60|Min. opóźn.
+61|NB RF
+62|NB IF
+63|Mute
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Wodospad
+69|Widmo
+70|Zoom
+71|Prędkość
+72|IF shift %+.0f Hz (środkowy klik = 0)
+73|Brak (natychmiast)
+74|Bardzo słabe (0,15 s)
+75|Słabe (0,3 s)
+76|Średnie (0,6 s)
+77|Mocne (1 s)
+78|Bardzo mocne (2 s)
+79|Squelch
+80|TX — dźwięk wyciszony
+81|VFO B
+82|Stop
+83|AGC śr.
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|audio zwolnione (Mute)
+88|audio %s %.1f ms, opóźnienie ≈ %.0f ms
+89|współdzielone
+90| (IF)
+91| lustro
+92|Nagrywanie
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink : %.0f %%
+95|Konwersja do MP3…
+96|Nagrywanie MP3 : 
+97|MP3 niedostępne, nagranie WAV zachowane : 
+98|REC : najpierw uruchom odbiór
+99|REC trwa (MP3 po zatrzymaniu) : 
+100|Nagrywanie IQ zakończone : 
+101|Nagrywanie IQ : 
+102|DIG górne (PKT-U)
+103|DIG dolne (PKT-L)
+104|Automatyczne wyrównanie
+105|Pełne wyrównanie jest niemożliwe: steruje ono radiem. Wymagane: połączony HamRadioLink, aktywne „Steruj”, aktywny Sync, wybrany VFO A, radio w odbiorze i uruchomiony odbiór.
+106|Pełne wyrównanie: strojenie na 7,300 MHz…
+107|Wyrównanie: stabilizacja…
+108|Wyrównanie przerwane: odbiór nie jest uruchomiony.
+109|Przerwano: trwa nadawanie lub utracono połączenie z HamRadioLink.\n
+110|Pełne wyrównanie: tryb %s (%d/8)
+111|nie uzyskano trybu z radia (pominięto)
+112|Pełne wyrównanie: powrót do pierwotnego trybu i częstotliwości…
+113|Pełne wyrównanie zakończone. Przesunięcie globalne %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG górne %.0f, DIG dolne %.0f, AM %.0f, FM %.0f Hz. Radio ustawione z powrotem na %.3f kHz.
+114|Wyrównanie: pomiar %d (%d/6)
+115|za mało nośnych stacji radiofonicznych w widocznym paśmie (siatka 5 kHz). Nastrój radio na pasmo radiofoniczne (np. 7,3 MHz) i powtórz.
+116|nie udało się wykonać pomiaru kontrolnego.
+117|już wyrównane (odchyłka %+.1f Hz na %d nośnych).
+118|przesunięcie trybu
+119|przesunięcie globalne
+120|odchyłka %+.1f Hz → %+.1f Hz (%d nośnych).
+121|Wzmocnienie na pasmo
+122|Odbiór nie jest uruchomiony.
+123|Trwa wyrównywanie.
+124|Regulacja wszystkich pasm steruje radiem (tylko odbiór, nigdy nadawanie).\nWymagane: połączony HamRadioLink, aktywne „Steruj”, aktywny Sync, wybrany VFO A i radio w odbiorze.
+125|Wzmocnienie na pasmo: przegląd pasm…
+126|Wzmocnienie na pasmo: pomiar szumu na %s…
+127|Regulacja wzmocnienia przerwana.
+128|Wzmocnienie na pasmo: %s (%d/11)…
+129|Pasmo %s: radio jest nastrojone na %.3f MHz.\n\nTeraz wyreguluj pasmo (strojenie tunera antenowego, antena): należy to do Ciebie, program nigdy nie nadaje.\n\nTak = zmierz szum tego pasma\nNie = pomiń to pasmo\nAnuluj = zatrzymaj i przywróć radio jak wcześniej
+130|Wzmocnienie na pasmo: %s (%d/11)
+131|%s : pominięte\n
+132|Zatrzymane przez operatora.\n
+133|%s : szum %.1f dBFS → wzmocnienie %+.1f dB\n
+134|Wzmocnienie %s : %+.1f dB
+135|Wzmocnienie na pasmo: powrót do pierwotnej częstotliwości…
+136|Gotowe. Radio ustawione z powrotem na %.3f kHz.
+137|Domyślne wyjście systemu Windows
+138|Wyświetlanie
+139|Widmo i wodospad
+140|Zamień miejscami widmo / wodospad
+141|Wodospad: przewijanie w górę
+142|Stałe widmo (częstotliwość przesuwa się po nim)
+143|Zatrzymywanie szczytów (peak hold)
+144|Okno widma (FFT)
+145|Paleta wodospadu
+146|Styl widma
+147|Wygładzanie S-metra
+148|Pokaż czas w UTC (odznaczone: czas lokalny)
+149|Automatyczny poziom widma (jednorazowo)
+150|Odbiór
+151|Tryb do ustawienia
+152|Filtr trybu
+153|Krawędź dolna (odległość od nośnej)
+154|Krawędź górna (AM, SAM, FM: pół szerokości)
+155|Stromość filtra: rząd (4 do 16)
+156|4 szybkie filtry (przyciski pod S-metrem)
+157|Filtr %d : krawędź dolna
+158|Filtr %d : krawędź górna
+159|AGC trybu
+160|Szybkość AGC
+161|Wyłączone (stałe wzmocnienie = próg)
+162|Szybkie
+163|Średnie
+164|Wolne
+165|Próg / wzmocnienie AGC
+166|%s : attack
+167|%s : decay
+168|%s : hold
+169|Squelch, notch, szum
+170|Squelch (−140 = wyłączony)
+171|Częstotliwość notcha ręcznego
+172|Próg blankera NB (× poziom średni)
+173|Redukcja szumu NR (0 do 1)
+174|Audio
+175|Wyjście audio
+176|Tryb wyłączny (minimalne opóźnienie, blokuje inne dźwięki)
+177|Wycisz dźwięk podczas mojego nadawania (odczyt przez HamRadioLink)
+178|Korektor
+179|Korektor 10-pasmowy…
+180|Radio
+181|HamRadioLink (częstotliwość i tryb radia)
+182|Połącz z HamRadioLink, aby śledzić radio
+183|Steruj radiem (wysyłaj częstotliwość i tryb)
+184|Adres serwera
+185|Port
+186|Klucz
+187|ColibriNANO
+188|SDR-Device : szybkość IQ, ATT / Preamp…
+189|Kalibracja (IF, przesunięcia, lustro, wyrównanie)… (zamyka to okno)
+190|Kalibrację można zmieniać tylko tutaj (lub w Opcje > Kalibracja).
+191|Wzmocnienie odbioru na pasmo (widmo, S-metr i dźwięk)
+192|Bieżące pasmo: %s — zastosowane wzmocnienie: %+.1f dB
+193|Regulacja automatyczna
+194|Docelowy poziom szumu
+195|Poziom szumu zmierzony tutaj: %.1f dBFS (bieżące wzmocnienie %+.1f dB)
+196|Wyreguluj bieżące pasmo (pomiar 6 s)
+197|Wyreguluj wszystkie pasma (steruje radiem)
+198|Wszystkie pasma: radio jest nastrajane na każde pasmo, Ty regulujesz tuner antenowy,
+199|potem potwierdzasz; program nigdy nie nadaje. Ten sam docelowy poziom szumu na każdym paśmie.
+200|Sąsiednia stacja radiofoniczna: wzmocnienie najbliższego pasma amatorskiego.
+201|Diagnostyka
+202|Dziennik diagnostyczny
+203|Eksportuj dziennik diagnostyczny…
+204|Tworzy plik tekstowy: wersja, Windows, sprzęt USB, ustawienia, zdarzenia.
+205|Żadne urządzenie nie jest otwarte. Plik w Documents\\ColibrinanoLink.
+206|Odbiorniki SDR
+207|Sprzęt USB wykryty na tym komputerze…
+208|Znane odbiorniki SDR i stan obsługi…
+209|Pamięci
+210|Częstotliwości i pasma
+211|Pamięci częstotliwości…
+212|Menedżer pasm (FreqMgr)…
+213|Ustawienia ColibrinanoLink
+214|Kalibracja ColibriNANO
+215|Klucz jest na wyjściu IF radia (wyświetlana jest częstotliwość radia)
+216|Częstotliwość IF
+217|Przesunięcie globalne
+218|Przesunięcia według trybu (Hz) :
+219|AM / SAM
+220|CW (pasmo górne)
+221|CW (pasmo dolne, CW-R)
+222|DIG (pasmo górne, PKT-U)
+223|DIG (pasmo dolne, PKT-L)
+224|Odwróć znak przesunięć trybów
+225|Lustro widma RF ogólnie (inwersja widma)
+226|Lustro tylko od częstotliwości :
+227|… częstotliwość graniczna
+228|Zegar przetwornika klucza
+229|Poziom odpowiadający S9
+230|Wartości pierwotne i wyrównanie
+231|Reset: wartości pierwotne tego klucza
+232|Automatyczne wyrównanie (wszystkie tryby, steruje radiem)
+233|Szybkie wyrównanie (tylko bieżący tryb)
+234|Kalibracja
+235|Pasmo przenoszenia — tryb %s
+236|Wysokość tonu CW
+237|Szerokość filtra
+238|Krawędź górna
+239|Całkowita szerokość filtra
+240|Rząd filtra (4 do 16)
+241|AGC, squelch, notch
+242|Pasmo przenoszenia i AGC
+243|ColibrinanoLink — odbiór ColibriNANO z niskim opóźnieniem\n\n• Kliknij w wodospadzie lub widmie: strojenie. Kółko: strojenie (Shift = ×10, Ctrl = zoom).\n• Przeciągnij żółte linie widma: pasmo przenoszenia. Prawy przycisk + przeciągnięcie: zoom. Środkowy klik: zeruje przesunięcie.\n• Cyfry częstotliwości: klik u góry = +, u dołu = −, lub kółko.\n• Brak skrótów klawiszowych: wszystko obsługuje się myszą.\n• SDR-Device : szybkość IQ i ATT/Preamp (−31,5 do +6 dB, tryb Auto). Opcje > Kalibracja: ustawienia klucza (jedyne miejsce).\n• IF radia: klucz jest na wyjściu IF radia; HamRadioLink śledzi częstotliwość i tryb radia (Steruj: wysyła je także).\n• REC: nagrywa dźwięk jako MP3 w Documents\\ColibrinanoLink. Zamknięcie podczas REC pyta, czy zapisać QSO.\n\nWszystkie ustawienia robi się na ekranie i są zapamiętywane automatycznie.
+244|Pomoc
+245|+6 dB (przedwzmacniacz)
+246|ATT / Preamp
+247|SDR-Device : klucz ColibriNANO
+248|Szybkość próbkowania IQ
+249|Auto: tłumienie podąża za poziomem przetwornika (przesterowanie = więcej tłumienia)
+250|Bieżąca wartość klucza : 
+251|   (Auto)
+252|Inne odbiorniki SDR: lista i stan obsługi…
+253|Soundcard : wyjście audio
+254|Ustawienia…  (karty)
+255|Kalibracja…
+256|Zatrzymywanie szczytów (Peak hold)
+257|Pokaż czas w UTC
+258|Automatyczny start
+259|Korektor…
+260|Automatyczny poziom widma
+261|Wygładzanie S-metra (uśrednianie w czasie)
+262|Wygładzanie S-metra : 
+263|Okno widma (od najmniej do najbardziej dokładnego)
+264|Okno widma : 
+265|Stałe widmo: okno się nie rusza, częstotliwość (i radio) przesuwa się po nim
+266|Stała częstotliwość pośrodku: widmo przesuwa się wokół częstotliwości
+267|Mem : 
+268| zapamiętano
+269|PTT : HamRadioLink nie połączony lub „Steruj radiem” wyłączone
+270|PTT : powrót do odbioru
+271|PTT : nadawanie
+272|Nadawanie zatrzymane automatycznie po 
+273| (opóźnienie bezpieczeństwa, prawy klik na PTT, aby zmienić)
+274|Opóźnienie bezpieczeństwa TX (przycisk PTT)
+275|Opóźnienie bezpieczeństwa TX : 
+276|Szerokość własna: przeciągnij żółte linie widma lub Opcje > Ustawienia > Odbiór
+277|Filtr 
+278|Min. opóźn.: tryb wyłączny włączony (blokuje inne dźwięki)
+279|Min. opóźn. wyłączone: tryb współdzielony
+280|VFO B : strojenie = VFO B radia
+281|VFO A : strojenie = VFO A radia
+282|Sync : odbiór przejmuje częstotliwość i tryb nadajnika
+283|Sync wyłączony : swobodne strojenie, nic nie jest wysyłane do nadajnika
+284|Strumień przerwany
+285|Auto gain (próg podąża za szumem tła)
+286|Folder nagrań
+287|Folder nagrań : 
+288|Notche ręczne usunięte
+289|Szerokość notchy
+290|Szerokość notchy : %.0f Hz
+291|Trwa nagrywanie.\nZapisać QSO przed zamknięciem?\n\nTak = zapisz (MP3), Nie = porzuć nagranie, Anuluj = pozostań.
+292|Anuluj
+293|Pamięci częstotliwości
+294|Nazwa nowej pamięci :
+295|Przywołaj
+296|Dodaj bieżącą
+297|Usuń
+298|Zamknij
+299|Korektor audio odbioru
+300|Korektor aktywny
+301|Wszystko na 0 dB
+302|Usunąć wszystkie wpisy?
+303|Menedżer częstotliwości
+304|Menedżer częstotliwości + pasm
+305|Początek
+306|Strojenie
+307|Tryb
+308|Dodaj
+309|Wstaw
+310|Zamień
+311|W górę
+312|W dół
+313|Usuń wszystko
+314|Nieprawidłowa częstotliwość: wpisz wartość w kHz, np. 7074 lub 14074.5
+315|Auto %d min
+316|Zapamiętano w pamięciach częstotliwości.
+317|Mem — 20 ostatnich częstotliwości
+318|Pusta lista: wypełniają ją „Store” lub automatyczny zapis.
+319|Dwuklik: przywołaj częstotliwość i tryb.
+320|Zapamiętaj
+321|Częstotliwość (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), nazwa USB „ColibriNANO”.
+325|Szybkość IQ od 96 k do 2,56 M, ATT / przedwzmacniacz, widmo i audio z niskim opóźnieniem.
+326|Skonfigurowany i przetestowany: to odbiornik tego programu.
+327|RX888 mk2 / mk3 (płytka SDDC)
+328|w przygotowaniu (testy przez osobę trzecią)
+329|USB 3 Cypress FX3: 04B4:00F3 przy starcie, potem 04B4:00F1 po wczytaniu firmware.
+330|ADC LTC2208 16 bitów, strumień 16-bitowy do 135 MS/s; zegar i wzmocnienie przez polecenia USB.
+331|Udokumentowane polecenia (MIT): AA start, AB stop, B2 zegar ADC, B6 tłumik / VGA.
+332|Jeszcze nie podłączony: brakuje testu na prawdziwej płytce (użyj eksportu diagnostyki).
+333|12-bitowy SDR „MSI.SDR” (klon RSP1, AliExpress)
+334|w przygotowaniu
+335|Układy Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bitów, pasmo 10 MHz.
+336|Deklarowane 10 kHz do 2 GHz; kilka wejść antenowych zależnie od sprzedawcy (4 lub 5).
+337|Wolny sterownik libmirisdr (GPL) lub API SDRplay: do wyboru przed jakimkolwiek rozwojem.
+338|Kupujący zgłasza ofertę „4 porty” nierozpoznawaną przez USB: najpierw sprawdzić.
+339|SDRplay RSP1A / RSPdx (oficjalne)
+340|możliwe, nieplanowane
+341|12 do 14 bitów, 1 kHz do 2 GHz, pasmo do 10 MHz.
+342|Wymaga zastrzeżonego API SDRplay (DLL i licencja producenta).
+343|Airspy R2 / Mini
+344|12 bitów, 24 do 1800 MHz, pasmo 10 MHz (R2) lub 6 MHz (Mini), USB 1D50:60A1.
+345|Biblioteka libairspy na wolnej licencji (BSD).
+346|HackRF One
+347|8 bitów, 1 MHz do 6 GHz, pasmo do 20 MHz, USB 1D50:6089.
+348|Biblioteka libhackrf na wolnej licencji (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 bitów, 2,4 MS/s, USB 0BDA:2832 lub 0BDA:2838.
+351|librtlsdr na licencji GPL: do sprawdzenia przed jakąkolwiek dystrybucją.
+352|Znane odbiorniki SDR
+353|Aktywny jest tylko ColibriNANO. Pozostałe są udokumentowane na potrzeby testów.
+354|Odbiór ColibriNANO nie jest zmieniany przez te wpisy.
+355|✔ Wykryty na tym komputerze
+356|Nie wykryty na tym komputerze
+357|Wykryty sprzęt USB (tylko odczyt, nic nie jest otwierane) :\n\n
+358|Sprzęt USB
+359|Nie można zapisać pliku diagnostycznego.
+360|Diagnostyka wyeksportowana : 
+361|Dziennik diagnostyczny zapisany :\n\n
+362|\n\nWyślij ten plik wraz z raportem z testów.
+363|Język
+364|Język : %s

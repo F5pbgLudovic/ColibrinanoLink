@@ -1,0 +1,364 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Egyéb frekvenciák
+13|Klasszikus (kék, zöld, sárga, piros)
+14|Szivárvány
+15|Meleg (fekete, piros, sárga, fehér)
+16|Szürke (fekete és fehér)
+17|Zöld foszfor
+18|Jég (kék és cián)
+19|Plazma (lila, narancs, sárga)
+20|Borostyán
+21|Klasszikus (zöld, sárga, piros)
+22|Jégkék
+23|Fehér
+24|Lila
+25|Hangolás zárolva (Shift+T a feloldáshoz)
+26|Hangolás zárolva az adóvevőn: kapcsolja be a „Vezérlés” opciót, hogy innen hangolja az adóvevőt
+27|Leállítva
+28|Kulcshiba: 
+29|Hanghiba: 
+30|Indítási hiba: 
+31|Fut
+32|Hang: a folytatás nem lehetséges (
+33|Spektrum: %s sáv (%.3f – %.3f MHz)
+34|%d pont — RBW %.1f Hz
+35|AGC ki
+36|AGC gyors
+37|AGC közepes
+38|AGC lassú
+39|Téglalap (ablak nélkül) — oldallebenyek −13 dB
+40|Hann (alapért.) — oldallebenyek −31 dB
+41|Hamming — oldallebenyek −43 dB
+42|Blackman — oldallebenyek −58 dB
+43|Nuttall (4 tagú) — oldallebenyek −93 dB
+44|Blackman-Harris (4 tagú) — oldallebenyek −92 dB
+45|Blackman-Nuttall — oldallebenyek −98 dB
+46|Kaiser β = 9 — oldallebenyek −80 dB
+47|Kaiser β = 14 — oldallebenyek −120 dB (nagyon nagy pontosság)
+48|Flat-top — a vonalak pontos szintje
+49|Gauss — visszaugrás nélkül, széles vonalak
+50|SDR-Device
+51|Soundcard
+52|Opciók
+53|Start
+54|FreqMgr
+55|VFO A
+56|Hangerő
+57|AGC küszöb
+58|Sync
+59|PTT némítás
+60|Min. késleltetés
+61|NB RF
+62|NB IF
+63|Némít
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Vízesés
+69|Spektrum
+70|Zoom
+71|Sebesség
+72|IF shift %+.0f Hz (középső kattintás = 0)
+73|Nincs (azonnali)
+74|Nagyon gyenge (0,15 s)
+75|Gyenge (0,3 s)
+76|Közepes (0,6 s)
+77|Erős (1 s)
+78|Nagyon erős (2 s)
+79|Squelch
+80|TX — hang elnémítva
+81|VFO B
+82|Stop
+83|AGC köz.
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|hang felszabadítva (Mute)
+88|hang %s %.1f ms, késleltetés ≈ %.0f ms
+89|megosztott
+90| (KF)
+91| tükrözött
+92|Felvétel
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink: %.0f %%
+95|Átalakítás MP3-ba…
+96|MP3 felvétel: 
+97|Az MP3 nem érhető el, a WAV felvétel megmaradt: 
+98|REC: előbb indítsa el a vételt
+99|REC folyamatban (MP3 leálláskor): 
+100|IQ felvétel befejezve: 
+101|IQ felvétel: 
+102|DIG felső (PKT-U)
+103|DIG alsó (PKT-L)
+104|Automatikus újraillesztés
+105|A teljes újraillesztés nem lehetséges: vezérli az adóvevőt. Szükséges: csatlakoztatott HamRadioLink, aktív „Vezérlés”, aktív Sync, kiválasztott VFO A, vételben lévő adóvevő és elindított vétel.
+106|Teljes újraillesztés: hangolás 7,300 MHz-re…
+107|Újraillesztés: stabilizálás…
+108|Újraillesztés megszakítva: a vétel nincs elindítva.
+109|Megszakítva: adás folyik, vagy megszakadt a HamRadioLink kapcsolat.\n
+110|Teljes újraillesztés: %s mód (%d/8)
+111|a mód nem állítható be az adóvevőn (kihagyva)
+112|Teljes újraillesztés: visszatérés az eredeti módra és frekvenciára…
+113|Teljes újraillesztés kész. Globális eltolás %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG felső %.0f, DIG alsó %.0f, AM %.0f, FM %.0f Hz. Az adóvevő visszaállítva: %.3f kHz.
+114|Újraillesztés: mérés %d (%d/6)
+115|nincs elég műsorszóró vivő a látható sávban (5 kHz-es raszter). Hangolja az adóvevőt egy műsorszóró sávra (pl. 7,3 MHz), és ismételje meg.
+116|az ellenőrző mérést nem sikerült elvégezni.
+117|már illesztve (eltérés %+.1f Hz, %d vivőn).
+118|mód eltolása
+119|globális eltolás
+120|eltérés %+.1f Hz → %+.1f Hz (%d vivő).
+121|Erősítés sávonként
+122|A vétel nincs elindítva.
+123|Újraillesztés folyamatban van.
+124|Az összes sáv beállítása vezérli az adóvevőt (csak vétel, soha adás).\nSzükséges: csatlakoztatott HamRadioLink, aktív „Vezérlés”, aktív Sync, kiválasztott VFO A és vételben lévő adóvevő.
+125|Erősítés sávonként: sávok végigjárása…
+126|Erősítés sávonként: zajmérés a(z) %s sávon…
+127|Az erősítés beállítása megszakítva.
+128|Erősítés sávonként: %s (%d/11)…
+129|%s sáv: az adóvevő %.3f MHz-re van hangolva.\n\nÁllítsa be most a sávot (antennahangoló, antenna): ez az Ön dolga, a program soha nem sugároz.\n\nIgen = e sáv zajának mérése\nNem = e sáv kihagyása\nMégse = leállítás és az adóvevő visszaállítása
+130|Erősítés sávonként: %s (%d/11)
+131|%s: kihagyva\n
+132|Az operátor leállította.\n
+133|%s: zaj %.1f dBFS → erősítés %+.1f dB\n
+134|%s erősítés: %+.1f dB
+135|Erősítés sávonként: visszatérés az eredeti frekvenciára…
+136|Kész. Az adóvevő visszaállítva: %.3f kHz.
+137|Windows alapértelmezett kimenete
+138|Megjelenítés
+139|Spektrum és vízesés
+140|Spektrum / vízesés helyének cseréje
+141|Vízesés: görgetés felfelé
+142|Rögzített spektrum (a frekvencia mozog rajta)
+143|Csúcstartás (peak hold)
+144|Spektrumablak (FFT)
+145|Vízesés palettája
+146|Spektrum stílusa
+147|S-mérő simítása
+148|Idő megjelenítése UTC-ben (nincs bejelölve: helyi idő)
+149|Automatikus spektrumszint (egyszer)
+150|Vétel
+151|Beállítandó mód
+152|Mód szűrője
+153|Alsó él (távolság a vivőtől)
+154|Felső él (AM, SAM, FM: fél sávszélesség)
+155|Szűrő meredeksége: rend (4–16)
+156|4 gyorsszűrő (az S-mérő alatti gombok)
+157|%d. szűrő: alsó él
+158|%d. szűrő: felső él
+159|Mód AGC-je
+160|AGC sebessége
+161|Kikapcsolva (fix erősítés = küszöb)
+162|Gyors
+163|Közepes
+164|Lassú
+165|AGC küszöb / erősítés
+166|%s: támadás
+167|%s: lecsengés
+168|%s: tartás
+169|Squelch, notch, zaj
+170|Squelch (−140 = kikapcsolva)
+171|Kézi notch frekvenciája
+172|NB blanker küszöbe (× átlagszint)
+173|NR zajcsökkentés (0–1)
+174|Hang
+175|Hangkimenet
+176|Kizárólagos mód (minimális késleltetés, blokkolja a többi hangot)
+177|Hang némítása az adásom alatt (a HamRadioLinken át olvasva)
+178|Ekvalizer
+179|10 sávos ekvalizer…
+180|Adóvevő
+181|HamRadioLink (az adóvevő frekvenciája és módja)
+182|Csatlakozás a HamRadioLinkhez az adóvevő követéséhez
+183|Adóvevő vezérlése (frekvencia és mód küldése)
+184|Szerver címe
+185|Port
+186|Kulcs
+187|ColibriNANO
+188|SDR-Device: IQ sebesség, ATT / Preamp…
+189|Kalibráció (KF, eltolások, tükrözés, újraillesztés)… (bezárja ezt az ablakot)
+190|A kalibráció csak itt módosítható (vagy az Opciók > Kalibráció alatt).
+191|Vételi erősítés sávonként (spektrum, S-mérő és hang)
+192|Aktuális sáv: %s — alkalmazott erősítés: %+.1f dB
+193|Automatikus beállítás
+194|Célzott zajszint
+195|Itt mért zajszint: %.1f dBFS (aktuális erősítés %+.1f dB)
+196|Aktuális sáv beállítása (6 s mérés)
+197|Összes sáv beállítása (vezérli az adóvevőt)
+198|Összes sáv: az adóvevő minden sávra rá lesz hangolva, Ön beállítja az antennahangolót,
+199|majd megerősíti; a program soha nem sugároz. Azonos célzott zajszint minden sávon.
+200|Szomszédos műsorszóró sáv: a legközelebbi amatőrsáv erősítése.
+201|Diagnosztika
+202|Diagnosztikai napló
+203|Diagnosztikai napló exportálása…
+204|Szövegfájlt készít: verzió, Windows, USB hardver, beállítások, események.
+205|Egyetlen eszköz sincs megnyitva. Fájl: Documents\\ColibrinanoLink.
+206|SDR vevők
+207|Ezen a PC-n észlelt USB hardver…
+208|Ismert SDR vevők és támogatási állapot…
+209|Memóriák
+210|Frekvenciák és sávok
+211|Frekvenciamemóriák…
+212|Sávkezelő (FreqMgr)…
+213|ColibrinanoLink beállítások
+214|A ColibriNANO kalibrációja
+215|A kulcs az adóvevő KF kimenetén van (kijelzés = az adóvevő frekvenciája)
+216|KF frekvencia
+217|Globális eltolás
+218|Eltolások módonként (Hz):
+219|AM / SAM
+220|CW (felső sáv)
+221|CW (alsó sáv, CW-R)
+222|DIG (felső sáv, PKT-U)
+223|DIG (alsó sáv, PKT-L)
+224|A módeltolások előjelének megfordítása
+225|Az RF spektrum általános tükrözése (spektrumcsere)
+226|Tükrözés csak egy frekvenciától:
+227|… határfrekvencia
+228|A kulcs átalakítójának órajele
+229|Az S9-nek megfelelő szint
+230|Eredeti értékek és illesztés
+231|Visszaállítás: a kulcs eredeti értékei
+232|Automatikus újraillesztés (minden mód, vezérli az adóvevőt)
+233|Gyors újraillesztés (csak az aktuális mód)
+234|Kalibráció
+235|Áteresztő sáv — %s mód
+236|CW hangmagasság
+237|Szűrő szélessége
+238|Felső él
+239|A szűrő teljes szélessége
+240|Szűrő rendje (4–16)
+241|AGC, squelch, notch
+242|Áteresztő sáv és AGC
+243|ColibrinanoLink — kis késleltetésű ColibriNANO vétel\n\n• Kattintás a vízesésben vagy a spektrumban: hangolás. Görgő: hangolás (Shift = ×10, Ctrl = zoom).\n• A spektrum sárga vonalainak húzása: áteresztő sáv. Jobb gomb + húzás: zoom. Középső kattintás: eltolás törlése.\n• Frekvenciaszámjegyek: fent kattintva = +, lent = −, vagy görgő.\n• Nincsenek billentyűparancsok: minden egérrel vezérelhető.\n• SDR-Device: IQ sebesség és ATT/Preamp (−31,5 – +6 dB, Auto mód). Opciók > Kalibráció: a kulcs beállításai (az egyetlen hely).\n• KF rádió: a kulcs az adóvevő KF kimenetén van; a HamRadioLink követi az adóvevő frekvenciáját és módját (Vezérlés: ezeket is küldi).\n• REC: MP3-ba rögzíti a hangot a Documents\\ColibrinanoLink mappában. REC közbeni bezáráskor a program rákérdez, mentse-e a QSO-t.\n\nMinden beállítás a képernyőn történik, és automatikusan mentődik.
+244|Súgó
+245|+6 dB (előerősítő)
+246|ATT / Preamp
+247|SDR-Device: ColibriNANO kulcs
+248|IQ mintavételi sebesség
+249|Auto: a csillapítás követi az átalakító szintjét (túlvezérlés = több csillapítás)
+250|A kulcs aktuális értéke: 
+251|   (Auto)
+252|További SDR vevők: lista és támogatási állapot…
+253|Soundcard: hangkimenet
+254|Beállítások…  (fülek)
+255|Kalibráció…
+256|Csúcstartás (Peak hold)
+257|Idő megjelenítése UTC-ben
+258|Automatikus indítás
+259|Ekvalizer…
+260|Automatikus spektrumszint
+261|S-mérő simítása (időbeli átlagolás)
+262|S-mérő simítása: 
+263|Spektrumablak (a legkevésbé a legpontosabbig)
+264|Spektrumablak: 
+265|Rögzített spektrum: az ablak nem mozog, a frekvencia (és az adóvevő) mozog benne
+266|Rögzített frekvencia középen: a spektrum a frekvencia körül fut
+267|Mem: 
+268| elmentve
+269|PTT: a HamRadioLink nincs csatlakoztatva, vagy az „Adóvevő vezérlése” ki van kapcsolva
+270|PTT: visszatérés vételre
+271|PTT: adás
+272|Az adás automatikusan leállt ennyi után: 
+273| (biztonsági időkorlát, jobb kattintás a PTT-n módosítja)
+274|TX biztonsági időkorlát (PTT gomb)
+275|TX biztonsági időkorlát: 
+276|Egyéni szélesség: húzza a spektrum sárga vonalait, vagy Opciók > Beállítások > Vétel
+277|Szűrő 
+278|Min. késleltetés: kizárólagos mód bekapcsolva (blokkolja a többi hangot)
+279|Min. késleltetés kikapcsolva: megosztott mód
+280|VFO B: hangolás = az adóvevő VFO B-je
+281|VFO A: hangolás = az adóvevő VFO A-ja
+282|Sync: a vétel átveszi az adó frekvenciáját és módját
+283|Sync kikapcsolva: szabad hangolás, az adónak semmi sem megy el
+284|Adatfolyam megszakadt
+285|Auto gain (a küszöb követi a háttérzajt)
+286|Felvételek mappája
+287|Felvételek mappája: 
+288|Kézi notchok törölve
+289|Notchok szélessége
+290|Notchok szélessége: %.0f Hz
+291|Felvétel folyamatban van.\nMenti a QSO-t bezárás előtt?\n\nIgen = mentés (MP3), Nem = felvétel elvetése, Mégse = marad.
+292|Mégse
+293|Frekvenciamemóriák
+294|Az új memória neve:
+295|Előhívás
+296|Aktuális hozzáadása
+297|Törlés
+298|Bezárás
+299|Vételi hang ekvalizer
+300|Ekvalizer aktív
+301|Minden 0 dB
+302|Törli az összes bejegyzést?
+303|Frekvenciakezelő
+304|Frekvencia- és sávkezelő
+305|Kezdet
+306|Hangolás
+307|Mód
+308|Hozzáadás
+309|Beszúrás
+310|Csere
+311|Fel
+312|Le
+313|Összes törlése
+314|Érvénytelen frekvencia: kHz-ben adja meg, pl. 7074 vagy 14074.5
+315|Auto %d perc
+316|Elmentve a frekvenciamemóriákba.
+317|Mem — utolsó 20 frekvencia
+318|Üres lista: a „Store” vagy az automatikus mentés tölti fel.
+319|Dupla kattintás: frekvencia és mód előhívása.
+320|Mentés
+321|Frekvencia (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), USB név: „ColibriNANO”.
+325|IQ sebesség 96 k – 2,56 M, ATT / előerősítő, spektrum és hang kis késleltetéssel.
+326|Beállítva és tesztelve: ez a program vevője.
+327|RX888 mk2 / mk3 (SDDC kártya)
+328|előkészületben (külső fél tesztel)
+329|USB 3 Cypress FX3: 04B4:00F3 indításkor, majd 04B4:00F1 a firmware betöltése után.
+330|ADC LTC2208 16 bit, 16 bites adatfolyam 135 MS/s-ig; órajel és erősítés USB parancsokkal.
+331|Dokumentált parancsok (MIT): AA indítás, AB leállítás, B2 ADC órajel, B6 csillapító / VGA.
+332|Még nincs bekötve: hiányzik a teszt valódi kártyán (használja a diagnosztikai exportot).
+333|12 bites SDR „MSI.SDR” (RSP1 klón, AliExpress)
+334|előkészületben
+335|Mirics MSi001 + MSi2500 chipek, USB 1DF7:2500, 12 bit, 10 MHz-es sáv.
+336|10 kHz – 2 GHz hirdetve; több antennabemenet az eladótól függően (4 vagy 5).
+337|Szabad libmirisdr illesztőprogram (GPL) vagy SDRplay API: fejlesztés előtt választani.
+338|Egy vásárló „4 portos” hirdetést jelez, amelyet az USB nem ismer fel: először ellenőrizni.
+339|SDRplay RSP1A / RSPdx (hivatalos)
+340|lehetséges, nem tervezett
+341|12–14 bit, 1 kHz – 2 GHz, sáv legfeljebb 10 MHz.
+342|A zárt SDRplay API szükséges (DLL és a gyártó licence).
+343|Airspy R2 / Mini
+344|12 bit, 24–1800 MHz, 10 MHz-es sáv (R2) vagy 6 MHz (Mini), USB 1D50:60A1.
+345|A libairspy könyvtár szabad licenc alatt (BSD).
+346|HackRF One
+347|8 bit, 1 MHz – 6 GHz, sáv legfeljebb 20 MHz, USB 1D50:6089.
+348|A libhackrf könyvtár szabad licenc alatt (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 bit, 2,4 MS/s, USB 0BDA:2832 vagy 0BDA:2838.
+351|A librtlsdr GPL licenc alatt: terjesztés előtt megvizsgálandó.
+352|Ismert SDR vevők
+353|Csak a ColibriNANO aktív. A többi tesztelésre van dokumentálva.
+354|A ColibriNANO vételét ezek a bejegyzések nem módosítják.
+355|✔ Észlelve ezen a PC-n
+356|Nem észlelhető ezen a PC-n
+357|Észlelt USB hardver (csak olvasható, semmi sem nyílik meg):\n\n
+358|USB hardver
+359|A diagnosztikai fájl nem írható.
+360|Diagnosztika exportálva: 
+361|Diagnosztikai napló elmentve:\n\n
+362|\n\nKüldje el ezt a fájlt a tesztjelentésével együtt.
+363|Nyelv
+364|Nyelv: %s

@@ -1,0 +1,364 @@
+1|160 m
+2|80 m
+3|60 m
+4|40 m
+5|30 m
+6|20 m
+7|17 m
+8|15 m
+9|12 m
+10|10 m
+11|6 m
+12|Alte frecvențe
+13|Clasic (albastru, verde, galben, roșu)
+14|Curcubeu
+15|Cald (negru, roșu, galben, alb)
+16|Gri (alb-negru)
+17|Fosfor verde
+18|Gheață (albastru și cian)
+19|Plasmă (violet, portocaliu, galben)
+20|Chihlimbar
+21|Clasic (verde, galben, roșu)
+22|Albastru-gheață
+23|Alb
+24|Violet
+25|Acord blocat (Shift+T pentru deblocare)
+26|Acord blocat pe stație: activați „Control” pentru a acorda stația de aici
+27|Oprit
+28|Eroare cheie SDR : 
+29|Eroare audio : 
+30|Eroare la pornire : 
+31|În funcțiune
+32|Audio : reluare imposibilă (
+33|Spectru : banda %s (%.3f la %.3f MHz)
+34|%d puncte — RBW %.1f Hz
+35|AGC oprit
+36|AGC rapid
+37|AGC mediu
+38|AGC lent
+39|Dreptunghiulară (fără fereastră) — lobi −13 dB
+40|Hann (implicit) — lobi −31 dB
+41|Hamming — lobi −43 dB
+42|Blackman — lobi −58 dB
+43|Nuttall (4 termeni) — lobi −93 dB
+44|Blackman-Harris (4 termeni) — lobi −92 dB
+45|Blackman-Nuttall — lobi −98 dB
+46|Kaiser β = 9 — lobi −80 dB
+47|Kaiser β = 14 — lobi −120 dB (precizie foarte mare)
+48|Flat-top — nivel exact al liniilor
+49|Gauss — fără oscilații, linii late
+50|SDR-Device
+51|Soundcard
+52|Opțiuni
+53|Start
+54|FreqMgr
+55|VFO A
+56|Volum
+57|AGC Thresh.
+58|Sync
+59|Mute PTT
+60|Latență min.
+61|NB RF
+62|NB IF
+63|Mute
+64|Notch
+65|ANotch
+66|NB-RF
+67|NB-IF
+68|Waterfall
+69|Spectrum
+70|Zoom
+71|Speed
+72|IF shift %+.0f Hz (clic mijloc = 0)
+73|Niciuna (instantaneu)
+74|Foarte slabă (0,15 s)
+75|Slabă (0,3 s)
+76|Medie (0,6 s)
+77|Puternică (1 s)
+78|Foarte puternică (2 s)
+79|Squelch
+80|TX — sunet oprit
+81|VFO B
+82|Stop
+83|AGC med.
+84|REC %d:%02d
+85|● TX
+86|AGC Auto
+87|audio eliberat (Mute)
+88|audio %s %.1f ms, latență ≈ %.0f ms
+89|partajat
+90| (IF)
+91| oglindă
+92|Înregistrare
+93|RBW %.1f Hz
+94|CPU ColibrinanoLink : %.0f %%
+95|Conversie în MP3…
+96|Înregistrare MP3 : 
+97|MP3 indisponibil, înregistrarea WAV a fost păstrată : 
+98|REC : porniți mai întâi recepția
+99|REC în curs (MP3 la oprire) : 
+100|Înregistrare IQ terminată : 
+101|Înregistrare IQ : 
+102|DIG sus (PKT-U)
+103|DIG jos (PKT-L)
+104|Realiniere automată
+105|Realinierea completă este imposibilă: ea comandă stația. Sunt necesare HamRadioLink conectat, „Control” activ, Sync activ, VFO A ales, stația în recepție și recepția pornită.
+106|Realiniere completă : acord pe 7,300 MHz…
+107|Realiniere : stabilizare…
+108|Realiniere întreruptă : recepția nu este pornită.
+109|Întrerupt : emisie în curs sau legătura HamRadioLink pierdută.\n
+110|Realiniere completă : mod %s (%d/8)
+111|mod neobținut pe stație (ignorat)
+112|Realiniere completă : revenire la modul și frecvența inițiale…
+113|Realiniere completă terminată. Decalaj global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG sus %.0f, DIG jos %.0f, AM %.0f, FM %.0f Hz. Stația readusă pe %.3f kHz.
+114|Realiniere : măsurătoarea %d (%d/6)
+115|prea puține purtătoare de radiodifuziune în banda vizibilă (grilă de 5 kHz). Acordați stația pe o bandă de radiodifuziune (de exemplu 7,3 MHz) și reîncepeți.
+116|măsurătoarea de control nu a putut fi efectuată.
+117|deja aliniat (abatere %+.1f Hz pe %d purtătoare).
+118|decalajul modului
+119|decalaj global
+120|abatere %+.1f Hz → %+.1f Hz (%d purtătoare).
+121|Câștig pe bandă
+122|Recepția nu este pornită.
+123|O realiniere este în curs.
+124|Reglarea tuturor benzilor comandă stația (doar recepție, niciodată emisie).\nSunt necesare HamRadioLink conectat, „Control” activ, Sync activ, VFO A ales și stația în recepție.
+125|Câștig pe bandă : parcurgerea benzilor…
+126|Câștig pe bandă : măsurarea zgomotului pe %s…
+127|Reglarea câștigului întreruptă.
+128|Câștig pe bandă : %s (%d/11)…
+129|Banda %s : stația este acordată pe %.3f MHz.\n\nReglați acum banda (acordul cutiei de cuplare, antena) : este treaba dvs., programul nu emite niciodată.\n\nDa = măsoară zgomotul acestei benzi\nNu = sari peste această bandă\nAnulare = oprește și readu stația ca înainte
+130|Câștig pe bandă : %s (%d/11)
+131|%s : omisă\n
+132|Oprit de operator.\n
+133|%s : zgomot %.1f dBFS → câștig %+.1f dB\n
+134|Câștig %s : %+.1f dB
+135|Câștig pe bandă : revenire la frecvența inițială…
+136|Terminat. Stația readusă pe %.3f kHz.
+137|Ieșirea implicită Windows
+138|Afișare
+139|Spectru și waterfall
+140|Inversează poziția spectru / waterfall
+141|Waterfall : derulare în sus
+142|Spectru fix (frecvența se deplasează pe el)
+143|Menținerea vârfurilor (peak hold)
+144|Fereastra spectrului (FFT)
+145|Paleta waterfall-ului
+146|Stilul spectrului
+147|Netezirea S-metrului
+148|Afișează ora în UTC (debifat : ora locală)
+149|Nivel automat al spectrului (o dată)
+150|Recepție
+151|Mod de reglat
+152|Filtrul modului
+153|Margine joasă (distanță față de purtătoare)
+154|Margine înaltă (AM, SAM, FM : semilărgime)
+155|Panta filtrului : ordin (4 la 16)
+156|4 filtre rapide (butoanele de sub S-metru)
+157|Filtru %d : margine joasă
+158|Filtru %d : margine înaltă
+159|AGC-ul modului
+160|Viteza AGC
+161|Dezactivat (câștig fix = prag)
+162|Rapid
+163|Mediu
+164|Lent
+165|Prag / câștig AGC
+166|%s : atac
+167|%s : revenire
+168|%s : menținere
+169|Squelch, notch, zgomot
+170|Squelch (−140 = dezactivat)
+171|Frecvența notch-ului manual
+172|Pragul blanker-ului NB (× nivelul mediu)
+173|Reducere de zgomot NR (0 la 1)
+174|Audio
+175|Ieșire audio
+176|Mod exclusiv (latență minimă, blochează celelalte sunete)
+177|Oprește sunetul în timpul emisiei mele (citit prin HamRadioLink)
+178|Egalizor
+179|Egalizor în 10 benzi…
+180|Stație
+181|HamRadioLink (frecvența și modul stației)
+182|Conectare la HamRadioLink pentru a urmări stația
+183|Controlează stația (trimite frecvența și modul)
+184|Adresa serverului
+185|Port
+186|Cheie SDR
+187|ColibriNANO
+188|SDR-Device : rată IQ, ATT / Preamp…
+189|Calibrare (IF, decalaje, oglindă, realiniere)… (închide această fereastră)
+190|Calibrarea se modifică doar aici (sau în Opțiuni > Calibrare).
+191|Câștig de recepție pe bandă (spectru, S-metru și sunet)
+192|Banda curentă : %s — câștig aplicat : %+.1f dB
+193|Reglaj automat
+194|Nivel de zgomot țintă
+195|Nivel de zgomot măsurat aici : %.1f dBFS (câștig curent %+.1f dB)
+196|Reglează banda curentă (măsurătoare de 6 s)
+197|Reglează toate benzile (comandă stația)
+198|Toate benzile : stația este acordată pe fiecare bandă, reglați cutia de cuplare,
+199|apoi confirmați ; programul nu emite niciodată. Același nivel de zgomot țintă pe fiecare bandă.
+200|Radiodifuziune vecină : câștigul celei mai apropiate benzi de amatori.
+201|Diagnostic
+202|Jurnal de diagnostic
+203|Exportă jurnalul de diagnostic…
+204|Creează un fișier text : versiune, Windows, hardware USB, setări, evenimente.
+205|Niciun dispozitiv nu este deschis. Fișier în Documents\\ColibrinanoLink.
+206|Receptoare SDR
+207|Hardware USB detectat pe acest PC…
+208|Receptoare SDR cunoscute și starea suportului…
+209|Memorii
+210|Frecvențe și benzi
+211|Memorii de frecvențe…
+212|Manager de benzi (FreqMgr)…
+213|Setări ColibrinanoLink
+214|Calibrarea ColibriNANO
+215|Cheia SDR este pe ieșirea IF a stației (afișaj = frecvența stației)
+216|Frecvență IF
+217|Decalaj global
+218|Decalaje pe mod (Hz) :
+219|AM / SAM
+220|CW (bandă superioară)
+221|CW (bandă inferioară, CW-R)
+222|DIG (bandă superioară, PKT-U)
+223|DIG (bandă inferioară, PKT-L)
+224|Inversează semnul decalajelor de mod
+225|Oglindirea spectrului RF în general (inversarea spectrului)
+226|Oglindire doar de la o anumită frecvență :
+227|… frecvența limită
+228|Ceasul convertorului cheii
+229|Nivelul corespunzător S9
+230|Valori inițiale și aliniere
+231|Reset : valorile inițiale ale acestei chei
+232|Realiniere automată (toate modurile, comandă stația)
+233|Realiniere rapidă (doar modul curent)
+234|Calibrare
+235|Bandă de trecere — mod %s
+236|Tonul CW
+237|Lățimea filtrului
+238|Margine înaltă
+239|Lățimea totală a filtrului
+240|Ordinul filtrului (4 la 16)
+241|AGC, squelch, notch
+242|Bandă de trecere și AGC
+243|ColibrinanoLink — recepție ColibriNANO cu latență mică\n\n• Clic în waterfall sau în spectru : acord. Rotița : acord (Shift = ×10, Ctrl = zoom).\n• Trageți liniile galbene ale spectrului : banda de trecere. Clic dreapta + tragere : zoom. Clic mijloc : anulează decalajul.\n• Cifrele frecvenței : clic sus = +, clic jos = −, sau rotița.\n• Fără scurtături de tastatură : totul se comandă cu mouse-ul.\n• SDR-Device : rată IQ și ATT/Preamp (−31,5 la +6 dB, mod Auto). Opțiuni > Calibrare : setările cheii (singurul loc).\n• IF radio : cheia este pe ieșirea IF a stației ; HamRadioLink urmărește frecvența și modul stației (Control : le trimite și pe ele).\n• REC : înregistrează audio în MP3 în Documents\\ColibrinanoLink. Închiderea în timpul unui REC întreabă dacă se salvează QSO-ul.\n\nToate setările se fac pe ecran și sunt memorate automat.
+244|Ajutor
+245|+6 dB (preamp)
+246|ATT / Preamp
+247|SDR-Device : cheie ColibriNANO
+248|Rata de eșantionare IQ
+249|Auto : atenuarea urmărește nivelul convertorului (saturație = mai multă atenuare)
+250|Valoarea curentă a cheii : 
+251|   (Auto)
+252|Alte receptoare SDR : listă și starea suportului…
+253|Soundcard : ieșire audio
+254|Setări…  (file)
+255|Calibrare…
+256|Menținerea vârfurilor (Peak hold)
+257|Afișează ora în UTC
+258|Pornire automată
+259|Egalizor…
+260|Nivel automat al spectrului
+261|Netezirea S-metrului (mediere în timp)
+262|Netezirea S-metrului : 
+263|Fereastra spectrului (de la cea mai puțin la cea mai precisă)
+264|Fereastra spectrului : 
+265|Spectru fix : fereastra nu se mișcă, frecvența (și stația) se deplasează pe ea
+266|Frecvență fixă în centru : spectrul derulează în jurul frecvenței
+267|Mem : 
+268| memorat
+269|PTT : HamRadioLink neconectat sau „Controlează stația” dezactivat
+270|PTT : revenire în recepție
+271|PTT : emisie
+272|Emisie oprită automat după 
+273| (timp de siguranță, clic dreapta pe PTT pentru a-l schimba)
+274|Timp de siguranță TX (butonul PTT)
+275|Timp de siguranță TX : 
+276|Lățime personalizată : trageți liniile galbene ale spectrului sau Opțiuni > Setări > Recepție
+277|Filtru 
+278|Latență min. : mod exclusiv activat (blochează celelalte sunete)
+279|Latență min. dezactivată : mod partajat
+280|VFO B : acord = VFO B al stației
+281|VFO A : acord = VFO A al stației
+282|Sync : recepția preia frecvența și modul emițătorului
+283|Sync oprit : acord liber, nimic nu este trimis emițătorului
+284|Flux întrerupt
+285|Auto gain (pragul urmărește zgomotul de fond)
+286|Folderul înregistrărilor
+287|Folderul înregistrărilor : 
+288|Notch-uri manuale șterse
+289|Lățimea notch-urilor
+290|Lățimea notch-urilor : %.0f Hz
+291|O înregistrare este în curs.\nSalvați QSO-ul înainte de închidere ?\n\nDa = salvează (MP3), Nu = abandonează înregistrarea, Anulare = rămâi.
+292|Anulare
+293|Memorii de frecvențe
+294|Numele noii memorii :
+295|Apelează
+296|Adaugă curenta
+297|Șterge
+298|Închide
+299|Egalizor audio de recepție
+300|Egalizor activ
+301|Totul la 0 dB
+302|Ștergeți toate intrările ?
+303|Manager de frecvențe
+304|Manager de frecvențe + benzi
+305|Început
+306|Acord
+307|Mod
+308|Adaugă
+309|Inserează
+310|Înlocuiește
+311|Mută sus
+312|Mută jos
+313|Șterge tot
+314|Frecvență invalidă : introduceți o valoare în kHz, de ex. 7074 sau 14074.5
+315|Auto %d min
+316|Memorat în memoriile de frecvențe.
+317|Mem — ultimele 20 de frecvențe
+318|Listă goală : „Store” sau înregistrarea automată o alimentează.
+319|Dublu clic : apelează frecvența și modul.
+320|Memorează
+321|Frecvență (kHz)
+322|Mem  ▾
+323|ColibriNANO (Sunsdr)
+324|USB 2 FTDI FT232H (0403:6014), nume USB „ColibriNANO”.
+325|Rată IQ de la 96 k la 2,56 M, ATT / preamp, spectru și audio cu latență mică.
+326|Reglat și testat : este receptorul acestui program.
+327|RX888 mk2 / mk3 (placă SDDC)
+328|în pregătire (teste de către un terț)
+329|USB 3 Cypress FX3 : 04B4:00F3 la pornire, apoi 04B4:00F1 după încărcarea firmware-ului.
+330|ADC LTC2208 pe 16 biți, flux pe 16 biți până la 135 MS/s ; ceas și câștig prin comenzi USB.
+331|Comenzi documentate (MIT) : AA pornire, AB oprire, B2 ceas ADC, B6 atenuator / VGA.
+332|Încă neconectat : lipsește un test pe placa reală (folosiți exportul de diagnostic).
+333|SDR pe 12 biți „MSI.SDR” (clonă RSP1, AliExpress)
+334|în pregătire
+335|Cipuri Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 biți, bandă de 10 MHz.
+336|10 kHz la 2 GHz anunțați ; mai multe intrări de antenă după vânzător (4 sau 5).
+337|Driver liber libmirisdr (GPL) sau API SDRplay : de ales înainte de orice dezvoltare.
+338|Un cumpărător semnalează un anunț „4 porturi” nerecunoscut pe USB : de verificat mai întâi.
+339|SDRplay RSP1A / RSPdx (oficiale)
+340|posibil, neplanificat
+341|12 la 14 biți, 1 kHz la 2 GHz, bandă până la 10 MHz.
+342|Necesită API-ul proprietar SDRplay (DLL și licența producătorului).
+343|Airspy R2 / Mini
+344|12 biți, 24 la 1800 MHz, bandă de 10 MHz (R2) sau 6 MHz (Mini), USB 1D50:60A1.
+345|Biblioteca libairspy sub licență liberă (BSD).
+346|HackRF One
+347|8 biți, 1 MHz la 6 GHz, bandă până la 20 MHz, USB 1D50:6089.
+348|Biblioteca libhackrf sub licență liberă (BSD).
+349|RTL-SDR (RTL2832U)
+350|8 biți, 2,4 MS/s, USB 0BDA:2832 sau 0BDA:2838.
+351|librtlsdr sub licență GPL : de analizat înainte de orice distribuire.
+352|Receptoare SDR cunoscute
+353|Doar ColibriNANO este activ. Celelalte sunt documentate pentru teste.
+354|Recepția ColibriNANO nu este modificată de aceste intrări.
+355|✔ Detectat pe acest PC
+356|Nedetectat pe acest PC
+357|Hardware USB detectat (doar citire, nimic nu este deschis) :\n\n
+358|Hardware USB
+359|Imposibil de scris fișierul de diagnostic.
+360|Diagnostic exportat : 
+361|Jurnal de diagnostic salvat :\n\n
+362|\n\nTrimiteți acest fișier împreună cu raportul dvs. de test.
+363|Limbă
+364|Limbă : %s

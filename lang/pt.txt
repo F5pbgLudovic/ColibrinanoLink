@@ -1,0 +1,334 @@
+Autres fréquences	Outras frequências
+Classique (bleu, vert, jaune, rouge)	Clássico (azul, verde, amarelo, vermelho)
+Arc-en-ciel	Arco-íris
+Chaud (noir, rouge, jaune, blanc)	Quente (preto, vermelho, amarelo, branco)
+Gris (noir et blanc)	Cinza (preto e branco)
+Phosphore vert	Fósforo verde
+Glace (bleu et cyan)	Gelo (azul e ciano)
+Plasma (violet, orange, jaune)	Plasma (violeta, laranja, amarelo)
+Ambre	Âmbar
+Classique (vert, jaune, rouge)	Clássico (verde, amarelo, vermelho)
+Bleu glace	Azul gelo
+Blanc	Branco
+Violet	Violeta
+Accord verrouillé (Maj+T pour déverrouiller)	Sintonia bloqueada (Shift+T para desbloquear)
+Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Sintonia bloqueada no rádio: ative «Controlar» para sintonizar o rádio a partir daqui
+Arrêtée	Parado
+Erreur clé : 	Erro do dongle: 
+Erreur audio : 	Erro de áudio: 
+Erreur démarrage : 	Erro ao iniciar: 
+En marche	Em funcionamento
+Audio : reprise impossible (	Áudio: não é possível retomar (
+Spectre : bande %s (%.3f à %.3f MHz)	Espectro: banda %s (%.3f a %.3f MHz)
+%d points — RBW %.1f Hz	%d pontos — RBW %.1f Hz
+AGC arrêt	AGC desligado
+AGC rapide	AGC rápido
+AGC moyen	AGC médio
+AGC lent	AGC lento
+Rectangulaire (aucune fenêtre) — lobes −13 dB	Retangular (sem janela) — lóbulos −13 dB
+Hann (défaut) — lobes −31 dB	Hann (padrão) — lóbulos −31 dB
+Hamming — lobes −43 dB	Hamming — lóbulos −43 dB
+Blackman — lobes −58 dB	Blackman — lóbulos −58 dB
+Nuttall (4 termes) — lobes −93 dB	Nuttall (4 termos) — lóbulos −93 dB
+Blackman-Harris (4 termes) — lobes −92 dB	Blackman-Harris (4 termos) — lóbulos −92 dB
+Blackman-Nuttall — lobes −98 dB	Blackman-Nuttall — lóbulos −98 dB
+Kaiser β = 9 — lobes −80 dB	Kaiser β = 9 — lóbulos −80 dB
+Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — lóbulos −120 dB (precisão muito alta)
+Flat-top — niveau exact des raies	Flat-top — nível exato das riscas
+Gauss — sans rebonds, raies larges	Gauss — sem ressaltos, riscas largas
+Latence mini	Latência mín.
+IF shift %+.0f Hz (clic milieu = 0)	IF shift %+.0f Hz (clique do meio = 0)
+Aucun (instantané)	Nenhum (instantâneo)
+Très faible (0,15 s)	Muito fraco (0,15 s)
+Faible (0,3 s)	Fraco (0,3 s)
+Moyen (0,6 s)	Médio (0,6 s)
+Fort (1 s)	Forte (1 s)
+Très fort (2 s)	Muito forte (2 s)
+TX — son coupé	TX — som cortado
+AGC moy.	AGC méd.
+audio libéré (Mute)	áudio liberado (Mute)
+audio %s %.1f ms, latence ≈ %.0f ms	áudio %s %.1f ms, latência ≈ %.0f ms
+partagé	partilhado
+ miroir	 espelho
+Enregistrement	Gravação
+CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
+Conversion en MP3…	A converter para MP3…
+Enregistrement MP3 : 	Gravação MP3: 
+MP3 indisponible, enregistrement WAV conservé : 	MP3 indisponível, gravação WAV mantida: 
+REC : démarrer la réception d'abord	REC: inicie primeiro a receção
+REC en cours (MP3 à l'arrêt) : 	REC em curso (MP3 ao parar): 
+Enregistrement IQ terminé : 	Gravação IQ concluída: 
+Enregistrement IQ : 	Gravação IQ: 
+DIG haut (PKT-U)	DIG alto (PKT-U)
+DIG bas (PKT-L)	DIG baixo (PKT-L)
+Réalignement automatique	Realinhamento automático
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Realinhamento completo impossível: controla o rádio. É preciso HamRadioLink ligado, «Controlar» ativo, Sync ativo, o VFO A escolhido, o rádio em receção e a receção iniciada.
+Réalignement complet : accord sur 7,300 MHz…	Realinhamento completo: sintonia em 7,300 MHz…
+Réalignement : stabilisation…	Realinhamento: estabilização…
+Réalignement interrompu : la réception n'est pas démarrée.	Realinhamento interrompido: a receção não foi iniciada.
+Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Interrompido: transmissão em curso ou ligação HamRadioLink perdida.\n
+Réalignement complet : mode %s (%d/8)	Realinhamento completo: modo %s (%d/8)
+mode non obtenu sur le poste (ignoré)	modo não obtido no rádio (ignorado)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Realinhamento completo: regresso ao modo e à frequência de origem…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Realinhamento completo concluído. Desvio global %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG alto %.0f, DIG baixo %.0f, AM %.0f, FM %.0f Hz. Rádio reposto em %.3f kHz.
+Réalignement : mesure %d (%d/6)	Realinhamento: medição %d (%d/6)
+pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	portadoras de radiodifusão insuficientes na banda visível (grelha de 5 kHz). Sintonize o rádio numa banda de radiodifusão (por exemplo 7,3 MHz) e recomece.
+la mesure de contrôle n'a pas pu être faite.	não foi possível fazer a medição de controlo.
+déjà aligné (écart %+.1f Hz sur %d porteuses).	já alinhado (desvio %+.1f Hz em %d portadoras).
+décalage du mode	desvio do modo
+décalage global	desvio global
+écart %+.1f Hz → %+.1f Hz (%d porteuses).	desvio %+.1f Hz → %+.1f Hz (%d portadoras).
+Gain par bande	Ganho por banda
+La réception n'est pas démarrée.	A receção não foi iniciada.
+Un réalignement est en cours.	Um realinhamento está em curso.
+Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	O ajuste de todas as bandas controla o rádio (só receção, nunca transmissão).\nÉ preciso HamRadioLink ligado, «Controlar» ativo, Sync ativo, o VFO A escolhido e o rádio em receção.
+Gain par bande : parcours des bandes…	Ganho por banda: percorrer as bandas…
+Gain par bande : mesure du bruit sur %s…	Ganho por banda: medição do ruído em %s…
+Réglage du gain interrompu.	Ajuste do ganho interrompido.
+Gain par bande : %s (%d/11)…	Ganho por banda: %s (%d/11)…
+Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Banda %s: o rádio está sintonizado em %.3f MHz.\n\nAjuste agora a banda (sintonia do acoplador de antena, antena): cabe a si fazê-lo, o programa nunca transmite.\n\nSim = medir o ruído desta banda\nNão = saltar esta banda\nCancelar = parar e repor o rádio como estava
+Gain par bande : %s (%d/11)	Ganho por banda: %s (%d/11)
+%s : passée\n	%s: saltada\n
+Arrêté par l'opérateur.\n	Parado pelo operador.\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s: ruído %.1f dBFS → ganho %+.1f dB\n
+Gain %s : %+.1f dB	Ganho %s: %+.1f dB
+Gain par bande : retour à la fréquence d'origine…	Ganho por banda: regresso à frequência de origem…
+Terminé. Poste remis sur %.3f kHz.	Concluído. Rádio reposto em %.3f kHz.
+Sortie par défaut de Windows	Saída predefinida do Windows
+Affichage	Visualização
+Spectre et cascade	Espectro e waterfall
+Inverser la position spectre / cascade	Inverter a posição espectro / waterfall
+Cascade : défilement vers le haut	Waterfall: deslocamento para cima
+Spectre fixe (la fréquence se balade dessus)	Espectro fixo (a frequência move-se sobre ele)
+Maintien des crêtes (peak hold)	Retenção de picos (peak hold)
+Fenêtre du spectre (FFT)	Janela do espectro (FFT)
+Palette de la cascade	Paleta do waterfall
+Style du spectre	Estilo do espectro
+Lissage du S-mètre	Suavização do S-meter
+Afficher l'heure en UTC (décoché : heure locale)	Mostrar a hora em UTC (desmarcado: hora local)
+Niveau automatique du spectre (une fois)	Nível automático do espectro (uma vez)
+Réception	Receção
+Mode à régler	Modo a ajustar
+Filtre du mode	Filtro do modo
+Bord bas (distance à la porteuse)	Limite inferior (distância à portadora)
+Bord haut (AM, SAM, FM : demi-largeur)	Limite superior (AM, SAM, FM: meia largura)
+Pente du filtre : ordre (4 à 16)	Inclinação do filtro: ordem (4 a 16)
+4 filtres rapides (boutons sous le S-mètre)	4 filtros rápidos (botões sob o S-meter)
+Filtre %d : bord bas	Filtro %d: limite inferior
+Filtre %d : bord haut	Filtro %d: limite superior
+AGC du mode	AGC do modo
+Vitesse de l'AGC	Velocidade do AGC
+Désactivé (gain fixe = seuil)	Desativado (ganho fixo = limiar)
+Rapide	Rápido
+Moyen	Médio
+Lent	Lento
+Seuil / gain AGC	Limiar / ganho AGC
+%s : attaque	%s: ataque
+%s : décroissance	%s: decaimento
+%s : maintien	%s: retenção
+Squelch, notch, bruit	Squelch, notch, ruído
+Squelch (−140 = désactivé)	Squelch (−140 = desativado)
+Fréquence du notch manuel	Frequência do notch manual
+Seuil du blanker NB (× niveau moyen)	Limiar do noise blanker NB (× nível médio)
+Réduction de bruit NR (0 à 1)	Redução de ruído NR (0 a 1)
+Audio	Áudio
+Sortie audio	Saída de áudio
+Mode exclusif (latence minimale, bloque les autres sons)	Modo exclusivo (latência mínima, bloqueia os outros sons)
+Couper le son pendant mon émission (lu via HamRadioLink)	Cortar o som durante a minha transmissão (lido via HamRadioLink)
+Égaliseur	Equalizador
+Égaliseur 10 bandes…	Equalizador de 10 bandas…
+Poste	Rádio
+HamRadioLink (fréquence et mode du poste)	HamRadioLink (frequência e modo do rádio)
+Se connecter à HamRadioLink pour suivre le poste	Ligar ao HamRadioLink para seguir o rádio
+Piloter le poste (envoyer fréquence et mode)	Controlar o rádio (enviar frequência e modo)
+Adresse du serveur	Endereço do servidor
+Port	Porta
+Clé	Dongle
+SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: taxa IQ, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Calibração (FI, desvios, espelho, realinhamento)… (fecha esta janela)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	A calibração só se altera aqui (ou em Options > Calibração).
+Gain de réception par bande (spectre, S-mètre et son)	Ganho de receção por banda (espectro, S-meter e som)
+Bande actuelle : %s — gain appliqué : %+.1f dB	Banda atual: %s — ganho aplicado: %+.1f dB
+Réglage automatique	Ajuste automático
+Niveau de bruit visé	Nível de ruído pretendido
+Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)	Nível de ruído medido aqui: %.1f dBFS (ganho atual %+.1f dB)
+Régler la bande actuelle (mesure de 6 s)	Ajustar a banda atual (medição de 6 s)
+Régler toutes les bandes (commande le poste)	Ajustar todas as bandas (controla o rádio)
+Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,	Todas as bandas: o rádio é sintonizado em cada banda, você ajusta o acoplador de antena,
+puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande.	depois confirma; o programa nunca transmite. Mesmo nível de ruído pretendido em cada banda.
+Radiodiffusion voisine : gain de la bande amateur la plus proche.	Radiodifusão vizinha: ganho da banda de radioamador mais próxima.
+Diagnostic	Diagnóstico
+Journal de diagnostic	Registo de diagnóstico
+Exporter le journal de diagnostic…	Exportar o registo de diagnóstico…
+Crée un fichier texte : version, Windows, matériel USB, réglages, événements.	Cria um ficheiro de texto: versão, Windows, hardware USB, definições, eventos.
+Aucun périphérique n'est ouvert. Fichier dans Documents\\ColibrinanoLink.	Nenhum dispositivo está aberto. Ficheiro em Documentos\\ColibrinanoLink.
+Récepteurs SDR	Recetores SDR
+Matériel USB détecté sur ce PC…	Hardware USB detetado neste PC…
+Récepteurs SDR connus et état de prise en charge…	Recetores SDR conhecidos e estado de suporte…
+Mémoires	Memórias
+Fréquences et bandes	Frequências e bandas
+Mémoires de fréquences…	Memórias de frequências…
+Gestionnaire de bandes (FreqMgr)…	Gestor de bandas (FreqMgr)…
+Réglages ColibrinanoLink	Definições ColibrinanoLink
+Calibration de la ColibriNANO	Calibração da ColibriNANO
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	O dongle está na saída FI do rádio (visualização = frequência do rádio)
+Fréquence FI	Frequência FI
+Décalage global	Desvio global
+Décalages par mode (Hz) :	Desvios por modo (Hz):
+CW (bande haute)	CW (banda alta)
+CW (bande basse, CW-R)	CW (banda baixa, CW-R)
+DIG (bande haute, PKT-U)	DIG (banda alta, PKT-U)
+DIG (bande basse, PKT-L)	DIG (banda baixa, PKT-L)
+Inverser le signe des décalages de mode	Inverter o sinal dos desvios de modo
+Miroir du spectre RF en général (inversion de spectre)	Espelho do espectro RF em geral (inversão de espectro)
+Miroir seulement à partir d'une fréquence :	Espelho apenas a partir de uma frequência:
+… fréquence limite	… frequência limite
+Horloge du convertisseur de la clé	Relógio do conversor do dongle
+Niveau correspondant à S9	Nível correspondente a S9
+Valeurs d'origine et alignement	Valores de origem e alinhamento
+Réinit : valeurs d'origine de cette clé	Repor: valores de origem deste dongle
+Réalignement automatique (tous les modes, commande le poste)	Realinhamento automático (todos os modos, controla o rádio)
+Réalignement rapide (mode en cours seulement)	Realinhamento rápido (apenas o modo atual)
+Calibration	Calibração
+Bande passante — mode %s	Largura de banda — modo %s
+Hauteur du son CW	Tom CW
+Largeur du filtre	Largura do filtro
+Bord haut	Limite superior
+Largeur totale du filtre	Largura total do filtro
+Ordre du filtre (4 à 16)	Ordem do filtro (4 a 16)
+Bande passante et AGC	Largura de banda e AGC
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — receção ColibriNANO de baixa latência\n\n• Clicar no waterfall ou no espectro: sintonizar. Roda do rato: sintonizar (Shift = ×10, Ctrl = zoom).\n• Arrastar as linhas amarelas do espectro: largura de banda. Clique direito + arrastar: zoom. Clique do meio: anula o desvio.\n• Dígitos da frequência: clique em cima = +, clique em baixo = −, ou roda do rato.\n• Sem atalhos de teclado: tudo se comanda com o rato.\n• SDR-Device: taxa IQ e ATT/Preamp (−31,5 a +6 dB, modo Auto). Options > Calibração: ajustes do dongle (único local).\n• FI rádio: o dongle está na saída FI do rádio; o HamRadioLink segue a frequência e o modo do rádio (Controlar: envia-os também).\n• REC: grava o áudio em MP3 em Documentos\\ColibrinanoLink. Fechar durante um REC pergunta se o QSO deve ser gravado.\n\nTodas as definições fazem-se no ecrã e são memorizadas automaticamente.
+Aide	Ajuda
++6 dB (préampli)	+6 dB (preamp)
+SDR-Device : clé ColibriNANO	SDR-Device: dongle ColibriNANO
+Cadence d'échantillonnage IQ	Taxa de amostragem IQ
+Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: a atenuação segue o nível do conversor (satura = mais atenuação)
+Valeur actuelle de la clé : 	Valor atual do dongle: 
+Autres récepteurs SDR : liste et état de prise en charge…	Outros recetores SDR: lista e estado de suporte…
+Soundcard : sortie audio	Soundcard: saída de áudio
+Réglages…  (onglets)	Definições…  (separadores)
+Calibration…	Calibração…
+Maintien des crêtes (Peak hold)	Retenção de picos (Peak hold)
+Afficher l'heure en UTC	Mostrar a hora em UTC
+Démarrage automatique	Arranque automático
+Égaliseur…	Equalizador…
+Niveau automatique du spectre	Nível automático do espectro
+Lissage du S-mètre (moyennage dans le temps)	Suavização do S-meter (média no tempo)
+Lissage du S-mètre : 	Suavização do S-meter: 
+Fenêtre du spectre (du moins précis au plus précis)	Janela do espectro (do menos ao mais preciso)
+Fenêtre du spectre : 	Janela do espectro: 
+Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Espectro fixo: a janela não se move, a frequência (e o rádio) deslocam-se nela
+Fréquence fixe au centre : le spectre défile autour de la fréquence	Frequência fixa ao centro: o espectro desloca-se em redor da frequência
+Mem : 	Mem: 
+ mémorisée	 memorizada
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT: HamRadioLink não ligado ou «Controlar o rádio» desativado
+PTT : retour en réception	PTT: regresso à receção
+PTT : émission	PTT: transmissão
+Émission arrêtée automatiquement après 	Transmissão parada automaticamente após 
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (tempo de segurança, clique direito em PTT para o alterar)
+Délai de sécurité TX (bouton PTT)	Tempo de segurança TX (botão PTT)
+Délai de sécurité TX : 	Tempo de segurança TX: 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Largura personalizada: arraste as linhas amarelas do espectro, ou Options > Definições > Receção
+Filtre 	Filtro 
+Latence mini : mode exclusif activé (bloque les autres sons)	Latência mín.: modo exclusivo ativado (bloqueia os outros sons)
+Latence mini désactivée : mode partagé	Latência mín. desativada: modo partilhado
+VFO B : accord = VFO B du poste	VFO B: sintonia = VFO B do rádio
+VFO A : accord = VFO A du poste	VFO A: sintonia = VFO A do rádio
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync: a receção segue a frequência e o modo do transmissor
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync desligado: sintonia livre, nada é enviado ao transmissor
+Flux interrompu	Fluxo interrompido
+Auto gain (le seuil suit le bruit de fond)	Auto gain (o limiar segue o ruído de fundo)
+Dossier des enregistrements	Pasta das gravações
+Dossier des enregistrements : 	Pasta das gravações: 
+Notchs manuels effacés	Notchs manuais apagados
+Largeur des notchs	Largura dos notchs
+Largeur des notchs : %.0f Hz	Largura dos notchs: %.0f Hz
+Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	Há uma gravação em curso.\nGravar o QSO antes de fechar?\n\nSim = gravar (MP3), Não = abandonar a gravação, Cancelar = ficar.
+Annuler	Cancelar
+Mémoires de fréquences	Memórias de frequências
+Nom de la nouvelle mémoire :	Nome da nova memória:
+Rappeler	Recuperar
+Ajouter l'actuelle	Adicionar a atual
+Supprimer	Eliminar
+Fermer	Fechar
+Égaliseur audio de réception	Equalizador de áudio de receção
+Égaliseur actif	Equalizador ativo
+Tout à 0 dB	Tudo a 0 dB
+Supprimer toutes les entrées ?	Eliminar todas as entradas?
+Gestionnaire de fréquences	Gestor de frequências
+Gestionnaire de fréquences + bandes	Gestor de frequências + bandas
+Début	Início
+Accord	Sintonia
+Mode	Modo
+Ajouter	Adicionar
+Insérer	Inserir
+Remplacer	Substituir
+Monter	Subir
+Descendre	Descer
+Tout supprimer	Eliminar tudo
+Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Frequência inválida: introduza um valor em kHz, p. ex. 7074 ou 14074.5
+Mémorisée dans les mémoires de fréquences.	Memorizada nas memórias de frequências.
+Mem — 20 dernières fréquences	Mem — últimas 20 frequências
+Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Lista vazia: «Store» ou a gravação automática preenchem-na.
+Double-clic : rappeler la fréquence et le mode.	Duplo clique: recuperar a frequência e o modo.
+Mémoriser	Memorizar
+Fréquence (kHz)	Frequência (kHz)
+USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».	USB 2 FTDI FT232H (0403:6014), nome USB «ColibriNANO».
+Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.	Taxa IQ de 96 k a 2,56 M, ATT / preamp, espectro e áudio de baixa latência.
+Réglé et testé : c'est le récepteur de ce logiciel.	Ajustado e testado: é o recetor deste programa.
+RX888 mk2 / mk3 (carte SDDC)	RX888 mk2 / mk3 (placa SDDC)
+en préparation (essais par un tiers)	em preparação (testes por terceiros)
+USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.	USB 3 Cypress FX3: 04B4:00F3 ao arrancar, depois 04B4:00F1 após carregar o firmware.
+ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.	ADC LTC2208 de 16 bits, fluxo de 16 bits até 135 MS/s; relógio e ganho por comandos USB.
+Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.	Comandos documentados (MIT): AA marcha, AB paragem, B2 relógio ADC, B6 atenuador / VGA.
+Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic).	Ainda não ligado: falta um teste na placa real (usar a exportação de diagnóstico).
+SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)	SDR de 12 bits «MSI.SDR» (clone RSP1, AliExpress)
+en préparation	em preparação
+Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.	Chips Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, banda de 10 MHz.
+10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).	10 kHz a 2 GHz anunciados; várias entradas de antena consoante o vendedor (4 ou 5).
+Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.	Driver livre libmirisdr (GPL) ou API SDRplay: a escolher antes de qualquer desenvolvimento.
+Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord.	Um comprador refere um anúncio «4 portas» não reconhecido em USB: a verificar primeiro.
+SDRplay RSP1A / RSPdx (officiels)	SDRplay RSP1A / RSPdx (oficiais)
+possible, non prévu	possível, não previsto
+12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.	12 a 14 bits, 1 kHz a 2 GHz, banda até 10 MHz.
+Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).	Requer a API proprietária SDRplay (DLL e licença do fabricante).
+12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.	12 bits, 24 a 1800 MHz, banda de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.
+Bibliothèque libairspy sous licence libre (BSD).	Biblioteca libairspy sob licença livre (BSD).
+8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.	8 bits, 1 MHz a 6 GHz, banda até 20 MHz, USB 1D50:6089.
+Bibliothèque libhackrf sous licence libre (BSD).	Biblioteca libhackrf sob licença livre (BSD).
+librtlsdr sous licence GPL : à examiner avant toute diffusion.	librtlsdr sob licença GPL: a analisar antes de qualquer distribuição.
+Récepteurs SDR connus	Recetores SDR conhecidos
+Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	Só a ColibriNANO está ativa. As outras estão documentadas para testes.
+La réception de la ColibriNANO n'est pas modifiée par ces entrées.	A receção da ColibriNANO não é alterada por estas entradas.
+✔ Détecté sur ce PC	✔ Detetado neste PC
+Non détecté sur ce PC	Não detetado neste PC
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	Hardware USB detetado (só leitura, nada é aberto):\n\n
+Matériel USB	Hardware USB
+Impossible d'écrire le fichier de diagnostic.	Não foi possível escrever o ficheiro de diagnóstico.
+Diagnostic exporté : 	Diagnóstico exportado: 
+Journal de diagnostic enregistré :\n\n	Registo de diagnóstico guardado:\n\n
+\n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nEnvie este ficheiro com o seu relatório de teste.
+Langue	Idioma
+Langue : %s	Idioma: %s
+exclusif	exclusivo
+pilotage	controlo
+lecture	só leitura
+connexion…	ligação…
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+perdus : %llu	perdidas: %llu
+ftd2xx.dll introuvable	ftd2xx.dll não encontrada
+aucun peripherique FTDI	nenhum dispositivo FTDI
+la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	a ColibriNANO já está aberta por outro programa (ExpertSDR3, HDSDR...)
+ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO não encontrada (verificar o cabo USB)
+ouverture de la ColibriNANO impossible	não foi possível abrir a ColibriNANO
+clé non ouverte	chave não aberta
+débit invalide	taxa de amostragem inválida
+échec d'envoi des commandes à la clé	falha ao enviar os comandos para a chave
+WASAPI : énumérateur indisponible	WASAPI: enumerador indisponível
+aucune sortie audio par défaut	nenhuma saída de áudio predefinida
+sortie audio inaccessible	saída de áudio inacessível
+service de rendu exclusif indisponible	serviço de renderização exclusivo indisponível
+initialisation audio impossible	não foi possível inicializar o áudio
+service de rendu audio indisponible	serviço de renderização de áudio indisponível
+actif	ativo
