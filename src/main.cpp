@@ -1,0 +1,1521 @@
+// ColibrinanoLink - recepteur SDR pour la ColibriNANO (Sunsdr) : pilote direct a faible latence, tous les reglages a l'ecran
+#define NOMINMAX
+#define WIN32_LEAN_AND_MEAN
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <windows.h>
+#include <windowsx.h>
+#include <objidl.h>
+#include <propidl.h>
+#include <algorithm>
+namespace Gdiplus { using std::min; using std::max; }
+#include <gdiplus.h>
+#pragma comment(lib, "gdiplus.lib")
+#include <shlobj.h>
+#include <shellapi.h>
+#include <stdio.h>
+#include <string>
+#include <vector>
+#include <functional>
+#include <mutex>
+#include <atomic>
+#include "colibri.h"
+#include "dsp.h"
+#include "audio.h"
+#include "rec.h"
+#include "mp3.h"
+#include <thread>
+#include <chrono>
+#include "forms.h"
+#pragma comment(lib, "ws2_32.lib")
+#pragma comment(lib, "shell32.lib")
+
+#define APP_NAME  L"ColibrinanoLink"
+#define APP_VER   L"1.00"
+#define APP_TITLE L"ColibrinanoLink 1.00 @F5PBG 2026"
+
+// ================= etat global =================
+static ColibriDevice g_dev;
+static Receiver g_rx;
+static AudioOut g_aud;
+static IqRing g_iq; static HANDLE g_dspThr = nullptr, g_dspEv = nullptr; static std::atomic<bool> g_dspRun{false};
+static Recorder g_recAf, g_recIq;
+static HWND g_hwnd;
+static bool g_running = false;
+static const double MAXF = 61440000.0;
+
+// --- reglages persistants (tous modifiables a l'ecran) ---
+static int g_rateCode = 4;
+static double g_lo = 14090700, g_rxHz = 14090700;
+static int g_step = 1000; static double g_zoom = 1; static double g_viewC = 14090700;
+static float g_refDb = -45, g_rangeDb = 90; static double g_avgPct = 45, g_wfRate = 15; static double g_s9Db = -60;
+static bool g_loLock = false, g_peakHold = false; static float g_wfLo = -130, g_wfHi = -40, g_afLo = -110, g_afHi = -30;
+static int g_fftN = 32768, g_afN = 4096; static double g_afAvgPct = 60, g_afRate = 16, g_afZoom = 1; static float g_afWfLo = -110, g_afWfHi = -30;
+static void applyFft(); static void applyAfFft();
+static float g_lohi[M_COUNT][2] = { {300, 2700}, {300, 2700}, {500, 900}, {300, 2700}, {0, 4500}, {0, 4500}, {0, 7500} };
+static int g_agcSel = 2;
+static bool g_ifMode = true; static double g_ifHz = 69450000, g_ifGlobal = 0, g_clock = 122880000;
+enum { OFF_AM, OFF_FM, OFF_LSB, OFF_USB, OFF_CWU, OFF_CWL, OFF_DIGU, OFF_DIGL, OFF_COUNT };
+static double g_off[OFF_COUNT] = { 45, 45, 1520, -1415, 40, 50, 50, 50 };           // valeurs de HDSDR
+static bool g_offInvert = false; static bool g_mirror = true, g_mirrorHigh = false; static double g_mirrorKHz = 0;
+// ===== CALIBRATION de la cle : ces valeurs ne se modifient QUE dans la fenetre « Calibration » (Options) =====
+// Valeurs d'origine de cette ColibriNANO, integrees a l'exe (bouton « Reinit ») ; les valeurs courantes sont dans calibration.ini, protege par une somme de controle.
+static const struct FactoryCfg { bool ifMode; double ifHz, ifGlobal, off[OFF_COUNT]; bool offInvert, mirror, mirrorHigh; double mirrorKHz, clock, s9; }
+    FACTORY = { true, 69450000.0, -6.8, { 60, 60, 1520, -1400, 60, 60, -1440, 1560 }, false, true, false, 0.0, 122880000.0, -60.0 };
+static std::wstring g_calFile;
+static void calFactory() { g_ifMode = FACTORY.ifMode; g_ifHz = FACTORY.ifHz; g_ifGlobal = FACTORY.ifGlobal; for (int k = 0; k < OFF_COUNT; k++) g_off[k] = FACTORY.off[k]; g_offInvert = FACTORY.offInvert; g_mirror = FACTORY.mirror; g_mirrorHigh = FACTORY.mirrorHigh; g_mirrorKHz = FACTORY.mirrorKHz; g_clock = FACTORY.clock; g_s9Db = FACTORY.s9; }
+static std::string calBody() {
+    char b[1200]; int n = snprintf(b, sizeof b, "ifMode=%d\nifHz=%.4f\nifGlobal=%.4f\nclock=%.4f\noffInvert=%d\nmirror=%d\nmirrorHigh=%d\nmirrorKHz=%.4f\ns9Db=%.4f\n", g_ifMode ? 1 : 0, g_ifHz, g_ifGlobal, g_clock, g_offInvert ? 1 : 0, g_mirror ? 1 : 0, g_mirrorHigh ? 1 : 0, g_mirrorKHz, g_s9Db);
+    for (int k = 0; k < OFF_COUNT; k++) n += snprintf(b + n, sizeof b - n, "off%d=%.4f\n", k, g_off[k]);
+    return std::string(b, n);
+}
+static unsigned calHash(const std::string& t) { unsigned h = 2166136261u; for (unsigned char c : t) { h ^= c; h *= 16777619u; } h ^= 0x5A17C0DEu; return h; }
+static void saveCalibration() { if (g_calFile.empty()) return; std::string body = calBody(); char c[40]; snprintf(c, sizeof c, "chk=%08x\n", calHash(body)); FILE* f = _wfopen(g_calFile.c_str(), L"wb"); if (f) { fwrite(body.data(), 1, body.size(), f); fwrite(c, 1, strlen(c), f); fclose(f); } }
+static void loadCalibration() {   // fichier absent, modifie a la main ou abime : valeurs d'origine
+    FILE* f = g_calFile.empty() ? nullptr : _wfopen(g_calFile.c_str(), L"rb"); std::string all; if (f) { char buf[2048]; size_t n; while ((n = fread(buf, 1, sizeof buf, f)) > 0) all.append(buf, n); fclose(f); }
+    size_t ck = all.rfind("chk="); bool ok = false; double v[32]; std::string keys[32]; int nk = 0;
+    if (ck != std::string::npos && ck > 0) { std::string body = all.substr(0, ck); unsigned want = (unsigned)strtoul(all.c_str() + ck + 4, nullptr, 16); ok = (calHash(body) == want);
+        if (ok) { size_t q = 0; while (q < body.size() && nk < 32) { size_t e = body.find('\n', q); if (e == std::string::npos) break; std::string ln = body.substr(q, e - q); q = e + 1; size_t eq = ln.find('='); if (eq == std::string::npos) continue; keys[nk] = ln.substr(0, eq); v[nk] = atof(ln.c_str() + eq + 1); nk++; } } }
+    calFactory();
+    if (ok) { auto get = [&](const char* k, double d) { for (int i = 0; i < nk; i++) if (keys[i] == k) return v[i]; return d; };
+        g_ifMode = get("ifMode", 1) != 0; g_ifHz = get("ifHz", g_ifHz); g_ifGlobal = get("ifGlobal", g_ifGlobal); g_clock = get("clock", g_clock); g_offInvert = get("offInvert", 0) != 0; g_mirror = get("mirror", 1) != 0; g_mirrorHigh = get("mirrorHigh", 0) != 0; g_mirrorKHz = get("mirrorKHz", 0); g_s9Db = get("s9Db", g_s9Db);
+        for (int k = 0; k < OFF_COUNT; k++) g_off[k] = get((std::string("off") + std::to_string(k)).c_str(), g_off[k]); }
+    else saveCalibration();
+}
+static bool g_hrlOn = true, g_hrlCtl = true; static std::string g_hrlHost = "127.0.0.1"; static double g_hrlPort = 7809;
+static bool g_audioExcl = false; static std::wstring g_audioDev;
+static std::vector<MemItem> g_mems;
+static std::vector<KeypadMem> g_memHist; static int g_autoMin = 0; static double g_memLastF = 0; static ULONGLONG g_memSince = 0; static bool g_memAutoDone = false;
+static double g_attDb = 0.0; static bool g_attAuto = false; static std::atomic<float> g_adcPk{0.f};   // ATT / preampli de la cle ; crete recente du signal IQ (0..1)
+static bool g_tuneLock = false;   // Maj+T : verrouille TOUTES les commandes d'accord
+static bool g_sync = true;   // Sync : reception = emetteur (frequence, mode) ; coupe = libre, rien n'est envoye au poste
+static bool g_utc = true;   // heure affichee : UTC (coche) ou locale
+static double g_rfSplit = 0.79, g_afSplit = 0.26; static bool g_swap = false, g_collapse = false;
+static std::vector<double> g_notches;   // notchs manuels (Hz audio), 10 au maximum
+static void pushNotches() { int n = (int)std::min<size_t>(10, g_notches.size()); for (int i = 0; i < n; i++) g_rx.notchF[i] = (float)g_notches[i]; g_rx.notchN = n; }
+static double g_nbLevel = 6, g_nrAmount = 0.5, g_notchHz = 1000, g_filterOrder = 8;
+static bool g_eqOn = false; static double g_eq[10] = { 0 };
+
+// --- etat de travail ---
+static bool g_muteOnTx = true; static std::atomic<bool> g_txOn{false};
+static std::atomic<bool> g_hrlConn{false}, g_hrlRun{true}; static std::atomic<long long> g_radioHz{0}, g_setFreqReq{0};
+static std::mutex g_hrlMu; static std::string g_radioMode, g_setModeReq, g_radioModeB, g_setModeBReq; static std::atomic<bool> g_hrlNoMode2{false}; static std::vector<std::string> g_modeList; static HANDLE g_hrlThr = nullptr;
+static std::atomic<long long> g_radioHzB{0}, g_setFreqBReq{0}; static long long g_lastRadioB = 0; static bool g_vfoB = false; static bool g_modeAlt[2] = { false, false };   // VFO B du poste ; variante du mode (CW-R, PKT-L, FM-N...) par VFO
+static long long g_lastRadio = 0; static std::string g_lastRadioMode; static bool g_radioLower = false;
+static uint64_t g_lostBase = 0; static bool g_baseSet = false; static DWORD g_runStart = 0;
+static std::wstring g_ini, g_docDir, g_recDir;
+static int g_drag = 0, g_dragSld = -1, g_dragX = 0; static float g_dragShift0 = 0; static int g_hoverBtn = -1;
+static bool g_recAfOn = false, g_recIqOn = false;
+
+// ================= disposition =================
+static RECT R_wf, R_scale, R_spec, R_bot, R_freq, R_loRow, R_dial, R_meter, R_afWf, R_afScale, R_afSpec, R_status;
+static int g_mx = -1, g_my = -1; static bool g_meterDb = false;
+struct Btn { RECT r; std::wstring t; int id; int style = 0; };
+struct Drop { RECT r; std::function<std::wstring()> text; std::function<void(int, int)> open; };
+struct Label { int x, y; std::wstring t; bool strip = false; int mode = 0; int col = 0; };
+struct Sld { RECT r; std::wstring label; int style = 0; double mn, mx; std::function<double()> get; std::function<void(double)> set; std::function<std::wstring(double)> fmt; std::function<bool()> vis; };
+static int g_dspSel = 0;   // fonction reglee par le curseur vertical : 1 NR, 2 NB RF, 3 NB IF (0 = aucune)
+static double nbToS(double k) { return std::max(0.0, std::min(1.0, 1.0 - (k - 2.0) / 18.0)); } static double sToNb(double sv) { return 2.0 + (1.0 - sv) * 18.0; }
+static std::vector<Btn> g_btns; static std::vector<Sld> g_slds; static std::vector<Drop> g_drops; static std::vector<Label> g_labels;
+enum { B_START = 1, B_MODE = 10, B_AGC = 30, B_INV = 40, B_NOTCH, B_NB, B_NBIF, B_NR, B_ANOTCH, B_AFC, B_MUTE, B_LOCK, B_LOEQ, B_ZOOMP, B_ZOOMM, B_PEAK, B_AUTO, B_IF, B_HRL, B_CTL,
+       B_SET, B_FILT, B_EQ, B_MEM, B_RECAF, B_RECIQ, B_STEPM, B_STEPP, B_HELP, B_SPL, B_SPR, B_AFSPL, B_AFSPR, B_SDRDEV, B_SOUND, B_OPT, B_FULL, B_MINI, B_EXIT, B_AGCCYC, B_VFO, B_SYNC, B_MUTEPTT, B_PAUSE, B_STOPREC, B_PLAY, B_RW, B_FF, B_LOOP, B_RECDIR, B_RATE = 100, B_BAND = 130 };
+
+// Frequency Manager : bandes (Name;Tune;Mode;Start;Stop;Step), valeurs par defaut = celles d'HDSDR (region ITU 1, relevees dans HDSDR.exe)
+static std::vector<MgrBand> g_bands;
+static int modeFromName(const std::string& n) { if (n == "AM") return M_AM; if (n == "FM") return M_FM; if (n == "LSB") return M_LSB; if (n == "USB") return M_USB; if (n == "CW") return M_CW; if (n == "ECSS" || n == "SAM") return M_SAM; return M_DIG; }
+static void defaultBands() {
+    static const char* csv =
+"2200m;136750;CW;135700;137800;100\n"
+"LW;216000;AM;153000;279000;9000\n"
+"630m;475000;CW;472000;479000;100\n"
+"MW;945000;AM;522000;1611000;9000\n"
+"160m;1905000;LSB;1810000;2000000;500\n"
+"120m;2400000;AM;2300000;2498000;5000\n"
+"90m;3300000;AM;3200000;3400000;5000\n"
+"80m;3650000;LSB;3500000;3800000;500\n"
+"75m;3980000;AM;3950000;4000000;5000\n"
+"60m;4905000;AM;4750000;5060000;5000\n"
+"60m;5354000;USB;5351500;5366500;500\n"
+"49m;6070000;AM;5900000;6200000;5000\n"
+"41m;7275000;AM;7200000;7450000;5000\n"
+"40m;7070000;LSB;7000000;7200000;500\n"
+"31m;9650000;AM;9400000;9900000;5000\n"
+"30m;10125000;CW;10100000;10150000;100\n"
+"25m;11650000;AM;11600000;12100000;5000\n"
+"22m;13710000;AM;13570000;13870000;5000\n"
+"20m;14200000;USB;14000000;14350000;500\n"
+"19m;15400000;AM;15100000;15800000;5000\n"
+"17m;18118000;USB;18068000;18168000;500\n"
+"16m;17540000;AM;17480000;17900000;5000\n"
+"15m;18960000;AM;18900000;19020000;5000\n"
+"15m;21225000;USB;21000000;21450000;500\n"
+"13m;21465000;AM;21450000;21850000;5000\n"
+"12m;24940000;USB;24890000;24990000;500\n"
+"11m;25850000;AM;25670000;26100000;5000\n"
+"CB;26965000;FM;26565000;27405000;10000\n"
+"10m;28500000;USB;28000000;29700000;500\n"
+"6m;50500000;USB;50000000;52000000;500\n"
+"4m;70300000;FM;70000000;70500000;500\n"
+"FM;101200000;FM;87500000;108000000;100000\n"
+"Air;133500000;AM;117975000;137000000;8333\n"
+"2m;145600000;FM;144000000;146000000;12500\n"
+"70cm;439000000;FM;430000000;440000000;12500\n"
+"23cm;1250000000;FM;1240000000;1300000000;12500\n"
+"13cm;2400000000;FM;2300000000;2450000000;25000\n"
+"9cm;3400000000;FM;3300000000;3475000000;25000\n"
+"5cm;5750000000;FM;5650000000;5850000000;25000\n"
+"3cm;10489800000;USB;10000000000;10500000000;500\n"
+"12mm;24125000000;FM;24000000000;24250000000;25000\n"
+"6mm;47100000000;FM;47000000000;47200000000;25000\n"
+"4mm;76000000000;FM;75500000000;81500000000;25000\n";
+    g_bands.clear(); std::string t = csv; size_t p0 = 0;
+    while (p0 < t.size()) { size_t e = t.find('\n', p0); if (e == std::string::npos) e = t.size(); std::string ln = t.substr(p0, e - p0); p0 = e + 1; if (ln.empty()) continue;
+        std::vector<std::string> f; size_t q = 0; while (true) { size_t c = ln.find(';', q); f.push_back(ln.substr(q, c == std::string::npos ? std::string::npos : c - q)); if (c == std::string::npos) break; q = c + 1; }
+        if (f.size() < 6) continue; MgrBand m; m.name = std::wstring(f[0].begin(), f[0].end()); m.tune = atof(f[1].c_str()); m.mode = modeFromName(f[2]); m.start = atof(f[3].c_str()); m.stop = atof(f[4].c_str()); m.step = atoi(f[5].c_str()); g_bands.push_back(m); }
+}
+static const int RATE_CODES[] = { 1, 2, 3, 4, 5, 6, 7 };
+static const wchar_t* RATE_NAMES[] = { L"96k", L"192k", L"384k", L"768k", L"1,5M", L"1,9M", L"2,5M" };
+static const wchar_t* MODE_W[M_COUNT] = { L"LSB", L"USB", L"CW", L"DIG", L"AM", L"SAM", L"FM" };
+
+static std::wstring W(const wchar_t* fmt, ...) { wchar_t b[512]; va_list a; va_start(a, fmt); vswprintf(b, 512, fmt, a); va_end(a); return b; }
+static std::wstring fmtFreq(double f) { long long h = (long long)llround(f); return W(L"%lld.%03lld.%03lld", h / 1000000, (h / 1000) % 1000, h % 1000); }
+static double clampf(double v, double a, double b) { return v < a ? a : (v > b ? b : v); }
+static std::wstring widen(const std::string& s) { if (s.empty()) return L""; int n = MultiByteToWideChar(CP_UTF8, 0, s.c_str(), (int)s.size(), nullptr, 0); std::wstring o(n, 0); MultiByteToWideChar(CP_UTF8, 0, s.c_str(), (int)s.size(), &o[0], n); return o; }
+static std::string narrow(const std::wstring& s) { if (s.empty()) return ""; int n = WideCharToMultiByte(CP_UTF8, 0, s.c_str(), (int)s.size(), nullptr, 0, nullptr, nullptr); std::string o(n, 0); WideCharToMultiByte(CP_UTF8, 0, s.c_str(), (int)s.size(), &o[0], n, nullptr, nullptr); return o; }
+
+// ================= logique : FI, miroir, accord =================
+static double effOff() {
+    switch (g_rx.mode.load()) {
+    case M_LSB: return g_off[OFF_LSB]; case M_USB: return g_off[OFF_USB];
+    case M_CW: return g_radioLower ? g_off[OFF_CWL] : g_off[OFF_CWU];
+    case M_DIG: return g_radioLower ? g_off[OFF_DIGL] : g_off[OFF_DIGU];
+    case M_FM: return g_off[OFF_FM]; default: return g_off[OFF_AM]; }
+}
+static int effOffIdx() {
+    switch (g_rx.mode.load()) {
+    case M_LSB: return OFF_LSB; case M_USB: return OFF_USB; case M_CW: return g_radioLower ? OFF_CWL : OFF_CWU; case M_DIG: return g_radioLower ? OFF_DIGL : OFF_DIGU; case M_FM: return OFF_FM; default: return OFF_AM; }
+}
+static double g_dial = 14090700, g_tuneOff = 0;      // frequence du poste ; ecart d'accord par rapport au poste
+static double ifAxisOff() { return g_offInvert ? -effOff() : effOff(); }       // decalage de l'axe d'affichage (comme HDSDR : centre = poste - decalage)
+static double hwLo() { return g_ifMode ? g_ifHz + g_ifGlobal : g_lo; }
+static void ifRecenter() { if (!g_ifMode) return; g_lo = g_dial - ifAxisOff(); g_rxHz = g_dial + g_tuneOff; g_rx.offsetHz = g_rxHz - g_lo; g_viewC = (g_zoom == 1) ? g_lo : g_rxHz; }
+static void updateMirror() { g_rx.invert = g_mirror || (g_mirrorHigh && g_rxHz >= g_mirrorKHz * 1000.0); }
+static void applyMode(int m) {
+    g_rx.mode = m; g_rx.bwLo = g_lohi[m][0]; g_rx.bwHi = g_lohi[m][1];
+    ifRecenter();
+}
+static void setLo(double f) {
+    g_lo = clampf(f, 10000, MAXF);
+    if (g_running && !g_ifMode) g_dev.setFrequency(g_lo);
+    g_rx.offsetHz = g_rxHz - g_lo;
+    if (g_zoom == 1) g_viewC = g_lo;
+}
+static void setRx(double f) {
+    if (g_ifMode) {
+        g_rxHz = clampf(f, 10000, MAXF); double fs0 = ColibriDevice::rateHz(g_rateCode);
+        if (!g_loLock && fabs(g_rxHz - g_lo) > 0.40 * fs0) { g_dial = g_rxHz - g_tuneOff; g_tuneOff = 0; g_dial = g_rxHz; ifRecenter(); }
+        else { g_tuneOff = g_rxHz - g_dial; g_rx.offsetHz = g_rxHz - g_lo; }
+        if (g_zoom > 1) { double span = fs0 / g_zoom; if (fabs(g_rxHz - g_viewC) > 0.40 * span) g_viewC = g_rxHz; }
+        updateMirror(); return;
+    }
+    g_rxHz = clampf(f, 10000, MAXF);
+    double fs = ColibriDevice::rateHz(g_rateCode);
+    if (!g_loLock && fabs(g_rxHz - g_lo) > 0.40 * fs) setLo(g_rxHz);
+    g_rx.offsetHz = g_rxHz - g_lo;
+    if (g_zoom > 1) { double span = fs / g_zoom; if (fabs(g_rxHz - g_viewC) > 0.40 * span) g_viewC = g_rxHz; }
+    updateMirror();
+}
+static std::wstring g_status;
+static double stepFreq(double f, int dir) { double st = (double)g_step; return dir > 0 ? (floor(f / st + 1e-9) + 1.0) * st : (ceil(f / st - 1e-9) - 1.0) * st; }   // pas suivant sur la grille du pas
+static double snapStep(double f) { double st = (double)g_step; return floor(f / st + 0.5) * st; }
+static void userTune(double f) {
+    f = clampf(f, 10000, MAXF);
+    if (g_tuneLock) { g_status = L"Accord verrouillé (Maj+T pour déverrouiller)"; return; }
+    if (!g_sync) {      // Sync coupe : accord libre dans la bande visible, aucune commande envoyee au poste
+        double fs0 = ColibriDevice::rateHz(g_rateCode); if (g_ifMode) f = clampf(f, g_lo - 0.36 * fs0, g_lo + 0.36 * fs0);
+        setRx(f); return;
+    }
+    if (g_vfoB && g_hrlOn && g_hrlConn) {      // VFO B : l'accord est celui du VFO B du poste (axe ancre sur le VFO A)
+        if (!g_hrlCtl) { g_status = L"Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici"; return; }
+        if (g_ifMode) { double fs0 = ColibriDevice::rateHz(g_rateCode); f = clampf(f, g_dial - 0.36 * fs0, g_dial + 0.36 * fs0); g_tuneOff = f - g_dial; ifRecenter(); updateMirror(); } else setRx(f);
+        g_setFreqBReq = (long long)llround(f); return;
+    }
+    if (g_ifMode && g_hrlOn && g_hrlConn) {          // la reception reste calee sur celle du poste
+        if (!g_hrlCtl) { g_status = L"Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici"; return; }
+        g_dial = f; g_tuneOff = 0; ifRecenter(); updateMirror();
+        g_setFreqReq = (long long)llround(f); return;
+    }
+    setRx(f);
+    if (g_sync && g_hrlCtl && g_hrlConn) g_setFreqReq = (long long)llround(f);
+}
+static bool g_dragMoved = false; static int g_dragY = 0; static double g_zoom0 = 1;
+static void ifShiftSet(float v) { g_rx.ifShift = (float)clampf(v, -6000, 6000); }
+
+// ================= enregistrement des reglages (automatique, aucune edition) =================
+static void ensureDirs() {
+    wchar_t p[MAX_PATH];
+    if (SUCCEEDED(SHGetFolderPathW(nullptr, CSIDL_APPDATA, nullptr, 0, p))) { std::wstring d = std::wstring(p) + L"\\ColibrinanoLink"; CreateDirectoryW(d.c_str(), nullptr); g_ini = d + L"\\reglages.ini"; g_calFile = d + L"\\calibration.ini"; }
+    if (SUCCEEDED(SHGetFolderPathW(nullptr, CSIDL_MYDOCUMENTS, nullptr, 0, p))) { g_docDir = std::wstring(p) + L"\\ColibrinanoLink"; CreateDirectoryW(g_docDir.c_str(), nullptr); }
+}
+static void saveSettings() {
+    const wchar_t* S = L"General";
+    auto wi = [&](const wchar_t* k, long long v) { WritePrivateProfileStringW(S, k, W(L"%lld", v).c_str(), g_ini.c_str()); };
+    auto wd = [&](const wchar_t* k, double v) { WritePrivateProfileStringW(S, k, W(L"%.4f", v).c_str(), g_ini.c_str()); };
+    auto ws = [&](const wchar_t* k, const std::wstring& v) { WritePrivateProfileStringW(S, k, v.c_str(), g_ini.c_str()); };
+    wd(L"rxHz", g_rxHz); wd(L"loHz", g_lo); wi(L"mode", g_rx.mode.load()); wi(L"rate", g_rateCode); wi(L"step", g_step); wd(L"zoom", g_zoom); wi(L"sync", g_sync ? 1 : 0); wd(L"rfSplit", g_rfSplit); wd(L"afSplit", g_afSplit); wi(L"swap", g_swap); wi(L"utc", g_utc ? 1 : 0);
+    wi(L"agc", g_agcSel); wd(L"vol", g_rx.volume.load()); wd(L"agcThr", g_rx.agcThreshDb.load()); wi(L"agcAuto", g_rx.agcAuto.load() ? 1 : 0); wd(L"agcSnr", g_rx.agcSnrDb.load()); wd(L"squelch", g_rx.squelchDb.load()); wd(L"ifShift", g_rx.ifShift.load());
+    wd(L"wfLo", g_wfLo); wd(L"wfHi", g_wfHi); wd(L"afLo", g_afLo); wd(L"afHi", g_afHi); wi(L"meterDb", g_meterDb); wi(L"fftN", g_fftN); wi(L"afN", g_afN); wd(L"afAvg", g_afAvgPct); wd(L"afRate", g_afRate); wd(L"afSpan", 10000.0 / g_afZoom); wd(L"afWfLo", g_afWfLo); wd(L"afWfHi", g_afWfHi); wd(L"ref", g_refDb); wd(L"range", g_rangeDb); wd(L"avg", g_avgPct); wd(L"wfRate", g_wfRate); wd(L"s9", g_s9Db); wi(L"loLock", g_loLock); wi(L"peak", g_peakHold);
+    wi(L"muteOnTx", g_muteOnTx); wd(L"attDb", g_attDb); wi(L"attAuto", g_attAuto ? 1 : 0);
+    wi(L"hrlOn", g_hrlOn); wi(L"hrlCtl", g_hrlCtl); ws(L"hrlHost", widen(g_hrlHost)); wd(L"hrlPort", g_hrlPort);
+    wi(L"audioExcl", g_audioExcl); ws(L"audioDev", g_audioDev);
+    wd(L"nbLevel", g_nbLevel); wd(L"nrAmount", g_nrAmount); wd(L"notchHz", g_notchHz); wd(L"order", g_filterOrder);
+    wi(L"nbRf", g_rx.nbRfOn.load()); wi(L"nbIf", g_rx.nbIfOn.load()); wi(L"nr", g_rx.nrOn.load()); wi(L"anotch", g_rx.anotchOn.load()); wi(L"afc", g_rx.afcOn.load()); wi(L"notch", g_rx.notchOn.load());
+    wi(L"eqOn", g_eqOn); for (int k = 0; k < 10; k++) wd(W(L"eq%d", k).c_str(), g_eq[k]);
+    for (int m = 0; m < M_COUNT; m++) { wd(W(L"lo%d", m).c_str(), g_lohi[m][0]); wd(W(L"hi%d", m).c_str(), g_lohi[m][1]); }
+    RECT r; GetWindowRect(g_hwnd, &r); if (!IsIconic(g_hwnd) && !IsZoomed(g_hwnd)) { wi(L"winX", r.left); wi(L"winY", r.top); wi(L"winW", r.right - r.left); wi(L"winH", r.bottom - r.top); }
+    wi(L"zoomed", IsZoomed(g_hwnd) ? 1 : 0);
+    WritePrivateProfileStringW(L"General", L"recDir", g_recDir.c_str(), g_ini.c_str());
+    WritePrivateProfileStringW(L"MemHist", nullptr, nullptr, g_ini.c_str());
+    for (size_t i = 0; i < g_memHist.size(); i++) WritePrivateProfileStringW(L"MemHist", W(L"m%zu", i).c_str(), W(L"%.0f|%d|%lld", g_memHist[i].hz, g_memHist[i].mode, g_memHist[i].t).c_str(), g_ini.c_str());
+    WritePrivateProfileStringW(L"General", L"memAuto", W(L"%d", g_autoMin).c_str(), g_ini.c_str());
+    WritePrivateProfileStringW(L"Bandes", nullptr, nullptr, g_ini.c_str());
+    for (size_t i = 0; i < g_bands.size(); i++) WritePrivateProfileStringW(L"Bandes", W(L"b%zu", i).c_str(), W(L"%s|%.0f|%.0f|%.0f|%d|%d", g_bands[i].name.c_str(), g_bands[i].tune, g_bands[i].start, g_bands[i].stop, g_bands[i].mode, g_bands[i].step).c_str(), g_ini.c_str());
+    WritePrivateProfileStringW(L"Memoires", nullptr, nullptr, g_ini.c_str());
+    for (size_t i = 0; i < g_mems.size(); i++) WritePrivateProfileStringW(L"Memoires", W(L"m%zu", i).c_str(), W(L"%.0f|%d|%s", g_mems[i].f, g_mems[i].mode, g_mems[i].name.c_str()).c_str(), g_ini.c_str());
+}
+static void loadSettings() {
+    const wchar_t* S = L"General";
+    auto rd = [&](const wchar_t* k, double d) { wchar_t b[128]; GetPrivateProfileStringW(S, k, L"", b, 128, g_ini.c_str()); if (!b[0]) return d; return wcstod(b, nullptr); };
+    auto ri = [&](const wchar_t* k, long long d) { return (long long)llround(rd(k, (double)d)); };
+    auto rs = [&](const wchar_t* k, const std::wstring& d) { wchar_t b[512]; GetPrivateProfileStringW(S, k, d.c_str(), b, 512, g_ini.c_str()); return std::wstring(b); };
+    g_rxHz = rd(L"rxHz", g_rxHz); g_lo = rd(L"loHz", g_lo); g_rateCode = (int)ri(L"rate", 4); g_step = (int)ri(L"step", 1000); g_sync = ri(L"sync", 1) != 0; g_zoom = rd(L"zoom", 1); if (g_zoom < 1 || g_zoom > 512) g_zoom = 1; g_rfSplit = rd(L"rfSplit", 0.79); g_afSplit = rd(L"afSplit", 0.26); g_swap = ri(L"swap", 0) != 0; g_utc = ri(L"utc", 1) != 0; if (g_rfSplit < 0.1 || g_rfSplit > 0.9) g_rfSplit = 0.79; if (g_afSplit < 0.1 || g_afSplit > 0.9) g_afSplit = 0.26;
+    g_agcSel = (int)ri(L"agc", 2); g_rx.agcMode = g_agcSel; g_rx.volume = (float)rd(L"vol", 0.7); g_rx.agcThreshDb = (float)rd(L"agcThr", -105); g_rx.agcAuto = ri(L"agcAuto", 0) != 0; g_rx.agcSnrDb = (float)rd(L"agcSnr", 28); g_rx.squelchDb = (float)rd(L"squelch", -200); g_rx.ifShift = 0.f;   // le decalage de FI ne se conserve plus d un lancement a l autre (il decalait la reception par rapport au poste)
+    g_wfLo = (float)rd(L"wfLo", -130); g_wfHi = (float)rd(L"wfHi", -40); g_afLo = (float)rd(L"afLo", -110); g_afHi = (float)rd(L"afHi", -30); g_meterDb = ri(L"meterDb", 0) != 0; g_fftN = (int)ri(L"fftN", 32768); g_afN = (int)ri(L"afN", 4096); g_afAvgPct = rd(L"afAvg", 60); g_afRate = rd(L"afRate", 16); { double sp = rd(L"afSpan", 6000.0); g_afZoom = (sp >= 750.0 && sp <= 10000.0) ? 10000.0 / sp : 10000.0 / 6000.0; } g_afWfLo = (float)rd(L"afWfLo", -110); g_afWfHi = (float)rd(L"afWfHi", -30); if (g_fftN < 1024 || g_fftN > 65536) g_fftN = 32768; if (g_afN < 512 || g_afN > 16384) g_afN = 4096; g_refDb = (float)rd(L"ref", -45); g_rangeDb = (float)rd(L"range", 90); g_avgPct = rd(L"avg", 45); g_wfRate = rd(L"wfRate", 15); g_s9Db = rd(L"s9", -60); g_loLock = ri(L"loLock", 0) != 0; g_peakHold = ri(L"peak", 0) != 0;
+    g_muteOnTx = ri(L"muteOnTx", 1) != 0; g_attDb = rd(L"attDb", 0.0); if (g_attDb < -31.5 || g_attDb > 6.0) g_attDb = 0.0; g_attAuto = ri(L"attAuto", 0) != 0;
+    g_hrlOn = ri(L"hrlOn", 1) != 0; g_hrlCtl = ri(L"hrlCtl", 1) != 0; g_hrlHost = narrow(rs(L"hrlHost", L"127.0.0.1")); g_hrlPort = rd(L"hrlPort", 7809);
+    g_audioExcl = ri(L"audioExcl", 0) != 0; g_audioDev = rs(L"audioDev", L"");
+    g_nbLevel = rd(L"nbLevel", 6); g_nrAmount = rd(L"nrAmount", 0.5); g_notchHz = rd(L"notchHz", 1000); g_filterOrder = rd(L"order", 8);
+    g_rx.nbRfOn = ri(L"nbRf", 0) != 0; g_rx.nbIfOn = ri(L"nbIf", 0) != 0; g_rx.nrOn = ri(L"nr", 0) != 0; g_rx.anotchOn = ri(L"anotch", 0) != 0; g_rx.afcOn = ri(L"afc", 0) != 0; g_rx.notchOn = ri(L"notch", 0) != 0;
+    g_eqOn = ri(L"eqOn", 0) != 0; for (int k = 0; k < 10; k++) g_eq[k] = rd(W(L"eq%d", k).c_str(), 0);
+    for (int m = 0; m < M_COUNT; m++) { g_lohi[m][0] = (float)rd(W(L"lo%d", m).c_str(), g_lohi[m][0]); g_lohi[m][1] = (float)rd(W(L"hi%d", m).c_str(), g_lohi[m][1]); }
+    { wchar_t rd_[MAX_PATH] = {}; GetPrivateProfileStringW(L"General", L"recDir", L"", rd_, MAX_PATH, g_ini.c_str()); g_recDir = rd_[0] ? rd_ : g_docDir; }
+    g_autoMin = (int)GetPrivateProfileIntW(L"General", L"memAuto", 0, g_ini.c_str()); g_memHist.clear();
+    for (int i = 0; i < 20; i++) { wchar_t b[128]; GetPrivateProfileStringW(L"MemHist", W(L"m%d", i).c_str(), L"", b, 128, g_ini.c_str()); if (!b[0]) break; KeypadMem e; wchar_t* e1 = nullptr; e.hz = wcstod(b, &e1); if (e1 && *e1 == L'|') { e.mode = (int)wcstol(e1 + 1, &e1, 10); if (e1 && *e1 == L'|') e.t = _wcstoi64(e1 + 1, nullptr, 10); } if (e.hz > 0) { if (e.mode < 0 || e.mode >= M_COUNT) e.mode = M_USB; g_memHist.push_back(e); } }
+    g_bands.clear();
+    for (int i = 0; i < 400; i++) { wchar_t b[256]; GetPrivateProfileStringW(L"Bandes", W(L"b%d", i).c_str(), L"", b, 256, g_ini.c_str()); if (!b[0]) break;
+        std::wstring t = b; std::vector<std::wstring> f; size_t q = 0; while (true) { size_t c = t.find(L'|', q); f.push_back(t.substr(q, c == std::wstring::npos ? std::wstring::npos : c - q)); if (c == std::wstring::npos) break; q = c + 1; }
+        if (f.size() >= 6) { MgrBand m; m.name = f[0]; m.tune = wcstod(f[1].c_str(), nullptr); m.start = wcstod(f[2].c_str(), nullptr); m.stop = wcstod(f[3].c_str(), nullptr); m.mode = (int)wcstol(f[4].c_str(), nullptr, 10); m.step = (int)wcstol(f[5].c_str(), nullptr, 10); if (m.mode < 0 || m.mode >= M_COUNT) m.mode = M_USB; g_bands.push_back(m); } }
+    if (g_bands.empty()) defaultBands();
+    g_mems.clear();
+    for (int i = 0; i < 500; i++) { wchar_t b[256]; GetPrivateProfileStringW(L"Memoires", W(L"m%d", i).c_str(), L"", b, 256, g_ini.c_str()); if (!b[0]) break;
+        MemItem it; wchar_t* e1 = nullptr; it.f = wcstod(b, &e1); if (e1 && *e1 == L'|') { it.mode = (int)wcstol(e1 + 1, &e1, 10); if (e1 && *e1 == L'|') it.name = e1 + 1; } g_mems.push_back(it); }
+    int md = (int)ri(L"mode", M_USB); if (md < 0 || md >= M_COUNT) md = M_USB;
+    g_rx.mode = md; g_rx.bwLo = g_lohi[md][0]; g_rx.bwHi = g_lohi[md][1];
+    if (g_rateCode < 1 || g_rateCode > 7) g_rateCode = 2;
+    g_rx.nbLevel = (float)g_nbLevel; g_rx.nrAmount = (float)g_nrAmount; g_rx.notchHz = (float)g_notchHz; g_rx.filterOrder = (int)g_filterOrder;
+    g_rx.eqOn = g_eqOn; for (int k = 0; k < 10; k++) g_rx.eqDb[k] = (float)g_eq[k];
+    g_dial = g_rxHz; g_tuneOff = 0; ifRecenter();
+    g_rx.offsetHz = g_rxHz - g_lo; g_viewC = (g_zoom == 1) ? g_lo : g_rxHz; updateMirror();
+}
+
+// ================= demarrage / arret =================
+static DWORD WINAPI dspProc(LPVOID) {
+    std::vector<float> tmp(8192);
+    while (g_dspRun) {
+        WaitForSingleObject(g_dspEv, 20);
+        int a;
+        while ((a = g_iq.avail()) >= 2) { int n = std::min(a & ~1, (int)tmp.size()); g_iq.pop(tmp.data(), n); g_rx.process(tmp.data(), n / 2); }
+    }
+    return 0;
+}
+static void stopRecordings();
+static void stopAll() {
+    stopRecordings();
+    g_dev.stop(); g_dspRun = false; if (g_dspThr) { SetEvent(g_dspEv); WaitForSingleObject(g_dspThr, 2000); CloseHandle(g_dspThr); g_dspThr = nullptr; }
+    g_dev.close(); g_aud.stop(); g_running = false; g_status = L"Arrêtée";
+}
+static bool startAll() {
+    std::string err;
+    stopAll();
+    if (!g_dev.open(err)) { g_status = L"Erreur clé : " + widen(err); return false; }
+    g_dev.setClockHz(g_clock);
+    g_aud.devId = g_audioDev;
+    if (!g_aud.start(&g_rx.audio, err, g_audioExcl)) { g_dev.close(); g_status = L"Erreur audio : " + widen(err); return false; }
+    g_rx.audioRate = g_aud.rate; g_rx.audio.clear();
+    int framesPer = (int)(g_aud.periodMs * g_aud.rate / 1000.0 + 0.5);
+    g_aud.cushionPeriods = g_aud.exclusiveMode ? 1.0 : 1.5;
+    g_rx.audioFillTarget = framesPer / 2 + 70; g_aud.keepFrames = framesPer + 120; g_aud.dropAbove = framesPer * 3 + 300;
+    g_rx.setInputRate(ColibriDevice::rateHz(g_rateCode));
+    g_rx.offsetHz = g_rxHz - g_lo; updateMirror();
+    if (!g_dspEv) g_dspEv = CreateEvent(nullptr, FALSE, FALSE, nullptr);
+    g_iq.clear(); g_dspRun = true; g_dspThr = CreateThread(nullptr, 0, dspProc, nullptr, 0, nullptr); SetThreadPriority(g_dspThr, THREAD_PRIORITY_HIGHEST);
+    g_dev.setAttenuation(g_attDb);
+    if (!g_dev.start(g_rateCode, hwLo(), [](const float* iq, int n) { float pk = 0.f; for (int i = 0; i < n * 2; i++) { float a = fabsf(iq[i]); if (a > pk) pk = a; } float cur = g_adcPk.load(); cur = std::max(cur * 0.985f, pk); g_adcPk.store(cur); g_iq.push(iq, n * 2); SetEvent(g_dspEv); }, err)) {
+        g_dspRun = false; g_aud.stop(); g_dev.close(); g_status = L"Erreur démarrage : " + widen(err); return false; }
+    g_running = true; g_status = L"En marche"; g_runStart = GetTickCount(); g_baseSet = false; g_lostBase = 0;
+    return true;
+}
+
+// ================= client HamRadioLink (protocole texte HRD, port 7809) =================
+// Lecture de la frequence et du mode du poste ; ecriture seulement si "Piloter" est actif. Jamais d'emission.
+static DWORD g_holdUntil = 0;
+static bool hrlAsk(SOCKET s, const std::string& cmd, std::string& rep) {
+    std::string c = cmd + "\r"; if (send(s, c.c_str(), (int)c.size(), 0) <= 0) return false;
+    rep.clear(); char b[256]; DWORD t0 = GetTickCount();
+    while (GetTickCount() - t0 < 900) {
+        int n = recv(s, b, sizeof b, 0);
+        if (n > 0) { rep.append(b, n); if (rep.find_first_of("\r\n") != std::string::npos) break; }
+        else if (n == 0) return false; else { int e = WSAGetLastError(); if (e != WSAETIMEDOUT) return false; }
+    }
+    size_t e = rep.find_first_of("\r\n"); if (e != std::string::npos) rep.resize(e);
+    return !rep.empty();
+}
+static DWORD WINAPI hrlProc(LPVOID) {
+    WSADATA w; WSAStartup(MAKEWORD(2, 2), &w);
+    while (g_hrlRun) {
+        if (!g_hrlOn) { g_hrlConn = false; g_txOn = false; Sleep(200); continue; }
+        SOCKET s = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP); sockaddr_in a = {}; a.sin_family = AF_INET; a.sin_port = htons((u_short)g_hrlPort); inet_pton(AF_INET, g_hrlHost.c_str(), &a.sin_addr);
+        DWORD to = 500; setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (char*)&to, sizeof to); setsockopt(s, SOL_SOCKET, SO_SNDTIMEO, (char*)&to, sizeof to);
+        BOOL nd = 1; setsockopt(s, IPPROTO_TCP, TCP_NODELAY, (char*)&nd, sizeof nd);
+        if (connect(s, (sockaddr*)&a, sizeof a) != 0) { closesocket(s); g_hrlConn = false; for (int i = 0; i < 15 && g_hrlRun && g_hrlOn; i++) Sleep(100); continue; }
+        g_hrlConn = true; int tick = 0; std::string rep; g_hrlNoMode2 = false;
+        if (hrlAsk(s, "get dropdown-list Mode", rep) && rep != "ERROR") { std::vector<std::string> v; size_t q = 0; while (true) { size_t c = rep.find(',', q); v.push_back(rep.substr(q, c == std::string::npos ? std::string::npos : c - q)); if (c == std::string::npos) break; q = c + 1; } std::lock_guard<std::mutex> l(g_hrlMu); g_modeList = v; }
+        while (g_hrlRun && g_hrlOn) {
+            long long sb = g_setFreqBReq.exchange(0);
+            if (sb > 0) { char b[96]; sprintf_s(b, "set frequencies-hz %lld %lld", (long long)g_radioHz.load(), sb); if (!hrlAsk(s, b, rep)) break; g_holdUntil = GetTickCount() + 700; }
+            long long sf = g_setFreqReq.exchange(0);
+            if (sf > 0) { char b[64]; sprintf_s(b, "set frequency-hz %lld", sf); if (!hrlAsk(s, b, rep)) break; g_holdUntil = GetTickCount() + 700; }
+            std::string smb; { std::lock_guard<std::mutex> l(g_hrlMu); smb = g_setModeBReq; g_setModeBReq.clear(); }
+            if (!smb.empty()) { if (!hrlAsk(s, "set dropdown Mode2 " + smb, rep)) break; if (rep == "ERROR") g_hrlNoMode2 = true; g_holdUntil = GetTickCount() + 700; }
+            std::string sm; { std::lock_guard<std::mutex> l(g_hrlMu); sm = g_setModeReq; g_setModeReq.clear(); }
+            if (!sm.empty()) { if (!hrlAsk(s, "set dropdown Mode " + sm, rep)) break; g_holdUntil = GetTickCount() + 700; }
+            if (!hrlAsk(s, "get frequencies", rep)) break;
+            if (rep == "ERROR") { if (!hrlAsk(s, "get frequency", rep)) break; }
+            { size_t d = rep.find('-', 1); long long fa = _atoi64(rep.c_str()), fb = (d == std::string::npos) ? fa : _atoi64(rep.c_str() + d + 1);
+              if (fa >= 10000 && (long)(GetTickCount() - g_holdUntil) > 0) { g_radioHz = fa; if (fb >= 10000) g_radioHzB = fb; } }
+            if (hrlAsk(s, "get button-select TX", rep)) g_txOn = (rep == "1"); else break;
+            if ((tick % 5) == 2 && !g_hrlNoMode2.load()) { if (!hrlAsk(s, "get dropdown-text Mode2", rep)) break; if (rep == "ERROR") g_hrlNoMode2 = true; else { size_t c = rep.find(':'); std::lock_guard<std::mutex> l(g_hrlMu); g_radioModeB = (c == std::string::npos) ? rep : rep.substr(c + 1); } }
+            if ((tick % 100) == 7) g_hrlNoMode2 = false;     // reessaie Mode2 de temps en temps (HamRadioLink mis a jour entre-temps)
+            if ((tick++ % 5) == 0) { if (!hrlAsk(s, "get dropdown-text Mode", rep)) break; size_t c = rep.find(':'); std::lock_guard<std::mutex> l(g_hrlMu); g_radioMode = (c == std::string::npos) ? rep : rep.substr(c + 1); }
+            Sleep(60);
+        }
+        closesocket(s); g_hrlConn = false; g_txOn = false; Sleep(500);
+    }
+    return 0;
+}
+// renvoie le mode interne et le drapeau "bande laterale basse" d'apres le libelle du poste
+static int mapMode(std::string s, bool& lower) {
+    for (auto& ch : s) ch = (char)toupper((unsigned char)ch);
+    lower = false; if (s.empty()) return -1;
+    bool low = s.find("LSB") != std::string::npos || s.find("-L") != std::string::npos || (s.size() >= 2 && s.compare(s.size() - 2, 2, "_L") == 0);
+    if (s.find("FM") != std::string::npos) return M_FM;
+    if (s.rfind("AM", 0) == 0) return M_AM;
+    if (s.find("CW") != std::string::npos) { lower = low || s.find("-R") != std::string::npos; return M_CW; }
+    if (s.find("RTTY") != std::string::npos || s.find("PKT") != std::string::npos || s.find("DATA") != std::string::npos || s.find("DIG") != std::string::npos || s.find("FSK") != std::string::npos || s.find("PSK") != std::string::npos) { lower = low; return M_DIG; }
+    if (s.find("LSB") != std::string::npos) { lower = true; return M_LSB; }
+    if (s.find("USB") != std::string::npos) return M_USB;
+    return -1;
+}
+static void layoutAll();
+static void applyRadioState() {
+    g_rx.txMute = g_muteOnTx && g_hrlConn && g_txOn;
+    if (!g_hrlConn || g_drag == 1) return;
+    long long fa = g_radioHz, fb = g_radioHzB; if (fb < 10000) fb = fa;
+    if (fa > 0 && (fa != g_lastRadio || fb != g_lastRadioB)) {
+        g_lastRadio = fa; g_lastRadioB = fb;
+        double want = g_vfoB ? (double)fb : (double)fa, fs0 = ColibriDevice::rateHz(g_rateCode);   // frequence d'accord suivie : VFO A ou VFO B du poste
+        if (!g_sync) {   // Sync coupe : l'axe suit le poste (pour rester juste) mais l'accord reste ou il est
+            if (g_ifMode) { double keep = g_rxHz; g_dial = (double)fa; g_tuneOff = keep - g_dial; if (fabs(g_dial + g_tuneOff - (g_dial - ifAxisOff())) > 0.40 * fs0) g_tuneOff = 0; ifRecenter(); updateMirror(); }
+        }
+        else if (g_ifMode) { g_dial = (double)fa; g_tuneOff = clampf(want - fa, -0.36 * fs0, 0.36 * fs0); ifRecenter(); updateMirror(); }   // l'axe est ancre sur le VFO A (sortie FI du poste)
+        else { setLo(want); setRx(want); }
+    }
+    std::string md; { std::lock_guard<std::mutex> l(g_hrlMu); md = g_radioMode; if (g_vfoB && !g_radioModeB.empty()) md = g_radioModeB; }   // VFO B : mode du VFO B si HamRadioLink le fournit
+    if (md != g_lastRadioMode) { g_lastRadioMode = md; if (!g_sync) return; bool lower; int k = mapMode(md, lower); if (k >= 0) { g_radioLower = lower; { std::string u = md; for (auto& ch : u) ch = (char)toupper((unsigned char)ch); g_modeAlt[g_vfoB ? 1 : 0] = u.find("-R") != std::string::npos || u.find("-L") != std::string::npos || u.find("FM-N") != std::string::npos || u.find("AM-N") != std::string::npos || (k == M_DIG && u.find("LSB") != std::string::npos); } if (k != g_rx.mode.load()) { applyMode(k); layoutAll(); } else ifRecenter(); } }
+}
+static void radioSetMode(int m, bool alt = false);
+static std::string radioModeName(int m, bool alt = false) {   // nom de mode accepte par le poste (FT-2000 : CW, CW-R, PKT-U, PKT-L ; FTdx10 : CW-U, CW-L, DATA-U, DATA-L)
+    static const char* cand[M_COUNT][8] = { { "LSB", "" }, { "USB", "" }, { "CW", "CW-U", "CW-USB", "" }, { "PKT-U", "DATA-U", "DATA-USB", "USB-D", "RTTY-USB", "USB", "" }, { "AM", "" }, { "AM", "" }, { "FM", "" } };
+    static const char* altc[M_COUNT][8] = { { "LSB", "" }, { "USB", "" }, { "CW-R", "CW-L", "CW-LSB", "CWR", "" }, { "PKT-L", "DATA-L", "DATA-LSB", "LSB-D", "RTTY-LSB", "LSB", "" }, { "AM-N", "AM", "" }, { "AM-N", "AM", "" }, { "FM-N", "FM", "" } };
+    const char* const* c = alt ? altc[m] : cand[m];
+    std::vector<std::string> lst; { std::lock_guard<std::mutex> l(g_hrlMu); lst = g_modeList; }
+    for (int i = 0; i < 8 && c[i][0]; i++) for (auto& n : lst) { std::string a2 = n, b2 = c[i]; for (auto& ch : a2) ch = (char)toupper((unsigned char)ch); if (a2 == b2) return n; }
+    return c[0];
+}
+
+
+static void radioSetMode(int m, bool alt) {   // mode du VFO choisi (A : « Mode », B : « Mode2 » ; Sync et Piloter requis)
+    if (!(g_sync && g_hrlCtl && g_hrlConn)) return;
+    std::string nm = radioModeName(m, alt);
+    std::lock_guard<std::mutex> l(g_hrlMu); if (g_vfoB) g_setModeBReq = nm; else g_setModeReq = nm;
+}
+// ---- listes deroulantes comme HDSDR ----
+static std::wstring bandName(double f) {   // bande la plus etroite qui contient f
+    int best = -1; double bw = 1e18; for (size_t i = 0; i < g_bands.size(); i++) if (f >= g_bands[i].start && f <= g_bands[i].stop && g_bands[i].stop - g_bands[i].start < bw) { bw = g_bands[i].stop - g_bands[i].start; best = (int)i; }
+    return best >= 0 ? g_bands[best].name : L"";
+}
+static std::wstring stepName() { if (g_step >= 1000000) return W(L"%d MHz", g_step / 1000000); if (g_step >= 1000) return W(L"%d kHz", g_step / 1000); return W(L"%d Hz", g_step); }
+static void setBand(const MgrBand& bd) {
+    applyMode(bd.mode); layoutAll(); if (bd.step >= 1) g_step = bd.step;
+    radioSetMode(bd.mode);
+    userTune(bd.tune);
+}
+static void setBandIdx(int i) { if (i >= 0 && i < (int)g_bands.size()) setBand(g_bands[i]); }
+static int popupAt(HMENU mn, int px, int py) { int c = (int)TrackPopupMenu(mn, TPM_RETURNCMD | TPM_LEFTALIGN | TPM_TOPALIGN, px, py, 0, g_hwnd, nullptr); DestroyMenu(mn); return c; }
+static void menuBands(int px, int py) { HMENU mn = CreatePopupMenu(); for (int i = 0; i < (int)g_bands.size(); i++) AppendMenuW(mn, MF_STRING | ((i % 28 == 27) ? MF_MENUBARBREAK : 0), 1000 + i, g_bands[i].name.c_str()); int c = popupAt(mn, px, py); if (c >= 1000) setBandIdx(c - 1000); }
+static void menuStep(int px, int py) { static const int st[] = { 1, 10, 100, 1000, 10000, 100000, 1000000 }; static const wchar_t* nm[] = { L"1 Hz", L"10 Hz", L"100 Hz", L"1 kHz", L"10 kHz", L"100 kHz", L"1 MHz" };
+    HMENU mn = CreatePopupMenu(); for (int i = 0; i < 7; i++) AppendMenuW(mn, MF_STRING | (st[i] == g_step ? MF_CHECKED : 0), 1000 + i, nm[i]); int c = popupAt(mn, px, py); if (c >= 1000) g_step = st[c - 1000]; }
+static void menuFft(int px, int py, bool af) {
+    static const int RF[] = { 256, 1024, 4096, 16384, 32768, 65536, 131072, 262144 }, AF[] = { 256, 1024, 2048, 4096, 8192, 16384, 32768 }; const int* v = af ? AF : RF; int n = af ? 7 : 8; int cur = af ? g_afN : g_fftN;
+    HMENU mn = CreatePopupMenu(); for (int i = 0; i < n; i++) { double rbw = af ? (double)g_aud.rate / v[i] : (double)ColibriDevice::rateHz(g_rateCode) / v[i]; AppendMenuW(mn, MF_STRING | (v[i] == cur ? MF_CHECKED : 0), 1000 + i, W(L"%d points — RBW %.1f Hz", v[i], rbw).c_str()); }
+    int c = popupAt(mn, px, py); if (c >= 1000) { if (af) { g_afN = v[c - 1000]; applyAfFft(); } else { g_fftN = v[c - 1000]; applyFft(); } }
+}
+static int g_qsel = -1; static double g_quickF[10] = {};
+static void menuQuick(int px, int py) { HMENU mn = CreatePopupMenu(); for (int i = 0; i < 10; i++) AppendMenuW(mn, MF_STRING | (i == g_qsel ? MF_CHECKED : 0), 1000 + i, W(L"%d%s", i, g_quickF[i] > 0 ? W(L"   %.3f kHz", g_quickF[i] / 1e3).c_str() : L"").c_str());
+    int c = popupAt(mn, px, py); if (c >= 1000) { int k = c - 1000; g_qsel = k; if (g_quickF[k] > 0) { if (!g_ifMode) setLo(g_quickF[k]); userTune(g_quickF[k]); } } }
+static void menuAgc(int px, int py) { static const wchar_t* nm[] = { L"AGC off", L"AGC Fast", L"AGC Medium", L"AGC Slow" };
+    HMENU mn = CreatePopupMenu(); for (int i = 0; i < 4; i++) AppendMenuW(mn, MF_STRING | (i == g_agcSel ? MF_CHECKED : 0), 1000 + i, nm[i]); int c = popupAt(mn, px, py); if (c >= 1000) { g_agcSel = c - 1000; g_rx.agcMode = g_agcSel; } }
+
+// ================= spectres et cascades =================
+
+static Fft g_fft(g_fftN), g_afft(g_afN);
+static std::vector<float> g_sm(g_fftN, -140.f), g_win(g_fftN), g_awin(g_afN), g_asm(g_afN / 2, -140.f);
+static float g_winSum = 1, g_awinSum = 1;
+static std::vector<uint32_t> g_wf, g_afwf, g_specBuf, g_grad;       // cascades RF et AF (BGRA), spectre en DIB
+static std::vector<int> g_wfStamp;                                 // seconde du jour de chaque ligne de la cascade RF
+static int g_wfW = 0, g_wfH = 0, g_afW = 0, g_afH = 0;
+static uint32_t g_pal[256];
+static std::vector<float> g_peak(g_fftN, -200.f);
+static std::vector<float> g_line, g_afLine; static DWORD g_lastRow = 0, g_lastAfRow = 0;
+static std::vector<std::complex<float>> g_buf(g_fftN), g_abuf(g_afN); static std::vector<float> g_asnap(g_afN);
+
+static void buildPalette() {
+    static const double S[][4] = { {0.00, 0, 0, 40}, {0.20, 0, 8, 120}, {0.40, 10, 60, 200}, {0.55, 0, 170, 220}, {0.68, 20, 205, 70}, {0.80, 245, 200, 0}, {0.92, 235, 50, 0}, {1.0, 255, 255, 255} };
+    for (int i = 0; i < 256; i++) {
+        double t = i / 255.0; int k = 0; while (k < 6 && t > S[k + 1][0]) k++;
+        double u = (t - S[k][0]) / (S[k + 1][0] - S[k][0]); if (u < 0) u = 0; if (u > 1) u = 1;
+        double r = S[k][1] + u * (S[k + 1][1] - S[k][1]), g = S[k][2] + u * (S[k + 1][2] - S[k][2]), b = S[k][3] + u * (S[k + 1][3] - S[k][3]);
+        g_pal[i] = ((uint32_t)r << 16) | ((uint32_t)g << 8) | (uint32_t)b;
+    }
+    for (int i = 0; i < g_fftN; i++) g_win[i] = (float)(0.5 - 0.5 * cos(2 * PI * i / (g_fftN - 1))); g_winSum = 0; for (int i = 0; i < g_fftN; i++) g_winSum += g_win[i];
+    for (int i = 0; i < g_afN; i++) g_awin[i] = (float)(0.5 - 0.5 * cos(2 * PI * i / (g_afN - 1))); g_awinSum = 0; for (int i = 0; i < g_afN; i++) g_awinSum += g_awin[i];
+    for (int i = 0; i < g_fftN; i++) g_peak[i] = -200;
+}
+static double afSpan() { return 10000.0 / g_afZoom; }   // zoom 1 = 10 kHz affiches ; jusqu'a 750 Hz (zoom 13,3)
+static void applyFft() {
+    g_fft.init(g_fftN); g_win.assign(g_fftN, 0); for (int i = 0; i < g_fftN; i++) g_win[i] = (float)(0.5 - 0.5 * cos(2 * PI * i / (g_fftN - 1)));
+    g_winSum = 0; for (int i = 0; i < g_fftN; i++) g_winSum += g_win[i]; g_sm.assign(g_fftN, -140.f); g_peak.assign(g_fftN, -200.f); g_buf.assign(g_fftN, std::complex<float>(0, 0));
+}
+static void applyAfFft() {
+    g_afft.init(g_afN); g_awin.assign(g_afN, 0); for (int i = 0; i < g_afN; i++) g_awin[i] = (float)(0.5 - 0.5 * cos(2 * PI * i / (g_afN - 1)));
+    g_awinSum = 0; for (int i = 0; i < g_afN; i++) g_awinSum += g_awin[i]; g_asm.assign(g_afN / 2, -140.f); g_abuf.assign(g_afN, std::complex<float>(0, 0)); g_asnap.assign(g_afN, 0.f);
+}
+static double binOf(double f) { double fs = ColibriDevice::rateHz(g_rateCode); return ((f - g_lo) / fs + 0.5) * g_fftN; }
+static double xToFreq(int x) { double fs = ColibriDevice::rateHz(g_rateCode); double span = fs / g_zoom; int W_ = R_spec.right - R_spec.left; return g_viewC - span / 2 + (double)(x - R_spec.left) / W_ * span; }
+static int freqToX(double f) { double fs = ColibriDevice::rateHz(g_rateCode); double span = fs / g_zoom; int W_ = R_spec.right - R_spec.left; return R_spec.left + (int)((f - (g_viewC - span / 2)) / span * W_); }
+
+static void pushRow(std::vector<uint32_t>& img, int W_, int H_, const float* line, float ref, float range) {
+    if (H_ < 1) return;
+    if (H_ > 1) memmove(&img[W_], &img[0], sizeof(uint32_t) * (size_t)W_ * (H_ - 1));
+    for (int x = 0; x < W_; x++) { double t = (line[x] - (ref - range)) / range; img[x] = g_pal[(int)clampf(t * 255, 0, 255)]; }
+}
+
+static void dumpPeaks(const wchar_t* path) {
+    FILE* f = _wfopen(path, L"w"); if (!f) return;
+    double fs = ColibriDevice::rateHz(g_rateCode); int N = g_fftN;
+    fprintf(f, "g_lo=%.1f g_dial=%.1f g_rxHz=%.1f radioA=%lld radioB=%lld mode=%d fs=%.0f N=%d ifShift=%.1f mirror=%d ifAxisOff=%.1f\n", g_lo, g_dial, g_rxHz, (long long)g_radioHz.load(), (long long)g_radioHzB.load(), g_rx.mode.load(), fs, N, g_rx.ifShift.load(), g_rx.invert ? 1 : 0, ifAxisOff());
+    for (int k = 50; k < N / 2 * 2 - 50; k++) {
+        float v = g_sm[k]; if (!(v >= g_sm[k - 1] && v > g_sm[k + 1] && v >= g_sm[k - 2] && v > g_sm[k + 2])) continue;
+        double fr = g_lo + ((double)k / N - 0.5) * fs; if (fabs(fr - g_lo) > 0.42 * fs) continue;
+        std::vector<float> nb; for (int d = 6; d <= 30; d++) { nb.push_back(g_sm[k - d]); nb.push_back(g_sm[k + d]); } std::sort(nb.begin(), nb.end()); float med = nb[nb.size() / 2];
+        if (v - med < 18.f) continue;
+        double a = g_sm[k - 1], b = v, c = g_sm[k + 1], den = a - 2 * b + c, dl = fabs(den) > 1e-9 ? 0.5 * (a - c) / den : 0.0; fr = g_lo + (((double)k + dl) / N - 0.5) * fs;
+        fprintf(f, "%.1f %.1f %.1f\n", fr, v, v - med);
+    }
+    fclose(f);
+}
+static void updateSpectrum() {
+    int W_ = R_spec.right - R_spec.left; if (W_ < 16) return;
+    float alpha = (float)clampf(1.0 - g_avgPct / 100.0, 0.03, 1.0);
+    if (!g_running) g_line.assign(W_, -200.f);
+    else {
+        g_rx.snapshot(g_buf.data(), g_fftN);
+        for (int i = 0; i < g_fftN; i++) g_buf[i] *= g_win[i];
+        g_fft.run(g_buf.data());
+        for (int k = 0; k < g_fftN; k++) {
+            int src = (k + g_fftN / 2) % g_fftN;
+            float p = std::norm(g_buf[src]) / (g_winSum * g_winSum);
+            float db = 10.f * log10f(p + 1e-20f);
+            g_sm[k] = g_sm[k] * (1 - alpha) + db * alpha;
+            g_peak[k] = std::max(g_peak[k] - 0.15f, g_sm[k]);
+        }
+        g_line.assign(W_, -200.f);
+        double fs = ColibriDevice::rateHz(g_rateCode), span = fs / g_zoom;
+        for (int x = 0; x < W_; x++) {
+            double f1 = g_viewC - span / 2 + (double)x / W_ * span, f2 = g_viewC - span / 2 + (double)(x + 1) / W_ * span;
+            int b1 = (int)floor(binOf(f1)), b2 = (int)ceil(binOf(f2)); if (b2 <= b1) b2 = b1 + 1;
+            float m = -200.f; for (int b = b1; b < b2; b++) if (b >= 0 && b < g_fftN) m = std::max(m, g_peakHold ? g_peak[b] : g_sm[b]);
+            if (b2 - b1 <= 1) { double fb = binOf(0.5 * (f1 + f2)); int i0 = (int)floor(fb); double fr = fb - i0; if (i0 >= 0 && i0 + 1 < g_fftN) { const std::vector<float>& src = g_peakHold ? g_peak : g_sm; m = (float)(src[i0] * (1 - fr) + src[i0 + 1] * fr); } }   // zoom profond : interpolation
+            g_line[x] = m;
+        }
+    }
+    // cascade RF : une ligne par 1/g_wfRate seconde
+    int wfH = R_wf.bottom - R_wf.top;
+    if (W_ != g_wfW || wfH != g_wfH) { g_wfW = W_; g_wfH = wfH; g_wf.assign((size_t)W_ * std::max(1, wfH), 0); g_wfStamp.assign(std::max(1, wfH), -1); }
+    DWORD now = GetTickCount(); int due = (int)((now - g_lastRow) * g_wfRate / 1000.0); if (due > 4) due = 4;
+    for (int k = 0; k < due; k++) {
+        pushRow(g_wf, W_, wfH, g_line.data(), g_wfHi, std::max(10.f, g_wfHi - g_wfLo));
+        SYSTEMTIME st; if (g_utc) GetSystemTime(&st); else GetLocalTime(&st); int sec = st.wHour * 3600 + st.wMinute * 60 + st.wSecond;
+        if (wfH > 1) memmove(&g_wfStamp[1], &g_wfStamp[0], sizeof(int) * (wfH - 1)); g_wfStamp[0] = sec;
+    }
+    if (due) g_lastRow = now;
+    // spectre audio (0 - 6 kHz)
+    int aw = R_afSpec.right - R_afSpec.left; if (aw < 16) return;
+    g_afLine.assign(aw, -200.f);
+    if (g_running) {
+        g_rx.afSnapshot(g_asnap.data(), g_afN);
+        for (int i = 0; i < g_afN; i++) g_abuf[i] = std::complex<float>(g_asnap[i] * g_awin[i], 0);
+        g_afft.run(g_abuf.data());
+        double binHz = (double)g_aud.rate / g_afN; int nb = (int)(afSpan() / binHz);
+        for (int k = 0; k < g_afN / 2; k++) { float p = std::norm(g_abuf[k]) / (g_awinSum * g_awinSum) * 4.f; float db = 10.f * log10f(p + 1e-20f); float aa = (float)clampf(1.0 - g_afAvgPct / 100.0, 0.03, 1.0); g_asm[k] = g_asm[k] * (1 - aa) + db * aa; }
+        for (int x = 0; x < aw; x++) { int b1 = (int)((double)x / aw * nb), b2 = (int)((double)(x + 1) / aw * nb) + 1; float m = -200.f; for (int b = b1; b < b2 && b < g_afN / 2; b++) m = std::max(m, g_asm[b]); g_afLine[x] = m; }
+    }
+    int afH = R_afWf.bottom - R_afWf.top;
+    if (aw != g_afW || afH != g_afH) { g_afW = aw; g_afH = afH; g_afwf.assign((size_t)aw * std::max(1, afH), 0); }
+    if ((double)(now - g_lastAfRow) > 1000.0 / std::max(2.0, g_afRate)) { g_lastAfRow = now; pushRow(g_afwf, aw, afH, g_afLine.data(), g_afWfHi, std::max(10.f, g_afWfHi - g_afWfLo)); }
+}
+
+// ================= dessin =================
+static HFONT fSmall, fBig, fMed, fTiny, fStamp, fDial, fFreq;
+static void txt(HDC dc, int x, int y, const std::wstring& s, COLORREF c, HFONT f, UINT al = TA_LEFT) { SelectObject(dc, f); SetTextColor(dc, c); SetTextAlign(dc, al | TA_TOP); TextOutW(dc, x, y, s.c_str(), (int)s.size()); }
+static void fillR(HDC dc, const RECT& r, COLORREF c) { HBRUSH b = CreateSolidBrush(c); FillRect(dc, &r, b); DeleteObject(b); }
+static void frameR(HDC dc, const RECT& r, COLORREF c) { HBRUSH b = CreateSolidBrush(c); FrameRect(dc, &r, b); DeleteObject(b); }
+namespace gp = Gdiplus;
+static gp::Graphics* G = nullptr;
+static gp::Color GC(COLORREF c, int a = 255) { return gp::Color((BYTE)a, GetRValue(c), GetGValue(c), GetBValue(c)); }
+static COLORREF shade(COLORREF c, int d) { return RGB(std::max(0, std::min(255, (int)GetRValue(c) + d)), std::max(0, std::min(255, (int)GetGValue(c) + d)), std::max(0, std::min(255, (int)GetBValue(c) + d))); }
+static void gRoundPath(gp::GraphicsPath& p, const gp::RectF& r, float rad) { float d = rad * 2; p.AddArc(r.X, r.Y, d, d, 180, 90); p.AddArc(r.X + r.Width - d, r.Y, d, d, 270, 90); p.AddArc(r.X + r.Width - d, r.Y + r.Height - d, d, d, 0, 90); p.AddArc(r.X, r.Y + r.Height - d, d, d, 90, 90); p.CloseFigure(); }
+static void gRoundBox(const RECT& r, float rad, COLORREF top, COLORREF bot, COLORREF border, int alpha = 255) {
+    if (!G) return;
+    gp::RectF rf((float)r.left + 0.5f, (float)r.top + 0.5f, (float)(r.right - r.left) - 1.f, (float)(r.bottom - r.top) - 1.f); gp::GraphicsPath p; gRoundPath(p, rf, rad);
+    gp::LinearGradientBrush br(gp::PointF(rf.X, rf.Y), gp::PointF(rf.X, rf.Y + rf.Height + 0.01f), GC(top, alpha), GC(bot, alpha)); G->FillPath(&br, &p);
+    gp::Pen pen(GC(border, alpha), 1.f); G->DrawPath(&pen, &p); G->Flush(gp::FlushIntentionSync);
+}
+static void lineD(HDC dc, int x1, int y1, int x2, int y2, COLORREF c, int w = 1, int style = PS_SOLID) {
+    if (G && x1 != x2 && y1 != y2) { gp::Pen pen(GC(c), (float)w); if (style == PS_DOT) pen.SetDashStyle(gp::DashStyleDot); G->DrawLine(&pen, (float)x1, (float)y1, (float)x2, (float)y2); G->Flush(gp::FlushIntentionSync); return; }
+    HPEN p = CreatePen(style, w, c); HGDIOBJ o = SelectObject(dc, p); MoveToEx(dc, x1, y1, 0); LineTo(dc, x2, y2); SelectObject(dc, o); DeleteObject(p); }
+
+static bool btnOn(int id) {
+    int m = g_rx.mode.load();
+    if (id == B_START) return g_running;
+    if (id >= B_MODE && id < B_MODE + M_COUNT) return m == id - B_MODE;
+    if (id >= B_AGC && id < B_AGC + 4) return g_agcSel == id - B_AGC;
+    if (id == B_INV) return g_mirror;
+    if (id == B_NOTCH) return g_rx.notchOn.load(); if (id == B_NB) return g_rx.nbRfOn.load(); if (id == B_NBIF) return g_rx.nbIfOn.load();
+    if (id == B_NR) return g_rx.nrOn.load(); if (id == B_ANOTCH) return g_rx.anotchOn.load(); if (id == B_AFC) return g_rx.afcOn.load();
+    if (id == B_MUTE) return g_rx.mute.load(); if (id == B_LOCK) return g_loLock; if (id == B_PEAK) return g_peakHold;
+    if (id == B_IF) return g_ifMode; if (id == B_HRL) return g_hrlOn && g_hrlConn; if (id == B_CTL) return g_hrlCtl;
+    if (id == B_AGCCYC) return g_agcSel != 0;
+    if (id == B_SYNC) return g_sync; if (id == B_MUTEPTT) return g_muteOnTx; if (id == B_EQ) return g_eqOn; if (id == B_RECAF) return g_recAfOn; if (id == B_PAUSE) return g_recAfOn && g_recAf.paused.load(); if (id == B_RECIQ) return g_recIqOn;
+    if (id >= B_RATE && id < B_RATE + 7) return g_rateCode == RATE_CODES[id - B_RATE];
+    return false;
+}
+
+static void layout(int W_, int H_) {
+    g_btns.clear(); g_slds.clear(); g_drops.clear(); g_labels.clear();
+    const int BP = g_collapse ? 0 : 372;                  // hauteur du panneau de commandes (comme HDSDR)
+    int top = H_ - BP; if (top < 200 && !g_collapse) top = 200;
+    int rfH = top - 22; int wfH = (int)(rfH * g_rfSplit);
+    if (!g_swap) { SetRect(&R_wf, 0, 0, W_, wfH); SetRect(&R_scale, 0, wfH, W_, wfH + 20); SetRect(&R_spec, 0, wfH + 20, W_, top); }
+    else { int spH = rfH - wfH; SetRect(&R_spec, 0, 0, W_, spH); SetRect(&R_scale, 0, spH, W_, spH + 20); SetRect(&R_wf, 0, spH + 20, W_, top); }
+    SetRect(&R_bot, 0, top, W_, H_);
+    int y0 = top;
+    auto add = [&](int x, int y, int w, int h, const wchar_t* t, int id, int style) { Btn b; SetRect(&b.r, x, y, x + w, y + h); b.t = t; b.id = id; b.style = style; g_btns.push_back(b); };
+    auto sld = [&](int sx, int sy, int sw, int sh, const wchar_t* lab, int style, double mn, double mx, std::function<double()> g, std::function<void(double)> s, std::function<std::wstring(double)> f) {
+        Sld d; SetRect(&d.r, sx, sy, sx + sw, sy + sh); d.label = lab; d.style = style; d.mn = mn; d.mx = mx; d.get = g; d.set = s; d.fmt = f; g_slds.push_back(d); };
+    auto drop = [&](int x, int y, int w, int h, std::function<std::wstring()> t, std::function<void(int, int)> o) { Drop d; SetRect(&d.r, x, y, x + w, y + h); d.text = t; d.open = o; g_drops.push_back(d); };
+    // ---- colonne 1 : cadran S-metre et boutons ----
+    SetRect(&R_dial, 4, y0 + 4, 130, y0 + 112); SetRect(&R_meter, 6, y0 + 122, 128, y0 + 140);
+    {   int by = y0 + 158; int pitch = 24;
+        add(8, by, 116, 21, L"SDR-Device", B_SDRDEV, 1); by += pitch;
+        add(8, by, 116, 21, L"Soundcard [F5]", B_SOUND, 1); by += pitch;
+        add(8, by, 116, 21, L"Options [F7]", B_OPT, 1); by += pitch;
+        add(8, by, 116, 21, L"Start [F2]", B_START, 1); by += pitch;
+    }
+    // ---- colonne 2 : modes, LO / Tune, curseurs, boutons DSP ----
+    int cx = 138, x = cx;
+    { static const struct { const wchar_t* t; int m; int w; } MB[] = { { L"AM", M_AM, 38 }, { L"SAM", M_SAM, 44 }, { L"FM", M_FM, 34 }, { L"LSB", M_LSB, 38 }, { L"USB", M_USB, 38 }, { L"CW", M_CW, 34 }, { L"DIG", M_DIG, 36 } };
+      for (auto& mb : MB) { add(x, y0 + 6, mb.w, 22, mb.t, B_MODE + mb.m, 2); x += mb.w + 2; }
+      add(x + 2, y0 + 6, 62, 22, L"FreqMgr", B_MEM, 6); }
+    SetRect(&R_loRow, 0, 0, 0, 0); SetRect(&R_freq, cx + 62, y0 + 48, cx + 287, y0 + 86);
+    
+    add(cx - 2, y0 + 52, 62, 30, L"VFO A", B_VFO, 12);
+    drop(cx + 290, y0 + 44, 70, 20, [] { return bandName(g_ifMode ? g_dial : g_lo); }, [](int px, int py) { menuBands(px, py); });
+    drop(cx + 290, y0 + 68, 70, 20, [] { return stepName(); }, [](int px, int py) { menuStep(px, py); });
+    int sw = 284;
+    sld(cx, y0 + 106, sw, 16, L"Volume", 0, 0, 1, [] { return (double)g_rx.volume.load(); }, [](double v) { g_rx.volume = (float)v; }, [](double) { return std::wstring(); });
+    sld(cx, y0 + 124, sw, 16, L"AGC Thresh.", 0, -130, -20, [] { return (double)(g_rx.agcAuto.load() ? g_rx.agcAutoDb.load() : g_rx.agcThreshDb.load()); }, [](double v) { g_rx.agcThreshDb = (float)v; g_rx.agcAuto = false; }, [](double) { return std::wstring(); });
+    drop(cx + 290, y0 + 114, 70, 18, [] { return g_qsel < 0 ? std::wstring() : W(L"%d", g_qsel); }, [](int px, int py) { menuQuick(px, py); });
+    // enregistreurs
+    { static const int ids[7] = { B_RECAF, B_PLAY, B_PAUSE, B_STOPREC, B_RW, B_FF, B_LOOP }; for (int i = 0; i < 7; i++) add(cx - 2 + i * 35, y0 + 158, 35, 24, L"", ids[i], 10); }
+    add(cx + 250, y0 + 160, 34, 20, L"Dir", B_RECDIR, 1);
+    add(cx, y0 + 199, 56, 20, L"Sync", B_SYNC, 3); add(cx + 62, y0 + 199, 74, 20, L"Mute PTT", B_MUTEPTT, 3);
+    // DSP : deux rangees comme HDSDR
+    static const wchar_t* d1[] = { L"NR", L"NB RF", L"NB IF", L"AFC" }; static const int d1i[] = { B_NR, B_NB, B_NBIF, B_AFC };
+    static const wchar_t* d2[] = { L"Mute", L"AGC", L"Notch", L"ANotch" }; static const int d2i[] = { B_MUTE, B_AGCCYC, B_NOTCH, B_ANOTCH };
+    x = cx; for (int i = 0; i < 4; i++) { add(x, y0 + 238, 58, 20, d1[i], d1i[i], 3); x += 62; }
+    x = cx; for (int i = 0; i < 4; i++) { add(x, y0 + 262, 58, 20, d2[i], d2i[i], 3); x += 62; }
+    add(cx + 288, y0 + 160, 32, 20, L"EQ", B_EQ, 3);
+    { Sld d; SetRect(&d.r, cx + 250, y0 + 247, cx + 262, y0 + 341); d.style = 9; d.mn = 0; d.mx = 1;
+      d.get = [] { return g_dspSel == 1 ? (double)g_rx.nrAmount.load() : g_dspSel == 2 ? nbToS(g_rx.nbLevel.load()) : nbToS(g_rx.nbIfLevel.load()); };
+      d.set = [](double v) { if (g_dspSel == 1) { g_rx.nrAmount = (float)v; g_nrAmount = v; } else if (g_dspSel == 2) { g_rx.nbLevel = (float)sToNb(v); g_nbLevel = sToNb(v); } else if (g_dspSel == 3) g_rx.nbIfLevel = (float)sToNb(v); };
+      d.fmt = [](double) { static const wchar_t* n[] = { L"", L"NR", L"NB-RF", L"NB-IF" }; return std::wstring(n[g_dspSel & 3]); };
+      d.vis = [] { return g_dspSel != 0; }; g_slds.push_back(d); }
+    // ---- colonne 3 : bandeaux et spectre audio (comme HDSDR) ----
+    int rx = 512, ry = y0 - 22; x = rx; int right = W_ - 6;
+    // bandeau RF (comme HDSDR : Waterfall / Spectrum / fleches / RBW + liste / Avg / Zoom / Speed)
+    int sy = y0 + 6;
+    auto strip = [&](int syy, bool af) {
+        int sx = rx; int right2 = W_ - 6;
+        auto lab = [&](int w, const wchar_t* t, int col) { g_labels.push_back({ sx, syy + 1, t, true, 0, col }); sx += w; };
+        int sw0 = (int)clampf((double)(right2 - rx - 452) / 7.0, 34, 92);
+        auto mini = [&](int w, std::function<double()> g, std::function<void(double)> s, double mn, double mx) { (void)w; sld(sx, syy, sw0, 16, L"", 2, mn, mx, g, s, [](double) { return std::wstring(); }); sx += sw0 + 4; };
+        lab(62, L"Waterfall", 0);
+        if (!af) { mini(88, [] { return (double)g_wfLo; }, [](double v) { g_wfLo = (float)v; }, -140, 0); mini(88, [] { return (double)g_wfHi; }, [](double v) { g_wfHi = (float)v; }, -140, 0); }
+        else { mini(88, [] { return (double)g_afWfLo; }, [](double v) { g_afWfLo = (float)v; }, -140, 0); mini(88, [] { return (double)g_afWfHi; }, [](double v) { g_afWfHi = (float)v; }, -140, 0); }
+        sx += 4; lab(62, L"Spectrum", 0);
+        if (!af) { mini(88, [] { return (double)(g_refDb - g_rangeDb); }, [](double v) { g_rangeDb = std::max(20.f, g_refDb - (float)v); }, -140, 0); mini(88, [] { return (double)g_refDb; }, [](double v) { float lo = g_refDb - g_rangeDb; g_refDb = (float)v; g_rangeDb = std::max(20.f, g_refDb - lo); }, -140, 0); }
+        else { mini(88, [] { return (double)g_afLo; }, [](double v) { g_afLo = (float)v; }, -140, 0); mini(88, [] { return (double)g_afHi; }, [](double v) { g_afHi = (float)v; }, -140, 0); }
+        add(sx, syy, 16, 16, L"◄", af ? B_AFSPL : B_SPL, 4); add(sx + 18, syy, 16, 16, L"►", af ? B_AFSPR : B_SPR, 4); sx += 44;
+        g_labels.push_back({ sx, syy + 1, L"", true, af ? 2 : 1, 1 }); sx += 92;
+        drop(sx, syy - 1, 56, 18, [af] { int n = af ? g_afN : g_fftN; return W(L"%dk", std::max(1, n / 1024)); }, [af](int px, int py) { menuFft(px, py, af); }); sx += 62;
+        lab(34, L"Avg", 2); if (!af) mini(86, [] { return g_avgPct; }, [](double v) { g_avgPct = v; }, 0, 95); else mini(86, [] { return g_afAvgPct; }, [](double v) { g_afAvgPct = v; }, 0, 95);
+        sx += 4; lab(42, L"Zoom", 3);
+        if (!af) mini(86, [] { return (g_zoom - 1.0) / 511.0; }, [](double v) { double nz = v < 0.002 ? 1.0 : 1.0 + v * 511.0; if (fabs(nz - g_zoom) > 1e-9) { g_zoom = nz; g_viewC = (nz <= 1.0) ? g_lo : g_rxHz; } }, 0, 1);
+        else mini(86, [] { return (g_afZoom - 1.0) / 12.333; }, [](double v) { g_afZoom = v < 0.002 ? 1.0 : 1.0 + v * 12.333; }, 0, 1);
+        sx += 4; lab(46, L"Speed", 4); mini(sw0, [af] { return af ? g_afRate : g_wfRate; }, [af](double v) { if (af) g_afRate = v; else g_wfRate = v; }, 2, 40);
+    };
+    strip(sy, false);
+    // spectre audio
+    int ay = sy + 22; int aw = W_ - rx - 6; int afBottom = y0 + 336; int avail = afBottom - ay; if (avail < 90) avail = 90;
+    int wfh = std::max(24, (int)(avail * g_afSplit));
+    if (!g_swap) { SetRect(&R_afWf, rx, ay, rx + aw, ay + wfh); SetRect(&R_afScale, rx, ay + wfh, rx + aw, ay + wfh + 18); SetRect(&R_afSpec, rx, ay + wfh + 18, rx + aw, afBottom); }
+    else { int sh2 = avail - wfh - 18; SetRect(&R_afSpec, rx, ay, rx + aw, ay + sh2); SetRect(&R_afScale, rx, ay + sh2, rx + aw, ay + sh2 + 18); SetRect(&R_afWf, rx, ay + sh2 + 18, rx + aw, afBottom); }
+    // bandeau AF (en bas)
+    strip(y0 + 344, true);
+    SetRect(&R_status, 0, H_ - 20, W_, H_);
+}
+static void layoutAll() { layout(R_bot.right, R_bot.bottom); }
+
+static void drawScale(HDC dc) {
+    RECT r = R_scale; fillR(dc, r, RGB(0, 0, 0));
+    double fs = ColibriDevice::rateHz(g_rateCode), span = fs / g_zoom; int W_ = r.right - r.left;
+    double steps[] = { 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000 };
+    double st = steps[12]; for (double s : steps) if (span / s < 14) { st = s; break; }
+    double f0 = g_viewC - span / 2; double first = ceil(f0 / st) * st;
+    SetBkMode(dc, TRANSPARENT);
+    lineD(dc, r.left, r.top + 3, r.right, r.top + 3, RGB(0, 200, 0), 5);
+    double mst = st / 10; for (double f = ceil(f0 / mst) * mst; f < f0 + span; f += mst) { int x = (int)((f - f0) / span * W_); lineD(dc, x, r.top + 5, x, r.top + 8, RGB(210, 210, 210)); }
+    for (double f = first; f < f0 + span; f += st) {
+        int x = (int)((f - f0) / span * W_); lineD(dc, x, r.top + 5, x, r.top + 12, RGB(255, 255, 255));
+        std::wstring s = (st >= 1000) ? W(L"%.0f", f / 1000.0) : W(L"%.1f", f / 1000.0);
+        txt(dc, x, r.top + 6, s, RGB(235, 235, 235), fTiny, TA_CENTER);
+    }
+    POINT l[3] = { { 1, r.top + 8 }, { 8, r.top + 3 }, { 8, r.top + 13 } }; HBRUSH rb = CreateSolidBrush(RGB(220, 0, 0)); HGDIOBJ ob = SelectObject(dc, rb); Polygon(dc, l, 3);
+    POINT rr[3] = { { r.right - 2, r.top + 8 }, { r.right - 9, r.top + 3 }, { r.right - 9, r.top + 13 } }; Polygon(dc, rr, 3); SelectObject(dc, ob); DeleteObject(rb);
+}
+
+static void passband(double& f1, double& f2) {
+    int md = g_rx.mode.load(); double lo = g_rx.bwLo.load(), hi = g_rx.bwHi.load(), sh = g_rx.ifShift.load();
+    if (md == M_USB || md == M_CW || md == M_DIG) { f1 = g_rxHz + lo + sh; f2 = g_rxHz + hi + sh; }
+    else if (md == M_LSB) { f1 = g_rxHz - hi - sh; f2 = g_rxHz - lo - sh; }
+    else { f1 = g_rxHz - hi + sh; f2 = g_rxHz + hi + sh; }
+}
+
+static void drawWaterfall(HDC dc) {
+    int W_ = R_wf.right - R_wf.left, H_ = R_wf.bottom - R_wf.top; if (W_ < 8 || H_ < 2 || g_wf.empty() || g_wfW != W_ || g_wfH != H_) { fillR(dc, R_wf, 0); return; }
+    BITMAPINFO bi = {}; bi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER); bi.bmiHeader.biWidth = W_; bi.bmiHeader.biHeight = -H_; bi.bmiHeader.biPlanes = 1; bi.bmiHeader.biBitCount = 32; bi.bmiHeader.biCompression = BI_RGB;
+    SetDIBitsToDevice(dc, R_wf.left, R_wf.top, W_, H_, 0, 0, 0, H_, g_wf.data(), &bi, DIB_RGB_COLORS);
+    SetBkMode(dc, TRANSPARENT);
+    for (int y = 6; y < H_ - 8; y += 20) { int sec = g_wfStamp.size() > (size_t)y ? g_wfStamp[y] : -1; if (sec < 0) continue; std::wstring s = W(L"%02d:%02d:%02d", sec / 3600, (sec / 60) % 60, sec % 60);
+        txt(dc, 3, R_wf.top + y + 1, s, RGB(0, 0, 0), fStamp); txt(dc, 2, R_wf.top + y, s, RGB(255, 255, 255), fStamp); }
+    double f1, f2; passband(f1, f2); int xc = freqToX(g_rxHz);
+    lineD(dc, xc, R_wf.top, xc, R_wf.bottom, RGB(255, 60, 60));
+    HDC m = CreateCompatibleDC(dc); HBITMAP bm = CreateCompatibleBitmap(dc, 1, 1); HGDIOBJ ob = SelectObject(m, bm); SetPixel(m, 0, 0, RGB(100, 160, 255));
+    int xa = std::max<int>(R_wf.left, freqToX(f1)), xb = std::min<int>(R_wf.right, std::max(freqToX(f2), freqToX(f1) + 1));
+    if (xb > xa) { BLENDFUNCTION bf = { AC_SRC_OVER, 0, 55, 0 }; AlphaBlend(dc, xa, R_wf.top, xb - xa, R_wf.bottom - R_wf.top, m, 0, 0, 1, 1, bf); }
+    SelectObject(m, ob); DeleteObject(bm); DeleteDC(m);
+    if (g_mx >= R_spec.left && g_mx < R_spec.right && g_my >= R_spec.top && g_my < R_spec.bottom) {   // souris dans le spectre : meme frequence dans la cascade (frequence seule)
+        lineD(dc, g_mx, R_wf.top, g_mx, R_wf.bottom, RGB(255, 60, 60)); long long hz = (long long)llround(xToFreq(g_mx)); std::wstring t1 = W(L"%lld %03lld Hz", hz / 1000, hz % 1000);
+        int tx = std::min(g_mx + 8, (int)R_wf.right - 110), ty = R_wf.top + 4; txt(dc, tx + 1, ty + 1, t1, RGB(0, 0, 0), fTiny); txt(dc, tx, ty, t1, RGB(255, 235, 0), fTiny);
+    }
+    if (g_mx >= R_wf.left && g_mx < R_wf.right && g_my >= R_wf.top && g_my < R_wf.bottom) {          // frequence et heure sous le pointeur
+        double f = xToFreq(g_mx); long long hz = (long long)llround(f); int row = g_my - R_wf.top; int sec = (g_wfStamp.size() > (size_t)row) ? g_wfStamp[row] : -1;
+        std::wstring t1 = W(L"%lld %03lld Hz", hz / 1000, hz % 1000), t2 = sec >= 0 ? W(L"%02d:%02d:%02d", sec / 3600, (sec / 60) % 60, sec % 60) : L"";
+        int tx = std::min(g_mx + 8, (int)R_wf.right - 110), ty = std::max(g_my - 14, (int)R_wf.top + 2);
+        txt(dc, tx + 1, ty + 1, t1, RGB(0, 0, 0), fTiny); txt(dc, tx, ty, t1, RGB(255, 235, 0), fTiny); txt(dc, tx + 1, ty + 14, t2, RGB(0, 0, 0), fTiny); txt(dc, tx, ty + 13, t2, RGB(255, 235, 0), fTiny);
+    }
+}
+
+static void spectrumFill(const std::vector<float>& line, const RECT& r, double top, double range, bool withLine, int fx1 = -1, int fx2 = -1) {
+    int W_ = r.right - r.left, H_ = r.bottom - r.top; if (!G || W_ < 4 || (int)line.size() < W_) return;
+    std::vector<gp::PointF> pts; pts.reserve(W_ + 3); pts.push_back(gp::PointF((float)r.left, (float)r.bottom));
+    for (int x = 0; x < W_; x++) { float s = line[x];
+        double t = (s - (top - range)) / range; float y = (float)(r.bottom - clampf(t, 0, 1) * H_); pts.push_back(gp::PointF((float)(r.left + x), std::floor(y))); }
+    pts.push_back(gp::PointF((float)r.right, (float)r.bottom));
+    gp::LinearGradientBrush grad(gp::PointF(0, (float)r.top), gp::PointF(0, (float)r.bottom), gp::Color(220, 255, 70, 40), gp::Color(210, 0, 50, 150));
+    gp::Color cols[5] = { gp::Color(255, 235, 40, 20), gp::Color(255, 225, 190, 10), gp::Color(255, 30, 165, 40), gp::Color(255, 0, 100, 120), gp::Color(255, 0, 40, 140) }; gp::REAL pos[5] = { 0.f, 0.22f, 0.5f, 0.78f, 1.f };
+    grad.SetInterpolationColors(cols, pos, 5);
+    gp::GraphicsPath clip; clip.AddRectangle(gp::RectF((float)r.left, (float)r.top, (float)W_, (float)H_)); G->SetClip(&clip);
+    G->SetSmoothingMode(gp::SmoothingModeNone);
+    if (fx1 >= 0) { int a = std::max<int>(r.left, fx1), b2 = std::min<int>(r.right, fx2); gp::GraphicsPath c2; c2.AddRectangle(gp::RectF((float)a, (float)r.top, (float)std::max(0, b2 - a), (float)H_)); G->SetClip(&c2); }
+    G->FillPolygon(&grad, pts.data(), (int)pts.size());
+    if (fx1 >= 0) G->SetClip(&clip);
+    if (withLine) { gp::Pen pen(gp::Color(255, 205, 212, 205), 1.f); G->DrawLines(&pen, pts.data() + 1, (int)pts.size() - 2); }
+    G->SetSmoothingMode(gp::SmoothingModeAntiAlias); G->ResetClip(); G->Flush(gp::FlushIntentionSync);
+}
+static void drawSpectrum(HDC dc) {
+    RECT r = R_spec; int W_ = r.right - r.left, H_ = r.bottom - r.top; if (W_ < 8 || H_ < 8) return;
+    fillR(dc, r, RGB(0, 0, 14)); SetBkMode(dc, TRANSPARENT);
+    for (int d = 0; d <= (int)g_rangeDb; d += 10) { int y = r.top + (int)((double)d / g_rangeDb * H_); lineD(dc, r.left, y, r.right, y, RGB(60, 28, 40)); }
+    spectrumFill(g_line, r, g_refDb, g_rangeDb, true);
+    for (int d = 0; d <= (int)g_rangeDb; d += 10) { double db = g_refDb - d; int y = r.top + (int)((double)d / g_rangeDb * H_); txt(dc, 3, y + 1, W(L"%d", (int)db), RGB(255, 255, 255), fTiny); }
+    double f1, f2; passband(f1, f2); int x1 = freqToX(f1), x2 = freqToX(f2), xc = freqToX(g_rxHz);
+    int xa = std::max<int>(r.left, x1), xb = std::min<int>(r.right, std::max(x2, x1 + 1));
+    if (xb > xa && G) { gp::SolidBrush sb(gp::Color(70, 90, 160, 255)); G->FillRectangle(&sb, xa, r.top, xb - xa, H_); G->Flush(gp::FlushIntentionSync); }
+    lineD(dc, xc, r.top, xc, r.bottom, RGB(255, 70, 70));
+    float mx = -200; for (float v : g_line) mx = std::max(mx, v);
+    txt(dc, r.right - 6, r.top + 3, W(L"RF %s%d dBFS", mx > -35 ? L"" : L"< ", (int)(mx > -35 ? mx : -35)), RGB(255, 170, 0), fTiny, TA_RIGHT);
+    if (g_mx >= r.left && g_mx < r.right && g_my >= r.top && g_my < r.bottom && (int)g_line.size() > g_mx - r.left) {   // curseur de mesure comme HDSDR
+        lineD(dc, g_mx, r.top, g_mx, r.bottom, RGB(235, 40, 40));
+        double f = xToFreq(g_mx); float lv = g_line[g_mx - r.left];
+        double fs = ColibriDevice::rateHz(g_rateCode), bw = fs / g_fftN; int nb = std::max(1, (int)(500.0 / bw)); double pw = 0; int b0 = (int)floor(binOf(f)) - nb / 2; for (int b = b0; b < b0 + nb; b++) if (b >= 0 && b < g_fftN) pw += pow(10.0, g_sm[b] / 10.0);
+        long long hz = (long long)llround(f); std::wstring t1 = W(L"%lld %03lld Hz", hz / 1000, hz % 1000), t2 = W(L"%.1f dB@RBW peak | %.1f dB/500.0 Hz #", lv, 10 * log10(pw + 1e-20));
+        int tx = std::min(g_mx + 6, (int)r.right - 260), ty = std::min(std::max(g_my - 10, (int)r.top + 2), (int)r.bottom - 30);
+        txt(dc, tx + 1, ty + 1, t1, RGB(0, 0, 0), fTiny); txt(dc, tx, ty, t1, RGB(255, 235, 0), fTiny); txt(dc, tx + 1, ty + 14, t2, RGB(0, 0, 0), fTiny); txt(dc, tx, ty + 13, t2, RGB(255, 235, 0), fTiny);
+    }
+}
+
+static void drawAF(HDC dc) {
+    RECT a = R_afWf; int aw = a.right - a.left, ah = a.bottom - a.top;
+    if (aw > 8 && ah > 1 && g_afW == aw && g_afH == ah) { BITMAPINFO bi = {}; bi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER); bi.bmiHeader.biWidth = aw; bi.bmiHeader.biHeight = -ah; bi.bmiHeader.biPlanes = 1; bi.bmiHeader.biBitCount = 32; bi.bmiHeader.biCompression = BI_RGB;
+        SetDIBitsToDevice(dc, a.left, a.top, aw, ah, 0, 0, 0, ah, g_afwf.data(), &bi, DIB_RGB_COLORS); } else fillR(dc, a, 0);
+    RECT s = R_afScale; fillR(dc, s, RGB(0, 0, 0)); SetBkMode(dc, TRANSPARENT);
+    lineD(dc, s.left, s.top + 2, s.right, s.top + 2, RGB(255, 255, 255), 1);
+    double sp_ = afSpan(); double stepA = sp_ > 3000 ? 500 : (sp_ > 1500 ? 250 : (sp_ > 700 ? 100 : 50));
+    for (double f = 0; f <= sp_ + 0.1; f += stepA / 5) { int x = s.left + (int)(f / sp_ * (s.right - s.left - 1)); bool major = fmod(f + 0.01, stepA) < 0.5; lineD(dc, x, s.top + 2, x, s.top + (major ? 7 : 4), RGB(255, 255, 255));
+        if (major && f > 0 && f < sp_ - stepA / 2) txt(dc, x, s.top + 4, W(L"%d", (int)(f + 0.5)), RGB(255, 255, 255), fTiny, TA_CENTER); }
+    RECT sp = R_afSpec; int W_ = sp.right - sp.left, H_ = sp.bottom - sp.top; fillR(dc, sp, RGB(0, 0, 14));
+    double range = std::max(10.0f, g_afHi - g_afLo);
+    int dStep = 3; while ((double)dStep / range * H_ < 15) dStep += 3;
+    for (int d = 0; d <= (int)range; d += dStep) { int y = sp.top + (int)((double)d / range * H_); lineD(dc, sp.left, y, sp.right, y, RGB(60, 28, 40)); }
+    { int md0 = g_rx.mode.load(); double lo0 = isSsb(md0) ? g_rx.bwLo.load() : 0, hi0 = g_rx.bwHi.load(); int fx1 = sp.left + (int)(lo0 / afSpan() * W_), fx2 = sp.left + (int)(hi0 / afSpan() * W_); spectrumFill(g_afLine, sp, g_afHi, range, true, fx1, fx2); }
+    for (int d = 0; d <= (int)range; d += dStep) { int y = sp.top + (int)((double)d / range * H_); txt(dc, sp.left + 2, y + 1, W(L"%d", (int)(g_afHi - d)), RGB(255, 255, 255), fTiny); }
+    int md = g_rx.mode.load(); double lo = g_rx.bwLo.load(), hi = g_rx.bwHi.load(); if (!isSsb(md)) lo = 0;
+    int x1 = sp.left + (int)(lo / afSpan() * W_), x2 = sp.left + (int)(hi / afSpan() * W_);
+    lineD(dc, x1, sp.top, x1, sp.bottom, RGB(255, 80, 80)); lineD(dc, x2, sp.top, x2, sp.bottom, RGB(255, 80, 80));
+    if (g_rx.notchOn.load()) for (double nf : g_notches) { int nx = sp.left + (int)(nf / afSpan() * W_); if (nx < sp.left || nx >= sp.right) continue; int bwp = std::max(1, (int)(g_rx.notchBw.load() / afSpan() * W_)); lineD(dc, nx, sp.top, nx, sp.bottom - 2, RGB(255, 30, 30)); if (bwp > 2) { lineD(dc, nx - bwp / 2, sp.bottom - 2, nx + bwp / 2, sp.bottom - 2, RGB(255, 30, 30)); } }
+    float mx = -200; for (float v : g_afLine) mx = std::max(mx, v); txt(dc, sp.right - 6, sp.top + 3, W(L"AF %d dBFS", (int)mx), RGB(0, 255, 0), fTiny, TA_RIGHT);
+    if (fabs(g_rx.ifShift.load()) > 0.5f) txt(dc, sp.right - 6, sp.top + 17, W(L"IF shift %+.0f Hz (clic milieu = 0)", (double)g_rx.ifShift.load()), RGB(255, 170, 0), fTiny, TA_RIGHT);
+    if (g_mx >= sp.left && g_mx < sp.right && g_my >= sp.top && g_my < sp.bottom && (int)g_afLine.size() > g_mx - sp.left) {   // curseur de mesure audio
+        lineD(dc, g_mx, sp.top, g_mx, sp.bottom, RGB(0, 230, 0)); double hzA = (double)(g_mx - sp.left) / W_ * afSpan(); float lv = g_afLine[g_mx - sp.left];
+        std::wstring t1 = W(L"%d Hz", (int)hzA), t2 = W(L"%.1f dB", lv); int tx = std::min(g_mx + 6, (int)sp.right - 70), ty = std::min(std::max(g_my - 10, (int)sp.top + 2), (int)sp.bottom - 30);
+        txt(dc, tx + 1, ty + 1, t1, RGB(0, 0, 0), fTiny); txt(dc, tx, ty, t1, RGB(255, 235, 0), fTiny); txt(dc, tx + 1, ty + 14, t2, RGB(0, 0, 0), fTiny); txt(dc, tx, ty + 13, t2, RGB(255, 235, 0), fTiny);
+    }
+}
+
+// ---- chiffres de frequence : position des chiffres sans zeros non significatifs ----
+static const int DIGW = 24, DOTW = 10;
+static int freqDigits(double f, const RECT& row, int* xs, wchar_t* dg, int* first) {
+    long long h = (long long)llround(f); wchar_t d[16]; swprintf(d, 16, L"%08lld", h);
+    int fi = 0;
+    *first = fi; int x = row.left + 6;
+    for (int i = 0; i < 8; i++) { dg[i] = d[i]; xs[i] = x; if (i >= fi) { x += DIGW; if (i == 1 || i == 4) x += DOTW; } }
+    return fi;
+}
+static void drawFreqRow(HDC dc, const RECT& row, double f, COLORREF col) {
+    int xs[8]; wchar_t dg[8]; int fi; freqDigits(f, row, xs, dg, &fi);
+    for (int i = fi; i < 8; i++) {
+        wchar_t c[2] = { dg[i], 0 };
+        bool hov = g_mx >= xs[i] && g_mx < xs[i] + DIGW && g_my >= row.top && g_my < row.bottom;
+        txt(dc, xs[i] + 1, row.top - 3, c, RGB(40, 50, 80), fFreq); txt(dc, xs[i], row.top - 4, c, hov ? RGB(255, 255, 255) : col, fFreq);
+        if (hov) lineD(dc, xs[i], row.bottom - 3, xs[i] + DIGW - 2, row.bottom - 3, RGB(255, 235, 60), 2);
+        if (i == 1 || i == 4) { txt(dc, xs[i] + DIGW - 2, row.top - 3, L".", RGB(40, 50, 80), fFreq); txt(dc, xs[i] + DIGW - 3, row.top - 4, L".", col, fFreq); }
+    }
+}
+static void drawFreq(HDC dc) {
+    fillR(dc, R_freq, 0);
+    drawFreqRow(dc, R_freq, g_rxHz, RGB(185, 198, 235));
+}
+
+static void setSquelchFromDial(int x, int y) {   // l'aiguille de squelch suit la souris : angle > niveau en dB
+    RECT r = R_dial; int cx = r.right - 10, cy = r.bottom - 8; double th = atan2((double)(cy - y), (double)(x - cx)); double fr = clampf((PI - th) / (PI / 2), 0, 1);
+    double val = fr <= 0.6 ? fr / 0.6 * 9.0 : 9.0 + (fr - 0.6) / 0.4 * 10.0; double db = (val - 9.0) * 6.0 + g_s9Db;
+    g_rx.squelchDb = db <= g_s9Db - 54 ? -200.f : (float)clampf(db, -140, -20);
+}
+static void drawDial(HDC dc) {
+    RECT r = R_dial; fillR(dc, r, RGB(0, 0, 0));
+    float db = g_rx.sMeterDb.load(); float s9 = (float)g_s9Db; double val = (db - s9) / 6.0 + 9.0;
+    auto frac = [&](double v) { return v > 9 ? clampf(0.6 + (v - 9) * 6.0 / 60.0 * 0.4, 0, 1) : clampf(v / 9.0 * 0.6, 0, 0.6); };
+    int cx = r.right - 10, cy = r.bottom - 8, rad = std::min(r.right - r.left - 20, r.bottom - r.top - 14);
+    auto pt = [&](double fr, double rr) { double th = (180.0 - 90.0 * fr) * PI / 180.0; POINT p = { cx + (int)(rr * cos(th)), cy - (int)(rr * sin(th)) }; return p; };
+    if (G) { gp::Pen gpn(gp::Color(255, 40, 205, 70), 4.f), rpn(gp::Color(255, 235, 40, 40), 4.f); gpn.SetStartCap(gp::LineCapRound); rpn.SetEndCap(gp::LineCapRound);
+        G->DrawArc(&gpn, (float)(cx - rad), (float)(cy - rad), (float)(2 * rad), (float)(2 * rad), 180.f, 54.f); G->DrawArc(&rpn, (float)(cx - rad), (float)(cy - rad), (float)(2 * rad), (float)(2 * rad), 234.f, 36.f); G->Flush(gp::FlushIntentionSync); }
+    SetBkMode(dc, TRANSPARENT);
+    for (int i = 1; i <= 9; i += 2) { double fr = i / 9.0 * 0.6; POINT p1 = pt(fr, rad - 4), p2 = pt(fr, rad - 11), tp = pt(fr, rad - 21); lineD(dc, p1.x, p1.y, p2.x, p2.y, RGB(255, 255, 255)); txt(dc, tp.x, tp.y - 5, W(L"%d", i), RGB(255, 255, 255), fDial, TA_CENTER); }
+    for (int i = 20; i <= 40; i += 20) { double fr = 0.6 + 0.4 * i / 60.0; POINT p1 = pt(fr, rad - 4), p2 = pt(fr, rad - 11), tp = pt(fr, rad - 31); lineD(dc, p1.x, p1.y, p2.x, p2.y, RGB(255, 255, 255)); txt(dc, tp.x, tp.y - 5, W(L"+%d", i), RGB(255, 255, 255), fDial, TA_CENTER); }
+    double pv = (g_rx.peakDb.load() - s9) / 6.0 + 9.0; POINT pk = pt(frac(pv), rad - 3); lineD(dc, pk.x - 2, pk.y, pk.x + 2, pk.y, RGB(255, 220, 0), 3);
+    if (g_rx.squelchDb.load() > -199) { double sv = (g_rx.squelchDb.load() - s9) / 6.0 + 9.0; POINT sq = pt(frac(sv), rad - 4); if (G) { gp::Pen sp(gp::Color(255, 140, 220, 255), 1.6f); G->DrawLine(&sp, (float)cx, (float)cy, (float)sq.x, (float)sq.y); gp::SolidBrush sb(gp::Color(255, 140, 220, 255)); G->FillEllipse(&sb, (float)sq.x - 4.f, (float)sq.y - 4.f, 8.f, 8.f); G->Flush(gp::FlushIntentionSync); } }
+    POINT n = pt(frac(val), rad - 6);
+    if (G) { gp::Pen sh(gp::Color(90, 0, 0, 0), 3.f); G->DrawLine(&sh, (float)cx + 1, (float)cy + 1, (float)n.x + 1, (float)n.y + 1); gp::Pen nd(gp::Color(255, 240, 245, 255), 1.8f); nd.SetEndCap(gp::LineCapRound); G->DrawLine(&nd, (float)cx, (float)cy, (float)n.x, (float)n.y);
+        gp::SolidBrush pb(gp::Color(255, 170, 215, 255)); G->FillEllipse(&pb, (float)cx - 5.f, (float)cy - 5.f, 10.f, 10.f); G->Flush(gp::FlushIntentionSync); }
+    RECT pbR = { r.left + 2, r.top + 2, r.left + 40, r.top + 18 }; gRoundBox(pbR, 0.5f, RGB(28, 46, 120), RGB(22, 38, 108), RGB(60, 90, 180)); txt(dc, (pbR.left + pbR.right) / 2, pbR.top + 1, L"Peak", RGB(235, 235, 255), fTiny, TA_CENTER);
+    txt(dc, r.left + 46, r.bottom - 34, L"S-units", RGB(230, 230, 230), fDial); txt(dc, r.left + 46, r.bottom - 22, L"Squelch", RGB(230, 230, 230), fDial);
+}
+static void drawMeter(HDC dc) {
+    RECT r = R_meter; fillR(dc, r, RGB(0, 0, 0)); frameR(dc, r, RGB(150, 100, 20));
+    if (g_hrlConn && g_txOn) { fillR(dc, r, RGB(150, 25, 25)); txt(dc, (r.left + r.right) / 2, r.top + 2, g_muteOnTx ? L"TX — son coupé" : L"TX", RGB(255, 255, 255), fSmall, TA_CENTER); return; }
+    float db = g_rx.sMeterDb.load(); double val = (db - (float)g_s9Db) / 6.0 + 9.0;
+    std::wstring sl = g_meterDb ? W(L"%.1f dB", db) : (val <= 9 ? W(L"S%.0f +0 dB", std::max(0.0, val)) : W(L"S9 +%.0f dB", (val - 9) * 6.0));
+    txt(dc, (r.left + r.right) / 2, r.top + 2, sl, RGB(255, 170, 0), fSmall, TA_CENTER);
+}
+
+static bool g_recBlink = false;
+static void drawTransport(HDC dc, const Btn& b, bool hot) {
+    RECT r = b.r; fillR(dc, r, RGB(60, 60, 64)); if (hot) { RECT in = r; InflateRect(&in, -2, -2); fillR(dc, in, RGB(76, 80, 100)); frameR(dc, in, RGB(90, 120, 190)); }
+    int cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2; bool rec = g_recAfOn, ps = rec && g_recAf.paused.load(); HBRUSH ob;
+    auto poly = [&](COLORREF c, POINT* p, int n) { HBRUSH br = CreateSolidBrush(c); HPEN pn = CreatePen(PS_SOLID, 1, c); HGDIOBJ o1 = SelectObject(dc, br), o2 = SelectObject(dc, pn); Polygon(dc, p, n); SelectObject(dc, o1); SelectObject(dc, o2); DeleteObject(br); DeleteObject(pn); };
+    (void)ob;
+    if (b.id == B_RECAF) { COLORREF c = rec ? RGB(255, 30, 30) : RGB(150, 20, 20); HBRUSH br = CreateSolidBrush(c); HPEN pn = CreatePen(PS_SOLID, 1, c); HGDIOBJ o1 = SelectObject(dc, br), o2 = SelectObject(dc, pn); Ellipse(dc, cx - 6, cy - 6, cx + 7, cy + 7); SelectObject(dc, o1); SelectObject(dc, o2); DeleteObject(br); DeleteObject(pn); }
+    else if (b.id == B_PLAY) { POINT p[3] = { { cx - 4, cy - 6 }, { cx - 4, cy + 6 }, { cx + 6, cy } }; poly(RGB(40, 210, 40), p, 3); }
+    else if (b.id == B_PAUSE) { COLORREF c = ps ? RGB(255, 40, 40) : RGB(255, 230, 0); RECT a = { cx - 6, cy - 6, cx - 2, cy + 6 }, d = { cx + 2, cy - 6, cx + 6, cy + 6 }; fillR(dc, a, c); fillR(dc, d, c); }
+    else if (b.id == B_STOPREC) { RECT a = { cx - 5, cy - 5, cx + 6, cy + 6 }; fillR(dc, a, RGB(245, 245, 245)); }
+    else if (b.id == B_RW) { POINT p1[3] = { { cx, cy - 6 }, { cx, cy + 6 }, { cx - 7, cy } }, p2[3] = { { cx + 7, cy - 6 }, { cx + 7, cy + 6 }, { cx, cy } }; poly(RGB(40, 150, 240), p1, 3); poly(RGB(40, 150, 240), p2, 3); }
+    else if (b.id == B_FF) { POINT p1[3] = { { cx - 7, cy - 6 }, { cx - 7, cy + 6 }, { cx, cy } }, p2[3] = { { cx, cy - 6 }, { cx, cy + 6 }, { cx + 7, cy } }; poly(RGB(40, 150, 240), p1, 3); poly(RGB(40, 150, 240), p2, 3); }
+    else if (b.id == B_LOOP) { HPEN pn = CreatePen(PS_SOLID, 2, RGB(255, 230, 0)); HGDIOBJ o1 = SelectObject(dc, pn), o2 = SelectObject(dc, GetStockObject(NULL_BRUSH)); Ellipse(dc, cx - 11, cy - 4, cx - 1, cy + 5); Ellipse(dc, cx + 1, cy - 4, cx + 11, cy + 5); SelectObject(dc, o1); SelectObject(dc, o2); DeleteObject(pn); }
+}
+static void drawBtn(HDC dc, const Btn& b, bool hot) {
+    if (b.style == 12) { txt(dc, b.r.left, b.r.top + 6, g_vfoB ? L"VFO B" : L"VFO A", hot ? RGB(255, 235, 60) : RGB(255, 255, 255), fMed); if (hot) lineD(dc, b.r.left, b.r.bottom - 4, b.r.left + 58, b.r.bottom - 4, RGB(255, 235, 60), 1); return; }
+    if (b.style == 10) { drawTransport(dc, b, hot); return; }
+    bool on = btnOn(b.id); std::wstring t = b.t;
+    COLORREF bg, fg, bd; int st = b.style;
+    if (st == 1) { bg = RGB(0, 62, 62); bd = RGB(0, 110, 110); fg = RGB(240, 230, 185);
+        if (b.id == B_START) { t = g_running ? L"Stop [F2]" : L"Start [F2]"; if (g_running) { bg = RGB(0, 205, 0); bd = RGB(60, 255, 60); fg = RGB(0, 0, 0); } }
+        else if (b.id == B_SDRDEV && g_running) { bg = RGB(0, 205, 0); bd = RGB(60, 255, 60); fg = RGB(0, 0, 0); }
+        if (hot && bg == RGB(0, 62, 62)) bg = RGB(0, 88, 88); }
+    else if (st == 2) { bg = on ? RGB(92, 105, 134) : RGB(66, 76, 100); bd = RGB(120, 130, 155); fg = on ? RGB(255, 235, 60) : RGB(238, 238, 244); if (hot && !on) bg = RGB(82, 94, 122); }
+    else if (st == 3) { bg = on ? RGB(0, 170, 70) : RGB(28, 54, 132); bd = on ? RGB(90, 235, 130) : RGB(64, 96, 186); fg = on ? RGB(255, 255, 255) : RGB(190, 205, 248); if (hot && !on) bg = RGB(42, 74, 166); if (hot && on) bg = RGB(0, 190, 80);   // actif = vert
+        if (b.id == B_AGCCYC) { static const wchar_t* n[] = { L"AGC Off", L"AGC Fast", L"AGC Med", L"AGC Slow" }; t = n[g_agcSel & 3]; } }
+    else if (st == 5) { bg = on ? RGB(255, 140, 0) : RGB(0, 120, 60); bd = on ? RGB(190, 105, 0) : RGB(0, 150, 75); fg = RGB(255, 255, 255); if (hot && !on) bg = RGB(0, 140, 72); if (b.id == B_RECAF && g_recAfOn) { int sec = (int)(g_recAf.frames() / 48000); t = W(L"REC %d:%02d", sec / 60, sec % 60); } }
+    else if (st == 6) { bg = RGB(42, 72, 134); bd = RGB(84, 124, 194); fg = RGB(155, 222, 255); if (hot) bg = RGB(58, 92, 164); if (on) { bg = RGB(30, 134, 74); fg = RGB(255, 255, 255); } }
+    else { bg = on ? RGB(0, 124, 194) : RGB(38, 46, 66); bd = RGB(84, 96, 124); fg = on ? RGB(255, 255, 255) : RGB(208, 218, 238); if (hot && !on) bg = RGB(54, 66, 92); }
+    if ((b.id == B_MUTE) && on) { bg = RGB(176, 32, 32); fg = RGB(255, 255, 255); }
+    if (G) gRoundBox(b.r, 0.5f, shade(bg, 5), shade(bg, -4), bd); else { fillR(dc, b.r, bg); frameR(dc, b.r, bd); }
+    HFONT use = (st == 1 || st == 3 || st == 2 || st == 6) ? fSmall : fTiny; SIZE sz; SelectObject(dc, use); GetTextExtentPoint32W(dc, t.c_str(), (int)t.size(), &sz);
+    if (sz.cx > b.r.right - b.r.left - 6) { use = fTiny; SelectObject(dc, use); GetTextExtentPoint32W(dc, t.c_str(), (int)t.size(), &sz); }
+    HRGN rg = CreateRectRgn(b.r.left + 2, b.r.top + 1, b.r.right - 2, b.r.bottom - 1); SelectClipRgn(dc, rg);
+    SetTextColor(dc, fg); SetTextAlign(dc, TA_CENTER | TA_TOP); SetBkMode(dc, TRANSPARENT);
+    TextOutW(dc, (b.r.left + b.r.right) / 2, b.r.top + (b.r.bottom - b.r.top - sz.cy) / 2, t.c_str(), (int)t.size());
+    SelectClipRgn(dc, nullptr); DeleteObject(rg);
+    if (st == 2 && on) { gp::Pen up(gp::Color(255, 255, 235, 60), 2.f); if (G) { G->DrawLine(&up, (float)b.r.left + 5, (float)b.r.bottom - 3.5f, (float)b.r.right - 5, (float)b.r.bottom - 3.5f); G->Flush(gp::FlushIntentionSync); } }
+}
+static void drawDrop(HDC dc, const Drop& d) {
+    if (G) gRoundBox(d.r, 0.5f, RGB(8, 8, 10), RGB(4, 4, 6), RGB(120, 120, 128)); else { fillR(dc, d.r, RGB(8, 8, 8)); frameR(dc, d.r, RGB(110, 110, 110)); }
+    RECT cl = { d.r.left + 2, d.r.top + 1, d.r.right - 14, d.r.bottom - 1 }; HRGN rg = CreateRectRgnIndirect(&cl); SelectClipRgn(dc, rg);
+    txt(dc, d.r.left + 6, d.r.top + (d.r.bottom - d.r.top - 15) / 2, d.text(), RGB(255, 175, 0), fSmall); SelectClipRgn(dc, nullptr); DeleteObject(rg);
+    if (G) { float cy = (float)(d.r.top + (d.r.bottom - d.r.top) / 2); gp::PointF p[3] = { gp::PointF((float)d.r.right - 12, cy - 2.f), gp::PointF((float)d.r.right - 5, cy - 2.f), gp::PointF((float)d.r.right - 8.5f, cy + 2.5f) }; gp::SolidBrush sb(gp::Color(255, 215, 215, 220)); G->FillPolygon(&sb, p, 3); G->Flush(gp::FlushIntentionSync); }
+}
+static void drawSlider(HDC dc, const Sld& s) {
+    RECT r = s.r; double v = s.get(); double t = clampf((v - s.mn) / (s.mx - s.mn), 0, 1);
+    auto track = [&](float x1, float x2, float y) { if (!G) { lineD(dc, (int)x1, (int)y, (int)x2, (int)y, RGB(200, 200, 200), 2); return; } gp::Pen p1(gp::Color(255, 225, 228, 235), 2.f), p2(gp::Color(255, 60, 62, 72), 1.f); p1.SetStartCap(gp::LineCapRound); p1.SetEndCap(gp::LineCapRound); G->DrawLine(&p1, x1, y, x2, y); G->DrawLine(&p2, x1, y + 1.5f, x2, y + 1.5f); };
+    auto knob = [&](float kx, float cy, float w, float h) { if (!G) { RECT k = { (int)(kx - w / 2), (int)(cy - h / 2), (int)(kx + w / 2), (int)(cy + h / 2) }; fillR(dc, k, RGB(95, 100, 110)); return; } RECT k = { (int)(kx - w / 2), (int)(cy - h / 2), (int)(kx + w / 2), (int)(cy + h / 2) }; gRoundBox(k, 0.5f, RGB(110, 114, 126), RGB(84, 88, 100), RGB(225, 228, 238)); };
+    if (s.style == 9) { if (s.vis && !s.vis()) return; int mx = (r.left + r.right) / 2; txt(dc, mx, r.top - 14, s.fmt(0), RGB(255, 255, 255), fTiny, TA_CENTER);
+        lineD(dc, mx, r.top + 3, mx, r.bottom - 3, RGB(200, 200, 205), 2); int ky = r.bottom - 5 - (int)(t * (r.bottom - r.top - 10)); RECT k = { r.left, ky - 4, r.right, ky + 4 }; fillR(dc, k, RGB(120, 124, 136)); frameR(dc, k, RGB(210, 214, 225)); return; }
+    if (s.style == 3) { float ty = (float)(r.top + r.bottom) / 2; track((float)r.left, (float)r.right, ty); float kx = r.left + (float)t * (r.right - r.left - 8) + 4;
+        if (G) { gp::SolidBrush kb(gp::Color(255, 150, 215, 255)); gp::Pen kp(gp::Color(255, 240, 250, 255), 1.f); G->FillEllipse(&kb, kx - 4.5f, ty - 4.5f, 9.f, 9.f); G->DrawEllipse(&kp, kx - 4.5f, ty - 4.5f, 9.f, 9.f); G->Flush(gp::FlushIntentionSync); } return; }
+    if (s.style == 2) { float ty = (float)(r.top + r.bottom) / 2; float tx1 = (float)r.left + 4, tx2 = (float)r.right - 4; track(tx1, tx2, ty); knob(tx1 + (float)t * (tx2 - tx1), ty, 9.f, (float)(r.bottom - r.top - 2)); return; }
+    int lw = 92, vw = 44; txt(dc, r.left, r.top + 1, (s.label == L"AGC Thresh." && g_rx.agcAuto.load()) ? std::wstring(L"AGC Auto") : s.label, RGB(255, 255, 255), fSmall);
+    float tx1 = (float)(r.left + lw), tx2 = (float)(r.right - vw), ty = (float)(r.top + r.bottom) / 2;
+    track(tx1, tx2, ty); knob(tx1 + (float)t * (tx2 - tx1), ty, 10.f, (float)(r.bottom - r.top - 2));
+    std::wstring vt = s.fmt(v); if (!vt.empty()) txt(dc, r.right, r.top + 1, vt, RGB(255, 175, 0), fTiny, TA_RIGHT);
+}
+
+static double cpuPercent() {
+    static ULONGLONG lastT = 0, lastP = 0; static double last = 0; FILETIME c, e, k, u, now; GetProcessTimes(GetCurrentProcess(), &c, &e, &k, &u); GetSystemTimeAsFileTime(&now);
+    auto L = [](FILETIME f) { return ((ULONGLONG)f.dwHighDateTime << 32) | f.dwLowDateTime; };
+    ULONGLONG t = L(now), p = L(k) + L(u);
+    if (lastT && t - lastT > 10000000ULL) { SYSTEM_INFO si; GetSystemInfo(&si); last = 100.0 * (double)(p - lastP) / (double)(t - lastT) / std::max<DWORD>(1, si.dwNumberOfProcessors); lastT = t; lastP = p; }
+    else if (!lastT) { lastT = t; lastP = p; }
+    return last;
+}
+
+static std::wstring buildTitle() {
+    std::wstring t = APP_TITLE;
+    t += L"  |  ColibriNANO";
+    if (g_running) {
+        double lat = 0; int rt = ColibriDevice::rateHz(g_rateCode); lat = rt ? (84.0 * std::max(2, (int)(rt * 0.002 / 84.0 + 0.5)) / rt * 1000.0) : 0; double ring = g_rx.audio.fill() * 1000.0 / std::max(1, g_aud.rate);
+        t += W(L"  |  SR: %d > %d  |  LO %s Hz%s  |  audio %s %.1f ms, latence ≈ %.0f ms  |  perdus : %llu  |  %s%s", rt, g_aud.rate, fmtFreq(hwLo()).c_str(), g_ifMode ? L" (FI)" : L"", g_aud.exclusiveMode ? L"exclusif" : L"partagé", g_aud.periodMs, lat + 3.0 + g_aud.periodMs + ring,
+            (unsigned long long)(g_dev.overruns() - g_lostBase), MODE_W[g_rx.mode.load()], g_rx.invert.load() ? L" miroir" : L"");
+    } else t += L"  |  " + g_status;
+    if (g_hrlOn) { std::string rm; { std::lock_guard<std::mutex> l(g_hrlMu); rm = g_radioMode; }
+        t += g_hrlConn ? W(L"  |  HamRadioLink : %s %lld Hz %s", g_hrlCtl ? L"pilotage" : L"lecture", (long long)g_radioHz.load(), widen(rm).c_str()) : std::wstring(L"  |  HamRadioLink : connexion…"); }
+    if (!g_running && g_status.find(L"rreur") == std::wstring::npos) return t;
+    if (g_running && g_status.find(L"Enregistrement") != std::wstring::npos) t += L"  |  " + g_status;
+    return t;
+}
+static void paint(HDC wdc, int W_, int H_) {
+    HDC dc = CreateCompatibleDC(wdc); HBITMAP bm = CreateCompatibleBitmap(wdc, W_, H_); HGDIOBJ ob = SelectObject(dc, bm);
+    RECT all = { 0, 0, W_, H_ }; fillR(dc, all, RGB(0, 0, 0)); SetBkMode(dc, TRANSPARENT);
+    gp::Graphics gr(dc); gr.SetSmoothingMode(gp::SmoothingModeAntiAlias); gr.SetPixelOffsetMode(gp::PixelOffsetModeHalf); gr.SetCompositingQuality(gp::CompositingQualityHighQuality); G = &gr;
+    drawWaterfall(dc); drawScale(dc); drawSpectrum(dc);
+    fillR(dc, R_bot, RGB(0, 0, 0));
+    lineD(dc, 0, R_bot.top, W_, R_bot.top, RGB(90, 90, 90));
+    drawDial(dc); drawMeter(dc); drawFreq(dc);
+    for (auto& l : g_labels) { if (l.mode == 1) txt(dc, l.x, l.y, W(L"RBW %.1f Hz", (double)ColibriDevice::rateHz(g_rateCode) / g_fftN), RGB(255, 255, 255), fSmall); else if (l.mode == 2) txt(dc, l.x, l.y, W(L"RBW %.1f Hz", (double)std::max(1, g_aud.rate) / g_afN), RGB(255, 255, 255), fSmall);
+        else if (l.strip) { static const COLORREF C[] = { RGB(255, 30, 30), RGB(255, 255, 255), RGB(255, 30, 30), RGB(255, 30, 30), RGB(130, 200, 255) }; int ci = l.col; if (ci == 0) ci = (l.t == L"Spectrum") ? 1 : 0; if (l.t == L"Spectrum") ci = 1; txt(dc, l.x, l.y, l.t, C[ci < 5 ? ci : 0], fSmall); } else txt(dc, l.x, l.y, l.t, RGB(255, 255, 255), fMed); }
+    for (size_t i = 0; i < g_btns.size(); i++) drawBtn(dc, g_btns[i], (int)i == g_hoverBtn);
+    for (auto& d : g_drops) drawDrop(dc, d);
+    for (auto& s : g_slds) drawSlider(dc, s);
+    drawAF(dc);
+    // date / heure et charge
+    { SYSTEMTIME st; if (g_utc) GetSystemTime(&st); else GetLocalTime(&st); txt(dc, 138, R_bot.top + 318, W(L"%02d/%02d/%04d %02d:%02d:%02d", st.wDay, st.wMonth, st.wYear, st.wHour, st.wMinute, st.wSecond), RGB(0, 255, 0), fMed);
+      txt(dc, 138, R_bot.top + 340, W(L"CPU ColibrinanoLink : %.0f %%", cpuPercent()), RGB(0, 255, 0), fTiny);
+      if (g_recAfOn) {   // comme HDSDR : Time / Size / FreeSpace, puis l'etat (clignote, olive en pause)
+          long long fr = g_recAf.frames(); int sec = (int)(fr / 48000); double mb = (double)fr / 48000.0 * 16000.0 / 1048576.0;
+          ULARGE_INTEGER fa = {}; GetDiskFreeSpaceExW(g_recDir.c_str(), &fa, nullptr, nullptr); double gb = (double)fa.QuadPart / 1073741824.0;
+          txt(dc, 284, R_bot.top + 197, W(L"Time=%02d:%02d:%02d  Size=%5.2f MB  FreeSpace=%.2f GB", sec / 3600, (sec / 60) % 60, sec % 60, mb, gb), RGB(205, 220, 255), fTiny);
+          bool ps = g_recAf.paused.load(); bool bl = ((GetTickCount() / 500) & 1) != 0; txt(dc, 284, R_bot.top + 217, ps ? L"Recording: Paused" : L"Recording : AF", (ps || !bl) ? RGB(128, 128, 20) : RGB(255, 235, 0), fTiny);
+      } }
+    G = nullptr;
+    BitBlt(wdc, 0, 0, W_, H_, dc, 0, 0, SRCCOPY); SelectObject(dc, ob); DeleteObject(bm); DeleteDC(dc);
+}
+
+// ================= enregistrement =================
+static std::wstring recName(const wchar_t* suffix, const wchar_t* ext = L"wav") {
+    SYSTEMTIME st; GetSystemTime(&st);
+    CreateDirectoryW(g_recDir.c_str(), nullptr); return g_recDir + W(L"\\ColibrinanoLink_%04d%02d%02d_%02d%02d%02dZ_%dkHz_%s.%s", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond, (int)llround(g_rxHz / 1000.0), suffix, ext);
+}
+static void stopRecordings() {
+    if (g_recAfOn) { g_rx.recAf = nullptr; Sleep(30); g_recAf.close(); g_recAfOn = false; }
+    if (g_recIqOn) { g_rx.recIq = nullptr; Sleep(30); g_recIq.close(); g_recIqOn = false; }
+}
+static std::chrono::steady_clock::time_point g_recT0;
+static void toggleRecAf() {
+    if (g_recAfOn) {
+        g_rx.recAf = nullptr; Sleep(30); std::wstring wav = g_recAf.path(); g_recAf.close(); g_recAfOn = false;
+        std::wstring mp3 = wav.substr(0, wav.size() - 3) + L"mp3"; g_status = L"Conversion en MP3…";
+        HWND hw = g_hwnd;
+        std::thread([wav, mp3, hw] {
+            bool ok = wavToMp3(wav, mp3, 48000, 1); if (ok) DeleteFileW(wav.c_str());
+            std::wstring* m = new std::wstring(ok ? L"Enregistrement MP3 : " + mp3 : L"MP3 indisponible, enregistrement WAV conservé : " + wav);
+            PostMessageW(hw, WM_APP + 7, 0, (LPARAM)m);
+        }).detach();
+        return;
+    }
+    if (!g_running) { g_status = L"REC : démarrer la réception d'abord"; return; }
+    if (g_recAf.open(recName(L"AF"), 1, 48000, false)) { g_recAfOn = true; g_recT0 = std::chrono::steady_clock::now(); g_rx.recAf = &g_recAf; g_status = L"REC en cours (MP3 à l'arrêt) : " + g_recAf.path(); }
+}
+static void toggleRecIq() {
+    if (g_recIqOn) { g_rx.recIq = nullptr; Sleep(30); g_recIq.close(); g_recIqOn = false; g_status = L"Enregistrement IQ terminé : " + g_recIq.path(); return; }
+    if (!g_running) return;
+    if (g_recIq.open(recName(L"RF"), 2, ColibriDevice::rateHz(g_rateCode), true)) { g_recIqOn = true; g_rx.recIq = &g_recIq; g_status = L"Enregistrement IQ : " + g_recIq.path(); }
+}
+
+// ================= fenetres de reglages =================
+static std::vector<std::pair<std::wstring, std::wstring>> g_devs;
+// ===== realignement automatique : mesure sur les porteuses de radiodiffusion (grille de 5 kHz) =====
+// Les raies etroites du spectre RF sont ramenees a leur ecart a la grille de 5 kHz ; les porteuses de radiodiffusion s'y regroupent a l'ecart de l'axe.
+// Procedure complete : le poste est accorde sur une bande de radiodiffusion puis passe dans chaque mode (LSB, USB, CW, CW-R, PKT-U, PKT-L, AM, FM) ;
+// le decalage de chaque mode est mesure et corrige ; frequence et mode d'origine du poste sont remis a la fin.
+struct AlignMode { const wchar_t* name; int mode; bool alt; };
+static const AlignMode AL_MODES[8] = { { L"LSB", M_LSB, false }, { L"USB", M_USB, false }, { L"CW", M_CW, false }, { L"CW-R", M_CW, true }, { L"DIG haut (PKT-U)", M_DIG, false }, { L"DIG bas (PKT-L)", M_DIG, true }, { L"AM", M_AM, false }, { L"FM", M_FM, false } };
+static const double AL_FREQ = 7300000.0;   // milieu de la bande de radiodiffusion 41 m (7,2 a 7,45 MHz)
+struct AlignSt { bool on = false, full = false; int stage = 0, meas = 0, snaps = 0, target = 0, mi = 0, tries = 0; DWORD t0 = 0, tSnap = 0; std::vector<double> res; double err1 = 0, err2 = 0, delta = 0; bool flipped = false; int carriers = 0;
+    std::wstring outFile, log; double origF = 0; int origMode = 0; bool origAlt = false; } g_al;
+static void alignCollect(std::vector<double>& res) {
+    double fs = ColibriDevice::rateHz(g_rateCode); int N = g_fftN;
+    for (int k = 50; k < N - 50; k++) {
+        float v = g_sm[k]; if (!(v >= g_sm[k - 1] && v > g_sm[k + 1] && v >= g_sm[k - 2] && v > g_sm[k + 2])) continue;
+        double fr = g_lo + ((double)k / N - 0.5) * fs; if (fabs(fr - g_lo) > 0.42 * fs) continue;
+        std::vector<float> nb; for (int d = 6; d <= 30; d++) { nb.push_back(g_sm[k - d]); nb.push_back(g_sm[k + d]); } std::sort(nb.begin(), nb.end()); float med = nb[nb.size() / 2];
+        if (v - med < 18.f) continue;
+        double a = g_sm[k - 1], b = v, c = g_sm[k + 1], den = a - 2 * b + c, dl = fabs(den) > 1e-9 ? 0.5 * (a - c) / den : 0.0; fr = g_lo + (((double)k + dl) / N - 0.5) * fs;
+        double r = fmod(fr, 5000.0); if (r < 0) r += 5000.0; if (r >= 2500.0) r -= 5000.0; res.push_back(r);
+    }
+}
+static bool alignEstimate(const std::vector<double>& res, int nSnap, double& off, int& carriers) {
+    if (res.size() < 8) return false; const int NB = 1000; std::vector<int> h(NB, 0);       // classes de 5 Hz sur ±2500 Hz
+    for (double r : res) { int b = (int)floor((r + 2500.0) / 5.0); if (b < 0) b = 0; if (b >= NB) b = NB - 1; h[b]++; }
+    int best = -1, bestC = 0; for (int b = 0; b < NB; b++) { int c = 0; for (int d = -5; d <= 5; d++) c += h[(b + d + NB) % NB]; if (c > bestC) { bestC = c; best = b; } }
+    double centre = -2500.0 + best * 5.0 + 2.5; std::vector<double> in; for (double r : res) { double d = r - centre; if (d > 2500) d -= 5000; if (d < -2500) d += 5000; if (fabs(d) <= 27.5) in.push_back(d); }
+    double expected = (double)res.size() * 55.0 / 5000.0; if (in.size() < (size_t)std::max(3 * nSnap, 12) || in.size() < 4.0 * expected) return false;
+    std::sort(in.begin(), in.end()); off = centre + in[in.size() / 2]; if (off > 2500) off -= 5000; if (off < -2500) off += 5000; carriers = (int)llround((double)in.size() / std::max(1, nSnap)); return true;
+}
+static double alignApply(double err, bool forceMode) {   // corrige l'axe de |err| : petit ecart = decalage global (horloge de la cle) ; grand ecart (ou mode force) = decalage du mode en cours
+    double d; if (!forceMode && fabs(err) < 150.0) { d = g_rx.invert ? -err : err; g_ifGlobal += d; g_al.target = 0; }
+    else { d = g_offInvert ? -err : err; g_off[effOffIdx()] += d; g_al.target = 1; }
+    ifRecenter(); updateMirror(); if (g_running) g_dev.setFrequency(hwLo()); saveCalibration(); return d;
+}
+static void alignFinish(const std::wstring& msg) {
+    g_al.on = false; g_status = msg; if (!g_al.log.empty() && g_al.log.back() != L'\n') g_al.log += L"\n"; g_al.log += msg + L"\n";
+    if (!g_al.outFile.empty()) { FILE* f = _wfopen(g_al.outFile.c_str(), L"w, ccs=UTF-8"); if (f) { fputws(g_al.log.c_str(), f); fclose(f); } PostMessageW(g_hwnd, WM_CLOSE, 0, 0); }
+    else MessageBoxW(g_hwnd, g_al.full ? g_al.log.c_str() : msg.c_str(), L"Réalignement automatique", MB_OK | MB_ICONINFORMATION);
+}
+static void attAutoTick() {   // ATT/preampli automatique : plus d'attenuation si le convertisseur sature, moins quand le signal est faible
+    static DWORD tLast = 0, tLow = 0, tVeryLow = 0; if (!g_attAuto || !g_running) { tLow = tVeryLow = 0; return; }
+    DWORD now = GetTickCount(); float pk = g_adcPk.load(); double db = 20.0 * log10((double)pk + 1e-9);
+    if (db > -3.0) { if (now - tLast > 120) { double nd = g_attDb > 0.25 ? 0.0 : std::max(-31.5, g_attDb - 3.0); if (nd != g_attDb) { g_attDb = nd; g_dev.setAttenuation(g_attDb); g_adcPk = 0.f; } tLast = now; } tLow = tVeryLow = 0; return; }   // pres de la pleine echelle
+    if (db < -22.0 && g_attDb < -0.25) { if (!tLow) tLow = now; if (now - tLow > 5000) { g_attDb = std::min(0.0, g_attDb + 1.5); g_dev.setAttenuation(g_attDb); tLow = now; } } else tLow = 0;     // signal faible : on relache l'attenuation
+    if (db < -28.0 && g_attDb > -0.25 && g_attDb < 0.25) { if (!tVeryLow) tVeryLow = now; if (now - tVeryLow > 12000) { g_attDb = 6.0; g_dev.setAttenuation(g_attDb); tVeryLow = now; } } else if (db > -12.0 && g_attDb > 0.25) { g_attDb = 0.0; g_dev.setAttenuation(0.0); tVeryLow = 0; } else tVeryLow = 0;
+}
+static void alignStart(bool full, const std::wstring& out = L"") {
+    g_al = AlignSt(); g_al.full = full; g_al.outFile = out;
+    if (full) {
+        if (!(g_hrlConn && g_hrlCtl && g_sync && !g_vfoB && !g_txOn.load() && g_running)) { g_al.on = true; alignFinish(L"Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée."); return; }
+        g_al.origF = (double)g_radioHz.load(); g_al.origMode = g_rx.mode.load(); g_al.origAlt = g_modeAlt[0]; g_al.on = true; g_al.stage = 10; g_al.t0 = GetTickCount(); g_status = L"Réalignement complet : accord sur 7,300 MHz…"; userTune(AL_FREQ); return;
+    }
+    g_al.on = true; g_al.stage = 0; g_al.meas = 1; g_status = L"Réalignement : stabilisation…";
+}
+static std::string upperStr(std::string s) { for (auto& ch : s) ch = (char)toupper((unsigned char)ch); return s; }
+static void alignModeDone(const std::wstring& line) {   // fin du travail sur un mode : suivant, ou remise en etat
+    if (!g_al.full) { alignFinish(line); return; }
+    g_al.log += std::wstring(AL_MODES[g_al.mi].name) + L" : " + line + L"\n"; g_al.mi++; g_al.flipped = false; g_al.meas = 1;
+    if (g_al.mi < 8) g_al.stage = 12; else g_al.stage = 20;
+}
+static void alignTick() {
+    if (!g_al.on) return; DWORD now = GetTickCount();
+    if (!g_running) { alignFinish(L"Réalignement interrompu : la réception n'est pas démarrée."); return; }
+    if (g_al.full && g_al.stage < 20 && (g_txOn.load() || !g_hrlConn)) { g_al.log += L"Interrompu : émission en cours ou liaison HamRadioLink perdue.\n"; g_al.stage = 20; }
+    // ---- procedure complete : accord, modes, remise en etat ----
+    if (g_al.stage == 10) { if (fabs((double)g_radioHz.load() - AL_FREQ) < 1.0 || now - g_al.t0 > 7000) { g_al.mi = 0; g_al.meas = 1; g_al.stage = 12; } return; }
+    if (g_al.stage == 12) {
+        const AlignMode& am = AL_MODES[g_al.mi]; g_al.tries = 0; g_al.t0 = now; g_modeAlt[0] = am.alt; applyMode(am.mode); layoutAll(); radioSetMode(am.mode, am.alt);
+        g_status = W(L"Réalignement complet : mode %s (%d/8)", am.name, g_al.mi + 1); g_al.stage = 13; return;
+    }
+    if (g_al.stage == 13) {
+        const AlignMode& am = AL_MODES[g_al.mi]; std::string cur; { std::lock_guard<std::mutex> l(g_hrlMu); cur = g_radioMode; }
+        if (upperStr(cur) == upperStr(radioModeName(am.mode, am.alt))) { g_al.stage = 1; g_al.t0 = now; return; }
+        if (now - g_al.t0 > 3500) { if (g_al.tries < 2) { g_al.tries++; g_al.t0 = now; radioSetMode(am.mode, am.alt); } else { alignModeDone(L"mode non obtenu sur le poste (ignoré)"); } }
+        return;
+    }
+    if (g_al.stage == 20) {   // remise en etat : mode puis frequence d'origine
+        radioSetMode(g_al.origMode, g_al.origAlt); g_modeAlt[0] = g_al.origAlt; applyMode(g_al.origMode); layoutAll(); userTune(g_al.origF); g_al.t0 = now; g_al.stage = 21; g_status = L"Réalignement complet : retour au mode et à la fréquence d'origine…"; return;
+    }
+    if (g_al.stage == 21) {
+        if (now - g_al.t0 < 3500) return;
+        wchar_t b[400]; swprintf(b, 400, L"Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.", g_ifGlobal, g_off[OFF_LSB], g_off[OFF_USB], g_off[OFF_CWU], g_off[OFF_CWL], g_off[OFF_DIGU], g_off[OFF_DIGL], g_off[OFF_AM], g_off[OFF_FM], g_al.origF / 1000.0);
+        alignFinish(b); return;
+    }
+    // ---- mesure (commune) ----
+    if (g_al.stage == 0) { g_al.t0 = now; g_al.stage = 1; return; }
+    if (g_al.stage == 1) { if (now - g_al.t0 > 4500) { g_al.res.clear(); g_al.snaps = 0; g_al.tSnap = now; g_al.stage = 2; } return; }
+    if (g_al.stage != 2 || now - g_al.tSnap < 2000) return;
+    alignCollect(g_al.res); g_al.snaps++; g_al.tSnap = now; g_status = W(L"Réalignement : mesure %d (%d/6)", g_al.meas, g_al.snaps);
+    if (g_al.snaps < 6) return;
+    double off = 0; int car = 0; bool ok = alignEstimate(g_al.res, 6, off, car); g_al.stage = 1; g_al.t0 = now;
+    if (!ok) { alignModeDone(g_al.meas == 1 ? L"pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez." : L"la mesure de contrôle n'a pas pu être faite."); return; }
+    bool forceMode = g_al.full && g_al.mi > 0;
+    if (g_al.meas == 1) {
+        g_al.err1 = off; g_al.carriers = car;
+        if (fabs(off) < 2.5) { alignModeDone(W(L"déjà aligné (écart %+.1f Hz sur %d porteuses).", off, car)); return; }
+        g_al.delta = alignApply(off, forceMode); g_al.meas = 2; return;
+    }
+    if (g_al.meas == 2) {
+        g_al.err2 = off;
+        if (fabs(off) <= std::max(3.0, 0.3 * fabs(g_al.err1))) { alignModeDone(W(L"écart %+.1f Hz → %+.1f Hz (%d porteuses) ; %s = %.1f.", g_al.err1, off, car, g_al.target ? L"décalage du mode" : L"décalage global", g_al.target ? g_off[effOffIdx()] : g_ifGlobal)); return; }
+        if (!g_al.flipped) { g_al.flipped = true; if (g_al.target == 0) g_ifGlobal -= 2 * g_al.delta; else g_off[effOffIdx()] -= 2 * g_al.delta; ifRecenter(); updateMirror(); if (g_running) g_dev.setFrequency(hwLo()); saveCalibration(); g_al.meas = 3; return; }
+    }
+    alignModeDone(W(L"écart %+.1f Hz → %+.1f Hz (%d porteuses).", g_al.err1, off, car));
+}
+
+static int g_alignWant = 0;
+static void openSettings() {
+    g_devs = AudioOut::listDevices();
+    std::vector<std::wstring> devNames = { L"Sortie par défaut de Windows" }; int devSel = 0;
+    for (size_t i = 0; i < g_devs.size(); i++) { devNames.push_back(g_devs[i].second); if (g_devs[i].first == g_audioDev) devSel = (int)i + 1; }
+    std::vector<std::wstring> rates; for (int i = 0; i < 7; i++) rates.push_back(RATE_NAMES[i]);
+    int rateSel = g_rateCode - 1; double port = g_hrlPort; std::string host = g_hrlHost; bool hon = g_hrlOn, hctl = g_hrlCtl, aex = g_audioExcl, mtx = g_muteOnTx; double nbl = g_nbLevel, nra = g_nrAmount;
+    std::vector<FormField> F = {
+        FormField::Section(L"HamRadioLink (fréquence et mode du poste)"),
+        FormField::Check(L"Se connecter à HamRadioLink pour suivre le poste", &hon),
+        FormField::Check(L"Piloter le poste (envoyer fréquence et mode)", &hctl),
+        FormField::Check(L"Couper le son pendant mon émission (lu via HamRadioLink)", &mtx),
+        FormField::Text(L"Adresse du serveur", &host), FormField::Num(L"Port", &port, 1, 65535),
+        FormField::Section(L"Audio et réception"),
+        FormField::Combo(L"Sortie audio", &devSel, devNames),
+        FormField::Check(L"Mode exclusif (latence minimale, bloque les autres sons)", &aex),
+        FormField::Num(L"Seuil du blanker NB (× niveau moyen)", &nbl, 2, 50),
+        FormField::Num(L"Réduction de bruit NR (0 à 1)", &nra, 0, 1),
+        FormField::Label(L"Fréquence FI, décalages, miroir, horloge et niveau S9 : menu Options > Calibration.") };
+    if (!runForm(g_hwnd, L"Réglages ColibrinanoLink", F)) return;
+    bool restart = aex != g_audioExcl;
+    std::wstring dev = devSel > 0 ? g_devs[devSel - 1].first : L""; if (dev != g_audioDev) restart = true;
+    g_muteOnTx = mtx; g_hrlOn = hon; g_hrlCtl = hctl; g_hrlHost = host; g_hrlPort = port; g_audioExcl = aex; g_audioDev = dev;
+    g_nbLevel = nbl; g_rx.nbLevel = (float)nbl; g_nrAmount = nra; g_rx.nrAmount = (float)nra;
+    if (g_running && restart) startAll();
+    saveSettings();
+}
+static void openCalibration() {   // SEUL endroit ou la calibration de la cle se modifie
+    bool ifm = g_ifMode, mir = g_mirror, mirh = g_mirrorHigh, offInv = g_offInvert; double ifHz = g_ifHz, ifG = g_ifGlobal, clk = g_clock, mirk = g_mirrorKHz, s9 = g_s9Db, off[OFF_COUNT]; for (int k = 0; k < OFF_COUNT; k++) off[k] = g_off[k];
+    std::vector<FormField> F = {
+        FormField::Section(L"Calibration de la ColibriNANO"),
+        FormField::Check(L"La clé est sur la sortie FI du poste (affichage = fréquence du poste)", &ifm),
+        FormField::Num(L"Fréquence FI", &ifHz, 1000, 120e6, L"Hz"),
+        FormField::Num(L"Décalage global", &ifG, -1e6, 1e6, L"Hz"),
+        FormField::Label(L"Décalages par mode (Hz) :"),
+        FormField::Num(L"AM / SAM", &off[OFF_AM]), FormField::Num(L"FM", &off[OFF_FM]), FormField::Num(L"LSB", &off[OFF_LSB]), FormField::Num(L"USB", &off[OFF_USB]),
+        FormField::Num(L"CW (bande haute)", &off[OFF_CWU]), FormField::Num(L"CW (bande basse, CW-R)", &off[OFF_CWL]), FormField::Num(L"DIG (bande haute, PKT-U)", &off[OFF_DIGU]), FormField::Num(L"DIG (bande basse, PKT-L)", &off[OFF_DIGL]),
+        FormField::Check(L"Inverser le signe des décalages de mode", &offInv),
+        FormField::Check(L"Miroir du spectre RF en général (inversion de spectre)", &mir),
+        FormField::Check(L"Miroir seulement à partir d'une fréquence :", &mirh),
+        FormField::Num(L"… fréquence limite", &mirk, 0, 1e6, L"kHz"),
+        FormField::Num(L"Horloge du convertisseur de la clé", &clk, 1e6, 500e6, L"Hz"),
+        FormField::Num(L"Niveau correspondant à S9", &s9, -130, 0, L"dBFS"),
+        FormField::Section(L"Valeurs d'origine et alignement"),
+        FormField::Button(L"Réinit : valeurs d'origine de cette clé", [&] {
+            ifm = FACTORY.ifMode; ifHz = FACTORY.ifHz; ifG = FACTORY.ifGlobal; for (int k = 0; k < OFF_COUNT; k++) off[k] = FACTORY.off[k]; offInv = FACTORY.offInvert; mir = FACTORY.mirror; mirh = FACTORY.mirrorHigh; mirk = FACTORY.mirrorKHz; clk = FACTORY.clock; s9 = FACTORY.s9; return false; }),
+        FormField::Button(L"Réalignement automatique (tous les modes, commande le poste)", [&] { g_alignWant = 2; return true; }),
+        FormField::Button(L"Réalignement rapide (mode en cours seulement)", [&] { g_alignWant = 1; return true; }) };
+    if (!runForm(g_hwnd, L"Calibration", F)) { g_alignWant = 0; return; }
+    bool restart = (ifm != g_ifMode) || offInv != g_offInvert || ifHz != g_ifHz || ifG != g_ifGlobal || clk != g_clock;
+    g_offInvert = offInv; g_ifMode = ifm; g_ifHz = ifHz; g_ifGlobal = ifG; g_clock = clk; g_mirror = mir; g_mirrorHigh = mirh; g_mirrorKHz = mirk; g_s9Db = s9; for (int k = 0; k < OFF_COUNT; k++) g_off[k] = off[k];
+    saveCalibration(); ifRecenter(); updateMirror(); if (g_running) { if (restart) startAll(); else g_dev.setFrequency(hwLo()); }
+    if (g_alignWant) { int w = g_alignWant; g_alignWant = 0; alignStart(w == 2); }
+}
+static void openFilters();
+static void openFilters() {
+    int md = g_rx.mode.load(); double lo = g_lohi[md][0], hi = g_lohi[md][1], shift = g_rx.ifShift.load(), order = g_filterOrder, thr = g_rx.agcThreshDb.load(), sq = g_rx.squelchDb.load() <= -199 ? -140 : g_rx.squelchDb.load(), nh = g_notchHz, pitch = (lo + hi) / 2, wid = hi - lo, widAm = hi * 2;
+    int agc = g_agcSel; std::vector<FormField> F; F.push_back(FormField::Section(W(L"Bande passante — mode %s", MODE_W[md])));
+    if (md == M_CW) { F.push_back(FormField::Num(L"Hauteur du son CW", &pitch, 200, 2000, L"Hz")); F.push_back(FormField::Num(L"Largeur du filtre", &wid, 50, 4000, L"Hz")); }
+    else if (isSsb(md)) { F.push_back(FormField::Num(L"Bord bas (distance à la porteuse)", &lo, 0, 6000, L"Hz")); F.push_back(FormField::Num(L"Bord haut", &hi, 100, 12000, L"Hz")); }
+    else F.push_back(FormField::Num(L"Largeur totale du filtre", &widAm, 200, 30000, L"Hz"));
+    F.push_back(FormField::Num(L"Ordre du filtre (4 à 16)", &order, 4, 16));
+    F.push_back(FormField::Section(L"AGC, squelch, notch"));
+    F.push_back(FormField::Combo(L"AGC", &agc, { L"Désactivé (gain fixe = seuil)", L"Rapide", L"Moyen", L"Lent" }));
+    F.push_back(FormField::Num(L"Seuil / gain AGC", &thr, -130, -50, L"dBFS"));
+    F.push_back(FormField::Num(L"Squelch (−140 = désactivé)", &sq, -140, -40, L"dBFS"));
+    F.push_back(FormField::Num(L"Fréquence du notch manuel", &nh, 100, 6000, L"Hz"));
+    if (!runForm(g_hwnd, L"Bande passante et AGC [F6]", F)) return;
+    if (md == M_CW) { lo = pitch - wid / 2; hi = pitch + wid / 2; if (lo < 0) lo = 0; }
+    else if (!isSsb(md)) { lo = 0; hi = widAm / 2; }
+    if (hi <= lo + 20) hi = lo + 20;
+    g_lohi[md][0] = (float)lo; g_lohi[md][1] = (float)hi; g_rx.bwLo = (float)lo; g_rx.bwHi = (float)hi;
+    g_filterOrder = order; g_rx.filterOrder = (int)order; g_agcSel = agc; g_rx.agcMode = agc; g_rx.agcThreshDb = (float)thr; g_rx.squelchDb = sq <= -139 ? -200.f : (float)sq; g_notchHz = nh; g_rx.notchHz = (float)nh;
+    saveSettings();
+}
+static void openEq() {
+    static const wchar_t* nm[10] = { L"31 Hz", L"62 Hz", L"125 Hz", L"250 Hz", L"500 Hz", L"1 kHz", L"2 kHz", L"4 kHz", L"8 kHz", L"12 kHz" };
+    bool on = g_eqOn; double v[10], old[10]; bool oldOn = g_eqOn; for (int k = 0; k < 10; k++) old[k] = v[k] = g_eq[k];
+    auto apply = [](bool o, const double* g) { g_eqOn = o; g_rx.eqOn = o; for (int k = 0; k < 10; k++) { g_eq[k] = g[k]; g_rx.eqDb[k] = (float)g[k]; } };
+    if (!runEqDialog(g_hwnd, on, v, nm, apply)) { apply(oldOn, old); return; }
+    apply(on, v); saveSettings();
+}
+static void openFreqMgr() {
+    std::vector<std::wstring> mn(MODE_W, MODE_W + M_COUNT); mn[M_SAM] = L"SAM";
+    runFreqMgr(g_hwnd, g_bands, mn, [](const MgrBand& bd) { setBand(bd); }, [] { MgrBand m; m.name = bandName(g_rxHz); m.tune = g_rxHz; m.start = g_rxHz; m.stop = g_rxHz; m.mode = g_rx.mode.load(); m.step = g_step; return m; });
+    saveSettings();
+}
+static void openMems() {
+    runMemDialog(g_hwnd, g_mems,
+        [] { MemItem m; m.f = g_rxHz; m.mode = g_rx.mode.load(); return m; },
+        [](const MemItem& m) { applyMode(m.mode); layoutAll(); userTune(m.f); radioSetMode(m.mode); },
+        [](const MemItem& m) { return fmtFreq(m.f) + L"   " + MODE_W[m.mode] + L"   " + m.name; });
+    saveSettings();
+}
+static void showHelp() {
+    bool fr = PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_FRENCH;
+    MessageBoxW(g_hwnd, fr ? L"ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Touches : ← → accord, ↑ ↓ pas, F1 aide, F2 marche/arrêt, F5 sortie audio, F7 options, M muet.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement." : L"ColibrinanoLink — low-latency ColibriNANO receiver\n\n• Click the waterfall or spectrum to tune. Wheel: tune (Shift = x10, Ctrl = zoom).\n• Drag the yellow lines of the spectrum: passband. Right-click + drag: zoom. Middle click: clear the offset.\n• Frequency digits: click top = +, click bottom = -, or wheel.\n• Keys: Left/Right tune, Up/Down step, F1 help, F2 start/stop, F5 audio output, F7 options, M mute.\n• SDR-Device: IQ rate and ATT/Preamp (-31.5 to +6 dB, Auto mode). Options > Calibration: key settings (only place).\n• Radio IF: the key is on the radio IF output; HamRadioLink follows the radio frequency and mode (Control: sends them too).\n• REC: records audio to MP3 in Documents\ColibrinanoLink. Closing during a REC asks whether to save the QSO.\n\nAll settings are made on screen and saved automatically.", fr ? L"Aide" : L"Help", MB_OK | MB_ICONINFORMATION);
+}
+
+static std::wstring attName(int i) {   // 0 = +6 dB (preampli), 1 = 0 dB, puis -0,5 ... -31,5 dB
+    wchar_t b[64]; if (i <= 0) return L"+6 dB (préampli)"; double v = -(i - 1) * 0.5; if (i == 1) return L"0 dB";
+    swprintf(b, 64, L"−%.1f dB", -v); for (wchar_t* p = b; *p; p++) if (*p == L'.') *p = L','; return b;
+}
+static int attIdx(double d) { if (d > 0.25) return 0; int i = (int)(-d * 2.0 + 0.5) + 1; return std::min(i, 64); }
+static double attVal(int i) { return i <= 0 ? 6.0 : -(i - 1) * 0.5; }
+static void openDevice() {
+    std::vector<std::wstring> rates; for (int i = 0; i < 7; i++) rates.push_back(RATE_NAMES[i]);
+    std::vector<std::wstring> attNames; for (int i = 0; i <= 64; i++) attNames.push_back(attName(i));
+    int rateSel = g_rateCode - 1; int attSel = attIdx(g_attDb); bool au = g_attAuto;
+    FormField attCombo = FormField::Combo(L"ATT / Preamp", &attSel, attNames);
+    attCombo.liveSel = [&]() -> int { return au ? attIdx(g_attDb) : -1; };
+    std::vector<FormField> F = { FormField::Section(L"SDR-Device : clé ColibriNANO"),
+        FormField::Combo(L"Cadence d'échantillonnage IQ", &rateSel, rates),
+        attCombo,
+        FormField::Check(L"Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)", &au),
+        FormField::Live([&]() -> std::wstring { std::wstring t = L"Valeur actuelle de la clé : " + attName(attIdx(g_attDb)); if (au) t += L"   (Auto)"; return t; }),
+        FormField::Label(L"Négatif = atténuateur (pas de 0,5 dB) ; +6 dB = préampli.") };
+    if (!runForm(g_hwnd, L"SDR-Device", F)) return;
+    bool restart = (rateSel + 1) != g_rateCode; g_rateCode = rateSel + 1;
+    g_attAuto = au; if (!au) g_attDb = attVal(attSel); g_dev.setAttenuation(g_attDb);
+    if (g_running && restart) startAll(); saveSettings();
+}
+static void openAudio() {
+    g_devs = AudioOut::listDevices();
+    std::vector<std::wstring> devNames = { L"Sortie par défaut de Windows" }; int devSel = 0;
+    for (size_t i = 0; i < g_devs.size(); i++) { devNames.push_back(g_devs[i].second); if (g_devs[i].first == g_audioDev) devSel = (int)i + 1; }
+    bool aex = g_audioExcl, mtx = g_muteOnTx;
+    std::vector<FormField> F = { FormField::Section(L"Soundcard : sortie audio"), FormField::Combo(L"Sortie audio", &devSel, devNames),
+        FormField::Check(L"Mode exclusif (latence minimale, bloque les autres sons)", &aex),
+        FormField::Check(L"Couper le son pendant mon émission (lu via HamRadioLink)", &mtx) };
+    if (!runForm(g_hwnd, L"Soundcard [F5]", F)) return;
+    std::wstring dev = devSel > 0 ? g_devs[devSel - 1].first : L"";
+    bool restart = aex != g_audioExcl || dev != g_audioDev; g_audioExcl = aex; g_audioDev = dev; g_muteOnTx = mtx;
+    if (g_running && restart) startAll(); saveSettings();
+}
+static void toggleFull() {
+    static bool full = false; static WINDOWPLACEMENT wpl = { sizeof(wpl) }; static LONG sty = 0;
+    if (!full) { GetWindowPlacement(g_hwnd, &wpl); sty = GetWindowLong(g_hwnd, GWL_STYLE); MONITORINFO mi = { sizeof(mi) }; GetMonitorInfo(MonitorFromWindow(g_hwnd, MONITOR_DEFAULTTONEAREST), &mi);
+        SetWindowLong(g_hwnd, GWL_STYLE, sty & ~WS_OVERLAPPEDWINDOW); SetWindowPos(g_hwnd, HWND_TOP, mi.rcMonitor.left, mi.rcMonitor.top, mi.rcMonitor.right - mi.rcMonitor.left, mi.rcMonitor.bottom - mi.rcMonitor.top, SWP_NOOWNERZORDER | SWP_FRAMECHANGED); }
+    else { SetWindowLong(g_hwnd, GWL_STYLE, sty); SetWindowPlacement(g_hwnd, &wpl); SetWindowPos(g_hwnd, nullptr, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_FRAMECHANGED); }
+    full = !full;
+}
+static void doButton(int id);
+static void openFilters();
+static int g_wheelInv = 1, g_wheelMode = 0; static bool g_autostart = true, g_hiPrio = true;
+static void menuOptions(int px, int py) {
+    auto sub = [](std::initializer_list<std::pair<int, const wchar_t*>> it, int checked = -1, bool grey = false) { HMENU m = CreatePopupMenu(); for (auto& i : it) AppendMenuW(m, MF_STRING | (grey ? MF_GRAYED : 0) | (i.first == checked ? MF_CHECKED : 0), i.first, i.second); return m; };
+    HMENU mn = CreatePopupMenu();
+    AppendMenuW(mn, MF_POPUP, (UINT_PTR)sub({ { 900, L"WAV File" }, { 901, L"Sound Card" }, { 902, L"Receiver ColibriNANO | ColibriNANO" } }, 902), L"Select Input");
+    HMENU vis = CreatePopupMenu(); AppendMenuW(vis, MF_STRING | (g_swap ? MF_CHECKED : 0), 915, L"Swap Spectrum/Waterfall position");
+    AppendMenuW(mn, MF_POPUP, (UINT_PTR)vis, L"Visualization");
+    AppendMenuW(mn, MF_SEPARATOR, 0, nullptr);
+    AppendMenuW(mn, MF_STRING, 1, L"Réglages divers"); AppendMenuW(mn, MF_STRING, 2, L"Calibration");
+    AppendMenuW(mn, MF_STRING | MF_GRAYED, 940, L"Recording Settings+Scheduler"); AppendMenuW(mn, MF_STRING | MF_GRAYED, 941, L"DigiMode Settings");
+    AppendMenuW(mn, MF_SEPARATOR, 0, nullptr);
+    HMENU misc = CreatePopupMenu();
+    AppendMenuW(misc, MF_STRING | (g_autostart ? MF_CHECKED : 0), 950, L"Autostart"); AppendMenuW(misc, MF_STRING | (g_utc ? MF_CHECKED : 0), 957, L"Show Time in UTC");
+    AppendMenuW(mn, MF_POPUP, (UINT_PTR)misc, L"Misc Options");
+    AppendMenuW(mn, MF_STRING | MF_GRAYED, 980, L"DDE to HDSDR");
+    AppendMenuW(mn, MF_POPUP | MF_GRAYED, (UINT_PTR)CreatePopupMenu(), L"CAT to HDSDR"); AppendMenuW(mn, MF_POPUP | MF_GRAYED, (UINT_PTR)CreatePopupMenu(), L"TX");
+    AppendMenuW(mn, MF_SEPARATOR, 0, nullptr);
+    AppendMenuW(mn, MF_STRING, 13, L"Mémoires de fréquences (ColibrinanoLink)…"); AppendMenuW(mn, MF_STRING, 8, L"Equalizer (ColibrinanoLink)…"); AppendMenuW(mn, MF_STRING, 12, L"Filtres, AGC, squelch (ColibrinanoLink)…");
+    AppendMenuW(mn, MF_STRING | (g_peakHold ? MF_CHECKED : 0), 7, L"Peak hold"); AppendMenuW(mn, MF_STRING, 9, L"Auto level (spectre)");
+    int c = popupAt(mn, px, py);
+    if (c == 1) openSettings(); else if (c == 2) openCalibration();
+    else if (c == 7) g_peakHold = !g_peakHold;
+    else if (c == 8) openEq();
+    else if (c == 9) doButton(B_AUTO);
+    else if (c == 12) openFilters(); else if (c == 13) openMems();
+    else if (c == 915) { g_swap = !g_swap; layoutAll(); }
+    else if (c == 950) g_autostart = !g_autostart;
+    else if (c == 957) g_utc = !g_utc;
+}
+
+// ================= clavier de frequence + liste Mem (comme SDRLink) =================
+static std::wstring memKHz(double hz) { wchar_t b[48]; swprintf(b, 48, L"%.3f", hz / 1000.0); std::wstring t = b; while (!t.empty() && t.back() == L'0') t.pop_back(); if (!t.empty() && t.back() == L'.') t.pop_back(); return t; }
+static std::wstring memText(const KeypadMem& e) { return memKHz(e.hz) + L" kHz  " + MODE_W[std::max(0, std::min(M_COUNT - 1, e.mode))]; }
+static void memStore() {   // la meme ligne en tete ne fait que prendre l'heure ; un doublon plus bas est retire ; 20 lignes au plus
+    KeypadMem e; e.hz = std::floor(g_rxHz + 0.5); e.mode = g_rx.mode.load(); e.t = (long long)time(nullptr);
+    if (!g_memHist.empty() && g_memHist[0].hz == e.hz && g_memHist[0].mode == e.mode) g_memHist[0].t = e.t;
+    else { for (size_t i = 0; i < g_memHist.size(); i++) if (g_memHist[i].hz == e.hz && g_memHist[i].mode == e.mode) { g_memHist.erase(g_memHist.begin() + i); break; } g_memHist.insert(g_memHist.begin(), e); if (g_memHist.size() > 20) g_memHist.resize(20); }
+    saveSettings(); g_status = L"Mem : " + memText(e) + L" mémorisée";
+}
+static void memAutoTick() {   // enregistrement automatique quand la frequence reste N minutes sans changer
+    if (g_autoMin <= 0) return; ULONGLONG now = GetTickCount64();
+    if (fabs(g_rxHz - g_memLastF) > 0.5) { g_memLastF = g_rxHz; g_memSince = now; g_memAutoDone = false; }
+    else if (!g_memAutoDone && now - g_memSince >= (ULONGLONG)g_autoMin * 60000ULL) { memStore(); g_memAutoDone = true; }
+}
+static void openKeypad() {
+    KeypadHost host; host.mem = &g_memHist; host.autoMin = &g_autoMin; host.text = memText; host.storeNow = [] { memStore(); };
+    host.toMemories = [](const KeypadMem& e) { MemItem m; m.f = e.hz; m.mode = e.mode; m.name = memText(e); g_mems.push_back(m); saveSettings(); };
+    host.changed = [] { saveSettings(); };
+    double out = 0; KeypadMem rc; int r = runFreqKeypad(g_hwnd, g_rxHz, host, out, rc);
+    if (r == 1) userTune(out); else if (r == 2) { applyMode(rc.mode); layoutAll(); radioSetMode(rc.mode); userTune(rc.hz); }
+}
+
+// ================= actions =================
+static void dspSelUpdate(int which, bool on) { if (on) { g_dspSel = which; return; } if (g_dspSel == which) { g_dspSel = g_rx.nrOn.load() ? 1 : g_rx.nbRfOn.load() ? 2 : g_rx.nbIfOn.load() ? 3 : 0; } }
+static void doButton(int id) {
+    if (id == B_SPL || id == B_SPR) { int n = g_fftN; if (id == B_SPR) n = std::min(262144, n * 2); else n = std::max(256, n / 2); if (n != g_fftN) { g_fftN = n; applyFft(); } return; }   // comme HDSDR : > = RBW plus fin, < = plus large
+    if (id == B_AFSPL || id == B_AFSPR) { int n = g_afN; if (id == B_AFSPR) n = std::min(32768, n * 2); else n = std::max(256, n / 2); if (n != g_afN) { g_afN = n; applyAfFft(); } return; }
+    if (id == B_SDRDEV) { openDevice(); return; } if (id == B_SOUND) { openAudio(); return; } if (id == B_FULL) { toggleFull(); return; }
+    if (id == B_MINI) { ShowWindow(g_hwnd, SW_MINIMIZE); return; } if (id == B_EXIT) { DestroyWindow(g_hwnd); return; }
+    if (id == B_AGCCYC) { g_agcSel = (g_agcSel + 1) & 3; g_rx.agcMode = g_agcSel; return; }   // comme HDSDR : Slow > Off > Fast > Med > Slow
+    if (id == B_START) { if (g_running) stopAll(); else startAll(); }
+    else if (id >= B_MODE && id < B_MODE + M_COUNT) { { int nm = id - B_MODE, v = g_vfoB ? 1 : 0; bool same = g_rx.mode.load() == nm; bool canAlt = nm == M_CW || nm == M_DIG || nm == M_FM || nm == M_AM || nm == M_SAM;
+          if (same && canAlt) g_modeAlt[v] = !g_modeAlt[v]; else g_modeAlt[v] = false;      // second clic sur le meme mode : variante (CW <-> CW-R...)
+          applyMode(nm); layoutAll(); radioSetMode(nm, g_modeAlt[v]); } }
+    else if (id >= B_AGC && id < B_AGC + 4) { g_agcSel = id - B_AGC; g_rx.agcMode = g_agcSel; }
+    else if (id == B_NOTCH) g_rx.notchOn = !g_rx.notchOn.load();
+    else if (id == B_NB) { g_rx.nbRfOn = !g_rx.nbRfOn.load(); dspSelUpdate(2, g_rx.nbRfOn.load()); } else if (id == B_NBIF) { g_rx.nbIfOn = !g_rx.nbIfOn.load(); dspSelUpdate(3, g_rx.nbIfOn.load()); }
+    else if (id == B_NR) { g_rx.nrOn = !g_rx.nrOn.load(); dspSelUpdate(1, g_rx.nrOn.load()); } else if (id == B_ANOTCH) g_rx.anotchOn = !g_rx.anotchOn.load(); else if (id == B_AFC) g_rx.afcOn = !g_rx.afcOn.load();
+    else if (id == B_MUTE) g_rx.mute = !g_rx.mute.load();
+    else if (id == B_LOCK) g_loLock = !g_loLock;
+    else if (id == B_LOEQ) setLo(g_rxHz);
+    else if (id == B_ZOOMP) { if (g_zoom < 512) { g_zoom *= 2; g_viewC = g_rxHz; } }
+    else if (id == B_ZOOMM) { if (g_zoom > 1) { g_zoom = std::max(1.0, g_zoom / 2); if (g_zoom == 1) g_viewC = g_lo; } }
+    else if (id == B_PEAK) g_peakHold = !g_peakHold;
+    else if (id == B_AUTO) { float mx = -200; double s = 0; int c = 0; for (float v : g_line) { mx = std::max(mx, v); s += v; c++; } float mn = c ? (float)(s / c) : -120; g_refDb = std::min(0.f, mx + 10); g_rangeDb = std::max(40.f, g_refDb - (mn - 8)); }
+    else if (id == B_HRL) { g_hrlOn = !g_hrlOn; if (!g_hrlOn) g_hrlConn = false; }
+    else if (id == B_CTL) g_hrlCtl = !g_hrlCtl;
+    else if (id == B_SET) openSettings(); else if (id == B_EQ) openEq(); else if (id == B_MEM) openFreqMgr(); else if (id == B_HELP) showHelp();
+    else if (id == B_RECAF) { if (!g_recAfOn) toggleRecAf(); } else if (id == B_RECIQ) toggleRecIq();
+    else if (id == B_VFO) {   // VFO A <-> VFO B : la frequence affichee est celle du VFO choisi
+        g_vfoB = !g_vfoB; g_lastRadioMode.clear(); long long fa = g_radioHz, fb = g_radioHzB; if (fb < 10000) fb = fa; double want = g_vfoB ? (double)fb : (double)fa;
+        if (fa > 0) { if (g_ifMode) { double fs0 = ColibriDevice::rateHz(g_rateCode); g_tuneOff = clampf(want - g_dial, -0.36 * fs0, 0.36 * fs0); ifRecenter(); updateMirror(); } else { setLo(want); setRx(want); } }
+        g_status = g_vfoB ? L"VFO B : accord = VFO B du poste" : L"VFO A : accord = VFO A du poste"; }
+    else if (id == B_SYNC) { g_sync = !g_sync; if (g_sync) { g_lastRadio = 0; g_lastRadioMode.clear(); g_tuneOff = 0; applyRadioState(); } g_status = g_sync ? L"Sync : la réception reprend la fréquence et le mode de l'émetteur" : L"Sync coupé : accord libre, rien n'est envoyé à l'émetteur"; }
+    else if (id == B_MUTEPTT) { g_muteOnTx = !g_muteOnTx; }
+    else if (id == B_STOPREC) { if (g_recAfOn) toggleRecAf(); if (g_recIqOn) toggleRecIq(); }
+    else if (id == B_PAUSE) { if (g_recAfOn) g_recAf.paused = !g_recAf.paused.load(); }
+    else if (id == B_RECDIR) { CreateDirectoryW(g_recDir.c_str(), nullptr); ShellExecuteW(nullptr, L"open", g_recDir.c_str(), nullptr, nullptr, SW_SHOWNORMAL); }
+    else if (id == B_PLAY || id == B_RW || id == B_FF || id == B_LOOP) g_status = L"Lecture de fichiers WAV : pas encore disponible";
+    else if (id == B_STEPM) { if (g_step > 1) g_step /= 10; } else if (id == B_STEPP) { if (g_step < 1000000) g_step *= 10; }
+    else if (id >= B_RATE && id < B_RATE + 7) { g_rateCode = RATE_CODES[id - B_RATE]; if (g_running) startAll(); std::fill(g_wf.begin(), g_wf.end(), 0); }
+    else if (id >= B_BAND && id < B_BAND + (int)g_bands.size()) setBandIdx(id - B_BAND);
+}
+static void sliderSetFromX(int i, int x, int y = 0) { Sld& s = g_slds[i];
+    if (s.style == 9) { double t = clampf(1.0 - (double)(y - (s.r.top + 5)) / (s.r.bottom - s.r.top - 10), 0, 1); s.set(s.mn + t * (s.mx - s.mn)); return; } int lw = (s.style == 2 || s.style == 3) ? 4 : 92, vw = (s.style == 2 || s.style == 3) ? 4 : 44; int tx1 = s.r.left + lw, tx2 = s.r.right - vw; double t = clampf((double)(x - tx1) / (tx2 - tx1), 0, 1); s.set(s.mn + t * (s.mx - s.mn)); }
+static void digitStepRow(const RECT& row, bool tune, int x, int y, int dir) {
+    int xs[8]; wchar_t dg[8]; int fi; double base = tune ? g_rxHz : g_lo; freqDigits(base, row, xs, dg, &fi);
+    int pos = -1; for (int i = fi; i < 8; i++) if (x >= xs[i] && x < xs[i] + DIGW) { pos = i; break; }
+    if (pos < 0) return; (void)y;
+    double st = pow(10.0, 7 - pos);
+    if (tune) userTune((floor(g_rxHz / st + 1e-9) + dir) * st);      // le chiffre change, ceux de poids plus faible passent a zero
+    else if (!g_ifMode) setLo(g_lo + dir * st);
+}
+// bords du filtre dans l'affichage audio (glisser avec le bouton gauche)
+static int afEdgeAt(int x) {
+    int md = g_rx.mode.load(); int W_ = R_afSpec.right - R_afSpec.left; double lo = isSsb(md) ? g_rx.bwLo.load() : 0, hi = g_rx.bwHi.load();
+    int xl = R_afSpec.left + (int)(lo / afSpan() * W_), xh = R_afSpec.left + (int)(hi / afSpan() * W_);
+    if (isSsb(md) && abs(x - xl) < 7) return 6; if (abs(x - xh) < 7) return 7; return 0;
+}
+
+#include "keys.inc"
+static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
+    switch (m) {
+    case WM_CREATE: SetTimer(h, 1, 33, nullptr); return 0;
+    case WM_SIZE: { int W_ = LOWORD(lp), H_ = HIWORD(lp); if (W_ > 0 && H_ > 0) layout(W_, H_); return 0; }
+    case WM_APP + 7: { std::wstring* m = (std::wstring*)lp; if (m) { g_status = *m; delete m; } return 0; }
+    case WM_TIMER: {
+        if (g_running && !g_baseSet && GetTickCount() - g_runStart > 2500) { g_lostBase = g_dev.overruns(); g_baseSet = true; }
+        applyRadioState(); memAutoTick(); updateSpectrum(); InvalidateRect(h, nullptr, FALSE); alignTick(); attAutoTick();
+        { static bool osInit = false, osOn = false; static DWORD osT = 0; static wchar_t os[8] = {}; if (!osInit) { osInit = true; GetEnvironmentVariableW(L"COLIBRI_OPENSETTINGS", os, 8); osT = GetTickCount(); }   // essai : ouvre la fenetre de reglages puis la ferme
+          if (os[0] && !osOn && g_running && GetTickCount() - osT > 9000) { osOn = true; wchar_t w0 = os[0]; os[0] = 0; osT = GetTickCount(); if (w0 == L'2') openCalibration(); else if (w0 == L'3') openDevice(); else openSettings(); }
+          if (osOn && GetTickCount() - osT > 9000) { HWND fw = FindWindowW(L"CLForm", nullptr); if (fw) PostMessageW(fw, WM_CLOSE, 0, 0); osOn = false; } }
+        { static wchar_t pk[MAX_PATH] = {}; static bool pkInit = false; static DWORD pkT0 = 0; if (!pkInit) { pkInit = true; GetEnvironmentVariableW(L"COLIBRI_PEAKS", pk, MAX_PATH); pkT0 = GetTickCount(); }
+          if (pk[0] && g_running && GetTickCount() - pkT0 > 14000) { dumpPeaks(pk); pk[0] = 0; PostMessageW(h, WM_CLOSE, 0, 0); } }
+        { static DWORD lt = 0; DWORD nw = GetTickCount(); if (nw - lt > 700) { lt = nw; std::wstring tt = buildTitle(); static std::wstring last; if (tt != last) { last = tt; SetWindowTextW(h, tt.c_str()); } } }
+        if (g_running && !g_dev.running()) g_status = L"Flux interrompu";
+        return 0; }
+    case WM_GETMINMAXINFO: { MINMAXINFO* mi = (MINMAXINFO*)lp; mi->ptMinTrackSize.x = 1100; mi->ptMinTrackSize.y = 720; return 0; }
+    case WM_MOUSELEAVE: g_mx = g_my = -1; return 0;
+    case WM_ERASEBKGND: return 1;
+    case WM_PAINT: { PAINTSTRUCT ps; HDC dc = BeginPaint(h, &ps); RECT rc; GetClientRect(h, &rc); paint(dc, rc.right, rc.bottom); EndPaint(h, &ps); return 0; }
+    case WM_MOUSEMOVE: {
+        int x = GET_X_LPARAM(lp), y = GET_Y_LPARAM(lp); POINT pt = { x, y };
+        g_mx = x; g_my = y; { static bool tr = false; if (!tr) { TRACKMOUSEEVENT te = { sizeof(te), TME_LEAVE, h, 0 }; TrackMouseEvent(&te); tr = true; } }
+        int hb = -1; for (size_t i = 0; i < g_btns.size(); i++) if (PtInRect(&g_btns[i].r, pt)) hb = (int)i; g_hoverBtn = hb;
+        if (g_drag == 1) userTune(snapStep(xToFreq(x)));
+        else if (g_drag == 2 || g_drag == 3) {
+            int md = g_rx.mode.load(); double f = xToFreq(x) - g_rxHz - g_rx.ifShift.load(); double d = (md == M_LSB) ? -f : f;
+            if (isSsb(md)) { float lo = g_rx.bwLo.load(), hi = g_rx.bwHi.load(); if (g_drag == 2) lo = (float)clampf(d, 0, hi - 50); else hi = (float)clampf(d, lo + 50, 15000); g_lohi[md][0] = lo; g_lohi[md][1] = hi; g_rx.bwLo = lo; g_rx.bwHi = hi; }
+            else { g_lohi[md][1] = (float)clampf(fabs(f), 50, 15000); g_rx.bwHi = g_lohi[md][1]; }
+        }
+        else if (g_drag == 5 && g_dragSld >= 0) sliderSetFromX(g_dragSld, x, y);
+        else if (g_drag == 8) setSquelchFromDial(x, y);
+        else if (g_drag == 11) { double z = clampf(g_zoom0 * pow(2.0, (g_dragY - y) / 90.0), 1.0, 512.0); if (z < 1.001) z = 1.0; if (fabs(z - g_zoom) > 1e-6) { g_zoom = z; g_viewC = (z <= 1.0) ? g_lo : g_rxHz; } }
+        else if (g_drag == 9) { int rfH = R_bot.top - 22; double r = g_swap ? (double)(rfH - y + 10) / rfH : (double)(y - 10) / rfH; g_rfSplit = clampf(r, 0.1, 0.9); layoutAll(); }
+        else if (g_drag == 10) { int top = std::min<int>(R_afWf.top, R_afSpec.top), bot = std::max<int>(R_afWf.bottom, R_afSpec.bottom); int avail = bot - top; double r = g_swap ? (double)(bot - y - 9) / avail : (double)(y - top - 9) / avail; g_afSplit = clampf(r, 0.1, 0.9); layoutAll(); }
+        else if (g_drag == 6 || g_drag == 7) { int md = g_rx.mode.load(); int W_ = R_afSpec.right - R_afSpec.left; double hz = clampf((double)(x - R_afSpec.left) / W_ * afSpan(), 0, 12000);
+            float lo = g_rx.bwLo.load(), hi = g_rx.bwHi.load(); if (g_drag == 6) lo = (float)clampf(hz, 0, hi - 50); else hi = (float)clampf(hz, isSsb(md) ? lo + 50 : 100, 12000);
+            if (!isSsb(md)) lo = 0; g_lohi[md][0] = lo; g_lohi[md][1] = hi; g_rx.bwLo = lo; g_rx.bwHi = hi; }
+        return 0; }
+    case WM_LBUTTONDOWN: {
+        int x = GET_X_LPARAM(lp), y = GET_Y_LPARAM(lp); POINT pt = { x, y }; SetFocus(h);
+        for (auto& d : g_drops) if (PtInRect(&d.r, pt)) { POINT p = { d.r.left, d.r.bottom }; ClientToScreen(h, &p); d.open(p.x, p.y); return 0; }
+        for (auto& b : g_btns) if (PtInRect(&b.r, pt)) { if (b.id == B_OPT) { POINT p = { b.r.right, b.r.top }; ClientToScreen(h, &p); menuOptions(p.x, p.y); } else doButton(b.id); return 0; }
+        for (size_t i = 0; i < g_slds.size(); i++) { RECT r = g_slds[i].r; if (g_slds[i].vis && !g_slds[i].vis()) continue; if (g_slds[i].style == 0) r.left += 88; if (g_slds[i].style == 9) { r.left -= 6; r.right += 6; } if (PtInRect(&r, pt)) { g_drag = 5; g_dragSld = (int)i; sliderSetFromX((int)i, x, y); SetCapture(h); return 0; } }
+        if (PtInRect(&R_freq, pt)) { digitStepRow(R_freq, true, x, y, (y > (R_freq.top + R_freq.bottom) / 2) ? -1 : +1); return 0; }
+        if (PtInRect(&R_loRow, pt)) { digitStepRow(R_loRow, false, x, y, +1); return 0; }
+        if (PtInRect(&R_meter, pt)) { g_meterDb = !g_meterDb; return 0; }
+        if (PtInRect(&R_dial, pt)) { g_drag = 8; setSquelchFromDial(x, y); SetCapture(h); return 0; }
+        { RECT a = R_scale; InflateRect(&a, 0, 3); if (PtInRect(&a, pt) && (y <= R_scale.top + 4 || y >= R_scale.bottom - 4 || true)) { g_drag = 9; SetCapture(h); return 0; } }
+        { RECT a = R_afScale; InflateRect(&a, 0, 3); if (PtInRect(&a, pt)) { g_drag = 10; SetCapture(h); return 0; } }
+        if (PtInRect(&R_afSpec, pt) || PtInRect(&R_afWf, pt)) {
+            int e = PtInRect(&R_afSpec, pt) ? afEdgeAt(x) : 0; if (e) { g_drag = e; SetCapture(h); return 0; }
+            if (!g_rx.notchOn.load() && PtInRect(&R_afSpec, pt)) { int md1 = g_rx.mode.load(); int W3 = R_afSpec.right - R_afSpec.left; double hz = clampf((double)(x - R_afSpec.left) / W3 * afSpan(), 0, 12000); double lo1 = isSsb(md1) ? g_rx.bwLo.load() : 0, hi1 = g_rx.bwHi.load();
+                bool useLo = isSsb(md1) && fabs(hz - lo1) < fabs(hz - hi1); if (useLo) g_lohi[md1][0] = (float)clampf(hz, 0, hi1 - 50); else g_lohi[md1][1] = (float)clampf(hz, lo1 + 50, 12000);
+                g_rx.bwLo = g_lohi[md1][0]; g_rx.bwHi = g_lohi[md1][1]; g_drag = useLo ? 6 : 7; SetCapture(h); return 0; }
+            if (g_rx.notchOn.load()) {   // Notch actif : un clic ajoute un notch, un clic sur un notch existant le supprime
+                int W2 = R_afSpec.right - R_afSpec.left; double hz = (double)(x - R_afSpec.left) / W2 * afSpan(); double tol = std::max(8.0, (double)g_rx.notchBw.load()) * 0.7;
+                int hit = -1; for (size_t k = 0; k < g_notches.size(); k++) if (fabs(g_notches[k] - hz) < tol) hit = (int)k;
+                if (hit >= 0) g_notches.erase(g_notches.begin() + hit); else if (g_notches.size() < 10) g_notches.push_back(hz); pushNotches();
+            } return 0; }
+        if (PtInRect(&R_spec, pt) || PtInRect(&R_wf, pt) || PtInRect(&R_scale, pt)) {
+            int md = g_rx.mode.load(); double f1, f2; passband(f1, f2); int x1 = freqToX(f1), x2 = freqToX(f2);
+            if (PtInRect(&R_spec, pt) && abs(x - x1) < 6) g_drag = (md == M_LSB) ? 3 : 2;
+            else if (PtInRect(&R_spec, pt) && abs(x - x2) < 6) g_drag = (md == M_LSB) ? 2 : 3;
+            else g_drag = 1;
+            if (!isSsb(md) && (g_drag == 2 || g_drag == 3)) g_drag = 3;
+            SetCapture(h); if (g_drag == 1) userTune(snapStep(xToFreq(x)));
+        }
+        return 0; }
+    case WM_RBUTTONDOWN: {
+        int x = GET_X_LPARAM(lp), y = GET_Y_LPARAM(lp); POINT pt = { x, y };
+        for (auto& sd : g_slds) if (sd.label == L"AGC Thresh." && PtInRect(&sd.r, pt)) {    // clic droit sur la ligne AGC : CAG auto (comme ExpertSDR3)
+            bool au = g_rx.agcAuto.load(); double snr = g_rx.agcSnrDb.load();
+            std::vector<FormField> F = { FormField::Section(L"AGC"), FormField::Check(L"Auto gain (le seuil suit le bruit de fond)", &au), FormField::Num(L"Signal/Noise", &snr, 6, 60, L"dB") };
+            if (runForm(g_hwnd, L"AGC", F)) { g_rx.agcSnrDb = (float)snr; g_rx.agcAuto = au; saveSettings(); } return 0; }
+        for (auto& b : g_btns) if (b.id == B_RECDIR && PtInRect(&b.r, pt)) {
+            BROWSEINFOW bi = {}; bi.hwndOwner = h; bi.lpszTitle = L"Dossier des enregistrements"; bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE; PIDLIST_ABSOLUTE pid = SHBrowseForFolderW(&bi);
+            if (pid) { wchar_t pth[MAX_PATH] = {}; if (SHGetPathFromIDListW(pid, pth)) { g_recDir = pth; saveSettings(); g_status = L"Dossier des enregistrements : " + g_recDir; } CoTaskMemFree(pid); } return 0; }
+        for (auto& b : g_btns) if (b.id == B_NOTCH && PtInRect(&b.r, pt)) { g_notches.clear(); pushNotches(); g_status = L"Notchs manuels effacés"; return 0; }
+        if (PtInRect(&R_afSpec, pt) && g_rx.notchOn.load()) { double bw = g_rx.notchBw.load(); if (promptNum(L"Notch", L"Largeur des notchs", bw, L"Hz")) g_rx.notchBw = (float)clampf(bw, 5, 500); return 0; }
+        if (PtInRect(&R_freq, pt)) { openKeypad(); return 0; }      // clic droit sur la frequence : clavier
+        if (PtInRect(&R_spec, pt) || PtInRect(&R_wf, pt) || PtInRect(&R_scale, pt)) { g_drag = 11; g_dragY = y; g_zoom0 = g_zoom; SetCapture(h); }   // clic droit maintenu : zoom (haut = agrandir, bas = reduire)
+        return 0; }
+    case WM_MBUTTONDOWN: { int x = GET_X_LPARAM(lp), y = GET_Y_LPARAM(lp); POINT pt = { x, y };
+        if (PtInRect(&R_freq, pt)) { digitStepRow(R_freq, true, x, y, -1); return 0; } if (PtInRect(&R_loRow, pt)) { digitStepRow(R_loRow, false, x, y, -1); return 0; }
+        return 0; }   // clic milieu ailleurs : rien (le decalage de FI n'existe plus)
+    case WM_LBUTTONUP: case WM_RBUTTONUP: if (g_drag) { g_drag = 0; g_dragSld = -1; ReleaseCapture(); } return 0;
+    case WM_MOUSEWHEEL: {
+        POINT pt = { GET_X_LPARAM(lp), GET_Y_LPARAM(lp) }; ScreenToClient(h, &pt); int d = GET_WHEEL_DELTA_WPARAM(wp) > 0 ? 1 : -1;
+        if (PtInRect(&R_freq, pt)) { digitStepRow(R_freq, true, pt.x, pt.y, d); return 0; }
+        if (PtInRect(&R_loRow, pt)) { digitStepRow(R_loRow, false, pt.x, pt.y, d); return 0; }
+        if (PtInRect(&R_afSpec, pt) && g_rx.notchOn.load()) { double bw = g_rx.notchBw.load(); bw = clampf(d > 0 ? bw * 1.25 : bw / 1.25, 5, 500); g_rx.notchBw = (float)bw; g_status = W(L"Largeur des notchs : %.0f Hz", bw); return 0; }
+        if (PtInRect(&R_meter, pt) || PtInRect(&R_dial, pt)) return 0;   // le niveau S9 ne se regle que dans Calibration
+        for (size_t i = 0; i < g_slds.size(); i++) if ((!g_slds[i].vis || g_slds[i].vis()) && PtInRect(&g_slds[i].r, pt)) { Sld& s = g_slds[i]; s.set(clampf(s.get() + d * (s.mx - s.mn) / 50.0, s.mn, s.mx)); return 0; }
+        if (!(PtInRect(&R_wf, pt) || PtInRect(&R_scale, pt) || PtInRect(&R_spec, pt))) return 0;
+        if (GetKeyState(VK_SHIFT) & 0x8000) { if (d > 0 && g_zoom < 512) { g_zoom *= 2; g_viewC = g_rxHz; } else if (d < 0 && g_zoom > 1) { g_zoom = std::max(1.0, g_zoom / 2); g_viewC = (g_zoom == 1) ? g_lo : g_rxHz; } return 0; }
+        if (g_wheelInv) d = -d;
+        if (g_wheelMode == 1 && !g_ifMode) setLo(g_lo + d * (double)g_step); else if (g_wheelMode == 2) { if (d > 0 && g_zoom < 512) { g_zoom *= 2; g_viewC = g_rxHz; } else if (d < 0 && g_zoom > 1) { g_zoom = std::max(1.0, g_zoom / 2); g_viewC = (g_zoom == 1) ? g_lo : g_rxHz; } } else userTune(stepFreq(g_rxHz, d));
+        return 0; }
+    case WM_KEYDOWN: case WM_SYSKEYDOWN: if (onKey(wp)) return 0; if (m == WM_SYSKEYDOWN) break; return 0;
+    case WM_CLOSE:
+        if (g_recAfOn) {
+            int r = MessageBoxW(h, L"Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.", L"ColibrinanoLink", MB_YESNOCANCEL | MB_ICONQUESTION);
+            if (r == IDCANCEL) return 0;
+            g_rx.recAf = nullptr; Sleep(30); std::wstring wav = g_recAf.path(); g_recAf.close(); g_recAfOn = false;
+            if (r == IDYES) { std::wstring mp3 = wav.substr(0, wav.size() - 3) + L"mp3"; if (wavToMp3(wav, mp3, 48000, 1)) DeleteFileW(wav.c_str()); }
+            else DeleteFileW(wav.c_str());
+        }
+        DestroyWindow(h); return 0;
+    case WM_DESTROY: KillTimer(h, 1); if (!g_noSave) saveSettings(); g_hrlRun = false; stopAll(); PostQuitMessage(0); return 0;
+    }
+    return DefWindowProcW(h, m, wp, lp);
+}
+
+int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, PWSTR, int nShow) {
+    wchar_t exe[MAX_PATH]; GetModuleFileNameW(nullptr, exe, MAX_PATH); std::wstring p = exe; p = p.substr(0, p.find_last_of(L"\\/") + 1); SetCurrentDirectoryW(p.c_str());
+    ULONG_PTR gdiTok = 0; gp::GdiplusStartupInput gsi; gp::GdiplusStartup(&gdiTok, &gsi, nullptr);
+    g_status = L"Arrêtée"; ensureDirs(); loadCalibration(); buildPalette(); loadSettings(); applyFft(); applyAfFft();
+    auto mk = [&](int h_, int w, const wchar_t* f) { LOGFONTW l = {}; l.lfHeight = -h_; l.lfWeight = w; wcscpy_s(l.lfFaceName, f); l.lfQuality = CLEARTYPE_QUALITY; return CreateFontIndirectW(&l); };
+    fSmall = mk(13, FW_SEMIBOLD, L"Segoe UI"); fTiny = mk(12, FW_NORMAL, L"Segoe UI"); fMed = mk(17, FW_SEMIBOLD, L"Segoe UI"); fFreq = mk(36, FW_SEMIBOLD, L"Segoe UI"); fBig = mk(31, FW_SEMIBOLD, L"Segoe UI"); fStamp = mk(12, FW_NORMAL, L"Consolas"); fDial = mk(10, FW_SEMIBOLD, L"Segoe UI");
+    WNDCLASSW wc = {}; wc.lpfnWndProc = WndProc; wc.hInstance = hi; wc.lpszClassName = L"ColibrinanoLinkWnd"; wc.hCursor = LoadCursor(nullptr, IDC_ARROW); wc.hIcon = LoadIcon(nullptr, IDI_APPLICATION);
+    RegisterClassW(&wc);
+    auto gi = [&](const wchar_t* k, int d) { return (int)GetPrivateProfileIntW(L"General", k, d, g_ini.c_str()); };
+    int wx = gi(L"winX", CW_USEDEFAULT), wy = gi(L"winY", CW_USEDEFAULT), ww = gi(L"winW", 1400), wh = gi(L"winH", 900); if (ww < 1000) ww = 1400; if (wh < 640) wh = 900;
+    g_hwnd = CreateWindowW(wc.lpszClassName, APP_TITLE, WS_OVERLAPPEDWINDOW | WS_VISIBLE, wx, wy, ww, wh, nullptr, nullptr, hi, nullptr);
+    ShowWindow(g_hwnd, gi(L"zoomed", 0) ? SW_SHOWMAXIMIZED : nShow);
+    g_hrlThr = CreateThread(nullptr, 0, hrlProc, nullptr, 0, nullptr);
+    startAll();
+    MSG msg; while (GetMessageW(&msg, nullptr, 0, 0)) { TranslateMessage(&msg); DispatchMessageW(&msg); }
+    gp::GdiplusShutdown(gdiTok);
+    return 0;
+}
+
+
+
+

@@ -1,0 +1,83 @@
+﻿ColibrinanoLink 1.00 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
+=============================================================================
+
+=== FRANCAIS ===
+Logiciel de reception pour la cle ColibriNANO (Sunsdr), pilote direct a faible latence (sans ExtIO), avec les fonctions d'HDSDR.
+Tous les reglages se font a l'ecran et sont memorises automatiquement (dossier %APPDATA%\ColibrinanoLink).
+
+LANCEMENT
+- Fermer HDSDR et ExpertSDR3 (la cle n'a qu'un utilisateur a la fois), puis lancer ColibrinanoLink.exe (ftd2xx.dll a cote).
+- Seul le peripherique FTDI nomme « ColibriNANO » est ouvert : les autres adaptateurs USB (CAT d'un poste...) ne sont jamais touches.
+
+TOUCHES (les seules) : ← → accord, ↑ ↓ pas, F1 aide, F2 marche/arret, F5 sortie audio, M muet, F7 menu Options.
+
+BOUTONS DE GAUCHE : SDR-Device, Soundcard [F5], Options [F7], Start/Stop [F2].
+- SDR-Device : cadence IQ (96 k a 2,56 M) et ATT / Preamp : menu deroulant +6 dB (preampli), 0 dB, puis -0,5 a -31,5 dB (attenuateur). Case Auto :
+  l'attenuation suit le niveau du convertisseur (sature = plus d'attenuation, signal faible = on relache puis preampli) ; la valeur reelle s'affiche en direct dans la fenetre.
+- Soundcard [F5] : sortie audio, mode exclusif (latence ≈ 9 ms au total, bloque les autres sons de Windows).
+- Menu Options [F7] : Select Input, Visualization (seulement « Swap Spectrum/Waterfall position »), Reglages divers, Calibration, Misc Options
+  (Autostart ; Show Time in UTC : coche = heure UTC, decoche = heure locale, en bas et dans la cascade), Memoires, Equalizer, Filtres/AGC/squelch, Peak hold, Auto level.
+- Reglages divers : HamRadioLink (serveur, port, suivre / piloter le poste, couper le son pendant mon emission), sortie audio, seuil NB, reduction NR.
+
+AFFICHAGE ET COMMANDES
+- Cascade RF avec heures, spectre RF, spectre et cascade audio (AF), S-metre, frequence a chiffres cliquables (clic haut +1, bas −1, molette).
+- Clic cascade/spectre : accord (poste + SDR). Molette : accord (Maj x10, Ctrl zoom). Clic droit + glisser : zoom. Traits jaunes : bande passante.
+- Modes LSB USB CW DIG AM SAM FM ; VFO A / B (le mode se change sur le VFO choisi) ; Sync (suivre / commander le poste) ; Mute PTT.
+- AGC (clic = Fast/Med/Slow, clic droit sur « AGC Thresh. » = AGC auto) ; NR / NB RF / NB IF (curseur de niveau) ; AFC ; Notch manuel ; ANotch (auto) ; squelch ; egaliseur 10 bandes.
+- REC : audio -> MP3 dans Documents\ColibrinanoLink (pause, stop, bouton dossier ; clic droit sur le bouton dossier = choisir la destination).
+  Fermer la fenetre pendant un REC demande : Oui = enregistrer le QSO (MP3), Non = abandonner, Annuler = rester.
+- FreqMgr (bandes comme HDSDR), clavier de frequence (clic droit sur la frequence) avec liste Mem.
+
+MODE FI DU POSTE (comme HDSDR « SDR on IF output »)
+- La cle recoit la sortie FI 69,450 MHz du poste ; l'affichage est en frequence du poste. HamRadioLink (port 7809) donne frequence, mode, VFO A/B et etat TX.
+
+CALIBRATION (Options > Calibration : le SEUL endroit ou ces valeurs se modifient ; fichier calibration.ini protege par une somme de controle)
+- FI, decalage global, decalages par mode, miroir, horloge, S9 ; « Reinit » rend les valeurs d'origine integrees a l'exe.
+- « Realignement automatique (tous les modes) » : il faut HamRadioLink connecte, Piloter et Sync actifs, VFO A, poste en reception. Le programme accorde le poste
+  sur 7,300 MHz (radiodiffusion 41 m), passe en LSB, USB, CW, CW-R, PKT-U, PKT-L, AM, FM, mesure et corrige chaque decalage, puis remet frequence et mode (≈ 4 min ; jamais d'emission).
+- « Realignement rapide » : meme mesure pour le mode en cours seulement, sans toucher au poste (≈ 20 s).
+PRINCIPE : les radiodiffuseurs ondes courtes emettent sur une grille de 5 kHz. Le programme detecte les raies etroites (> 18 dB au-dessus du bruit), calcule leur ecart au multiple
+de 5 kHz le plus proche, regroupe ces ecarts (histogramme 5 Hz, fenetre ±27 Hz, mediane), puis corrige : ecart < 150 Hz = decalage global (horloge de la cle), plus grand = decalage du mode.
+Il re-mesure 4,5 s apres et inverse le signe si le resultat ne converge pas. Il faut des radiodiffuseurs dans la bande visible (pas sous 1,6 MHz ni sur une bande amateur sans radiodiffusion).
+Premiere procedure complete (26/11/2026) : global -6,8 Hz ; LSB 1520 ; USB -1400 ; CW et CW-R 60 ; PKT-U -1440 ; PKT-L 1560 ; AM et FM 60 ; tous les modes a moins de 0,3 Hz de la grille.
+
+=== ENGLISH ===
+Receiver for the Sunsdr ColibriNANO key: direct low-latency USB driver (no ExtIO) with HDSDR-like features.
+All settings are made on screen and saved automatically (%APPDATA%\ColibrinanoLink).
+
+START: close HDSDR and ExpertSDR3 (one user at a time), run ColibrinanoLink.exe (ftd2xx.dll beside it).
+Only the FTDI device named "ColibriNANO" is opened; other USB adapters (e.g. a radio CAT interface) are never touched.
+
+KEYS (the only ones): Left/Right tune, Up/Down step, F1 help, F2 start/stop, F5 audio output, M mute, F7 Options menu.
+
+LEFT BUTTONS: SDR-Device, Soundcard [F5], Options [F7], Start/Stop [F2].
+- SDR-Device: IQ rate (96 k to 2.56 M) and ATT / Preamp drop-down: +6 dB (preamp), 0 dB, then -0.5 to -31.5 dB (attenuator). Auto: attenuation follows the converter level
+  (clipping = more attenuation, weak signal = release then preamp); the real value is shown live in the window.
+- Soundcard [F5]: audio output, exclusive mode (≈ 9 ms total latency, blocks other Windows sounds).
+- Options menu [F7]: Select Input, Visualization (only "Swap Spectrum/Waterfall position"), Misc settings ("Réglages divers"), Calibration, Misc Options
+  (Autostart; Show Time in UTC: checked = UTC, unchecked = local time, at the bottom and in the waterfall), Memories, Equalizer, Filters/AGC/squelch, Peak hold, Auto level.
+- "Réglages divers": HamRadioLink (server, port, follow / control the radio, mute while I transmit), audio output, NB threshold, NR amount.
+
+DISPLAY AND CONTROLS
+- RF waterfall with time stamps, RF spectrum, AF spectrum and waterfall, S-meter, clickable frequency digits (click top +1, bottom -1, wheel).
+- Click waterfall/spectrum: tune (radio + SDR). Wheel: tune (Shift x10, Ctrl zoom). Right-click + drag: zoom. Yellow lines: passband.
+- Modes LSB USB CW DIG AM SAM FM; VFO A / B (mode changes apply to the selected VFO); Sync (follow / command the radio); Mute PTT.
+- AGC (click = Fast/Med/Slow, right-click on "AGC Thresh." = auto AGC); NR / NB RF / NB IF (level slider); AFC; manual Notch; ANotch (auto); squelch; 10-band equalizer.
+- REC: audio -> MP3 in Documents\ColibrinanoLink (pause, stop, folder button; right-click the folder button to choose the destination).
+  Closing the window during a REC asks: Yes = save the QSO (MP3), No = discard, Cancel = stay.
+- FreqMgr (HDSDR-style bands), frequency keypad (right-click the frequency) with Mem list.
+
+RADIO IF MODE (like HDSDR "SDR on IF output")
+- The key receives the radio's 69.450 MHz IF output; the display shows the radio frequency. HamRadioLink (port 7809) gives frequency, mode, VFO A/B and TX state.
+
+CALIBRATION (Options > Calibration: the ONLY place where these values change; calibration.ini is protected by a checksum)
+- IF, global offset, per-mode offsets, mirror, clock, S9; "Reinit" restores the factory values built into the exe.
+- "Automatic realignment (all modes)": needs HamRadioLink connected, Control and Sync on, VFO A, radio in receive. The program tunes the radio to 7.300 MHz (41 m broadcast),
+  steps through LSB, USB, CW, CW-R, PKT-U, PKT-L, AM, FM, measures and corrects each offset, then restores frequency and mode (≈ 4 min; never transmits).
+- "Quick realignment": same measurement for the current mode only, without touching the radio (≈ 20 s).
+PRINCIPLE: shortwave broadcasters transmit on a 5 kHz grid. The program finds narrow lines (> 18 dB above noise), computes their distance to the nearest 5 kHz multiple,
+clusters these residuals (5 Hz histogram, ±27 Hz window, median), then corrects: residual < 150 Hz = global offset (key clock), larger = mode offset.
+It re-measures 4.5 s later and flips the sign if it does not converge. Broadcasters must be in the visible band (not below 1.6 MHz nor on amateur-only bands).
+First full run (2026-11-26): global -6.8 Hz; LSB 1520; USB -1400; CW and CW-R 60; PKT-U -1440; PKT-L 1560; AM and FM 60; every mode within 0.3 Hz of the grid.
+
+73 de F5PBG

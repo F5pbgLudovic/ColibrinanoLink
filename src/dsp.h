@@ -1,0 +1,238 @@
+// ColibrinanoLink - chaine de reception a faible latence
+#pragma once
+#include <vector>
+#include <complex>
+#include <atomic>
+#include <cmath>
+#include <algorithm>
+#include <mutex>
+#include <stdint.h>
+
+static const double PI = 3.14159265358979323846;
+
+// ---------- FFT radix-2 (float) ----------
+class Fft {
+public:
+    explicit Fft(int n = 8192) { init(n); }
+    void init(int n) {
+        N = n; tw.resize(n / 2); rev.resize(n);
+        for (int i = 0; i < n / 2; i++) tw[i] = std::complex<float>((float)cos(-2 * PI * i / n), (float)sin(-2 * PI * i / n));
+        int lg = 0; while ((1 << lg) < n) lg++;
+        for (int i = 0; i < n; i++) { int r = 0; for (int b = 0; b < lg; b++) if (i & (1 << b)) r |= 1 << (lg - 1 - b); rev[i] = r; }
+    }
+    void run(std::complex<float>* a) const {
+        for (int i = 0; i < N; i++) if (i < rev[i]) std::swap(a[i], a[rev[i]]);
+        for (int len = 2; len <= N; len <<= 1) {
+            int half = len / 2, step = N / len;
+            for (int i = 0; i < N; i += len)
+                for (int j = 0; j < half; j++) { std::complex<float> u = a[i + j], v = a[i + j + half] * tw[j * step]; a[i + j] = u + v; a[i + j + half] = u - v; }
+        }
+    }
+    int N = 0;
+private:
+    std::vector<std::complex<float>> tw; std::vector<int> rev;
+};
+
+// ---------- file audio mono sans verrou (1 producteur / 1 consommateur) ----------
+class AudioRing {
+public:
+    AudioRing() : buf(16384), mask(16383) {}
+    void push(float v) { uint32_t w = wr.load(std::memory_order_relaxed); buf[w & mask] = v; wr.store(w + 1, std::memory_order_release); }
+    bool pop(float& v) { uint32_t r = rd.load(std::memory_order_relaxed); if (r == wr.load(std::memory_order_acquire)) return false; v = buf[r & mask]; rd.store(r + 1, std::memory_order_release); return true; }
+    int fill() const { return (int)(wr.load(std::memory_order_acquire) - rd.load(std::memory_order_acquire)); }
+    void clear() { rd.store(wr.load()); }
+    std::atomic<int> devPad{0};
+    uint32_t pushed() const { return wr.load(); } uint32_t popped() const { return rd.load(); }
+private:
+    std::vector<float> buf; uint32_t mask; std::atomic<uint32_t> wr{0}, rd{0};
+};
+
+// ---------- file IQ sans verrou (lecture USB -> traitement) ----------
+class IqRing {
+public:
+    explicit IqRing(int lg = 21) : buf((size_t)1 << lg), mask(((uint32_t)1 << lg) - 1) {}
+    void push(const float* p, int n) { uint32_t w = wr.load(std::memory_order_relaxed); for (int i = 0; i < n; i++) buf[(w + i) & mask] = p[i]; wr.store(w + n, std::memory_order_release); }
+    int avail() const { return (int)(wr.load(std::memory_order_acquire) - rd.load(std::memory_order_relaxed)); }
+    void pop(float* p, int n) { uint32_t r = rd.load(std::memory_order_relaxed); for (int i = 0; i < n; i++) p[i] = buf[(r + i) & mask]; rd.store(r + n, std::memory_order_release); }
+    void clear() { rd.store(wr.load()); }
+private:
+    std::vector<float> buf; uint32_t mask; std::atomic<uint32_t> wr{0}, rd{0};
+};
+
+// ---------- biquad (double) ----------
+struct Biquad {
+    double b0 = 1, b1 = 0, b2 = 0, a1 = 0, a2 = 0;
+    void lowpass(double fs, double fc, double q) {
+        double w = 2 * PI * fc / fs, c = cos(w), s = sin(w), al = s / (2 * q), a0 = 1 + al;
+        b0 = (1 - c) / 2 / a0; b1 = (1 - c) / a0; b2 = b0; a1 = -2 * c / a0; a2 = (1 - al) / a0;
+    }
+    void notch(double fs, double f0, double q) {
+        double w = 2 * PI * f0 / fs, c = cos(w), s = sin(w), al = s / (2 * q), a0 = 1 + al;
+        b0 = 1 / a0; b1 = -2 * c / a0; b2 = 1 / a0; a1 = -2 * c / a0; a2 = (1 - al) / a0;
+    }
+    void peaking(double fs, double f0, double q, double gainDb) {
+        double A = pow(10.0, gainDb / 40), w = 2 * PI * f0 / fs, c = cos(w), s = sin(w), al = s / (2 * q), a0 = 1 + al / A;
+        b0 = (1 + al * A) / a0; b1 = -2 * c / a0; b2 = (1 - al * A) / a0; a1 = -2 * c / a0; a2 = (1 - al / A) / a0;
+    }
+};
+struct BiquadState { double z1 = 0, z2 = 0; };
+static inline double bq(const Biquad& c, BiquadState& s, double x) { double y = c.b0 * x + s.z1; s.z1 = c.b1 * x - c.a1 * y + s.z2; s.z2 = c.b2 * x - c.a2 * y; return y; }
+
+
+// ---------- notch automatique (annulation de battements) ----------
+// Analyse FFT 8192 points (6 Hz) toutes les 21 ms. Une raie est retenue si elle est (1) etroite, (2) nettement au-dessus du fond voisin et
+// (3) presente aux memes bins sur plusieurs analyses de suite : une porteuse repond en ~0,1 s, la parole (harmoniques qui bougent) ne passe pas.
+// Chaque raie recoit un notch tres etroit (10 Hz) qui suit sa derive ; jusqu'a 8 raies en meme temps.
+class AutoNotch {
+public:
+    static const int N = 4096, HOP = 512, MAXT = 8;
+    AutoNotch() : fft(N), win(N), buf(N, 0.0f), ps(N / 2, 0.0f), cs(N / 2 + 1, 0.0), a(N) { for (int i = 0; i < N; i++) win[i] = (float)(0.5 - 0.5 * cos(2 * PI * i / (N - 1))); }
+    void setRate(double fs) { fs_ = fs; reset(); }
+    void reset() { std::fill(buf.begin(), buf.end(), 0.0f); std::fill(ps.begin(), ps.end(), 0.0f); for (auto& t : tn) { t.on = false; t.life = 0; t.st = BiquadState(); } cnt = 0; pos = 0; }
+    double run(double x) {
+        buf[pos] = (float)x; pos = (pos + 1) & (N - 1);
+        if (++cnt >= HOP) { cnt = 0; analyse(); }
+        double y = x;
+        for (auto& t : tn) if (t.on) y = bq(t.bq, t.st, y);
+        return y;
+    }
+    int activeCount() const { int n = 0; for (auto& t : tn) if (t.on) n++; return n; }
+private:
+    struct Tone { double f = 0, lastF = 0; int life = 0; bool on = false; Biquad bq; BiquadState st; };
+    struct Cand { double f, r; };
+    void analyse() {
+        for (int i = 0; i < N; i++) a[i] = std::complex<float>(buf[(pos + i) & (N - 1)] * win[i], 0.f);
+        fft.run(a.data());
+        const double bin = fs_ / N; const int k0 = std::max(22, (int)(200.0 / bin)), k1 = std::min(N / 2 - 60, (int)(5500.0 / bin));
+        for (int k = 0; k < N / 2; k++) { float p = std::norm(a[k]); ps[k] = 0.5f * ps[k] + 0.5f * p; }
+        cs[0] = 0; for (int k = 0; k < N / 2; k++) cs[k + 1] = cs[k] + ps[k];
+        Cand cand[MAXT]; int nc = 0;
+        for (int k = k0; k < k1; k++) {
+            float pk = ps[k]; if (!(pk >= ps[k - 1] && pk >= ps[k - 2] && pk > ps[k + 1] && pk >= ps[k + 2])) continue;
+            if (pk < 12.0f * std::max(ps[k - 3], ps[k + 3])) continue;                    // raie etroite (lobe principal de la fenetre seulement)
+            double ref = (cs[k - 4] - cs[k - 20] + cs[k + 21] - cs[k + 5]) / 32.0 + 1e-12;      // fond voisin (hors raie)
+            double r = pk / ref; if (r < 9.0) continue;                                    // au moins ~9,5 dB au-dessus du fond
+            double l = log((double)ps[k - 1] + 1e-20), c0 = log((double)pk + 1e-20), rr = log((double)ps[k + 1] + 1e-20), den = l - 2 * c0 + rr;
+            double dlt = fabs(den) > 1e-9 ? 0.5 * (l - rr) / den : 0.0; if (dlt > 0.5) dlt = 0.5; if (dlt < -0.5) dlt = -0.5;
+            double f = (k + dlt) * bin;
+            int p2 = nc; if (nc < MAXT) nc++; else if (r <= cand[MAXT - 1].r) continue; else p2 = MAXT - 1;
+            while (p2 > 0 && cand[p2 - 1].r < r) { cand[p2] = cand[p2 - 1]; p2--; } cand[p2] = { f, r };
+        }
+        bool used[MAXT] = {};
+        for (auto& t : tn) {       // suivi des raies connues
+            bool hit = false;
+            if (t.life > 0) for (int i = 0; i < nc; i++) if (!used[i] && fabs(cand[i].f - t.f) < 2.5 * bin) { used[i] = true; hit = true; t.f += 0.5 * (cand[i].f - t.f); t.life = std::min(t.life + 1, 40); break; }
+            if (!hit && t.life > 0) { t.life -= 2; if (t.life <= 0) { t.on = false; t.life = 0; t.st = BiquadState(); } }
+        }
+        for (int i = 0; i < nc; i++) {   // nouvelles raies
+            if (used[i]) continue;
+            for (auto& t : tn) if (t.life <= 0) { t.f = cand[i].f; t.life = 1; t.on = false; break; }
+        }
+        for (auto& t : tn) {
+            if (t.life >= 4 && !t.on) { t.on = true; t.bq.notch(fs_, t.f, std::max(6.0, t.f / 10.0)); t.lastF = t.f; }
+            else if (t.on && fabs(t.f - t.lastF) > 0.3) { t.bq.notch(fs_, t.f, std::max(6.0, t.f / 10.0)); t.lastF = t.f; }
+        }
+    }
+    Fft fft; std::vector<float> win, buf, ps; std::vector<double> cs; std::vector<std::complex<float>> a; int cnt = 0, pos = 0; double fs_ = 48000;
+    Tone tn[MAXT];
+};
+
+// ---------- filtre adaptatif de ligne (ALE, NLMS) : NR = sortie predite, notch automatique = erreur ----------
+class AdaptiveLine {
+public:
+    AdaptiveLine(int taps = 64, int delay = 24) : L(taps), D(delay), w(taps, 0.0), u(taps + delay + 1, 0.0) {}
+    double run(double x, double mu, double& err) {
+        for (int i = (int)u.size() - 1; i > 0; i--) u[i] = u[i - 1]; u[0] = x;
+        double y = 0, p = 1e-9;
+        for (int i = 0; i < L; i++) { double v = u[D + i]; y += w[i] * v; p += v * v; }
+        err = x - y; double g = mu * err / p;
+        for (int i = 0; i < L; i++) w[i] += g * u[D + i];
+        return y;
+    }
+    void reset() { std::fill(w.begin(), w.end(), 0.0); std::fill(u.begin(), u.end(), 0.0); }
+private:
+    int L, D; std::vector<double> w, u;
+};
+
+enum Mode { M_LSB, M_USB, M_CW, M_DIG, M_AM, M_SAM, M_FM, M_COUNT };
+static const char* MODE_NAMES[M_COUNT] = { "LSB", "USB", "CW", "DIG", "AM", "SAM", "FM" };
+static inline bool isSsb(int m) { return m <= M_DIG; }
+
+class Recorder;
+
+class Receiver {
+public:
+    Receiver();
+    void setInputRate(int fs);                 // debit IQ de la cle
+    void process(const float* iq, int n);      // fil de traitement
+    AudioRing audio;                           // sortie mono (debit audioRate)
+    int audioRate = 48000;
+
+    // ---- parametres (modifiables depuis l'interface) ----
+    std::atomic<double> offsetHz{0};           // frequence d'ecoute - centre affiche
+    std::atomic<int> mode{M_USB};
+    std::atomic<bool> invert{false};           // inversion de spectre (miroir, echange I/Q)
+    std::atomic<float> bwLo{300}, bwHi{2700};  // bande passante (distance a la porteuse) ; AM/SAM/FM : demi-largeur = bwHi
+    std::atomic<float> ifShift{0};             // decalage de la bande passante (Hz)
+    std::atomic<int> agcMode{2};               // 0 off, 1 rapide, 2 moyen, 3 lent
+    std::atomic<float> agcThreshDb{-90};
+    std::atomic<bool> agcAuto{false}; std::atomic<float> agcSnrDb{28}, agcAutoDb{-100};   // CAG auto : seuil = fond de bruit + S/N (comme ExpertSDR3)       // seuil (dBFS) : gain maximal limite
+    std::atomic<float> volume{0.7f};
+    std::atomic<bool> notchOn{false}; std::atomic<float> notchHz{1000};
+    std::atomic<float> notchF[10]; std::atomic<int> notchN{0}; std::atomic<float> notchBw{50};   // jusqu'a 10 notchs manuels
+    std::atomic<bool> nbRfOn{false}, nbIfOn{false}; std::atomic<float> nbLevel{6}, nbIfLevel{6};
+    std::atomic<bool> nrOn{false}; std::atomic<float> nrAmount{0.5f};     // reduction de bruit (ALE)
+    std::atomic<bool> anotchOn{false};                                   // notch automatique
+    std::atomic<bool> afcOn{false};
+    std::atomic<float> squelchDb{-200};
+    std::atomic<bool> mute{false};
+    std::atomic<bool> txMute{false};           // coupure automatique pendant l'emission du poste
+    std::atomic<int> filterOrder{8};
+    std::atomic<bool> eqOn{false};             // egaliseur audio 10 bandes
+    std::atomic<float> eqDb[10];
+    // ---- mesures ----
+    std::atomic<float> sMeterDb{-140};         // niveau dans la bande passante (dBFS)
+    std::atomic<float> peakDb{-140};
+    std::atomic<uint64_t> samplesIn{0};
+    std::atomic<int> audioFillTarget{384};
+    std::atomic<Recorder*> recAf{nullptr}, recIq{nullptr};
+
+    // instantane du signal IQ (apres inversion), pour le spectre ; renvoie n echantillons
+    void snapshot(std::complex<float>* dst, int n);
+    // instantane de l'audio demodule (avant volume) pour le spectre audio
+    void afSnapshot(float* dst, int n);
+
+private:
+    void rebuild();
+    void demodSample(std::complex<double> y);   // y : echantillon a Fi
+    int fs_ = 192000, D_ = 4; double Fi_ = 48000;
+    // melangeur
+    std::complex<double> rot_{1, 0}, rotInc_{1, 0}; double lastOffset_ = 1e99; int mixCount_ = 0;
+    // decimateur FIR polyphase
+    std::vector<double> taps_; std::vector<double> dI_, dQ_; int dPos_ = 0, dPhase_ = 0;
+    // filtre de canal
+    int lastMode_ = -1; float lastLo_ = -1, lastHi_ = -1, lastShift_ = -9999; int lastOrder_ = -1, lastAgc_ = -1;
+    std::vector<Biquad> chan_; std::vector<BiquadState> sI_, sQ_;
+    double fcen_ = 0, fout_ = 0; double phC_ = 0, phO_ = 0, wC_ = 0, wO_ = 0;
+    bool conj_ = false;
+    // AGC
+    double env_ = 1e-4; double atk_ = 0, dec_ = 0; int hangN_ = 0, hangCnt_ = 0;
+    // detecteurs
+    double dc_ = 0, samTheta_ = 0, samInt_ = 0; std::complex<double> prev_{1, 0};
+    double afcW_ = 0, afcPh_ = 0;
+    // notch audio, egaliseur
+    Biquad nt_; BiquadState nts_; float lastNotch_ = -1;
+    Biquad nt10_[10]; BiquadState nts10_[10]; float lastNF_[10]; float lastNBw_ = -1; AutoNotch an2_;
+    Biquad eq_[10]; BiquadState eqs_[10]; float lastEq_[10];
+    AdaptiveLine nr_{96, 32}, an_{64, 20};
+    // reechantillonneur Fi -> audioRate (Hermite)
+    double rsPos_ = 0; double h_[4] = {0, 0, 0, 0};
+    // blankers
+    double nf_ = 1e-4, nfUp_ = 0, nfDn_ = 0, thrS_ = 1e-5; int autoCnt_ = 0;
+    double nbAvg_ = 0.01, nbIfAvg_ = 1e-6; std::complex<double> nbHold_{0, 0};
+    // anneaux
+    std::vector<std::complex<float>> ring_; std::atomic<uint32_t> ringW_{0};
+    std::vector<float> afRing_; std::atomic<uint32_t> afW_{0};
+    double sAcc_ = 0; int sCnt_ = 0;
+    double volCur_ = 0, sqGate_ = 1.0;
+};

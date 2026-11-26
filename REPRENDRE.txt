@@ -1,0 +1,205 @@
+*** REPRISE : lire REPRISE.md (court). Ce fichier est le journal historique. ***
+
+COLIBRINANOLINK - REPRENDRE (état 2026-11-26)
+=============================================
+But : logiciel de réception pour la clé ColibriNANO (Sunsdr, FTDI FT232H), débit/latence d'ExpertSDR3 + fonctions HDSDR. Dossier : J:\claude\colibrinano
+
+Fichiers
+- src\colibri.*  : pilote direct D2XX (SANS ExtIO). Ouvre uniquement un FTDI dont la description commence par "Colibri".
+- src\dsp.*      : chaîne DSP (mélangeur, décimation FIR, filtre IIR de canal, AGC, USB/LSB/CW/AM/SAM/FM, notch, NB, Hermite -> 48 kHz).
+- src\audio.*    : WASAPI (IAudioClient3 partagé, ou exclusif 16 bits avec le bouton "Audio excl.").
+- src\main.cpp   : interface GDI, spectre/cascade, client HamRadioLink, mode "FI radio".
+- build.bat      : compile (MSVC x86) -> bin\ColibrinanoLink.exe ; bin\ftd2xx.dll = vrai FTDI 32 bits (copie de ftd2xx_real.dll de tests).
+- tests\         : sondes, ftd2xx_proxy (journal des appels FTDI), logs de capture (log_id*.txt).
+- hdsdr_copy\    : copie d'HDSDR avec le ftd2xx intermédiaire (ne montre que la ColibriNANO).
+
+Protocole de la clé (relevé sur la DLL ExtIO officielle)
+- FT_Open, ResetDevice, SetBitMode(0xff,0x00 puis 0x40 = FIFO synchrone), latence 16 (ici 2), USB 65536, flux RTS_CTS, timeouts 16/5.
+- Trames de 11 octets : 55 55 55 55 55 01 <cmd> d0 d1 d2 d3.
+  cmd 01 = fréquence LO : mot 32 bits LE = f * 2^32 / 122,88 MHz (d0..d3).
+  cmd 02 = contrôle : d0 = code débit (1=96k 2=192k 3=384k 4=768k 5=1,536M 6=1,92M 7=2,56M), d2 = (0x02 si code>=5) | 0x08 si en marche, d3 = impulsions 0x40/0x80.
+  cmd 03 = écritures de registres (ADC) d0 d1 ; cmd 04 = synchro. Séquence complète rejouée dans ColibriDevice::start().
+- Flux : paquets de 512 octets = en-tête 8 octets (55 55 55 55 01 + compteur + 2) + 84 échantillons I24,Q24 (little-endian, signés). Compteur = détection des pertes.
+
+Configuration de l'utilisateur (relevée dans HDSDR > Options > RF Front-End)
+- La clé est sur la SORTIE FI 69,450 MHz du poste (FT-2000), "SDR on IF output, controlled by HRD (DDE)", sync complète, Mirror RF Spectrum COCHÉ.
+- Décalages par mode (Hz) : AM 45, FM 45, LSB 1520, USB -1415, CW_U 40, CW_L 50, DIG_U 50, DIG_L 50. Horloge ADC 80 MHz côté HDSDR (undersampling) ; le mot de fréquence de la clé suppose 122,88 MHz.
+- ColibrinanoLink : bouton "FI radio" = LO matériel fixe à 69,450 MHz + décalage de mode, I/Q échangés (miroir). Bouton "HamRadioLink" = lit fréquence/mode par TCP 7809 (texte "get frequency", "get dropdown-text Mode"). "Piloter" = écrit aussi ("set frequency-hz N", "set dropdown Mode X"), jamais l'émission.
+
+ATTENTION SÉCURITÉ
+- La DLL ExtIO d'HDSDR ouvre le périphérique FTDI n°0 = l'adaptateur (FT232R A50285BI) de l'IC-7000 : RTS bouge et le poste passe en émission. Toujours passer par le ftd2xx intermédiaire (tests\ftd2xx_proxy.cpp) ou par mon pilote direct. Poste éteint pendant les essais.
+- Ne pas lancer HDSDR en laissant la sync HRD active sans nécessité (il pilote le poste).
+
+Points à faire / à valider par l'utilisateur
+- Écoute réelle (qualité, latence ressentie), comparer le spectre avec HDSDR (positions des porteuses : signe/valeur des décalages de mode à vérifier).
+- Spectre audio AF + cascade AF comme HDSDR, enregistrement WAV (IQ et audio), NR, NB RF/IF, AFC, ANotch, ECSS, FreqMgr, mémoires, égaliseur, calibration S-mètre.
+- Éditer les décalages de mode et la fréquence FI depuis l'interface (pour l'instant dans ColibrinanoLink.ini : ifHz, ifGlobal, off0..off5).
+- Latence : bloc USB ~2 ms + filtres ~3 ms + audio (partagé 10 ms ; "Audio excl." pour quelques ms). Journal : bin\ColibrinanoLink.ini.log.
+
+
+MISE A JOUR 2026-11-26 (fin de journée) - ColibrinanoLink 1.00 COMPLET (non publié, pas de git)
+- Version livrable : dist\ColibrinanoLink.exe + ftd2xx.dll (vrai FTDI) + LISEZMOI.txt (+ zip). Réglages dans %APPDATA%\ColibrinanoLink
+eglages.ini (automatique).
+- Corrections décisives : (1) FT_SetUSBParameters(in = ~2 ms de signal) au démarrage : à 64 Ko les données arrivaient par blocs de 57 ms = saccades « marteau-piqueur » ; (2) bit 0x01 dans d2 de la commande 02 pendant l'écoute quand LO > 55 MHz (entrée FI 69,45 MHz), sinon le spectre est vide (reproduit l'ExtIO).
+- LO matériel en mode FI = 69 450 000 Hz exact (mot 0x90B00000). Les « décalages par mode » d'HDSDR décalent l'AXE d'affichage (centre = fréquence du poste - décalage), pas le matériel.
+- Miroir du spectre = ACTIVÉ (comme HDSDR) : vérifié, les signaux FT8 de 7,074 MHz retombent au même endroit que dans HDSDR. HDSDR de l'utilisateur tourne à 768 kHz.
+- Latence mesurée : partagé ~25 ms, EXCLUSIF 3,3 ms audio (≈ 9 ms au total), 0 paquet perdu. L'utilisateur confirme : « plus de saccade », « latence vraiment bonne ».
+- Interface : cascade RF + heures, spectre dégradé, spectre/cascade AF, S-mètre, boutons, curseurs, fenêtres Réglages/Filtres/Égaliseur/Mémoires (forms.cpp), HamRadioLink (lecture, Piloter optionnel), enregistrement WAV AF/IQ, NR/ANotch (ALE NLMS), NB RF/IF, AFC SAM.
+- Reste : vérifier le signe/valeur des décalages de mode à l'oreille (case « Inverser le signe » dans Réglages), étalonner le S-mètre, ECSS, FreqMgr complet, publication GitHub si l'utilisateur le demande.
+
+CORRECTIFS 2026-11-26 (soir)
+- Cadences >= 1,5 MHz (codes 5-7, bit 0x02 de d2) : le flux est en I16,Q16 (126 echantillons par paquet de 512 octets, echelle 1/32768), PAS en I24,Q24 (84 par paquet). L'ancien decodage donnait des signaux faux et un debit apparent aux 2/3. Corrige dans ColibriDevice::readLoop ; 96k..2,5M verifies avec signaux.
+- Accord : en mode FI avec HamRadioLink connecte, l'accord reste TOUJOURS egal a celui du poste (plus de decalage possible). Un clic dans le spectre / les chiffres / la molette accorde le poste (« Piloter », actif par defaut) ; sans Piloter, l'accord est verrouille et un message l'indique.
+- Bug corrige : identifiants des boutons de cadence (B_RATE=60..66) en collision avec B_MEM/B_RECAF/B_RECIQ/B_STEPM/B_STEPP/B_HELP ; maintenant B_RATE=100, B_BAND=130. A chaque nouveau bouton, verifier l'absence de chevauchement d'ids.
+- Coupure automatique pendant l'emission : HRL « get button-select TX » (0/1) sonde a chaque cycle ; Receiver::txMute ; case dans Reglages (muteOnTx, defaut actif).
+- Regression corrigee : l'analyse de la frequence HamRadioLink doit se faire AVANT la lecture de l'etat TX (la reponse TX ecrasait la reponse frequence).
+
+INTERFACE 2026-11-26 (soir) : refonte a l'identique d'HDSDR (disposition, boutons, listes, reglettes RF/AF, curseurs de mesure) avec rendu GDI+ lisse
+(spectres en degrade translucide, boutons arrondis, Segoe UI). Source : main.cpp (blocs layout/draw*), forms.cpp. Comportements de souris releves dans HDSDR :
+survol = curseur de mesure RF (ligne rouge, dB@RBW, dB/500 Hz), cascade = freq + heure, AF = ligne verte ; chiffres : clic gauche +1, clic droit/milieu -1 ;
+molette RF = accord (Maj = zoom) ; glisser bords du filtre dans l'affichage AF ; clic sur la lecture du S-metre = S / dB. Etat/latence dans la barre de titre.
+
+
+MISE A JOUR 2026-11-26 (10:45) - demandes de l'utilisateur de 09:26 (retrouvees dans la session 73d4798b) TRAITEES
+- Egaliseur de reception : fenetre a 10 curseurs verticaux (forms.cpp runEqDialog), ecoute en direct, Annuler retablit, Tout a 0 dB.
+- REC (ex bouton rond) : vert au repos, orange + duree en marche, comme SDRLink ; WAV temporaire converti en MP3 a l'arret par Media Foundation (src\mp3.h, test tests\mp3test.cpp), WAV supprime ; si MP3 impossible le WAV est garde. Bouton IQ supprime (IQ WAV reste dans le menu Options).
+- Clic sur le bouton AGC : tourne Fast > Med > Slow, jamais Off (Off par la liste deroulante).
+- Touches HDSDR ajoutees : F2 Start, F3 Reduire, F4 Quitter, F5 Soundcard, F6 Bandwidth, F7 Options, F8 SDR-Device.
+- build.bat : ajout mfplat.lib mfreadwrite.lib mfuuid.lib.
+- RESTE : comparaison commande par commande avec HDSDR (non faite en detail : ECSS = SAM actuellement, FreqMgr = memoires simples, calibration S-metre, signe des decalages de mode a l'oreille). Sauvegarde src\main.cpp.bak3 = avant ces changements.
+
+
+COMPARAISON AVEC HDSDR 2026-11-26 (10:55) - consigne de l'utilisateur : commandes STRICTEMENT au meme endroit, memes facons d'y arriver
+Reference : HDSDR 2.81 lance depuis hdsdr_copy (captures dans shots\h*, sub_*, m_*), raccourcis = hdsdr_copy\hdsdr_keyboard_shortcuts.htm (copie texte : tests\hdsdr_keys.txt).
+FAIT : raccourcis clavier HDSDR (src\keys.inc : F1-F8, F10, F11, lettres B I R G F N A M W C L T Q H, Ctrl/Shift/Alt, quicksave Alt/Ctrl+chiffre...) ;
+  ligne LO (avec A) + Tune a 8 chiffres 07.112.480 aux memes positions ; liste Quicksave 0-9 sous le curseur AGC (a la place de la liste AGC) ;
+  Bandwidth [F6] = panneau « Sampling Rate [Hz] » (Input = cadence cle, Output = 48000) ; filtres/AGC/squelch deplaces dans Options (fin de menu) ;
+  menu Options [F7] reconstruit comme HDSDR (Select Input, Visualization, Input/Output Channel Mode, RF Front-End, Calibration, Recording, DigiMode, Misc Options, Mouse Wheel, DDE, CAT, TX, About) ;
+  Mouse Wheel : direction + mode Tune/LO/Zoom ; Misc : Autostart, UTC, priorite, export reglages ; cascade RF = 79 % de la hauteur comme HDSDR.
+PAS ENCORE FAIT (items grises dans le menu, ou differents) : FreqMgr = tableau HDSDR (Bands : nom/debut/fin/tune/mode/pas + Add New, Insert, Replace, Move Up/Down, Delete, Delete All, couleur) ;
+  Visualization (Show upper/lower display, Collapse Shift+C, Swap S / Ctrl+S, palette, fenetrage FFT) ; Input/Output Channel Mode ; rangee lecteur WAV (rec/play/pause/stop/rew/ff/loop, Shift+P...) ;
+  liste des bandes HDSDR (40m 30m 20m 17m 15m 12m 11m CB 10m 6m 4m FM Air 2m 70cm 23cm 13cm 9cm...) ; cadran S-metre (aspect) ; 'A' encadre ; CW Zap/Peak/Despread (Z P D) ; AFC range (Shift+A) ; sous-menus RF/AF Display ;
+  clic droit/menus contextuels (spectre, S-metre, boutons de mode) pas encore releves dans HDSDR ; Reglages en fin de menu = extras ColibrinanoLink (Equalizer, Filtres, Mirror, FI, Peak hold, IQ).
+Methode : lancer HDSDR (hdsdr_copy\HDSDR.exe, jamais en meme temps que ColibrinanoLink : la cle ne s'ouvre qu'une fois), click.ps1/shot.ps1/crop.ps1 pour cliquer et photographier. Fermer HDSDR ensuite.
+
+
+DEMONSTRATION HDSDR ENREGISTREE 2026-11-26 11:10-11:16 (shots\demo\journal.txt + captures ; tests\rec_demo.ps1, tests\sheet.ps1 = planches) - fonctions reprises dans ColibrinanoLink (11:25)
+FAIT : curseur vertical NR / NB-RF / NB-IF a droite des boutons (visible si la fonction est active, nom au-dessus, comme HDSDR) ; AGC = Slow > Off > Fast > Med > Slow ;
+  notchs manuels : Notch actif + clic dans le spectre audio = ajoute (10 max), clic sur un notch = le supprime, clic droit sur Notch = tout effacer, molette ou clic droit dans le spectre audio = largeur (5 Hz et plus), traits rouges ;
+  notch automatique remplace (dsp.h AutoNotch : detecte les raies stables, moyenne 0,7 s, ne touche pas la parole) : test hors ligne tests\anotch_test.cpp : voix seule 0,00 % de distorsion, battement 1 kHz retire a 99,7 % ;
+  fleches RBW a cote de Spectrum : > = RBW plus fin, < = plus large (RF 256 a 262144 points = 2,9 Hz a 768 kHz ; AF 256 a 32768) ; zoom RF jusqu'a 1/512 (curseur Zoom 0-9) avec interpolation ;
+  squelch regle sur le cadran (clic/glisser, aiguille cyan), ancien curseur supprime ; bouton EQ deplace a cote de REC.
+NON TESTE EN DIRECT (HDSDR tenait la cle) : tout le DSP en ecoute reelle, RBW 2,9 Hz a 768 kHz (charge CPU), notchs manuels a l'oreille.
+A FAIRE (vu dans la demo) : separateurs cascade/spectre deplacables (RF et AF), bande d'apercu pleine largeur sous le spectre RF, zoom a la souris/ligne verte, cadran de squelch exact, menus contextuels restants ; reste de la liste precedente (FreqMgr tableau, Visualization, etc.).
+
+
+SUITE 2026-11-26 11:35 : separateurs + FreqMgr
+FAIT : separateurs cascade/spectre deplacables (glisser la barre d'echelle RF ou AF ; reglages sauves rfSplit/afSplit) ; touche S = echange spectre/cascade ; Maj+C ou Options > Visualization = Collapse (RF seul) ;
+  FreqMgr = tableau Name/Start/Stop/Tune/Mode/Step comme HDSDR (Add New, Insert, Replace, Move Up/Down, Delete, Delete All ; double-clic = accorder sur la bande) ; valeurs par defaut = celles d'HDSDR (region ITU 1, 44 bandes, lues dans HDSDR.exe de C:\Program Files (x86)\HDSDR) ; liste sauvee dans reglages.ini section [Bandes] ;
+  la liste deroulante des bandes utilise cette liste (nom de la bande la plus etroite qui contient la frequence) ; anciennes memoires de frequences : Options > Memoires.
+  Le tableau n'est PAS dans le registre HKCU\Software\HDSDR (seulement FreqMgrBandITU=1, FreqMgrUserIndex=1) : si l'utilisateur a modifie ses bandes dans HDSDR, elles ne sont pas lues (HDSDR les enregistre ailleurs ou seulement a la fermeture).
+RESTE : bande d'apercu sous le spectre RF, zoom a la souris, lecteur WAV, Input/Output channel mode, palette/fenetrage FFT, CW Zap/Peak/Despread.
+
+
+ENREGISTREMENT COMME HDSDR 2026-11-26 11:45 (demo 2 : shots\demo2\, planches rec_sheet*.png)
+HDSDR : rangee de transport (rond rouge, lecture verte, pause jaune -> rouge en pause, stop blanc, retour/avance bleus, boucle jaune) ; pendant l'enregistrement : « Time=hh:mm:ss  Size=x MB  FreeSpace=x GB » puis « Recording : AF » (clignote) ou « Recording: Paused » (olive) ; la duree s'arrete en pause ; a l'arret tout disparait.
+FAIT dans ColibrinanoLink : meme rangee aux memes endroits (src\main.cpp drawTransport) : rond = enregistre, pause/reprise, stop = arrete + conversion MP3 ; lignes d'info identiques (Size = estimation MP3 128 kbps) ;
+  bouton « Dir » : clic = ouvre le dossier d'enregistrement, clic droit = choisit la destination (reglage recDir dans reglages.ini) ; Shift+R enregistre, Shift+B pause, Shift+S stop.
+  Spectre audio : remplissage en degrade seulement dans la bande passante ; un clic dans le spectre audio place le bord le plus proche sous la souris (comme HDSDR) ; Notch actif = clics ajoutent des notchs.
+NON FAIT : lecture de WAV (lecture, retour, avance, boucle : boutons dessines, message « pas encore disponible »). Non teste en direct (cle prise par HDSDR).
+
+
+NOTCH AUTOMATIQUE REFAIT 2026-11-26 11:58 (demande : reperer une raie fixe, notch tres vite, sans degrader, plusieurs porteuses)
+dsp.h AutoNotch : FFT 4096 (11,7 Hz) toutes les 11 ms ; raie = etroite + >= ~9,5 dB au-dessus du fond voisin + presente 4 analyses de suite ; notch de 10 Hz par raie, suit la derive ; 8 raies maxi ; desactive en CW.
+Test hors ligne (tests\anotch_test.cpp, voix simulee + porteuses) : voix seule 0,005 % de distorsion ; 1/2/3 porteuses : residu 0,35-0,56 % (-23 dB), -20 dB en 0,17-0,18 s ; 3 porteuses dont une qui derive de 3 Hz/s : 0,37 %.
+A VALIDER A L'OREILLE sur de vrais battements (le test est synthetique). Reglages possibles dans AutoNotch::analyse : seuil 9 (fond), 12 (finesse), life >= 4 (rapidite).
+Sauvegardes : src\dsp.h.8192 = version N=8192 (plus fine, 0,22 s).
+
+
+CAG AUTO + GAIN MATERIEL (ExpertSDR3 observe 2026-11-26 12:40)
+ExpertSDR3 (C:\Program Files\ExpertElectronics\ExpertSDR3\ExpertSDR3.exe) : barre du haut = bouton « 6.0 dB » = ATT/Preamp MATERIEL de la cle (clic gauche = cycle -13,0 / 0,0 / 6,0 dB ; clic droit = reglages), reglette AGC (survol en auto : « Auto: 59.0 dB »), « AGC: NORM/FAST » (clic gauche = Normal/Fast, clic droit = AGC on/off) ;
+  clic droit sur le mot « AGC » = panneau « Auto gain » (interrupteur) + « Signal/Noise 28 dB ».
+FAIT : clic droit sur la ligne « AGC Thresh. » = meme panneau (Auto gain + Signal/Noise, dialogue), CAG auto : seuil = fond de bruit (suiveur descend 50 ms / remonte 10 s) + S/N ; curseur et etiquette « AGC Auto » suivent la valeur ; glisser le curseur coupe l'auto ; plage du curseur -130..-20 dB ; reglages agcAuto/agcSnr sauves (section [General]).
+PAS FAIT : ATT/Preamp materiel de la cle (valeurs vues dans ExpertSDR3 : -13 / 0 / +6 dB). L'ExtIO de la cle a un curseur « Preamp » (strings : setAttenuator, setPreamp, slPreamp) mais la commande USB n'est pas connue : trames 03 vues dans hdsdr_copy\ftlog.txt (03 00 25, 03 c0 41, 03 a0 3d, 03 08 42, 03 03 00, 03 01 4a, 03 01 03, 03 00 43, 03 00 01) = ecritures SPI de l'ADC, aucune n'a ete reliee au gain.
+  Pour la trouver : l'utilisateur lance hdsdr_copy\HDSDR.exe (ftd2xx intermediaire = journal ftlog.txt), ouvre la fenetre ExtIO (F8/H), bouge le curseur Preamp ; on relit les nouvelles trames. (La sonde tests\probe3.cpp ne peut pas afficher la fenetre ExtIO hors HDSDR.)
+Ne jamais lancer HDSDR soi-meme (voir memoire feedback-hdsdr-lancement). Etat d'ExpertSDR3 restaure apres mes essais : 6.0 dB et AGC NORM actif.
+
+
+SYNC + MUTE PTT + ZOOM LINEAIRE 2026-11-26 12:52
+- Zoom lineaire : g_zoom est un double (1..512), curseur Zoom RF continu (position 0..1 = zoom 1..512, lineaire) ; curseur Zoom AF continu 1..8 ; Ctrl+Z calcule le zoom exact ; sauvegarde en decimal.
+- Bouton « Sync » (tout a gauche, ligne a mi-distance entre la rangee d'enregistrement et NR) : actif = reception identique a l'emetteur (frequence et mode, comme avant) ; coupe = accord libre dans la bande visible (limite 36 % de la cadence autour du centre), AUCUNE commande envoyee au poste (accord, bandes, FreqMgr, memoires, modes), le mode du poste n'est plus suivi ; l'axe du spectre continue de suivre la frequence du poste (pour rester juste) et l'accord libre est conserve ; reactiver Sync = le SDR reprend frequence et mode du poste. Etat sauve (sync=).
+- Bouton « Mute PTT » juste apres : actif = reception coupee en emission (reglage muteOnTx existant), sinon la reception reste presente.
+- Les lignes « Time/Size/FreeSpace » de l'enregistrement sont maintenant a droite de ces deux boutons (x = cx+146).
+Teste : affichage des boutons, accord libre sans changer la frequence du poste, retour a 7 132 800 a la reactivation. Non teste : mode du poste suivi apres reactivation, Mute PTT en vraie emission (poste en TX).
+
+BOUTONS ACTIVES EN VERT 2026-11-26 12:57 : les boutons a bascule (NR, NB RF, NB IF, AFC, Mute, AGC, Notch, ANotch, EQ, Sync, Mute PTT) sont verts (0,170,70) quand actifs ; AGC : vert si Fast/Med/Slow, bleu fonce si Off. Outil de capture : tests\wincap.ps1 (fenetre au premier plan, topmost temporaire).
+
+ALIGNEMENT 2026-11-26 12:58 : les 8 boutons DSP (NR NB RF NB IF AFC / Mute AGC Notch ANotch) ont le meme pas (62 px) et la meme largeur (58 px), colonnes alignees.
+
+
+VFO A / VFO B 2026-11-26 13:05 : ligne LO supprimee ; seule la frequence d'accord reste, libelle « VFO A » cliquable (bascule VFO A <-> VFO B) ; elle recopie le VFO du poste (HamRadioLink : « get frequencies » = « fa-fb » ; ecriture du VFO B par « set frequencies-hz A B », le VFO A par « set frequency-hz »). L'axe du spectre reste ancre sur le VFO A (sortie FI du poste) : le VFO B est accorde comme decalage dans la bande visible (limite 36 % de la cadence). Mode du VFO B non lu (le mode reste celui du VFO A). Teste : affichage et bascule A/B avec le poste connecte (7 105 900 / 7 025 000).
+setBand passe maintenant par userTune (VFO B et Sync pris en compte).
+
+
+MODE PAR VFO 2026-11-26 13:08 : le clic sur un mode (boutons, bandes FreqMgr, memoires) change le mode du VFO choisi : VFO A = « set dropdown Mode X » (existant), VFO B = « set dropdown Mode2 X » ; lecture du VFO B : « get dropdown-text Mode2 » (reponse attendue « Mode2:USB » ou « Mode:USB »). ColibrinanoLink : radioSetMode(), g_setModeBReq, g_radioModeB, g_hrlNoMode2 (passe a vrai si HamRadioLink repond ERROR : message « HamRadioLink doit etre mis a jour »).
+RESTE : HamRadioLink (J:\claude\HamRadioLink\src\CmdServer.cs) n'expose PAS encore « Mode2 » : seul md0 (« Mode »). Le poste FT-2000 a bien md1 (MD1 = mode VFO-B, Radios.cs ligne ~205). Il faut ajouter dans CmdServer.cs : propriete Mode2 = D.Find("md1"), « get dropdown-text Mode2 », « get dropdown-list Mode2 », « set dropdown Mode2 X », puis nouvelle version de HamRadioLink (regles : tests sur copie isolee, ne jamais tuer l'instance de l'utilisateur, numero de version a changer). NON FAIT, en attente de l'accord de l'utilisateur.
+Tant que HamRadioLink n'est pas mis a jour : en VFO B un clic de mode change le mode local seulement (rien n'est envoye a md0).
+
+
+HAMRADIOLINK 1.21 2026-11-26 13:10 : dist\HamRadioLink.exe 1.21 contient « Mode2 » (mode du VFO B) ; ColibrinanoLink l'utilise des que cet exe est lance (si l'utilisateur garde l'ancien 1.20 : message « HamRadioLink doit etre mis a jour »). A l'utilisateur de relancer HamRadioLink (je ne l'ai pas ferme ; il n'etait plus ouvert au moment du build).
+
+
+CORRECTIF MODES 2026-11-26 13:15 : (1) noms de modes envoyes au poste = ceux de sa liste (« get dropdown-list Mode » lue a la connexion, g_modeList, radioModeName) : FT-2000 = LSB USB CW FM AM RTTY-LSB CW-R PKT-L RTTY-USB PKT-FM FM-N PKT-U ; CW -> « CW » (avant « CW-U » = ERROR), DIG -> « PKT-U » (avant « USB »), FTdx10 : CW-U / DATA-U ; (2) l'etat « Mode2 non gere » n'est plus definitif (remis a zero a chaque connexion HamRadioLink et toutes les ~6 s) : c'etait la cause de « aucun mode ne change pour le VFO B » quand ColibrinanoLink avait demarre avant HamRadioLink 1.21. Verifie : VFO B + clic USB -> « set dropdown Mode2 USB -> OK », poste « MD12; » (journal dist\data\logs de HamRadioLink). CW et DIG sur le VFO A non rejoues en direct (le poste etait en USB).
+
+
+13:25 : (1) second clic sur CW / DIG / FM / AM / ECSS = variante du mode, par VFO (g_modeAlt[2]) : CW <-> CW-R, DIG PKT-U <-> PKT-L (FTdx10 : CW-U/CW-L, DATA-U/DATA-L), FM <-> FM-N, AM <-> AM-N ; l'etat est relu du poste (CW-R, -L, LSB numerique, FM-N, AM-N = variante) ; CW-R = cote bas. radioModeName(m, alt).
+(2) frequence VFO remontee et centree entre la ligne des modes et le curseur Volume (y0+48..86), collee au mot VFO (x = cx+62), chiffres agrandis (police 36, DIGW 24) ; listes bande / pas centrees autour.
+(3) chiffres de poids faible a zero : clic/molette sur un chiffre = (floor(f/10^k) +/- 1) * 10^k ; accord a la souris (clic/glisser dans spectre ou cascade) arrondi au pas (snapStep) ; molette et fleches = pas suivant sur la grille du pas (stepFreq).
+Teste en direct (Sync coupe pour ne pas toucher le poste) : 7 210 000 -> clic kHz = 7 211 000 ; chiffre des unites +1 = 7 211 001 puis kHz +1 = 7 212 000 ; molette = 7 211 000. Non teste : bascule CW/CW-R et DIG sur le vrai poste.
+
+13:30 : bouton « ECSS » renomme « SAM » (detection AM synchrone ; pas de choix de bande laterale : un vrai ECSS reste a faire si demande) ; tableau FreqMgr et LISEZMOI aussi ; les modes du fichier de bandes HDSDR « ECSS » sont toujours lus (= SAM).
+
+13:40 : CW <-> CW-R sur le FT-2000 : le poste BASCULE a chaque ordre CW (MD03/MD07) quand il est deja en famille CW ; correctif dans HamRadioLink 1.22 (CmdServer.VerifyCw : relecture + un renvoi), a relancer par l'utilisateur. ColibrinanoLink inchange (il envoie CW-R depuis CW, CW depuis CW-R ; la variante affichee suit le poste).
+
+
+13:45 (NON VERIFIE A L'ECRAN) : (1) clavier de frequence (clic droit sur la frequence) = port du clavier de SDRLink : kHz, 7 8 9 / 4 5 6 / 1 2 3 / . 0 <-, ligne « = 7.132.800 », Mem (20 dernieres frequences + heure, double-clic = rappel, Memoriser = vers les memoires de frequences, Supprimer), Store, Auto N min (0,1,2,3,5,10,15,20,30 : enregistre quand la frequence reste N minutes), Annuler, OK ; clavier du PC : chiffres, point/virgule, retour arriere, Suppr = tout effacer, Entree = OK, Echap ; sauve dans reglages.ini [MemHist] et memAuto (src\fkeypad.inc, forms.h KeypadHost) ;
+(2) souris dans le spectre RF : ligne verticale rouge + frequence dans la cascade ; (3) clic droit maintenu dans spectre/cascade/echelle = zoom (haut = agrandir, bas = reduire) au lieu du decalage de FI ; clic gauche : accord (arrondi au pas) du poste ET du SDR (Sync actif) ; clic gauche sur un chiffre : moitie haute +, moitie basse - ; (4) zoom du spectre audio : etendue de 10 kHz (zoom 1) a 750 Hz (zoom 13,3), defaut 6 kHz, sauvegarde « afSpan ».
+ATTENTION essais : ne PAS cliquer a l'aveugle (la fenetre peut etre ailleurs, VS Code devant) ; couper Sync avant tout clic dans le spectre. Mes clics a l'aveugle de 13:40:48 (7044000) et 13:43:37 (7108000) ont accorde le poste (set frequency-hz) ; le poste est ensuite a 7115000 (A) / 17143200 (B) d'apres HamRadioLink.
+
+13:47 : decalage de FI (ifShift) remis a 0 a chaque demarrage (il restait a +3282 Hz dans reglages.ini apres l'ancien clic droit et decalait la bande passante par rapport au poste) ; l'instance de l'utilisateur (bin\ColibrinanoLink.exe, ouverte) garde l'ancienne valeur : clic milieu = 0 ou relance avec bin\ColibrinanoLink_new.exe / dist\ColibrinanoLink.exe.
+
+
+MESURE D'ALIGNEMENT ABSOLU 2026-11-26 13:55 : outil cache COLIBRI_PEAKS=<fichier> (variable d'environnement avant de lancer l'exe) : apres ~14 s d'ecoute ecrit g_lo, g_dial, radioA/B, mode, decalage... puis la liste des raies du spectre RF (frequence d'apres l'axe affiche, interpolee ; fichier shots\peaks1.txt). Reference = porteuses des radiodiffuseurs 7,2-7,3 MHz sur la grille de 5 kHz : mesurees a +4..+10 Hz => axe exact a ~7 Hz (poste LSB 7 104 000, ifShift 0, g_lo = f - 1520, SR 384k, FFT 32768). Donc pas de decalage dans le spectre en LSB. A verifier si l'utilisateur precise : USB (-1415), CW, DIG (decalages de HDSDR non verifies : exiger l'accord de l'utilisateur pour changer le mode du poste), VFO B hors bande (17,143 MHz, non recevable par la FI du VFO A), bande passante de l'SDR (51-2991 Hz) <> poste (WIDTH 4000 Hz).
+
+
+REINIT + REALIGNEMENT AUTOMATIQUE 2026-11-26 14:02 (demande de l'utilisateur : « cet outil de calage est extraordinaire »)
+- Fenetre « Reglages ColibrinanoLink » : section « Cette ColibriNANO » avec 2 boutons (FormField::Button dans forms.h/.cpp : formReadAll / formWriteAll) :
+  « Reinit : valeurs d'origine de cette cle » = struct FACTORY dans main.cpp (integree a l'exe : IF 69 450 000, ifGlobal -6,8, decalages 45/45/1520/-1415/40/50/50/50, miroir, 768k = code 4, HamRadioLink 127.0.0.1:7809, exclusif, NB 6, NR 0,5, S9 -60) ; OK pour appliquer.
+  « Realignement automatique » : ferme la fenetre puis alignStart() (alignTick() depuis WM_TIMER) : 4,5 s de stabilisation, 6 mesures (2 s), residus a la grille de 5 kHz des raies > 18 dB, regroupement (histogramme 5 Hz, fenetre ±27,5 Hz, >= 12 residus et >= 4x le hasard), correction : < 150 Hz = ifGlobal (signe selon g_rx.invert), sinon decalage du mode en cours ; remesure, inversion du signe si ca ne converge pas ; resultat en boite de message.
+- Mesure faite en direct sur la cle de l'utilisateur : ecart +6,8 Hz sur 17 porteuses -> ifGlobal = -6,81 -> remesure -0,0 Hz sur 19 porteuses.
+- Declencheurs d'essai (variables d'environnement, sans interface) : COLIBRI_PEAKS=fichier (liste des raies), COLIBRI_ALIGN=fichier (realignement complet + ecriture du resultat + fermeture), COLIBRI_OPENSETTINGS=1 (ouvre la fenetre de reglages 9 s apres le demarrage et la ferme).
+- Prerequis du realignement : porteuses de radiodiffusion dans la bande visible (SW, grille de 5 kHz) ; sinon message « pas assez de porteuses ».
+
+14:10 : description complete du principe du realignement automatique ajoutee a dist\LISEZMOI.txt (section PRINCIPE DU REALIGNEMENT AUTOMATIQUE) ; zip mis a jour.
+
+
+REALIGNEMENT COMPLET 2026-11-26 14:12 : « Realignement automatique » = procedure complete (alignStart(true) : accord 7,300 MHz, modes LSB/USB/CW/CW-R/PKT-U/PKT-L/AM/FM via radioSetMode, attente du mode reporte par HamRadioLink (2 renvois), 4,5 s + 6 mesures par mode, correction (1er = global si < 150 Hz, ensuite decalage du mode), remise du mode et de la frequence d'origine ; interrompu si TX ou liaison perdue) ; « Realignement rapide » = mode en cours seulement. Essais d'environnement : COLIBRI_ALIGN=fichier (complet), COLIBRI_ALIGNQ=fichier (rapide).
+Resultat sur la cle de l'utilisateur (shots\alignfull1.txt) : global -6,8 ; LSB 1520 (deja bon, +0,1 Hz) ; USB -1400 ; CW 60 ; CW-R 60 ; PKT-U -1440 (ecart initial -1490 Hz : l'ancien 50 de HDSDR etait faux) ; PKT-L 1560 (+1510) ; AM 60 ; FM 60 ; tous a < 0,3 Hz apres correction. Poste remis exactement (7163000, LSB, VFO B inchange, pas d'emission). FACTORY (Reinit) mis a jour avec ces valeurs ; reglages.ini aussi.
+
+
+CALIBRATION VERROUILLEE + AUDIT DES COMMANDES CACHEES 2026-11-26 14:25
+- La calibration (IF, decalage global, decalages de mode, miroir, horloge, S9) ne se modifie QUE dans Options > Calibration Settings (openCalibration). Stockee dans %APPDATA%\ColibrinanoLink\calibration.ini + somme de controle (FNV, calHash) ; fichier absent / modifie a la main = valeurs d'origine (FACTORY dans main.cpp) ; reglages.ini ne contient plus ces cles. Retire : interrupteurs Mirror / IF du menu Options, touches et boutons B_INV / B_IF, molette sur le S-metre (changeait S9), horloge de la fenetre SDR-Device, decalage de FI (filtres, clic milieu, glisser clic droit), declencheurs d'essai COLIBRI_ALIGN / COLIBRI_ALIGNQ. alignApply ecrit via saveCalibration (uniquement lance depuis la fenetre Calibration).
+- « Reglages ColibrinanoLink » (RF Front-End Configuration) = HamRadioLink, audio, cadence, NB, NR seulement.
+- Verrou d'accord Maj+T : userTune() refuse toute commande d'accord (souris, molette, clavier, listes, bandes, memoires, clavier de frequence) tant qu'il est actif.
+- AUDIT (souris) : clic gauche = accord poste+SDR (spectre, cascade) ; glisser les bords jaunes du spectre = bande passante ; clic dans le spectre audio = place le bord de filtre le plus proche ; clic sur la barre d'echelle RF/AF = deplace le separateur ; clic sur le cadran = squelch (!) ; clic sur la lecture du S-metre = S/dB ; clic sur un chiffre = +/- 1 (moitie haute/basse) ; clic milieu sur un chiffre = -1 ; clic droit : chiffres = clavier, spectre/cascade/echelle maintenu = zoom, ligne AGC = CAG auto, bouton Notch = efface les notchs, spectre audio (Notch actif) = largeur des notchs, bouton Dir = dossier d'enregistrement ; molette : chiffres, curseurs, spectre audio (notch), spectre/cascade (accord par pas, + Maj = zoom) ; clavier : voir tests\hdsdr_keys.txt (F1-F11, lettres DSP, Ctrl/Alt chiffres = quicksave, chiffres 1-9 = saisie de frequence, Pause = coupe et reduit, Ctrl+F4 = quitter sans sauver).
+
+14:30 : bouton « Bandwidth [F6] » et touche F6 supprimes (fenetre Sampling Rate = doublon de SDR-Device [F8], sortie audio fixe a 48000) ; openRates() retiree ; les boutons de la colonne gauche remontent d'un cran ; filtres/AGC/squelch restent dans Options.
+
+[2026-11-26] ATT/Preamp : ordre 04 d0 = 2x|dB| (0..-31,5 dB), preampli +6 dB = '03 C0 25' (arret '03 00 25'), releve via mandataire ftd2xx x64 sur ExpertSDR3 (tests\proxy64.cpp, esdr_copy). Integre dans SDR-Device (+ mode Auto selon crete IQ). F8/H supprimes. Test : -15 dB => -12,5 dB mesure ; +6 non visible nettement. dist/zip mis a jour.
+
+[2026-11-26] SDR-Device : ATT en menu deroulant (+6 / 0 / -0,5..-31,5 dB) ; en Auto la liste et la ligne 'Valeur actuelle' suivent la valeur reelle (minuterie 300 ms ajoutee a forms.cpp : FormField::Live / liveSel). dist + zip mis a jour.
+
+[2026-11-26] Menu Visualization : ne reste que 'Swap Spectrum/Waterfall position' (sans raccourci) ; touche S et Shift+C (Collapse) supprimees. dist + zip mis a jour.
+
+
+[2026-11-26] Options simplifiees, raccourcis reduits (F1 F2 F5 F7 M fleches), heure UTC/locale, fermeture avec REC, aide FR/EN, README bilingue, publication GitHub. Voir REPRISE.md.
