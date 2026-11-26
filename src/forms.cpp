@@ -120,11 +120,11 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
     bool tabs = false; for (auto& f : F) if (f.type == FormField::TAB) tabs = true;
     const int top = top0 + (tabs ? 38 : 0);
     // repartition : on remplit colonne par colonne, sans couper une section ; chaque onglet repart de zero
-    std::vector<int> colOf(F.size(), 0), rowOf(F.size(), 0), pageOf(F.size(), 0); int col = 0, row = 0, pg = 0, npg = 0, maxCol = 0; std::vector<std::wstring> pageNames;
+    std::vector<int> colOf(F.size(), 0), rowOf(F.size(), 0), pageOf(F.size(), 0), span(F.size(), 1); int col = 0, row = 0, pg = 0, npg = 0, maxCol = 0; std::vector<std::wstring> pageNames;
     for (size_t k = 0; k < F.size(); k++) {
         if (F[k].type == FormField::TAB) { maxCol = std::max(maxCol, col); col = 0; row = 0; if (npg > 0 || k > 0) pg++; npg = pg + 1; pageNames.resize(npg); pageNames[pg] = F[k].label; pageOf[k] = pg; continue; }
-        if (row >= rowsPerCol || (F[k].type == FormField::SECTION && row > rowsPerCol - 4 && row > 0)) { col++; row = 0; } colOf[k] = col; rowOf[k] = row++; pageOf[k] = pg; }
-    maxCol = std::max(maxCol, col); ncol = maxCol + 1; int usedRows = 0; for (size_t k = 0; k < F.size(); k++) if (F[k].type != FormField::TAB) usedRows = std::max(usedRows, rowOf[k] + 1);
+        if (row >= rowsPerCol || (F[k].type == FormField::SECTION && row > rowsPerCol - 4 && row > 0)) { col++; row = 0; } colOf[k] = col; rowOf[k] = row; pageOf[k] = pg; span[k] = (F[k].type == FormField::LABEL && !F[k].live && trw(F[k].label).size() > 66) ? 2 : 1; row += span[k]; }
+    maxCol = std::max(maxCol, col); ncol = maxCol + 1; int usedRows = 0; for (size_t k = 0; k < F.size(); k++) if (F[k].type != FormField::TAB) usedRows = std::max(usedRows, rowOf[k] + span[k]);
     int cw = ncol * colW + 16, ch = top + usedRows * rowH + 70;
     RECT pr = { 0, 0, 800, 600 }; if (parent) GetWindowRect(parent, &pr);
     MONITORINFO mi = { sizeof mi }; GetMonitorInfoW(MonitorFromWindow(parent ? parent : GetDesktopWindow(), MONITOR_DEFAULTTONEAREST), &mi); const int mx0 = mi.rcWork.left, my0 = mi.rcWork.top; int sx = mi.rcWork.right, sy = mi.rcWork.bottom;   // ecran de la fenetre principale
@@ -144,7 +144,7 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
         if (F[k].type == FormField::TAB) continue; int x = 8 + colOf[k] * colW, y = top + rowOf[k] * rowH; HWND c = nullptr, l = nullptr, ex = nullptr;
         switch (F[k].type) {
         case FormField::SECTION: l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, colW - 16, 22, h, nullptr, nullptr, nullptr); { LOGFONTW lf = {}; lf.lfHeight = -16; lf.lfWeight = FW_BOLD; wcscpy_s(lf.lfFaceName, L"Segoe UI"); SendMessageW(l, WM_SETFONT, (WPARAM)CreateFontIndirectW(&lf), TRUE); } ex = l; l = nullptr; break;
-        case FormField::LABEL: l = CreateWindowW(L"STATIC", F[k].live ? F[k].live().c_str() : F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, colW - 16, 22, h, nullptr, nullptr, nullptr); st.lab[k] = l; break;
+        case FormField::LABEL: l = CreateWindowW(L"STATIC", F[k].live ? F[k].live().c_str() : F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, colW - 16, 22 * span[k] - 2, h, nullptr, nullptr, nullptr); st.lab[k] = l; break;
         case FormField::NUM: case FormField::TEXT: {
             l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, labW, 22, h, nullptr, nullptr, nullptr);
             std::wstring v = F[k].type == FormField::NUM ? (F[k].d ? fmtNum(*F[k].d) : L"") : L"";

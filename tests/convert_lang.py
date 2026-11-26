@@ -18,7 +18,10 @@ for code in codes:
     if not os.path.exists(rp): print(code, 'absent'); continue
     use = rp
     tr = {}
-    dl = os.path.join(rawdir, code + '.delta.txt'); extra = io.open(dl, encoding='utf-8').read() if os.path.exists(dl) else ''
+    extra = ''
+    for suf in ('.delta.txt', '.delta2.txt'):
+        dl = os.path.join(rawdir, code + suf)
+        if os.path.exists(dl): extra += chr(10) + io.open(dl, encoding='utf-8').read()
     for l in (io.open(use, encoding='utf-8').read() + chr(10) + extra).split(chr(10)):
         if '|' not in l: continue
         n, t = l.split('|', 1)

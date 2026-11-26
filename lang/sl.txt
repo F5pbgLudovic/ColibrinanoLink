@@ -343,3 +343,30 @@ service de rendu exclusif indisponible	storitev izključnega upodabljanja ni na 
 initialisation audio impossible	inicializacija zvoka ni uspela
 service de rendu audio indisponible	storitev upodabljanja zvoka ni na voljo
 actif	aktiven
+Entrée audio I/Q (Xiegu G90, carte son)	Zvočni vhod I/Q (Xiegu G90, zvočna kartica)
+Entrée à essayer	Vhod za preizkus
+Essai d'entrée I/Q (4 s, lecture seule)…	Preizkus vhoda I/Q (4 s, samo za branje)…
+Aucune entrée audio trouvée	Zvočnega vhoda ni mogoče najti
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Izhod I/Q postaje priključite na stereo linijski vhod računalnika (ne na mono vhod za mikrofon).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Nosilec postavite nad frekvenco postaje, da preverite vrstni red I/Q.
+Le résultat est aussi ajouté au journal de diagnostic.	Rezultat se doda tudi v diagnostični dnevnik.
+Essai d'entrée I/Q	Preizkus vhoda I/Q
+Essai d'entrée I/Q en cours…	Preizkus vhoda I/Q poteka…
+Essai d'entrée I/Q terminé	Preizkus vhoda I/Q je končan
+Entrée : %s	Vhod: %s
+Impossible d'ouvrir l'entrée : %s	Vhoda ni mogoče odpreti: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Dostop zavrnjen: Windows morda blokira mikrofon (Nastavitve > Zasebnost > Mikrofon).
+Format : %d voies, %d Hz	Oblika: %d kanalov, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Samo en kanal: vhod je mono, potreben je stereo vhod.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Levi kanal (I): raven %.1f dBFS, konica %.1f dBFS, enosmerna komponenta %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Desni kanal (Q): raven %.1f dBFS, konica %.1f dBFS, enosmerna komponenta %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Signal je preobremenjen: znižajte vhodno raven v sistemu Windows.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Prevladujoča črta: %+.0f Hz pri %.1f dBFS; zrcalna frekvenca pri %+.0f Hz: zatiranje zrcala %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Stran črte: visoke frekvence (običajen vrstni red I/Q, če je signal nad postajo).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Stran črte: nizke frekvence (poskusite »zamenjaj I/Q«, če je signal nad postajo).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Ni jasnega signala: raven je prenizka ali vhod ni priključen.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (izhod I/Q prek zvočne kartice)
+en préparation (essai d'entrée disponible)	v pripravi (preizkus vhoda je na voljo)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Vtičnica »I/Q« jack 3,5 mm stereo zadaj (priročnik): povežite s stereo linijskim vhodom računalnika.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Navedena hitrost 48 kHz, pričakovani pas ±24 kHz; raven in vrstni red I/Q nista dokumentirana.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Uporabite preizkus vhoda I/Q (Nastavitve > Diagnostika), nato pošljite dnevnik.

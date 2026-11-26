@@ -4,6 +4,10 @@
 
 ---
 
+**Xiegu G90 ? Voir / see [ESSAI-XIEGU-G90.md](ESSAI-XIEGU-G90.md).**
+
+---
+
 ## FR — Marche à suivre pour l'essayeur
 
 ColibrinanoLink ne reçoit aujourd'hui qu'avec la **ColibriNANO** (Sunsdr). Les autres récepteurs (RX888 mk2/mk3, clé 12 bits « MSI.SDR » clone du RSP1, SDRplay, Airspy, HackRF, RTL-SDR) sont **documentés mais pas encore pris en charge**. Cet essai sert à vérifier comment Windows voit votre matériel, afin de préparer un pilote. **Rien n'est ouvert, démarré ni modifié sur votre récepteur.**
@@ -14,7 +18,7 @@ ColibrinanoLink ne reçoit aujourd'hui qu'avec la **ColibriNANO** (Sunsdr). Les 
 - Aucun poste radio, aucune antenne ni HamRadioLink n'est nécessaire pour cet essai.
 
 ### Étapes
-1. Télécharger la dernière version : <https://github.com/F5pbgLudovic/ColibrinanoLink/releases/latest> → le fichier **`ColibrinanoLink-1.01.zip`** (ou plus récent).
+1. Télécharger la dernière version : <https://github.com/F5pbgLudovic/ColibrinanoLink/releases/latest> → le fichier **`ColibrinanoLink-1.02.zip`** (ou plus récent).
 2. Décompresser le zip **dans un dossier à vous** en gardant ensemble : `ColibrinanoLink.exe`, `ftd2xx.dll`, le dossier **`lang`** et `LISEZMOI.txt`.
 3. **Brancher le récepteur AVANT de lancer le logiciel** (la liste USB est lue à la demande, pas en continu).
 4. Lancer `ColibrinanoLink.exe`. Un message « ColibriNANO non trouvée » est normal si vous n'avez pas cette clé.
@@ -54,7 +58,7 @@ ColibrinanoLink currently receives only with the **ColibriNANO** (Sunsdr). Other
 - No radio, antenna or HamRadioLink is needed.
 
 ### Steps
-1. Download the latest release: <https://github.com/F5pbgLudovic/ColibrinanoLink/releases/latest> → **`ColibrinanoLink-1.01.zip`** (or newer).
+1. Download the latest release: <https://github.com/F5pbgLudovic/ColibrinanoLink/releases/latest> → **`ColibrinanoLink-1.02.zip`** (or newer).
 2. Unzip it **into your own folder**, keeping together `ColibrinanoLink.exe`, `ftd2xx.dll`, the **`lang`** folder and `LISEZMOI.txt`.
 3. **Plug the receiver in BEFORE starting the program** (the USB list is read on demand, not continuously).
 4. Run `ColibrinanoLink.exe`. A "ColibriNANO not found" message is normal if you do not own that key.

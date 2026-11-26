@@ -340,3 +340,30 @@ service de rendu exclusif indisponible	ainuesituse teenus pole saadaval
 initialisation audio impossible	heli lähtestamine ebaõnnestus
 service de rendu audio indisponible	heliesituse teenus pole saadaval
 actif	aktiivne
+Entrée audio I/Q (Xiegu G90, carte son)	I/Q helisisend (Xiegu G90, helikaart)
+Entrée à essayer	Katsetatav sisend
+Essai d'entrée I/Q (4 s, lecture seule)…	I/Q sisendi katse (4 s, ainult lugemine)…
+Aucune entrée audio trouvée	Helisisendit ei leitud
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Ühendage seadme I/Q väljund arvuti stereo-liinisisendiga (mitte mono mikrofoniga).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Asetage kandja seadme sagedusest kõrgemale, et kontrollida I/Q järjekorda.
+Le résultat est aussi ajouté au journal de diagnostic.	Tulemus lisatakse ka diagnostikalogisse.
+Essai d'entrée I/Q	I/Q sisendi katse
+Essai d'entrée I/Q en cours…	I/Q sisendi katse käib…
+Essai d'entrée I/Q terminé	I/Q sisendi katse lõppenud
+Entrée : %s	Sisend: %s
+Impossible d'ouvrir l'entrée : %s	Sisendit ei saa avada: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Juurdepääs keelatud: Windows võib mikrofoni blokeerida (Sätted > Privaatsus > Mikrofon).
+Format : %d voies, %d Hz	Vorming: %d kanalit, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Ainult üks kanal: sisend on mono, vaja on stereosisendit.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Vasak kanal (I): tase %.1f dBFS, tipp %.1f dBFS, alalisosa %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Parem kanal (Q): tase %.1f dBFS, tipp %.1f dBFS, alalisosa %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Signaal on küllastunud: vähendage Windowsi sisendtaset.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Domineeriv joon: %+.0f Hz tasemel %.1f dBFS; peegelsagedus %+.0f Hz juures: summutus %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Joone külg: kõrged sagedused (normaalne I/Q järjekord, kui signaal on seadme sagedusest kõrgemal).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Joone külg: madalad sagedused (proovige «vaheta I/Q», kui signaal on seadme sagedusest kõrgemal).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Selget signaali pole: tase on liiga madal või sisend on ühendamata.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (I/Q väljund helikaardi kaudu)
+en préparation (essai d'entrée disponible)	ettevalmistamisel (sisendi katse on saadaval)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Tagapaneelil «I/Q» 3,5 mm stereo jackpesa (käsiraamat): ühendada arvuti stereo-liinisisendiga.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Teatatud kiirus 48 kHz, oodatav riba ±24 kHz; tase ja I/Q järjekord ei ole dokumenteeritud.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Kasutage I/Q sisendi katset (Sätted > Diagnostika) ja saatke seejärel logi.

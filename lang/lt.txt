@@ -341,3 +341,30 @@ service de rendu exclusif indisponible	išskirtinio atkūrimo paslauga nepasieki
 initialisation audio impossible	nepavyksta inicializuoti garso
 service de rendu audio indisponible	garso atkūrimo paslauga nepasiekiama
 actif	aktyvus
+Entrée audio I/Q (Xiegu G90, carte son)	I/Q garso įvestis (Xiegu G90, garso plokštė)
+Entrée à essayer	Bandoma įvestis
+Essai d'entrée I/Q (4 s, lecture seule)…	I/Q įvesties bandymas (4 s, tik skaitymas)…
+Aucune entrée audio trouvée	Garso įvesties nerasta
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Prijunkite imtuvo-siųstuvo I/Q išvestį prie kompiuterio stereo linijinės įvesties (ne prie mono mikrofono).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Pastatykite nešlį virš imtuvo-siųstuvo dažnio, kad patikrintumėte I/Q tvarką.
+Le résultat est aussi ajouté au journal de diagnostic.	Rezultatas taip pat pridedamas prie diagnostikos žurnalo.
+Essai d'entrée I/Q	I/Q įvesties bandymas
+Essai d'entrée I/Q en cours…	Vyksta I/Q įvesties bandymas…
+Essai d'entrée I/Q terminé	I/Q įvesties bandymas baigtas
+Entrée : %s	Įvestis: %s
+Impossible d'ouvrir l'entrée : %s	Nepavyko atidaryti įvesties: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Prieiga uždrausta: gali būti, kad „Windows“ blokuoja mikrofoną (Nustatymai > Privatumas > Mikrofonas).
+Format : %d voies, %d Hz	Formatas: %d kanalai, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Tik vienas kanalas: įvestis mono, reikalinga stereo įvestis.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Kairysis kanalas (I): lygis %.1f dBFS, pikas %.1f dBFS, nuolatinė dedamoji %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Dešinysis kanalas (Q): lygis %.1f dBFS, pikas %.1f dBFS, nuolatinė dedamoji %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Signalas persotintas: sumažinkite „Windows“ įvesties lygį.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Vyraujanti linija: %+.0f Hz esant %.1f dBFS; vaizdas ties %+.0f Hz: slopinimas %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Linijos pusė: aukšti dažniai (įprasta I/Q tvarka, jei signalas virš imtuvo-siųstuvo dažnio).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Linijos pusė: žemi dažniai (išbandykite „sukeisti I/Q“, jei signalas virš imtuvo-siųstuvo dažnio).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Aiškaus signalo nėra: lygis per žemas arba įvestis neprijungta.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (I/Q išvestis per garso plokštę)
+en préparation (essai d'entrée disponible)	ruošiama (įvesties bandymas prieinamas)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Galinis „I/Q“ 3,5 mm stereo lizdas (vadovas): jungti prie kompiuterio stereo linijinės įvesties.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Skelbiamas spartos dažnis 48 kHz, tikėtina juosta ±24 kHz; lygis ir I/Q tvarka nedokumentuoti.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Naudokite I/Q įvesties bandymą (Nustatymai > Diagnostika), tada išsiųskite žurnalą.

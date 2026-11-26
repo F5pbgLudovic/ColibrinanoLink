@@ -342,3 +342,30 @@ service de rendu exclusif indisponible	a kizárólagos megjelenítési szolgált
 initialisation audio impossible	a hang inicializálása sikertelen
 service de rendu audio indisponible	a hangmegjelenítési szolgáltatás nem érhető el
 actif	aktív
+Entrée audio I/Q (Xiegu G90, carte son)	I/Q hangbemenet (Xiegu G90, hangkártya)
+Entrée à essayer	Kipróbálandó bemenet
+Essai d'entrée I/Q (4 s, lecture seule)…	I/Q bemenet tesztje (4 s, csak olvasható)…
+Aucune entrée audio trouvée	Nem található hangbemenet
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Kösse az adó-vevő I/Q kimenetét a számítógép sztereó vonalbemenetére (ne a mono mikrofonbemenetre).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Helyezzen egy vivőt az adó-vevő frekvenciája fölé az I/Q sorrend ellenőrzéséhez.
+Le résultat est aussi ajouté au journal de diagnostic.	Az eredmény a diagnosztikai naplóba is bekerül.
+Essai d'entrée I/Q	I/Q bemenet tesztje
+Essai d'entrée I/Q en cours…	I/Q bemenet tesztje folyamatban…
+Essai d'entrée I/Q terminé	I/Q bemenet tesztje befejeződött
+Entrée : %s	Bemenet: %s
+Impossible d'ouvrir l'entrée : %s	A bemenet nem nyitható meg: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Hozzáférés megtagadva: a Windows talán blokkolja a mikrofont (Beállítások > Adatvédelem > Mikrofon).
+Format : %d voies, %d Hz	Formátum: %d csatorna, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Csak egy csatorna: a bemenet mono, sztereó bemenet szükséges.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Bal csatorna (I): szint %.1f dBFS, csúcs %.1f dBFS, egyenösszetevő %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Jobb csatorna (Q): szint %.1f dBFS, csúcs %.1f dBFS, egyenösszetevő %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	A jel túlvezérelt: csökkentse a bemeneti szintet a Windowsban.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Domináns vonal: %+.0f Hz, %.1f dBFS; tükörkomponens %+.0f Hz-nél: tükörelnyomás %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	A vonal oldala: magas frekvenciák (normál I/Q sorrend, ha a jel az adó-vevő fölött van).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	A vonal oldala: alacsony frekvenciák (próbálja az „I/Q csere” beállítást, ha a jel az adó-vevő fölött van).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Nincs egyértelmű jel: a szint túl alacsony, vagy a bemenet nincs csatlakoztatva.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (I/Q kimenet hangkártyán keresztül)
+en préparation (essai d'entrée disponible)	előkészületben (a bemenet tesztje elérhető)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	„I/Q” 3,5 mm-es sztereó jack aljzat hátul (kézikönyv): kösse a számítógép sztereó vonalbemenetére.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Közölt adatsebesség 48 kHz, várt sáv ±24 kHz; a szint és az I/Q sorrend nincs dokumentálva.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Használja az I/Q bemenet tesztjét (Beállítások > Diagnosztika), majd küldje el a naplót.

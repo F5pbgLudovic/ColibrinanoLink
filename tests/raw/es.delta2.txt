@@ -1,0 +1,27 @@
+387|Entrada de audio I/Q (Xiegu G90, tarjeta de sonido)
+388|Entrada a probar
+389|Prueba de entrada I/Q (4 s, solo lectura)…
+390|No se encontró ninguna entrada de audio
+391|Conecte la salida I/Q del equipo a la entrada de línea estéreo del PC (no al micrófono mono).
+392|Coloque una portadora por encima de la frecuencia del equipo para comprobar el orden I/Q.
+393|El resultado también se añade al registro de diagnóstico.
+394|Prueba de entrada I/Q
+395|Prueba de entrada I/Q en curso…
+396|Prueba de entrada I/Q terminada
+397|Entrada: %s
+398|No se puede abrir la entrada: %s
+399|Acceso denegado: Windows puede estar bloqueando el micrófono (Configuración > Privacidad > Micrófono).
+400|Formato: %d canales, %d Hz
+401|Un solo canal: la entrada es mono, se necesita una entrada estéreo.
+402|Canal izquierdo (I): nivel %.1f dBFS, pico %.1f dBFS, offset de CC %.1f dBFS
+403|Canal derecho (Q): nivel %.1f dBFS, pico %.1f dBFS, offset de CC %.1f dBFS
+404|Señal saturada: baje el nivel de entrada de Windows.
+405|Tono dominante: %+.0f Hz a %.1f dBFS; imagen a %+.0f Hz: rechazo de imagen %.0f dB
+406|Lado del tono: frecuencias altas (orden I/Q normal si la señal está por encima del equipo).
+407|Lado del tono: frecuencias bajas (pruebe «intercambiar I/Q» si la señal está por encima del equipo).
+408|Ninguna señal clara: nivel demasiado bajo o entrada no conectada.
+409|Xiegu G90 (salida I/Q por tarjeta de sonido)
+410|en preparación (prueba de entrada disponible)
+411|Toma «I/Q» jack de 3,5 mm estéreo en la parte trasera (manual): para conectar a la entrada de línea estéreo del PC.
+412|Velocidad anunciada 48 kHz, banda esperada ±24 kHz; nivel y orden I/Q no documentados.
+413|Utilice la prueba de entrada I/Q (Ajustes > Diagnóstico) y después envíe el registro.

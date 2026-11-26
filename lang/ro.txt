@@ -326,3 +326,30 @@ service de rendu exclusif indisponible	serviciul de redare exclusivă indisponib
 initialisation audio impossible	inițializare audio imposibilă
 service de rendu audio indisponible	serviciul de redare audio indisponibil
 actif	activ
+Entrée audio I/Q (Xiegu G90, carte son)	Intrare audio I/Q (Xiegu G90, placă de sunet)
+Entrée à essayer	Intrare de testat
+Essai d'entrée I/Q (4 s, lecture seule)…	Test de intrare I/Q (4 s, doar citire)…
+Aucune entrée audio trouvée	Nu s-a găsit nicio intrare audio
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Conectați ieșirea I/Q a transceiverului la intrarea line stereo a PC-ului (nu la microfonul mono).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Plasați o purtătoare deasupra frecvenței transceiverului pentru a verifica ordinea I/Q.
+Le résultat est aussi ajouté au journal de diagnostic.	Rezultatul este adăugat și în jurnalul de diagnosticare.
+Essai d'entrée I/Q	Test de intrare I/Q
+Essai d'entrée I/Q en cours…	Test de intrare I/Q în curs…
+Essai d'entrée I/Q terminé	Test de intrare I/Q încheiat
+Entrée : %s	Intrare: %s
+Impossible d'ouvrir l'entrée : %s	Imposibil de deschis intrarea: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Acces refuzat: Windows blochează poate microfonul (Setări > Confidențialitate > Microfon).
+Format : %d voies, %d Hz	Format: %d canale, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Un singur canal: intrarea este mono, este necesară o intrare stereo.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Canal stânga (I): nivel %.1f dBFS, vârf %.1f dBFS, componentă continuă %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Canal dreapta (Q): nivel %.1f dBFS, vârf %.1f dBFS, componentă continuă %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Semnal saturat: reduceți nivelul de intrare din Windows.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Linie dominantă: %+.0f Hz la %.1f dBFS; imagine la %+.0f Hz: rejecție %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Partea liniei: frecvențe înalte (ordine I/Q normală dacă semnalul este deasupra transceiverului).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Partea liniei: frecvențe joase (încercați «inversare I/Q» dacă semnalul este deasupra transceiverului).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Niciun semnal clar: nivel prea mic sau intrare neconectată.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (ieșire I/Q prin placă de sunet)
+en préparation (essai d'entrée disponible)	în pregătire (test de intrare disponibil)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Mufa «I/Q» jack stereo de 3,5 mm de pe spate (manual): de conectat la intrarea line stereo a PC-ului.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Rată anunțată 48 kHz, bandă așteptată ±24 kHz; nivelul și ordinea I/Q nu sunt documentate.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Folosiți testul de intrare I/Q (Setări > Diagnosticare), apoi trimiteți jurnalul.

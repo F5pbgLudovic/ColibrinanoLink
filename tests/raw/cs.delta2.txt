@@ -1,0 +1,27 @@
+387|Audio vstup I/Q (Xiegu G90, zvuková karta)
+388|Vstup k vyzkoušení
+389|Test vstupu I/Q (4 s, jen pro čtení)…
+390|Nebyl nalezen žádný audio vstup
+391|Připojte výstup I/Q transceiveru ke stereo linkovému vstupu počítače (ne k mono vstupu mikrofonu).
+392|Umístěte nosnou nad frekvenci transceiveru, abyste ověřili pořadí I/Q.
+393|Výsledek se také přidá do diagnostického deníku.
+394|Test vstupu I/Q
+395|Probíhá test vstupu I/Q…
+396|Test vstupu I/Q dokončen
+397|Vstup: %s
+398|Vstup nelze otevřít: %s
+399|Přístup odepřen: Windows možná blokuje mikrofon (Nastavení > Soukromí > Mikrofon).
+400|Formát: %d kanálů, %d Hz
+401|Jen jeden kanál: vstup je mono, je potřeba stereo vstup.
+402|Levý kanál (I): úroveň %.1f dBFS, špička %.1f dBFS, stejnosměrná složka %.1f dBFS
+403|Pravý kanál (Q): úroveň %.1f dBFS, špička %.1f dBFS, stejnosměrná složka %.1f dBFS
+404|Signál je přebuzený: snižte vstupní úroveň ve Windows.
+405|Dominantní čára: %+.0f Hz při %.1f dBFS; zrcadlový kmitočet při %+.0f Hz: potlačení zrcadla %.0f dB
+406|Strana čáry: vysoké frekvence (normální pořadí I/Q, pokud je signál nad transceiverem).
+407|Strana čáry: nízké frekvence (zkuste „zaměnit I/Q“, pokud je signál nad transceiverem).
+408|Žádný zřetelný signál: úroveň je příliš nízká nebo vstup není připojen.
+409|Xiegu G90 (výstup I/Q přes zvukovou kartu)
+410|v přípravě (test vstupu je k dispozici)
+411|Zdířka „I/Q“ jack 3,5 mm stereo vzadu (návod): propojte se stereo linkovým vstupem počítače.
+412|Udávaná rychlost 48 kHz, očekávané pásmo ±24 kHz; úroveň a pořadí I/Q nejsou zdokumentovány.
+413|Použijte test vstupu I/Q (Nastavení > Diagnostika) a poté odešlete deník.

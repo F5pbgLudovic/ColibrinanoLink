@@ -333,3 +333,30 @@ service de rendu exclusif indisponible	η υπηρεσία αποκλειστι�
 initialisation audio impossible	αδύνατη αρχικοποίηση ήχου
 service de rendu audio indisponible	η υπηρεσία αναπαραγωγής ήχου δεν είναι διαθέσιμη
 actif	ενεργό
+Entrée audio I/Q (Xiegu G90, carte son)	Ήχος εισόδου I/Q (Xiegu G90, κάρτα ήχου)
+Entrée à essayer	Είσοδος προς δοκιμή
+Essai d'entrée I/Q (4 s, lecture seule)…	Δοκιμή εισόδου I/Q (4 s, μόνο ανάγνωση)…
+Aucune entrée audio trouvée	Δεν βρέθηκε είσοδος ήχου
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Συνδέστε την έξοδο I/Q του πομποδέκτη στη στερεοφωνική είσοδο line του υπολογιστή (όχι στο μονοφωνικό μικρόφωνο).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Τοποθετήστε έναν φορέα πάνω από τη συχνότητα του πομποδέκτη για να ελέγξετε τη σειρά I/Q.
+Le résultat est aussi ajouté au journal de diagnostic.	Το αποτέλεσμα προστίθεται επίσης στο αρχείο καταγραφής διαγνωστικών.
+Essai d'entrée I/Q	Δοκιμή εισόδου I/Q
+Essai d'entrée I/Q en cours…	Δοκιμή εισόδου I/Q σε εξέλιξη…
+Essai d'entrée I/Q terminé	Η δοκιμή εισόδου I/Q ολοκληρώθηκε
+Entrée : %s	Είσοδος: %s
+Impossible d'ouvrir l'entrée : %s	Αδυναμία ανοίγματος της εισόδου: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Δεν επιτρέπεται η πρόσβαση: ίσως τα Windows μπλοκάρουν το μικρόφωνο (Ρυθμίσεις > Απόρρητο > Μικρόφωνο).
+Format : %d voies, %d Hz	Μορφή: %d κανάλια, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Ένα μόνο κανάλι: η είσοδος είναι μονοφωνική, χρειάζεται στερεοφωνική είσοδος.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Αριστερό κανάλι (I): στάθμη %.1f dBFS, κορυφή %.1f dBFS, συνεχής συνιστώσα %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Δεξί κανάλι (Q): στάθμη %.1f dBFS, κορυφή %.1f dBFS, συνεχής συνιστώσα %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Κορεσμένο σήμα: μειώστε τη στάθμη εισόδου των Windows.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Κυρίαρχη γραμμή: %+.0f Hz στα %.1f dBFS· είδωλο στα %+.0f Hz: απόρριψη %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Πλευρά της γραμμής: υψηλές συχνότητες (κανονική σειρά I/Q αν το σήμα είναι πάνω από τον πομποδέκτη).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Πλευρά της γραμμής: χαμηλές συχνότητες (δοκιμάστε «εναλλαγή I/Q» αν το σήμα είναι πάνω από τον πομποδέκτη).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Κανένα καθαρό σήμα: στάθμη πολύ χαμηλή ή είσοδος μη συνδεδεμένη.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (έξοδος I/Q μέσω κάρτας ήχου)
+en préparation (essai d'entrée disponible)	υπό προετοιμασία (διαθέσιμη δοκιμή εισόδου)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Υποδοχή «I/Q» στερεοφωνικό jack 3,5 mm στο πίσω μέρος (εγχειρίδιο): να συνδεθεί στη στερεοφωνική είσοδο line του υπολογιστή.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Ανακοινωμένος ρυθμός 48 kHz, αναμενόμενο εύρος ζώνης ±24 kHz· η στάθμη και η σειρά I/Q δεν τεκμηριώνονται.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Χρησιμοποιήστε τη δοκιμή εισόδου I/Q (Ρυθμίσεις > Διαγνωστικά) και μετά στείλτε το αρχείο καταγραφής.

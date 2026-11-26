@@ -333,3 +333,30 @@ service de rendu exclusif indisponible	servicio de reproducción exclusivo no di
 initialisation audio impossible	no se puede inicializar el audio
 service de rendu audio indisponible	servicio de reproducción de audio no disponible
 actif	activo
+Entrée audio I/Q (Xiegu G90, carte son)	Entrada de audio I/Q (Xiegu G90, tarjeta de sonido)
+Entrée à essayer	Entrada a probar
+Essai d'entrée I/Q (4 s, lecture seule)…	Prueba de entrada I/Q (4 s, solo lectura)…
+Aucune entrée audio trouvée	No se encontró ninguna entrada de audio
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Conecte la salida I/Q del equipo a la entrada de línea estéreo del PC (no al micrófono mono).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Coloque una portadora por encima de la frecuencia del equipo para comprobar el orden I/Q.
+Le résultat est aussi ajouté au journal de diagnostic.	El resultado también se añade al registro de diagnóstico.
+Essai d'entrée I/Q	Prueba de entrada I/Q
+Essai d'entrée I/Q en cours…	Prueba de entrada I/Q en curso…
+Essai d'entrée I/Q terminé	Prueba de entrada I/Q terminada
+Entrée : %s	Entrada: %s
+Impossible d'ouvrir l'entrée : %s	No se puede abrir la entrada: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Acceso denegado: Windows puede estar bloqueando el micrófono (Configuración > Privacidad > Micrófono).
+Format : %d voies, %d Hz	Formato: %d canales, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Un solo canal: la entrada es mono, se necesita una entrada estéreo.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Canal izquierdo (I): nivel %.1f dBFS, pico %.1f dBFS, offset de CC %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Canal derecho (Q): nivel %.1f dBFS, pico %.1f dBFS, offset de CC %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Señal saturada: baje el nivel de entrada de Windows.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Tono dominante: %+.0f Hz a %.1f dBFS; imagen a %+.0f Hz: rechazo de imagen %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Lado del tono: frecuencias altas (orden I/Q normal si la señal está por encima del equipo).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Lado del tono: frecuencias bajas (pruebe «intercambiar I/Q» si la señal está por encima del equipo).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Ninguna señal clara: nivel demasiado bajo o entrada no conectada.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (salida I/Q por tarjeta de sonido)
+en préparation (essai d'entrée disponible)	en preparación (prueba de entrada disponible)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Toma «I/Q» jack de 3,5 mm estéreo en la parte trasera (manual): para conectar a la entrada de línea estéreo del PC.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Velocidad anunciada 48 kHz, banda esperada ±24 kHz; nivel y orden I/Q no documentados.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Utilice la prueba de entrada I/Q (Ajustes > Diagnóstico) y después envíe el registro.

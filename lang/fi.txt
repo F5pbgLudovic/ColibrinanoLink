@@ -336,3 +336,30 @@ service de rendu exclusif indisponible	yksinomainen renderöintipalvelu ei käyt
 initialisation audio impossible	äänen alustus epäonnistui
 service de rendu audio indisponible	äänen renderöintipalvelu ei käytettävissä
 actif	aktiivinen
+Entrée audio I/Q (Xiegu G90, carte son)	I/Q-äänitulo (Xiegu G90, äänikortti)
+Entrée à essayer	Testattava tulo
+Essai d'entrée I/Q (4 s, lecture seule)…	I/Q-tulon testi (4 s, vain luku)…
+Aucune entrée audio trouvée	Äänituloa ei löytynyt
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Kytke aseman I/Q-lähtö tietokoneen stereo-linjatuloon (ei mono-mikrofonituloon).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Aseta kantoaalto aseman taajuuden yläpuolelle I/Q-järjestyksen tarkistamiseksi.
+Le résultat est aussi ajouté au journal de diagnostic.	Tulos lisätään myös diagnostiikkalokiin.
+Essai d'entrée I/Q	I/Q-tulon testi
+Essai d'entrée I/Q en cours…	I/Q-tulon testi käynnissä…
+Essai d'entrée I/Q terminé	I/Q-tulon testi valmis
+Entrée : %s	Tulo: %s
+Impossible d'ouvrir l'entrée : %s	Tuloa ei voi avata: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Käyttö estetty: Windows saattaa estää mikrofonin (Asetukset > Tietosuoja > Mikrofoni).
+Format : %d voies, %d Hz	Muoto: %d kanavaa, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Vain yksi kanava: tulo on mono, tarvitaan stereotulo.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Vasen kanava (I): taso %.1f dBFS, huippu %.1f dBFS, tasakomponentti %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Oikea kanava (Q): taso %.1f dBFS, huippu %.1f dBFS, tasakomponentti %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Signaali ylikuormittuu: laske Windowsin tulotasoa.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Hallitseva viiva: %+.0f Hz tasolla %.1f dBFS; peilitaajuus %+.0f Hz: peilitaajuuden vaimennus %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Viivan puoli: korkeat taajuudet (normaali I/Q-järjestys, jos signaali on aseman yläpuolella).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Viivan puoli: matalat taajuudet (kokeile »vaihda I/Q», jos signaali on aseman yläpuolella).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Selvää signaalia ei ole: taso on liian pieni tai tuloa ei ole kytketty.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (I/Q-lähtö äänikortin kautta)
+en préparation (essai d'entrée disponible)	valmisteilla (tulon testi käytettävissä)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	»I/Q»-liitäntä, 3,5 mm stereojakki takana (käyttöohje): kytke tietokoneen stereo-linjatuloon.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Ilmoitettu nopeus 48 kHz, odotettu kaista ±24 kHz; tasoa ja I/Q-järjestystä ei ole dokumentoitu.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Käytä I/Q-tulon testiä (Asetukset > Diagnostiikka) ja lähetä sitten loki.

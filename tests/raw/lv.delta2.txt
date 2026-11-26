@@ -1,0 +1,27 @@
+387|I/Q audio ieeja (Xiegu G90, skaņas karte)
+388|Pārbaudāmā ieeja
+389|I/Q ieejas pārbaude (4 s, tikai lasīšana)…
+390|Audio ieeja nav atrasta
+391|Pievienojiet raiduztvērēja I/Q izeju datora stereo līnijas ieejai (nevis mono mikrofonam).
+392|Novietojiet nesēju virs raiduztvērēja frekvences, lai pārbaudītu I/Q secību.
+393|Rezultāts tiek pievienots arī diagnostikas žurnālam.
+394|I/Q ieejas pārbaude
+395|Notiek I/Q ieejas pārbaude…
+396|I/Q ieejas pārbaude pabeigta
+397|Ieeja: %s
+398|Nevar atvērt ieeju: %s
+399|Piekļuve liegta: Windows, iespējams, bloķē mikrofonu (Iestatījumi > Privātums > Mikrofons).
+400|Formāts: %d kanāli, %d Hz
+401|Tikai viens kanāls: ieeja ir mono, nepieciešama stereo ieeja.
+402|Kreisais kanāls (I): līmenis %.1f dBFS, pīķis %.1f dBFS, līdzkomponente %.1f dBFS
+403|Labais kanāls (Q): līmenis %.1f dBFS, pīķis %.1f dBFS, līdzkomponente %.1f dBFS
+404|Signāls pārslogots: samaziniet Windows ieejas līmeni.
+405|Dominējošā līnija: %+.0f Hz pie %.1f dBFS; spoguļattēls pie %+.0f Hz: nomākšana %.0f dB
+406|Līnijas puse: augstas frekvences (parasta I/Q secība, ja signāls ir virs raiduztvērēja frekvences).
+407|Līnijas puse: zemas frekvences (izmēģiniet «apmainīt I/Q», ja signāls ir virs raiduztvērēja frekvences).
+408|Skaidra signāla nav: līmenis pārāk zems vai ieeja nav pievienota.
+409|Xiegu G90 (I/Q izeja caur skaņas karti)
+410|sagatavošanā (ieejas pārbaude pieejama)
+411|Aizmugurē «I/Q» 3,5 mm stereo jack ligzda (rokasgrāmata): savienot ar datora stereo līnijas ieeju.
+412|Paziņotais ātrums 48 kHz, gaidāmā josla ±24 kHz; līmenis un I/Q secība nav dokumentēti.
+413|Izmantojiet I/Q ieejas pārbaudi (Iestatījumi > Diagnostika), pēc tam nosūtiet žurnālu.

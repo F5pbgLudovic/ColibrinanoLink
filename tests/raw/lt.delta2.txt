@@ -1,0 +1,27 @@
+387|I/Q garso įvestis (Xiegu G90, garso plokštė)
+388|Bandoma įvestis
+389|I/Q įvesties bandymas (4 s, tik skaitymas)…
+390|Garso įvesties nerasta
+391|Prijunkite imtuvo-siųstuvo I/Q išvestį prie kompiuterio stereo linijinės įvesties (ne prie mono mikrofono).
+392|Pastatykite nešlį virš imtuvo-siųstuvo dažnio, kad patikrintumėte I/Q tvarką.
+393|Rezultatas taip pat pridedamas prie diagnostikos žurnalo.
+394|I/Q įvesties bandymas
+395|Vyksta I/Q įvesties bandymas…
+396|I/Q įvesties bandymas baigtas
+397|Įvestis: %s
+398|Nepavyko atidaryti įvesties: %s
+399|Prieiga uždrausta: gali būti, kad „Windows“ blokuoja mikrofoną (Nustatymai > Privatumas > Mikrofonas).
+400|Formatas: %d kanalai, %d Hz
+401|Tik vienas kanalas: įvestis mono, reikalinga stereo įvestis.
+402|Kairysis kanalas (I): lygis %.1f dBFS, pikas %.1f dBFS, nuolatinė dedamoji %.1f dBFS
+403|Dešinysis kanalas (Q): lygis %.1f dBFS, pikas %.1f dBFS, nuolatinė dedamoji %.1f dBFS
+404|Signalas persotintas: sumažinkite „Windows“ įvesties lygį.
+405|Vyraujanti linija: %+.0f Hz esant %.1f dBFS; vaizdas ties %+.0f Hz: slopinimas %.0f dB
+406|Linijos pusė: aukšti dažniai (įprasta I/Q tvarka, jei signalas virš imtuvo-siųstuvo dažnio).
+407|Linijos pusė: žemi dažniai (išbandykite „sukeisti I/Q“, jei signalas virš imtuvo-siųstuvo dažnio).
+408|Aiškaus signalo nėra: lygis per žemas arba įvestis neprijungta.
+409|Xiegu G90 (I/Q išvestis per garso plokštę)
+410|ruošiama (įvesties bandymas prieinamas)
+411|Galinis „I/Q“ 3,5 mm stereo lizdas (vadovas): jungti prie kompiuterio stereo linijinės įvesties.
+412|Skelbiamas spartos dažnis 48 kHz, tikėtina juosta ±24 kHz; lygis ir I/Q tvarka nedokumentuoti.
+413|Naudokite I/Q įvesties bandymą (Nustatymai > Diagnostika), tada išsiųskite žurnalą.

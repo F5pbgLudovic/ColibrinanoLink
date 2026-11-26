@@ -1,0 +1,27 @@
+387|I/Q-audio-ingang (Xiegu G90, geluidskaart)
+388|Te testen ingang
+389|I/Q-ingangstest (4 s, alleen-lezen)…
+390|Geen audio-ingang gevonden
+391|Sluit de I/Q-uitgang van de zendontvanger aan op de stereo-lijningang van de pc (niet de mono-microfoon).
+392|Plaats een draaggolf boven de frequentie van de zendontvanger om de I/Q-volgorde te controleren.
+393|Het resultaat wordt ook toegevoegd aan het diagnoselogboek.
+394|I/Q-ingangstest
+395|I/Q-ingangstest bezig…
+396|I/Q-ingangstest voltooid
+397|Ingang: %s
+398|Kan de ingang niet openen: %s
+399|Toegang geweigerd: Windows blokkeert mogelijk de microfoon (Instellingen > Privacy > Microfoon).
+400|Formaat: %d kanalen, %d Hz
+401|Slechts één kanaal: de ingang is mono, een stereo-ingang is nodig.
+402|Linkerkanaal (I): niveau %.1f dBFS, piek %.1f dBFS, DC-offset %.1f dBFS
+403|Rechterkanaal (Q): niveau %.1f dBFS, piek %.1f dBFS, DC-offset %.1f dBFS
+404|Signaal oversturd: verlaag het ingangsniveau van Windows.
+405|Dominante lijn: %+.0f Hz bij %.1f dBFS; beeld bij %+.0f Hz: beeldonderdrukking %.0f dB
+406|Zijde van de lijn: hoge frequenties (normale I/Q-volgorde als het signaal boven de zendontvanger ligt).
+407|Zijde van de lijn: lage frequenties (probeer "I/Q omwisselen" als het signaal boven de zendontvanger ligt).
+408|Geen duidelijk signaal: niveau te laag of ingang niet aangesloten.
+409|Xiegu G90 (I/Q-uitgang via geluidskaart)
+410|in voorbereiding (ingangstest beschikbaar)
+411|"I/Q"-aansluiting 3,5 mm stereojack aan de achterkant (handleiding): aan te sluiten op de stereo-lijningang van de pc.
+412|Opgegeven snelheid 48 kHz, verwachte band ±24 kHz; niveau en I/Q-volgorde niet gedocumenteerd.
+413|Gebruik de I/Q-ingangstest (Instellingen > Diagnose) en verstuur daarna het logboek.

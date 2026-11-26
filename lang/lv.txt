@@ -340,3 +340,30 @@ service de rendu exclusif indisponible	ekskluzīvās atskaņošanas pakalpojums 
 initialisation audio impossible	nevar inicializēt audio
 service de rendu audio indisponible	audio atskaņošanas pakalpojums nav pieejams
 actif	aktīvs
+Entrée audio I/Q (Xiegu G90, carte son)	I/Q audio ieeja (Xiegu G90, skaņas karte)
+Entrée à essayer	Pārbaudāmā ieeja
+Essai d'entrée I/Q (4 s, lecture seule)…	I/Q ieejas pārbaude (4 s, tikai lasīšana)…
+Aucune entrée audio trouvée	Audio ieeja nav atrasta
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Pievienojiet raiduztvērēja I/Q izeju datora stereo līnijas ieejai (nevis mono mikrofonam).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Novietojiet nesēju virs raiduztvērēja frekvences, lai pārbaudītu I/Q secību.
+Le résultat est aussi ajouté au journal de diagnostic.	Rezultāts tiek pievienots arī diagnostikas žurnālam.
+Essai d'entrée I/Q	I/Q ieejas pārbaude
+Essai d'entrée I/Q en cours…	Notiek I/Q ieejas pārbaude…
+Essai d'entrée I/Q terminé	I/Q ieejas pārbaude pabeigta
+Entrée : %s	Ieeja: %s
+Impossible d'ouvrir l'entrée : %s	Nevar atvērt ieeju: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Piekļuve liegta: Windows, iespējams, bloķē mikrofonu (Iestatījumi > Privātums > Mikrofons).
+Format : %d voies, %d Hz	Formāts: %d kanāli, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Tikai viens kanāls: ieeja ir mono, nepieciešama stereo ieeja.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Kreisais kanāls (I): līmenis %.1f dBFS, pīķis %.1f dBFS, līdzkomponente %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Labais kanāls (Q): līmenis %.1f dBFS, pīķis %.1f dBFS, līdzkomponente %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Signāls pārslogots: samaziniet Windows ieejas līmeni.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Dominējošā līnija: %+.0f Hz pie %.1f dBFS; spoguļattēls pie %+.0f Hz: nomākšana %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Līnijas puse: augstas frekvences (parasta I/Q secība, ja signāls ir virs raiduztvērēja frekvences).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Līnijas puse: zemas frekvences (izmēģiniet «apmainīt I/Q», ja signāls ir virs raiduztvērēja frekvences).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Skaidra signāla nav: līmenis pārāk zems vai ieeja nav pievienota.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (I/Q izeja caur skaņas karti)
+en préparation (essai d'entrée disponible)	sagatavošanā (ieejas pārbaude pieejama)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Aizmugurē «I/Q» 3,5 mm stereo jack ligzda (rokasgrāmata): savienot ar datora stereo līnijas ieeju.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Paziņotais ātrums 48 kHz, gaidāmā josla ±24 kHz; līmenis un I/Q secība nav dokumentēti.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Izmantojiet I/Q ieejas pārbaudi (Iestatījumi > Diagnostika), pēc tam nosūtiet žurnālu.

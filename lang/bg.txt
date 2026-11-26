@@ -333,3 +333,30 @@ service de rendu exclusif indisponible	услугата за изключите�
 initialisation audio impossible	аудио инициализацията е невъзможна
 service de rendu audio indisponible	услугата за аудио възпроизвеждане не е налична
 actif	активен
+Entrée audio I/Q (Xiegu G90, carte son)	Аудио вход I/Q (Xiegu G90, звукова карта)
+Entrée à essayer	Вход за изпитване
+Essai d'entrée I/Q (4 s, lecture seule)…	Изпитване на I/Q входа (4 s, само за четене)…
+Aucune entrée audio trouvée	Не е намерен аудио вход
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Свържете I/Q изхода на трансивъра към стерео линейния вход на компютъра (не към моно микрофона).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Поставете носеща над честотата на трансивъра, за да проверите реда на I/Q.
+Le résultat est aussi ajouté au journal de diagnostic.	Резултатът се добавя и към диагностичния дневник.
+Essai d'entrée I/Q	Изпитване на I/Q входа
+Essai d'entrée I/Q en cours…	Изпитване на I/Q входа в ход…
+Essai d'entrée I/Q terminé	Изпитването на I/Q входа приключи
+Entrée : %s	Вход: %s
+Impossible d'ouvrir l'entrée : %s	Входът не може да се отвори: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Достъпът е отказан: Windows може би блокира микрофона (Настройки > Поверителност > Микрофон).
+Format : %d voies, %d Hz	Формат: %d канала, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Само един канал: входът е моно, необходим е стерео вход.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Ляв канал (I): ниво %.1f dBFS, пик %.1f dBFS, постоянна съставяща %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Десен канал (Q): ниво %.1f dBFS, пик %.1f dBFS, постоянна съставяща %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Претоварен сигнал: намалете входното ниво в Windows.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Доминираща линия: %+.0f Hz при %.1f dBFS; образ при %+.0f Hz: подтискане %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Страна на линията: високи честоти (нормален ред I/Q, ако сигналът е над трансивъра).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Страна на линията: ниски честоти (опитайте «размяна на I/Q», ако сигналът е над трансивъра).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Няма ясен сигнал: твърде ниско ниво или несвързан вход.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (I/Q изход през звукова карта)
+en préparation (essai d'entrée disponible)	в подготовка (изпитването на входа е налично)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Гнездо «I/Q» стерео жак 3,5 mm отзад (ръководство): да се свърже към стерео линейния вход на компютъра.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Обявена скорост 48 kHz, очаквана лента ±24 kHz; нивото и редът на I/Q не са документирани.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Използвайте изпитването на I/Q входа (Настройки > Диагностика), след това изпратете дневника.

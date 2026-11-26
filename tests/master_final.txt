@@ -384,3 +384,30 @@
 384|initialisation audio impossible
 385|service de rendu audio indisponible
 386|actif
+387|Entrée audio I/Q (Xiegu G90, carte son)
+388|Entrée à essayer
+389|Essai d'entrée I/Q (4 s, lecture seule)…
+390|Aucune entrée audio trouvée
+391|Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).
+392|Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.
+393|Le résultat est aussi ajouté au journal de diagnostic.
+394|Essai d'entrée I/Q
+395|Essai d'entrée I/Q en cours…
+396|Essai d'entrée I/Q terminé
+397|Entrée : %s
+398|Impossible d'ouvrir l'entrée : %s
+399|Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).
+400|Format : %d voies, %d Hz
+401|Une seule voie : l'entrée est mono, il faut une entrée stéréo.
+402|Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS
+403|Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS
+404|Signal saturé : baissez le niveau d'entrée de Windows.
+405|Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB
+406|Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).
+407|Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).
+408|Aucun signal net : niveau trop faible ou entrée non branchée.
+409|Xiegu G90 (sortie I/Q par carte son)
+410|en préparation (essai d'entrée disponible)
+411|Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.
+412|Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.
+413|Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.

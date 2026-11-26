@@ -1,6 +1,7 @@
 // ColibrinanoLink - journal d'evenements, detection USB (sans ouvrir aucun peripherique), export de diagnostic, liste des recepteurs SDR connus.
 // Inclus par main.cpp. Rien ici ne touche au chemin de reception de la ColibriNANO : aucun peripherique n'est ouvert (SetupAPI ne fait que lire la liste).
 #include <setupapi.h>
+#include "aincap.h"
 #pragma comment(lib, "setupapi.lib")
 
 static std::mutex g_evMu; static std::vector<std::wstring> g_ev;
@@ -37,6 +38,7 @@ static const SdrRef SDR_REFS[] = {
     { L"ColibriNANO (Sunsdr)", L"actif", { L"USB 2 FTDI FT232H (0403:6014), nom USB « ColibriNANO ».", L"Cadence IQ 96 k à 2,56 M, ATT / préampli, spectre et audio à faible latence.", L"Réglé et testé : c'est le récepteur de ce logiciel.", L"" }, { { 0x0403, 0x6014 }, { 0, 0 }, { 0, 0 } } },
     { L"RX888 mk2 / mk3 (carte SDDC)", L"en préparation (essais par un tiers)", { L"USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.", L"ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.", L"Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.", L"Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic)." }, { { 0x04B4, 0x00F3 }, { 0x04B4, 0x00F1 }, { 0, 0 } } },
     { L"SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)", L"en préparation", { L"Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.", L"10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).", L"Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.", L"Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord." }, { { 0x1DF7, 0x2500 }, { 0, 0 }, { 0, 0 } } },
+    { L"Xiegu G90 (sortie I/Q par carte son)", L"en préparation (essai d'entrée disponible)", { L"Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.", L"Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.", L"Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.", L"" }, { { 0, 0 }, { 0, 0 }, { 0, 0 } } },
     { L"SDRplay RSP1A / RSPdx (officiels)", L"possible, non prévu", { L"12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.", L"Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).", L"", L"" }, { { 0, 0 }, { 0, 0 }, { 0, 0 } } },
     { L"Airspy R2 / Mini", L"possible, non prévu", { L"12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.", L"Bibliothèque libairspy sous licence libre (BSD).", L"", L"" }, { { 0x1D50, 0x60A1 }, { 0, 0 }, { 0, 0 } } },
     { L"HackRF One", L"possible, non prévu", { L"8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.", L"Bibliothèque libhackrf sous licence libre (BSD).", L"", L"" }, { { 0x1D50, 0x6089 }, { 0, 0 }, { 0, 0 } } },
@@ -60,6 +62,34 @@ static void showUsbList() {
     for (auto& u : usb) { if (u.id.find(L"&MI_") != std::wstring::npos) continue; if (++n > 36) { t += L"…\n"; break; } t += W(L"%04X:%04X  ", u.vid, u.pid) + u.desc + (u.svc.empty() ? L"" : L"  [" + u.svc + L"]") + L"\n"; }
     MessageBoxW(formTop(g_hwnd), t.c_str(), L"Matériel USB", MB_OK | MB_ICONINFORMATION);
 }
+
+// ---- essai d'entree audio I/Q (lecture seule) : compte rendu dans la langue de l'interface, ligne anglaise dans le journal
+static std::wstring aiReport(const InTest& t, const std::wstring& name) {
+    std::wstring o = W(L"Entrée : %s", name.c_str()) + L"\n";
+    if (!t.ok) { o += W(L"Impossible d'ouvrir l'entrée : %s", t.err.c_str()); if (t.denied) o += L"\n" + trw(L"Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone)."); return o; }
+    o += W(L"Format : %d voies, %d Hz", t.channels, t.rate) + L"\n";
+    if (t.mono) o += trw(L"Une seule voie : l'entrée est mono, il faut une entrée stéréo.") + L"\n";
+    o += W(L"Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS", t.rmsDb[0], t.peakDb[0], t.dcDb[0]) + L"\n";
+    o += W(L"Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS", t.rmsDb[1], t.peakDb[1], t.dcDb[1]) + L"\n";
+    if (t.clipped) o += trw(L"Signal saturé : baissez le niveau d'entrée de Windows.") + L"\n";
+    if (t.tone) {
+        o += W(L"Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB", t.peakHz, t.peakDbfs, t.imageHz, t.rejectDb) + L"\n";
+        o += trw(t.peakHz > 0 ? L"Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste)." : L"Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).") + L"\n";
+    } else o += trw(L"Aucun signal net : niveau trop faible ou entrée non branchée.") + L"\n";
+    return o;
+}
+static void aiLog(const InTest& t, const std::wstring& name) {
+    if (!t.ok) { logEv(L"Input test [" + name + L"] failed: " + t.err); return; }
+    logEv(W(L"Input test [%ls]: %d ch, %d Hz, %.1f s; L rms %.1f pk %.1f dc %.1f dBFS; R rms %.1f pk %.1f dc %.1f dBFS; balance %.1f dB", name.c_str(), t.channels, t.rate, t.seconds, t.rmsDb[0], t.peakDb[0], t.dcDb[0], t.rmsDb[1], t.peakDb[1], t.dcDb[1], t.balanceDb));
+    logEv(W(L"Input test spectrum (I+jQ): tone %d at %+.0f Hz %.1f dBFS, noise median %.1f dBFS, image %+.0f Hz %.1f dBFS, rejection %.0f dB, clipped %d", t.tone ? 1 : 0, t.peakHz, t.peakDbfs, t.noiseDb, t.imageHz, t.imageDbfs, t.rejectDb, t.clipped ? 1 : 0));
+}
+static void runInputTest(const std::wstring& id, const std::wstring& name) {
+    InTest* t = new InTest; std::atomic<bool> done{ false }; g_status = L"Essai d'entrée I/Q en cours…";
+    std::thread th([&] { aiRun(id, 4.0, *t); done = true; });
+    MSG m; while (!done) { while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) { TranslateMessage(&m); DispatchMessageW(&m); } Sleep(15); }
+    th.join(); aiLog(*t, name); g_status = L"Essai d'entrée I/Q terminé";
+    MessageBoxW(formTop(g_hwnd), aiReport(*t, name).c_str(), L"Essai d'entrée I/Q", MB_OK | MB_ICONINFORMATION); delete t;
+}
 static std::wstring winVersion() {
     typedef LONG(WINAPI* RtlGV)(OSVERSIONINFOW*); OSVERSIONINFOW v = {}; v.dwOSVersionInfoSize = sizeof v; HMODULE nt = GetModuleHandleW(L"ntdll.dll"); RtlGV f = nt ? (RtlGV)GetProcAddress(nt, "RtlGetVersion") : nullptr;
     if (f) f(&v); return W(L"Windows %lu.%lu build %lu", v.dwMajorVersion, v.dwMinorVersion, v.dwBuildNumber);
@@ -78,6 +108,7 @@ static void exportDiag() {      // ecrit un fichier texte a envoyer avec un comp
     o += L"\r\n--- USB devices present (read only, none opened) ---\r\n";
     std::vector<UsbDev> usb = usbEnum();
     for (auto& u : usb) { if (u.id.find(L"&MI_") != std::wstring::npos) continue; std::wstring known; for (auto& r : SDR_REFS) for (auto& p : r.vp) if (p[0] && p[0] == u.vid && p[1] == u.pid) known = std::wstring(L"   <== ") + r.name; o += W(L"%04X:%04X  ", u.vid, u.pid) + u.desc + L"  | " + u.mfg + L"  | service " + u.svc + L"  | " + u.id + known + L"\r\n"; }
+    o += L"\r\n--- Audio inputs (capture endpoints, mix format) ---\r\n"; for (auto& di : aiList()) o += di.name + W(L"  |  %d ch  |  %d Hz\r\n", di.channels, di.rate);
     o += L"\r\n--- Audio outputs ---\r\n"; for (auto& d : AudioOut::listDevices()) o += d.second + L"\r\n";
     o += L"\r\n--- Settings (reglages.ini) ---\r\n" + readTextFile(g_ini) + L"\r\n";
     o += L"\r\n--- Events (latest) ---\r\n"; { std::lock_guard<std::mutex> l(g_evMu); for (auto& e : g_ev) o += e + L"\r\n"; }

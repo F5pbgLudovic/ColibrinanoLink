@@ -1,0 +1,27 @@
+387|I/Q audio input (Xiegu G90, sound card)
+388|Input to test
+389|I/Q input test (4 s, read-only)…
+390|No audio input found
+391|Connect the transceiver's I/Q output to the PC's stereo line input (not the mono microphone).
+392|Place a carrier above the transceiver frequency to check the I/Q order.
+393|The result is also added to the diagnostic log.
+394|I/Q input test
+395|I/Q input test in progress…
+396|I/Q input test finished
+397|Input: %s
+398|Unable to open the input: %s
+399|Access denied: Windows may be blocking the microphone (Settings > Privacy > Microphone).
+400|Format: %d channels, %d Hz
+401|Only one channel: the input is mono, a stereo input is required.
+402|Left channel (I): level %.1f dBFS, peak %.1f dBFS, DC offset %.1f dBFS
+403|Right channel (Q): level %.1f dBFS, peak %.1f dBFS, DC offset %.1f dBFS
+404|Signal clipped: lower the Windows input level.
+405|Dominant tone: %+.0f Hz at %.1f dBFS; image at %+.0f Hz: image rejection %.0f dB
+406|Tone side: high frequencies (normal I/Q order if the signal is above the transceiver).
+407|Tone side: low frequencies (try "swap I/Q" if the signal is above the transceiver).
+408|No clear signal: level too low or input not connected.
+409|Xiegu G90 (I/Q output via sound card)
+410|in preparation (input test available)
+411|"I/Q" stereo 3.5 mm jack on the back (manual): to be connected to the PC's stereo line input.
+412|Stated rate 48 kHz, expected band ±24 kHz; level and I/Q order not documented.
+413|Use the I/Q input test (Settings > Diagnostics) then send the log.

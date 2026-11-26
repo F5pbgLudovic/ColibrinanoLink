@@ -1,0 +1,27 @@
+387|Wejście audio I/Q (Xiegu G90, karta dźwiękowa)
+388|Wejście do przetestowania
+389|Test wejścia I/Q (4 s, tylko odczyt)…
+390|Nie znaleziono wejścia audio
+391|Podłącz wyjście I/Q transceivera do wejścia liniowego stereo komputera (nie do mono wejścia mikrofonowego).
+392|Umieść nośną powyżej częstotliwości transceivera, aby sprawdzić kolejność I/Q.
+393|Wynik jest też dodawany do dziennika diagnostycznego.
+394|Test wejścia I/Q
+395|Trwa test wejścia I/Q…
+396|Test wejścia I/Q zakończony
+397|Wejście: %s
+398|Nie można otworzyć wejścia: %s
+399|Odmowa dostępu: Windows może blokować mikrofon (Ustawienia > Prywatność > Mikrofon).
+400|Format: %d kanałów, %d Hz
+401|Tylko jeden kanał: wejście jest mono, potrzebne jest wejście stereo.
+402|Kanał lewy (I): poziom %.1f dBFS, szczyt %.1f dBFS, składowa stała %.1f dBFS
+403|Kanał prawy (Q): poziom %.1f dBFS, szczyt %.1f dBFS, składowa stała %.1f dBFS
+404|Sygnał przesterowany: zmniejsz poziom wejścia w Windows.
+405|Dominujący prążek: %+.0f Hz przy %.1f dBFS; lustro przy %+.0f Hz: tłumienie lustra %.0f dB
+406|Strona prążka: wysokie częstotliwości (normalna kolejność I/Q, jeśli sygnał jest powyżej transceivera).
+407|Strona prążka: niskie częstotliwości (spróbuj „zamień I/Q”, jeśli sygnał jest powyżej transceivera).
+408|Brak wyraźnego sygnału: poziom zbyt niski lub wejście nie jest podłączone.
+409|Xiegu G90 (wyjście I/Q przez kartę dźwiękową)
+410|w przygotowaniu (test wejścia dostępny)
+411|Gniazdo „I/Q” jack 3,5 mm stereo z tyłu (instrukcja): połącz z wejściem liniowym stereo komputera.
+412|Podana przepływność 48 kHz, oczekiwane pasmo ±24 kHz; poziom i kolejność I/Q nie są udokumentowane.
+413|Użyj testu wejścia I/Q (Ustawienia > Diagnostyka), a następnie wyślij dziennik.

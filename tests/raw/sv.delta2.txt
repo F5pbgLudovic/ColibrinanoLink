@@ -1,0 +1,27 @@
+387|I/Q-ljudingång (Xiegu G90, ljudkort)
+388|Ingång att testa
+389|Test av I/Q-ingång (4 s, skrivskyddat)…
+390|Ingen ljudingång hittades
+391|Anslut transceiverns I/Q-utgång till datorns stereolinjeingång (inte den mono mikrofonen).
+392|Placera en bärvåg ovanför transceiverns frekvens för att kontrollera I/Q-ordningen.
+393|Resultatet läggs också till i diagnosloggen.
+394|Test av I/Q-ingång
+395|Test av I/Q-ingång pågår…
+396|Test av I/Q-ingång klart
+397|Ingång: %s
+398|Det går inte att öppna ingången: %s
+399|Åtkomst nekad: Windows blockerar kanske mikrofonen (Inställningar > Sekretess > Mikrofon).
+400|Format: %d kanaler, %d Hz
+401|Bara en kanal: ingången är mono, en stereoingång krävs.
+402|Vänster kanal (I): nivå %.1f dBFS, topp %.1f dBFS, DC-offset %.1f dBFS
+403|Höger kanal (Q): nivå %.1f dBFS, topp %.1f dBFS, DC-offset %.1f dBFS
+404|Signalen är överstyrd: sänk ingångsnivån i Windows.
+405|Dominerande linje: %+.0f Hz vid %.1f dBFS; spegelfrekvens vid %+.0f Hz: spegeldämpning %.0f dB
+406|Linjens sida: höga frekvenser (normal I/Q-ordning om signalen ligger ovanför transceivern).
+407|Linjens sida: låga frekvenser (prova "växla I/Q" om signalen ligger ovanför transceivern).
+408|Ingen tydlig signal: nivån är för låg eller ingången är inte ansluten.
+409|Xiegu G90 (I/Q-utgång via ljudkort)
+410|under utveckling (ingångstest tillgängligt)
+411|"I/Q"-uttag 3,5 mm stereojack på baksidan (manual): ska anslutas till datorns stereolinjeingång.
+412|Angiven hastighet 48 kHz, förväntat band ±24 kHz; nivå och I/Q-ordning är inte dokumenterade.
+413|Använd I/Q-ingångstestet (Inställningar > Diagnostik) och skicka sedan loggen.

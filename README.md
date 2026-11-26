@@ -6,7 +6,7 @@
 Auteur / author : F5PBG — licence MIT. Contact : f5pbg29@gmail.com
 
 ## Télécharger / Download
-Dernière version : onglet **Releases** (`ColibrinanoLink-1.01.zip` = `ColibrinanoLink.exe` + `ftd2xx.dll` + dossier `lang` + `LISEZMOI.txt`). Aucun installateur : décompresser (en gardant le dossier `lang` à côté de l'exe) et lancer. / Latest build: **Releases** tab; unzip (keep the `lang` folder next to the exe) and run.
+Dernière version : onglet **Releases** (`ColibrinanoLink-1.02.zip` = `ColibrinanoLink.exe` + `ftd2xx.dll` + dossier `lang` + `LISEZMOI.txt`). Aucun installateur : décompresser (en gardant le dossier `lang` à côté de l'exe) et lancer. / Latest build: **Releases** tab; unzip (keep the `lang` folder next to the exe) and run.
 
 ## Fonctions / Features
 | FR | EN |
@@ -26,6 +26,8 @@ Dernière version : onglet **Releases** (`ColibrinanoLink-1.01.zip` = `Colibrina
 ## Autres récepteurs (RX888, MSI.SDR…) / Other receivers
 Seule la ColibriNANO est prise en charge. Le **RX888 mk2/mk3** et la clé 12 bits **« MSI.SDR »** (clone RSP1, AliExpress) sont documentés et détectés (liste USB, sans rien ouvrir) pour préparer un pilote. **Vous avez l'un de ces matériels et voulez aider ? Suivez [ESSAIS-AUTRES-RECEPTEURS.md](ESSAIS-AUTRES-RECEPTEURS.md) et envoyez le rapport à f5pbg29@gmail.com.**
 Only the ColibriNANO is supported. The **RX888 mk2/mk3** and the 12-bit **"MSI.SDR"** key (RSP1 clone) are documented and detected (USB list, nothing is opened) to prepare a driver. **Own one and want to help? Follow [ESSAIS-AUTRES-RECEPTEURS.md](ESSAIS-AUTRES-RECEPTEURS.md) and send the report to f5pbg29@gmail.com.**
+
+**Xiegu G90** (sortie « I/Q » sur l'entrée ligne du PC) : l'onglet Diagnostic propose un **essai d'entrée I/Q** en lecture seule (niveaux, ordre I/Q, réjection d'image) → [ESSAI-XIEGU-G90.md](ESSAI-XIEGU-G90.md). / **Xiegu G90** ("I/Q" output into the PC line input): the Diagnostic tab offers a read-only **I/Q input test** (levels, I/Q order, image rejection) → [ESSAI-XIEGU-G90.md](ESSAI-XIEGU-G90.md).
 
 ## Clavier / Keyboard
 Aucun raccourci clavier : tout se commande à la souris. / No keyboard shortcuts: everything is done with the mouse.

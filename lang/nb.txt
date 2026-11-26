@@ -337,3 +337,30 @@ service de rendu exclusif indisponible	eksklusiv gjengivelsestjeneste utilgjenge
 initialisation audio impossible	kan ikke initialisere lyd
 service de rendu audio indisponible	lydgjengivelsestjeneste utilgjengelig
 actif	aktiv
+Entrée audio I/Q (Xiegu G90, carte son)	I/Q-lydinngang (Xiegu G90, lydkort)
+Entrée à essayer	Inngang som skal testes
+Essai d'entrée I/Q (4 s, lecture seule)…	Test av I/Q-inngang (4 s, skrivebeskyttet)…
+Aucune entrée audio trouvée	Ingen lydinngang funnet
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Koble I/Q-utgangen fra transceiveren til PC-ens stereo linjeinngang (ikke den mono mikrofoninngangen).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Plasser en bærebølge over transceiverens frekvens for å kontrollere I/Q-rekkefølgen.
+Le résultat est aussi ajouté au journal de diagnostic.	Resultatet legges også til i diagnoseloggen.
+Essai d'entrée I/Q	Test av I/Q-inngang
+Essai d'entrée I/Q en cours…	Test av I/Q-inngang pågår…
+Essai d'entrée I/Q terminé	Test av I/Q-inngang fullført
+Entrée : %s	Inngang: %s
+Impossible d'ouvrir l'entrée : %s	Kan ikke åpne inngangen: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Tilgang nektet: Windows blokkerer kanskje mikrofonen (Innstillinger > Personvern > Mikrofon).
+Format : %d voies, %d Hz	Format: %d kanaler, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Bare én kanal: inngangen er mono, du trenger en stereoinngang.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Venstre kanal (I): nivå %.1f dBFS, topp %.1f dBFS, likespenning %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Høyre kanal (Q): nivå %.1f dBFS, topp %.1f dBFS, likespenning %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Signalet er overstyrt: senk inngangsnivået i Windows.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Dominerende linje: %+.0f Hz ved %.1f dBFS; bilde ved %+.0f Hz: bildeundertrykkelse %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Linjens side: høye frekvenser (normal I/Q-rekkefølge hvis signalet er over transceiveren).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Linjens side: lave frekvenser (prøv «bytt I/Q» hvis signalet er over transceiveren).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Intet tydelig signal: for lavt nivå eller inngangen er ikke tilkoblet.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (I/Q-utgang via lydkort)
+en préparation (essai d'entrée disponible)	under utvikling (inngangstest tilgjengelig)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	«I/Q»-kontakt, 3,5 mm stereojack på baksiden (manual): skal kobles til PC-ens stereo linjeinngang.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Oppgitt datarate 48 kHz, forventet båndbredde ±24 kHz; nivå og I/Q-rekkefølge er ikke dokumentert.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Bruk testen av I/Q-inngang (Innstillinger > Diagnose), og send deretter loggen.

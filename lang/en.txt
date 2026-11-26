@@ -324,3 +324,30 @@ service de rendu exclusif indisponible	exclusive render service unavailable
 initialisation audio impossible	unable to initialize audio
 service de rendu audio indisponible	audio render service unavailable
 actif	active
+Entrée audio I/Q (Xiegu G90, carte son)	I/Q audio input (Xiegu G90, sound card)
+Entrée à essayer	Input to test
+Essai d'entrée I/Q (4 s, lecture seule)…	I/Q input test (4 s, read-only)…
+Aucune entrée audio trouvée	No audio input found
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Connect the transceiver's I/Q output to the PC's stereo line input (not the mono microphone).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Place a carrier above the transceiver frequency to check the I/Q order.
+Le résultat est aussi ajouté au journal de diagnostic.	The result is also added to the diagnostic log.
+Essai d'entrée I/Q	I/Q input test
+Essai d'entrée I/Q en cours…	I/Q input test in progress…
+Essai d'entrée I/Q terminé	I/Q input test finished
+Entrée : %s	Input: %s
+Impossible d'ouvrir l'entrée : %s	Unable to open the input: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Access denied: Windows may be blocking the microphone (Settings > Privacy > Microphone).
+Format : %d voies, %d Hz	Format: %d channels, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Only one channel: the input is mono, a stereo input is required.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Left channel (I): level %.1f dBFS, peak %.1f dBFS, DC offset %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Right channel (Q): level %.1f dBFS, peak %.1f dBFS, DC offset %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Signal clipped: lower the Windows input level.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Dominant tone: %+.0f Hz at %.1f dBFS; image at %+.0f Hz: image rejection %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Tone side: high frequencies (normal I/Q order if the signal is above the transceiver).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Tone side: low frequencies (try "swap I/Q" if the signal is above the transceiver).
+Aucun signal net : niveau trop faible ou entrée non branchée.	No clear signal: level too low or input not connected.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (I/Q output via sound card)
+en préparation (essai d'entrée disponible)	in preparation (input test available)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	"I/Q" stereo 3.5 mm jack on the back (manual): to be connected to the PC's stereo line input.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Stated rate 48 kHz, expected band ±24 kHz; level and I/Q order not documented.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Use the I/Q input test (Settings > Diagnostics) then send the log.

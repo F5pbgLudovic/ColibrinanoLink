@@ -342,3 +342,30 @@ service de rendu exclusif indisponible	služba výhradného vykresľovania nie j
 initialisation audio impossible	inicializácia zvuku zlyhala
 service de rendu audio indisponible	služba vykresľovania zvuku nie je dostupná
 actif	aktívny
+Entrée audio I/Q (Xiegu G90, carte son)	Audio vstup I/Q (Xiegu G90, zvuková karta)
+Entrée à essayer	Vstup na vyskúšanie
+Essai d'entrée I/Q (4 s, lecture seule)…	Test vstupu I/Q (4 s, iba na čítanie)…
+Aucune entrée audio trouvée	Nebol nájdený žiadny audio vstup
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Pripojte výstup I/Q transceivera k stereo linkovému vstupu počítača (nie k mono vstupu mikrofónu).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Umiestnite nosnú nad frekvenciu transceivera, aby ste overili poradie I/Q.
+Le résultat est aussi ajouté au journal de diagnostic.	Výsledok sa tiež pridá do diagnostického denníka.
+Essai d'entrée I/Q	Test vstupu I/Q
+Essai d'entrée I/Q en cours…	Prebieha test vstupu I/Q…
+Essai d'entrée I/Q terminé	Test vstupu I/Q dokončený
+Entrée : %s	Vstup: %s
+Impossible d'ouvrir l'entrée : %s	Vstup nie je možné otvoriť: %s
+Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone).	Prístup odmietnutý: Windows možno blokuje mikrofón (Nastavenia > Ochrana osobných údajov > Mikrofón).
+Format : %d voies, %d Hz	Formát: %d kanálov, %d Hz
+Une seule voie : l'entrée est mono, il faut une entrée stéréo.	Iba jeden kanál: vstup je mono, je potrebný stereo vstup.
+Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Ľavý kanál (I): úroveň %.1f dBFS, špička %.1f dBFS, jednosmerná zložka %.1f dBFS
+Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Pravý kanál (Q): úroveň %.1f dBFS, špička %.1f dBFS, jednosmerná zložka %.1f dBFS
+Signal saturé : baissez le niveau d'entrée de Windows.	Signál je preťažený: znížte vstupnú úroveň vo Windows.
+Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Dominantná čiara: %+.0f Hz pri %.1f dBFS; zrkadlová frekvencia pri %+.0f Hz: potlačenie zrkadla %.0f dB
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Strana čiary: vysoké frekvencie (normálne poradie I/Q, ak je signál nad transceiverom).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Strana čiary: nízke frekvencie (skúste „vymeniť I/Q“, ak je signál nad transceiverom).
+Aucun signal net : niveau trop faible ou entrée non branchée.	Žiadny zreteľný signál: úroveň je príliš nízka alebo vstup nie je pripojený.
+Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (výstup I/Q cez zvukovú kartu)
+en préparation (essai d'entrée disponible)	v príprave (test vstupu je k dispozícii)
+Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Zásuvka „I/Q“ jack 3,5 mm stereo vzadu (návod): prepojte so stereo linkovým vstupom počítača.
+Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Udávaná rýchlosť 48 kHz, očakávané pásmo ±24 kHz; úroveň a poradie I/Q nie sú zdokumentované.
+Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Použite test vstupu I/Q (Nastavenia > Diagnostika) a potom odošlite denník.

@@ -1,0 +1,27 @@
+387|Zvočni vhod I/Q (Xiegu G90, zvočna kartica)
+388|Vhod za preizkus
+389|Preizkus vhoda I/Q (4 s, samo za branje)…
+390|Zvočnega vhoda ni mogoče najti
+391|Izhod I/Q postaje priključite na stereo linijski vhod računalnika (ne na mono vhod za mikrofon).
+392|Nosilec postavite nad frekvenco postaje, da preverite vrstni red I/Q.
+393|Rezultat se doda tudi v diagnostični dnevnik.
+394|Preizkus vhoda I/Q
+395|Preizkus vhoda I/Q poteka…
+396|Preizkus vhoda I/Q je končan
+397|Vhod: %s
+398|Vhoda ni mogoče odpreti: %s
+399|Dostop zavrnjen: Windows morda blokira mikrofon (Nastavitve > Zasebnost > Mikrofon).
+400|Oblika: %d kanalov, %d Hz
+401|Samo en kanal: vhod je mono, potreben je stereo vhod.
+402|Levi kanal (I): raven %.1f dBFS, konica %.1f dBFS, enosmerna komponenta %.1f dBFS
+403|Desni kanal (Q): raven %.1f dBFS, konica %.1f dBFS, enosmerna komponenta %.1f dBFS
+404|Signal je preobremenjen: znižajte vhodno raven v sistemu Windows.
+405|Prevladujoča črta: %+.0f Hz pri %.1f dBFS; zrcalna frekvenca pri %+.0f Hz: zatiranje zrcala %.0f dB
+406|Stran črte: visoke frekvence (običajen vrstni red I/Q, če je signal nad postajo).
+407|Stran črte: nizke frekvence (poskusite »zamenjaj I/Q«, če je signal nad postajo).
+408|Ni jasnega signala: raven je prenizka ali vhod ni priključen.
+409|Xiegu G90 (izhod I/Q prek zvočne kartice)
+410|v pripravi (preizkus vhoda je na voljo)
+411|Vtičnica »I/Q« jack 3,5 mm stereo zadaj (priročnik): povežite s stereo linijskim vhodom računalnika.
+412|Navedena hitrost 48 kHz, pričakovani pas ±24 kHz; raven in vrstni red I/Q nista dokumentirana.
+413|Uporabite preizkus vhoda I/Q (Nastavitve > Diagnostika), nato pošljite dnevnik.

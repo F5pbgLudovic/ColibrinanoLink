@@ -1,0 +1,27 @@
+387|I/Q helisisend (Xiegu G90, helikaart)
+388|Katsetatav sisend
+389|I/Q sisendi katse (4 s, ainult lugemine)…
+390|Helisisendit ei leitud
+391|Ühendage seadme I/Q väljund arvuti stereo-liinisisendiga (mitte mono mikrofoniga).
+392|Asetage kandja seadme sagedusest kõrgemale, et kontrollida I/Q järjekorda.
+393|Tulemus lisatakse ka diagnostikalogisse.
+394|I/Q sisendi katse
+395|I/Q sisendi katse käib…
+396|I/Q sisendi katse lõppenud
+397|Sisend: %s
+398|Sisendit ei saa avada: %s
+399|Juurdepääs keelatud: Windows võib mikrofoni blokeerida (Sätted > Privaatsus > Mikrofon).
+400|Vorming: %d kanalit, %d Hz
+401|Ainult üks kanal: sisend on mono, vaja on stereosisendit.
+402|Vasak kanal (I): tase %.1f dBFS, tipp %.1f dBFS, alalisosa %.1f dBFS
+403|Parem kanal (Q): tase %.1f dBFS, tipp %.1f dBFS, alalisosa %.1f dBFS
+404|Signaal on küllastunud: vähendage Windowsi sisendtaset.
+405|Domineeriv joon: %+.0f Hz tasemel %.1f dBFS; peegelsagedus %+.0f Hz juures: summutus %.0f dB
+406|Joone külg: kõrged sagedused (normaalne I/Q järjekord, kui signaal on seadme sagedusest kõrgemal).
+407|Joone külg: madalad sagedused (proovige «vaheta I/Q», kui signaal on seadme sagedusest kõrgemal).
+408|Selget signaali pole: tase on liiga madal või sisend on ühendamata.
+409|Xiegu G90 (I/Q väljund helikaardi kaudu)
+410|ettevalmistamisel (sisendi katse on saadaval)
+411|Tagapaneelil «I/Q» 3,5 mm stereo jackpesa (käsiraamat): ühendada arvuti stereo-liinisisendiga.
+412|Teatatud kiirus 48 kHz, oodatav riba ±24 kHz; tase ja I/Q järjekord ei ole dokumenteeritud.
+413|Kasutage I/Q sisendi katset (Sätted > Diagnostika) ja saatke seejärel logi.

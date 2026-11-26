@@ -1,0 +1,27 @@
+387|Audio ulaz I/Q (Xiegu G90, zvučna kartica)
+388|Ulaz za ispitivanje
+389|Ispitivanje I/Q ulaza (4 s, samo za čitanje)…
+390|Nije pronađen nijedan audio ulaz
+391|Spojite I/Q izlaz transceivera na stereo linijski ulaz računala (ne na mono ulaz za mikrofon).
+392|Postavite nosač iznad frekvencije transceivera kako biste provjerili redoslijed I/Q.
+393|Rezultat se također dodaje u dijagnostički dnevnik.
+394|Ispitivanje I/Q ulaza
+395|Ispitivanje I/Q ulaza u tijeku…
+396|Ispitivanje I/Q ulaza završeno
+397|Ulaz: %s
+398|Nije moguće otvoriti ulaz: %s
+399|Pristup odbijen: Windows možda blokira mikrofon (Postavke > Privatnost > Mikrofon).
+400|Format: %d kanala, %d Hz
+401|Samo jedan kanal: ulaz je mono, potreban je stereo ulaz.
+402|Lijevi kanal (I): razina %.1f dBFS, vrh %.1f dBFS, istosmjerna komponenta %.1f dBFS
+403|Desni kanal (Q): razina %.1f dBFS, vrh %.1f dBFS, istosmjerna komponenta %.1f dBFS
+404|Signal je preopterećen: smanjite ulaznu razinu u sustavu Windows.
+405|Dominantna linija: %+.0f Hz na %.1f dBFS; zrcalna frekvencija na %+.0f Hz: potiskivanje zrcala %.0f dB
+406|Strana linije: visoke frekvencije (uobičajeni redoslijed I/Q ako je signal iznad transceivera).
+407|Strana linije: niske frekvencije (pokušajte »zamijeni I/Q« ako je signal iznad transceivera).
+408|Nema jasnog signala: razina je preniska ili ulaz nije spojen.
+409|Xiegu G90 (I/Q izlaz preko zvučne kartice)
+410|u pripremi (ispitivanje ulaza je dostupno)
+411|Utičnica »I/Q« jack 3,5 mm stereo straga (priručnik): spojite na stereo linijski ulaz računala.
+412|Najavljena brzina 48 kHz, očekivani pojas ±24 kHz; razina i redoslijed I/Q nisu dokumentirani.
+413|Upotrijebite ispitivanje I/Q ulaza (Postavke > Dijagnostika), zatim pošaljite dnevnik.
