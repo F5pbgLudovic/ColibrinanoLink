@@ -287,6 +287,7 @@ static double snapStep(double f) { double st = (double)g_step; return floor(f / 
 static void userTune(double f) {
     f = clampf(f, 10000, MAXF);
     if (g_tuneLock) { g_status = L"Accord verrouillé (Maj+T pour déverrouiller)"; return; }
+    if (!g_running && g_hrlOn && g_hrlConn && g_hrlCtl) g_status = L"Clé / récepteur absent ou arrêté (pas de réception) : la télécommande du poste reste active";   // simple information : la commande du poste n'est PAS bloquee
     if (!g_sync) {      // Sync coupe : accord libre dans la bande visible, aucune commande envoyee au poste
         double fs0 = ColibriDevice::rateHz(g_rateCode); if (g_ifMode) f = clampf(f, g_lo - 0.36 * fs0, g_lo + 0.36 * fs0);
         setRx(f); return;
