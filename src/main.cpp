@@ -1042,8 +1042,9 @@ static void drawMeter(HDC dc) {
     RECT r = R_meter; fillR(dc, r, RGB(0, 0, 0)); frameR(dc, r, RGB(150, 100, 20));
     if (g_hrlConn && g_txOn) { fillR(dc, r, RGB(150, 25, 25)); txt(dc, (r.left + r.right) / 2, r.top + 2, g_muteOnTx ? L"TX — son coupé" : L"TX", RGB(255, 255, 255), fSmall, TA_CENTER); return; }
     float db = sMeterSmoothed() + (float)g_sOff; double val = (db - (float)g_s9Db) / 6.0 + 9.0;
-    std::wstring sl = g_meterDb ? W(L"%.1f dB", db) : (val <= 9 ? W(L"S%.0f +0 dB", std::max(0.0, val)) : W(L"S9 +%.0f dB", (val - 9) * 6.0));
-    txt(dc, (r.left + r.right) / 2, r.top + 2, sl, RGB(255, 170, 0), fSmall, TA_CENTER);
+    std::wstring sl = g_meterDb ? W(L"%.1f dBm", db) : (val <= 9 ? W(L"S%.0f +0 dB", std::max(0.0, val)) : W(L"S9 +%.0f dB", (val - 9) * 6.0));
+    { std::wstring tt = trw(sl); SelectObject(dc, fSmall); SIZE sz = {}; GetTextExtentPoint32W(dc, tt.c_str(), (int)tt.size(), &sz);   // texte centre exactement dans le rectangle (horizontal et vertical)
+      txt(dc, r.left + (r.right - r.left - sz.cx) / 2, r.top + (r.bottom - r.top - sz.cy) / 2, sl, RGB(255, 170, 0), fSmall); }
 }
 
 static bool g_recBlink = false;
