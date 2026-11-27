@@ -32,7 +32,7 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #define APP_VER   L"1.00"
-#define APP_TITLE L"ColibrinanoLink 1.06 @F5PBG 2026"
+#define APP_TITLE L"ColibrinanoLink 1.07 @F5PBG 2026"
 
 // ================= etat global =================
 static ColibriDevice g_dev;
@@ -1778,7 +1778,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         lp = (LPARAM)(((WORD)(short)(int)floor(GET_X_LPARAM(lp) / g_ui)) | (((DWORD)(WORD)(short)(int)floor(GET_Y_LPARAM(lp) / g_ui)) << 16));   // souris : coordonnees ramenees a la taille de base
     switch (m) {
     case WM_CREATE: SetTimer(h, 1, 33, nullptr); return 0;
-    case WM_SIZE: { int W_ = LOWORD(lp), H_ = HIWORD(lp); if (W_ > 0 && H_ > 0) { double sc = std::min(1.0, std::min(W_ / 1100.0, H_ / 690.0)); g_ui = sc; layout((int)ceil(W_ / sc), (int)ceil(H_ / sc)); } return 0; }
+    case WM_SIZE: { int W_ = LOWORD(lp), H_ = HIWORD(lp); if (W_ > 0 && H_ > 0) { MONITORINFO mi_ = { sizeof(mi_) }; GetMonitorInfoW(MonitorFromWindow(h, MONITOR_DEFAULTTONEAREST), &mi_); double bw = std::max(1100L, mi_.rcMonitor.right - mi_.rcMonitor.left), bh = std::max(690L, mi_.rcMonitor.bottom - mi_.rcMonitor.top); double sc = std::min(1.0, std::min(W_ / bw, H_ / bh)); g_ui = sc; layout((int)ceil(W_ / sc), (int)ceil(H_ / sc)); } return 0; }
     case WM_APP + 7: { std::wstring* m = (std::wstring*)lp; if (m) { g_status = *m; delete m; } return 0; }
     case WM_TIMER: {
         if (g_running && !g_baseSet && GetTickCount() - g_runStart > 2500) { g_lostBase = g_dev.overruns(); g_baseSet = true; }
