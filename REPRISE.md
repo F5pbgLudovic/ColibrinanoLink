@@ -1,16 +1,15 @@
 # REPRISE RAPIDE — ColibrinanoLink (lire ceci seulement ; REPRENDRE.txt = journal historique, ~40 Ko, à ne lire que pour un point précis)
 
 ## DEUX PROJETS EN PARALLELE (2026-11-27)
-1. **Version EN LIGNE** (ce dossier, dépôt git) = **1.03 publiée**, sans source SDRplay. Rien de propriétaire dedans. Prochaine : 1.04.
-2. **Version PERSO hors GitHub** = dossier `_ Hors github\` (ignoré par git, NE JAMAIS pousser) : titre `ColibrinanoLink v100.05 2026` (sans @F5PBG), source SDRplay, + `pilotes\` (archive d'installation : pilotes FTDI 2.12.36.20, API SDRplay 3.15 officielle, spec PDF, `INSTALLER-LES-PILOTES.bat`). Lire `_ Hors github\REPRISE-PERSO.md`.
-- Pourquoi : la licence de l'API SDRplay n'autorise pas (à confirmer) sa redistribution. 2 mails envoyés à support@sdrplay.com ; réponse attendue.
-- Le travail SDRplay + alerte HamRadioLink de la 1.04/1.05 est conservé dans la branche git locale **`perso-sdrplay`** (commits `51c346c` = 1.04 d origine : alerte HamRadioLink + garde « pas de commande sans réception », cette garde a été retirée en ligne car elle empêchait de tester la télécommande du poste sans clé, `ac0d5e5` = source SDRplay, `c9dc30f` docs, `36ada0a` lien de téléchargement API). `51c346c` peut être repris seul dans la version en ligne (`git cherry-pick 51c346c`, sans SDRplay). Si SDRplay accepte : `git cherry-pick ac0d5e5 36ada0a`.
+1. **Version EN LIGNE** (ce dossier, dépôt git) = **1.04 PUBLIÉE** (tag `v1.04`), sans source SDRplay. Rien de propriétaire dedans. Prochaine : 1.05. Contenu 1.04 : alerte HamRadioLink injoignable (12 s, boîte Oui/Non) + message « Clé / récepteur absent ou arrêté » dans la barre d'état, **sans bloquer** la télécommande du poste (l'utilisateur s'en sert pour la tester sans clé).
+2. **Version PERSO hors GitHub** = dossier `_ Hors github\` (ignoré par git, NE JAMAIS pousser) : titre `ColibrinanoLink v100.05 2026` (sans @F5PBG), source SDRplay (Sync gardée active : fréquence et mode suivent le poste), + `pilotes\` (archive d'installation : pilotes FTDI 2.12.36.20, API SDRplay 3.15 officielle, spec PDF, `INSTALLER-LES-PILOTES.bat`). Lire `_ Hors github\REPRISE-PERSO.md`. Prochaine perso : 100.06.
+- Pourquoi : la licence de l'API SDRplay n'autorise pas (à confirmer) sa redistribution. 2 mails envoyés à support@sdrplay.com ; réponse attendue. Si accord : reporter `ac0d5e5` + `36ada0a` (branche locale `perso-sdrplay`) puis le correctif Sync (voir REPRISE-PERSO.md).
 - Notes de release 1.05 avec marche à suivre essayeurs (SDRplay/RX888/G90) : `_ Hors github
 otes-release-1.05-sdrplay.md`.
+- Les deux versions évoluent séparément : une amélioration utile aux deux se fait à la main dans les deux dossiers (src\main.cpp surtout).
 
-## État (2026-11-26)
-**ColibrinanoLink 1.03** (publiée sur GitHub F5pbgLudovic/ColibrinanoLink, MIT). Livrable : `dist\ColibrinanoLink.exe` + `ftd2xx.dll` + `LISEZMOI.txt` (FR+EN) + dossier `dist\lang\` (22 fichiers) ; zip `dist\ColibrinanoLink-1.03.zip`. Prochaine version : 1.04 (changer `APP_TITLE` dans `src\main.cpp`).
-Récepteur actif : **ColibriNANO seulement**. RX888 / clé « MSI.SDR » (clone RSP1, AliExpress) = **NON implémentés** (catalogue + diagnostic seulement, voir ci-dessous).
+## État (2026-11-27)
+**ColibrinanoLink 1.04** (publiée sur GitHub F5pbgLudovic/ColibrinanoLink, MIT). Livrable : `dist\ColibrinanoLink.exe` + `ftd2xx.dll` + `LISEZMOI.txt` (FR+EN) + dossier `dist\lang\` ; zip `dist\ColibrinanoLink-1.04.zip`. Version affichée : `APP_TITLE` dans `src\main.cpp`. Récepteur : **ColibriNANO seulement** ; RX888 / MSI.SDR / G90 = catalogue, diagnostic et essai d'entrée I/Q seulement.
 
 ## Build / test / publication
 - Build : `cmd /c "call .\build.bat"` (MSVC x86) → `bin\ColibrinanoLink.exe` ; erreurs : `Select-String 'erreur|error|LNK'`. Copier l'exe dans `dist\`, copier `lang\` dans `dist\lang\`, régénérer le zip (exe, ftd2xx.dll, LISEZMOI.txt, lang).
@@ -67,4 +66,3 @@ Réalignement/gain « toutes les bandes » sur le poste (non essayé), PTT en é
 ## Premier rapport d'essayeur (2026-11-27, version 1.01)
 Utilisateur francophone, Windows 11 (build 26200), **SDRplay RSP1B officiel 1DF7:3050 (pilote WinUSB installe)**, FTdx10 + HamRadioLink. Rapport : ftd2xx.dll introuvable (exe lance sans dll, normal sans ColibriNANO), HamRadioLink 'connected 0' alors qu'il l'etait cote HamRadioLink (verifier port 7809 / serveur IP actif). 1.03 detecte toute la famille SDRplay (VID 1DF7 hors MSi2500, pMatch 0xFFFF). Piste : support RSP1B via l'API officielle sdrplay_api (DLL proprietaire, licence a verifier) ; rien d'ecrit.
 
-Etat local : dist = 1.04 (alerte HamRadioLink seule ; le poste reste commandable sans reception), NON publiee ; derniere release GitHub = 1.03.
