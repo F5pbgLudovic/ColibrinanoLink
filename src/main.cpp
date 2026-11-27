@@ -31,8 +31,11 @@ namespace Gdiplus { using std::min; using std::max; }
 #pragma comment(lib, "shell32.lib")
 
 #define APP_NAME  L"ColibrinanoLink"
-#define APP_VER   L"1.00"
-#define APP_TITLE L"ColibrinanoLink 1.06 @F5PBG 2026"
+#ifndef APP_VER
+#define APP_VER   L"1.07"
+#define APP_VER_A "1.07"
+#endif
+#define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
 // ================= etat global =================
 static ColibriDevice g_dev;
@@ -138,6 +141,7 @@ static int g_sSmooth = 2;   // lissage du S-metre : indice dans S_SMOOTH_TAU
 static int g_winType = 1;   // fenetre FFT du spectre (0..10)
 static bool g_specFixed = false;   // spectre fixe : la frequence se deplace dans le spectre sans commander le poste (sinon : frequence fixe au centre, le poste suit)
 static bool g_utc = true;   // heure affichee : UTC (coche) ou locale
+static bool g_autoUpd = false; static bool g_updPending = false;   // mise a jour : coche automatique ; mise a jour lancee
 static double g_rfSplit = 0.79, g_afSplit = 0.26; static bool g_swap = false, g_collapse = false, g_wfUp = false;   // g_wfUp : la cascade defile vers le haut (nouvelles lignes en bas)
 static std::vector<double> g_notches;   // notchs manuels (Hz audio), 10 au maximum
 static void pushNotches() { int n = (int)std::min<size_t>(10, g_notches.size()); for (int i = 0; i < n; i++) g_rx.notchF[i] = (float)g_notches[i]; g_rx.notchN = n; }
@@ -320,7 +324,7 @@ static void saveSettings() {
     auto wi = [&](const wchar_t* k, long long v) { WritePrivateProfileStringW(S, k, W(L"%lld", v).c_str(), g_ini.c_str()); };
     auto wd = [&](const wchar_t* k, double v) { WritePrivateProfileStringW(S, k, W(L"%.4f", v).c_str(), g_ini.c_str()); };
     auto ws = [&](const wchar_t* k, const std::wstring& v) { WritePrivateProfileStringW(S, k, v.c_str(), g_ini.c_str()); };
-    wd(L"rxHz", g_rxHz); wd(L"loHz", g_lo); wi(L"mode", g_rx.mode.load()); wi(L"rate", g_rateCode); wi(L"step", g_step); wd(L"zoom", g_zoom); wi(L"sync", g_sync ? 1 : 0); wd(L"rfSplit", g_rfSplit); wd(L"afSplit", g_afSplit); wi(L"swap", g_swap); wi(L"sSmooth", g_sSmooth); wi(L"specFixed", g_specFixed ? 1 : 0); wi(L"fftWin", g_winType); wi(L"wfUp", g_wfUp ? 1 : 0); wi(L"utc", g_utc ? 1 : 0);
+    wd(L"rxHz", g_rxHz); wd(L"loHz", g_lo); wi(L"mode", g_rx.mode.load()); wi(L"rate", g_rateCode); wi(L"step", g_step); wd(L"zoom", g_zoom); wi(L"sync", g_sync ? 1 : 0); wi(L"autoUpd", g_autoUpd ? 1 : 0); wd(L"rfSplit", g_rfSplit); wd(L"afSplit", g_afSplit); wi(L"swap", g_swap); wi(L"sSmooth", g_sSmooth); wi(L"specFixed", g_specFixed ? 1 : 0); wi(L"fftWin", g_winType); wi(L"wfUp", g_wfUp ? 1 : 0); wi(L"utc", g_utc ? 1 : 0);
     wi(L"agc", g_agcSel); wd(L"vol", g_rx.volume.load()); wd(L"agcThr", g_rx.agcThreshDb.load()); wi(L"agcAuto", g_rx.agcAuto.load() ? 1 : 0); wd(L"agcSnr", g_rx.agcSnrDb.load()); wd(L"squelch", g_rx.squelchDb.load()); wd(L"ifShift", g_rx.ifShift.load());
     wd(L"wfLo", g_wfLo); wd(L"wfHi", g_wfHi); wd(L"afLo", g_afLo); wd(L"afHi", g_afHi); wi(L"meterDb", g_meterDb); wi(L"fftN", g_fftN); wi(L"afN", g_afN); wd(L"afAvg", g_afAvgPct); wd(L"afRate", g_afRate); wd(L"afSpan", 10000.0 / g_afZoom); wd(L"afWfLo", g_afWfLo); wd(L"afWfHi", g_afWfHi); wd(L"ref", g_refDb); wd(L"range", g_rangeDb); wd(L"avg", g_avgPct); wd(L"wfRate", g_wfRate); wd(L"s9", g_s9Db); wi(L"loLock", g_loLock); wi(L"peak", g_peakHold);
     wi(L"muteOnTx", g_muteOnTx); wd(L"attDb", g_attDb); wd(L"pttTimeout", g_pttTimeout); wi(L"attAuto", g_attAuto ? 1 : 0);
@@ -350,7 +354,7 @@ static void loadSettings() {
     auto rd = [&](const wchar_t* k, double d) { wchar_t b[128]; GetPrivateProfileStringW(S, k, L"", b, 128, g_ini.c_str()); if (!b[0]) return d; return wcstod(b, nullptr); };
     auto ri = [&](const wchar_t* k, long long d) { return (long long)llround(rd(k, (double)d)); };
     auto rs = [&](const wchar_t* k, const std::wstring& d) { wchar_t b[512]; GetPrivateProfileStringW(S, k, d.c_str(), b, 512, g_ini.c_str()); return std::wstring(b); };
-    g_rxHz = rd(L"rxHz", g_rxHz); g_lo = rd(L"loHz", g_lo); g_rateCode = (int)ri(L"rate", 4); g_step = (int)ri(L"step", 1000); g_sync = ri(L"sync", 1) != 0; g_zoom = rd(L"zoom", 1); if (g_zoom < 1 || g_zoom > 512) g_zoom = 1; g_rfSplit = rd(L"rfSplit", 0.79); g_afSplit = rd(L"afSplit", 0.26); g_swap = ri(L"swap", 0) != 0; g_sSmooth = (int)ri(L"sSmooth", 2); if (g_sSmooth < 0 || g_sSmooth > 5) g_sSmooth = 2; g_specFixed = ri(L"specFixed", 0) != 0; g_winType = (int)ri(L"fftWin", 1); if (g_winType < 0 || g_winType > 10) g_winType = 1; g_wfUp = ri(L"wfUp", 0) != 0; g_utc = ri(L"utc", 1) != 0; if (g_rfSplit < 0.1 || g_rfSplit > 0.9) g_rfSplit = 0.79; if (g_afSplit < 0.1 || g_afSplit > 0.9) g_afSplit = 0.26;
+    g_rxHz = rd(L"rxHz", g_rxHz); g_lo = rd(L"loHz", g_lo); g_rateCode = (int)ri(L"rate", 4); g_step = (int)ri(L"step", 1000); g_sync = ri(L"sync", 1) != 0; g_autoUpd = ri(L"autoUpd", 0) != 0; g_zoom = rd(L"zoom", 1); if (g_zoom < 1 || g_zoom > 512) g_zoom = 1; g_rfSplit = rd(L"rfSplit", 0.79); g_afSplit = rd(L"afSplit", 0.26); g_swap = ri(L"swap", 0) != 0; g_sSmooth = (int)ri(L"sSmooth", 2); if (g_sSmooth < 0 || g_sSmooth > 5) g_sSmooth = 2; g_specFixed = ri(L"specFixed", 0) != 0; g_winType = (int)ri(L"fftWin", 1); if (g_winType < 0 || g_winType > 10) g_winType = 1; g_wfUp = ri(L"wfUp", 0) != 0; g_utc = ri(L"utc", 1) != 0; if (g_rfSplit < 0.1 || g_rfSplit > 0.9) g_rfSplit = 0.79; if (g_afSplit < 0.1 || g_afSplit > 0.9) g_afSplit = 0.26;
     g_agcSel = (int)ri(L"agc", 2); g_rx.agcMode = g_agcSel; g_rx.volume = (float)rd(L"vol", 0.7); g_rx.agcThreshDb = (float)rd(L"agcThr", -105); g_rx.agcAuto = ri(L"agcAuto", 0) != 0; g_rx.agcSnrDb = (float)rd(L"agcSnr", 28); g_rx.squelchDb = (float)rd(L"squelch", -200); g_rx.ifShift = 0.f;   // le decalage de FI ne se conserve plus d un lancement a l autre (il decalait la reception par rapport au poste)
     g_wfLo = (float)rd(L"wfLo", -130); g_wfHi = (float)rd(L"wfHi", -40); g_afLo = (float)rd(L"afLo", -110); g_afHi = (float)rd(L"afHi", -30); g_meterDb = ri(L"meterDb", 0) != 0; g_fftN = (int)ri(L"fftN", 32768); g_afN = (int)ri(L"afN", 4096); g_afAvgPct = rd(L"afAvg", 60); g_afRate = rd(L"afRate", 16); { double sp = rd(L"afSpan", 6000.0); g_afZoom = (sp >= 750.0 && sp <= 10000.0) ? 10000.0 / sp : 10000.0 / 6000.0; } g_afWfLo = (float)rd(L"afWfLo", -110); g_afWfHi = (float)rd(L"afWfHi", -30); if (g_fftN < 1024 || g_fftN > 65536) g_fftN = 32768; if (g_afN < 512 || g_afN > 16384) g_afN = 4096; g_refDb = (float)rd(L"ref", -45); g_rangeDb = (float)rd(L"range", 90); g_avgPct = rd(L"avg", 45); g_wfRate = rd(L"wfRate", 15); g_s9Db = rd(L"s9", -60); g_loLock = ri(L"loLock", 0) != 0; g_peakHold = ri(L"peak", 0) != 0;
     g_muteOnTx = ri(L"muteOnTx", 1) != 0; g_pttTimeout = rd(L"pttTimeout", 180); if (g_pttTimeout < 0 || g_pttTimeout > 3600) g_pttTimeout = 180; g_attDb = rd(L"attDb", 0.0); if (g_attDb < -31.5 || g_attDb > 6.0) g_attDb = 0.0; g_attAuto = ri(L"attAuto", 0) != 0;
@@ -1354,6 +1358,74 @@ static void gainAutoTick() {
 }
 #include "diag.inc"
 static void formAtOptions(); static void openCalibration(); static void openDevice(); static void openEq(); static void openMems(); static void openFreqMgr(); static void doButton(int id); static void applyFft(); static void applyAfFft();
+// ---- mise a jour depuis GitHub (releases) : barre de progression, puis le logiciel se relance ----
+#pragma comment(lib, "comctl32.lib")
+static const wchar_t* UPD_REPO = L"F5pbgLudovic/ColibrinanoLink";
+static int verVal(const std::string& s) { const char* p = s.c_str(); if (*p == 'v' || *p == 'V') p++; int a = atoi(p); const char* d = strchr(p, '.'); return a * 1000 + (d ? atoi(d + 1) : 0); }
+static unsigned long long g_updSize = 0;   // taille du zip annoncee par GitHub (barre de progression)
+static std::string updLatestTag() {   // "" si injoignable
+    wchar_t tp[MAX_PATH]; GetTempPathW(MAX_PATH, tp); std::wstring jf = std::wstring(tp) + L"ColibrinanoLink-update.json"; DeleteFileW(jf.c_str());
+    { std::wstring cmd = L"powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -UseBasicParsing -Uri 'https://api.github.com/repos/" + std::wstring(UPD_REPO) + L"/releases/latest' -OutFile '" + jf + L"'\"";
+      STARTUPINFOW si = { sizeof si }; PROCESS_INFORMATION pi = {}; if (!CreateProcessW(nullptr, &cmd[0], nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi)) return "";
+      if (WaitForSingleObject(pi.hProcess, 30000) == WAIT_TIMEOUT) TerminateProcess(pi.hProcess, 1); CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
+    std::string j; { FILE* fj = _wfopen(jf.c_str(), L"rb"); if (!fj) return ""; char bb[8192]; size_t nn; while ((nn = fread(bb, 1, sizeof bb, fj)) > 0 && j.size() < 400000) j.append(bb, nn); fclose(fj); DeleteFileW(jf.c_str()); }
+    size_t i = j.find("\"tag_name\""); if (i == std::string::npos) return ""; i = j.find(':', i); if (i == std::string::npos) return ""; i = j.find('"', i); if (i == std::string::npos) return ""; size_t e = j.find('"', i + 1); if (e == std::string::npos) return "";
+    std::string tg = j.substr(i + 1, e - i - 1); g_updSize = 0; size_t n = j.find("\"name\":\"ColibrinanoLink-"); if (n != std::string::npos) { size_t z = j.find("\"size\":", n); if (z != std::string::npos) g_updSize = (unsigned long long)_atoi64(j.c_str() + z + 7); }
+    return tg;
+}
+static LRESULT CALLBACK UpdWndProc(HWND h, UINT m, WPARAM w, LPARAM l) { return DefWindowProcW(h, m, w, l); }
+// telecharge puis lance le script de remplacement ; true si le logiciel doit se fermer
+static bool updInstall(const std::string& tag, HWND parent) {
+    static bool reg = false; if (!reg) { WNDCLASSW wc = {}; wc.lpfnWndProc = UpdWndProc; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"CLUpd"; wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1); wc.hCursor = LoadCursor(nullptr, IDC_ARROW); RegisterClassW(&wc); INITCOMMONCONTROLSEX ic = { sizeof ic, ICC_PROGRESS_CLASS }; InitCommonControlsEx(&ic); reg = true; }
+    RECT pr; GetWindowRect(parent ? parent : g_hwnd, &pr); int W0 = 380, H0 = 100;
+    HWND w = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, L"CLUpd", L"Mise à jour de ColibrinanoLink", WS_POPUP | WS_CAPTION, (pr.left + pr.right - W0) / 2, (pr.top + pr.bottom - H0) / 2, W0, H0, nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
+    HFONT f = CreateFontW(-15, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI");
+    std::wstring ver = widen(tag);
+    HWND st = CreateWindowExW(0, L"STATIC", (L"Téléchargement de la version " + ver + L"…").c_str(), WS_CHILD | WS_VISIBLE, 14, 10, W0 - 40, 20, w, nullptr, nullptr, nullptr); SendMessageW(st, WM_SETFONT, (WPARAM)f, TRUE);
+    HWND pb = CreateWindowExW(0, PROGRESS_CLASSW, nullptr, WS_CHILD | WS_VISIBLE | PBS_SMOOTH, 14, 36, W0 - 44, 18, w, nullptr, nullptr, nullptr); SendMessageW(pb, PBM_SETRANGE32, 0, 1000);
+    ShowWindow(w, SW_SHOWNOACTIVATE); UpdateWindow(w);
+    auto pump = [w] { MSG ms; while (PeekMessageW(&ms, w, 0, 0, PM_REMOVE)) { TranslateMessage(&ms); DispatchMessageW(&ms); } };
+    pump();
+    std::wstring url = std::wstring(L"https://github.com/") + UPD_REPO + L"/releases/download/" + ver + L"/ColibrinanoLink-" + widen(tag.size() && (tag[0] == 'v' || tag[0] == 'V') ? tag.substr(1) : tag) + L".zip";
+    wchar_t tmp[MAX_PATH]; GetTempPathW(MAX_PATH, tmp); std::wstring zp = std::wstring(tmp) + L"ColibrinanoLink-update.zip", sp = std::wstring(tmp) + L"ColibrinanoLink-update.ps1";
+    DeleteFileW(zp.c_str());   // telechargement par PowerShell (rapide et fiable), progression = taille du fichier recu
+    bool good = false; { std::wstring cmd = L"powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -UseBasicParsing -Uri '" + url + L"' -OutFile '" + zp + L"'\""; STARTUPINFOW si = { sizeof si }; PROCESS_INFORMATION pi = {};
+      if (CreateProcessW(nullptr, &cmd[0], nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi)) { DWORD t0 = GetTickCount(); DWORD wr; while ((wr = WaitForSingleObject(pi.hProcess, 100)) == WAIT_TIMEOUT && GetTickCount() - t0 < 180000) { WIN32_FILE_ATTRIBUTE_DATA fa; if (g_updSize && GetFileAttributesExW(zp.c_str(), GetFileExInfoStandard, &fa)) SendMessageW(pb, PBM_SETPOS, (WPARAM)(std::min<unsigned long long>(fa.nFileSizeLow, g_updSize) * 1000 / g_updSize), 0); pump(); }
+        DWORD ec = 1; GetExitCodeProcess(pi.hProcess, &ec); if (wr == WAIT_TIMEOUT) TerminateProcess(pi.hProcess, 1); else good = ec == 0; CloseHandle(pi.hThread); CloseHandle(pi.hProcess); } }
+    if (good) { WIN32_FILE_ATTRIBUTE_DATA fa; good = GetFileAttributesExW(zp.c_str(), GetFileExInfoStandard, &fa) && fa.nFileSizeLow > 200000; }
+    std::wstring err;
+    if (good) {
+        SendMessageW(pb, PBM_SETPOS, 1000, 0); SetWindowTextW(st, L"Installation puis relance du logiciel…"); pump();
+        wchar_t ex[MAX_PATH]; GetModuleFileNameW(nullptr, ex, MAX_PATH); std::wstring exe = ex, dir = exe.substr(0, exe.find_last_of(L"\\/")), name = exe.substr(exe.find_last_of(L"\\/") + 1);
+        auto q = [](std::wstring s) { std::wstring r; for (wchar_t c : s) { if (c == L'\'') r += L'\''; r += c; } return r; };
+        // le script attend la fermeture du logiciel, garde l'exe precedent (un seul : ColibrinanoLink-prev.exe), remplace les fichiers, relance, puis se nettoie
+        std::wstring ps = L"$lg=Join-Path $env:TEMP 'ColibrinanoLink-update.log'; Start-Transcript -Path $lg -Force | Out-Null\r\n$ErrorActionPreference='SilentlyContinue'\r\nWait-Process -Id " + std::to_wstring(GetCurrentProcessId()) + L" -Timeout 40\r\n$d='" + q(dir) + L"'; $e=Join-Path $d '" + q(name) + L"'; $p=Join-Path $d 'ColibrinanoLink-prev.exe'\r\n"
+            L"Copy-Item $e $p -Force\r\nRemove-Item (Join-Path $d '*.bak'),(Join-Path $d 'ColibrinanoLink_new.exe') -Force\r\n$ErrorActionPreference='Stop'\r\n$ok=$false; try { Expand-Archive -LiteralPath '" + q(zp) + L"' -DestinationPath $d -Force; $ok=$true } catch { Write-Output $_.Exception.Message; Copy-Item $p $e -Force }\r\n"
+            L"Start-Process $e -WorkingDirectory $d\r\nStop-Transcript | Out-Null; if ($ok) { Remove-Item $lg -Force }\r\nRemove-Item '" + q(zp) + L"' -Force\r\nRemove-Item $MyInvocation.MyCommand.Path -Force\r\n";
+        std::string u8; { int n = WideCharToMultiByte(CP_UTF8, 0, ps.c_str(), -1, nullptr, 0, nullptr, nullptr); u8.resize(n); WideCharToMultiByte(CP_UTF8, 0, ps.c_str(), -1, &u8[0], n, nullptr, nullptr); u8.resize(n - 1); }
+        FILE* fs = _wfopen(sp.c_str(), L"wb"); if (fs) { fwrite("\xEF\xBB\xBF", 1, 3, fs); fwrite(u8.data(), 1, u8.size(), fs); fclose(fs); } else good = false;
+        if (good) { std::wstring cmd = L"powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + sp + L"\""; STARTUPINFOW si = { sizeof si }; PROCESS_INFORMATION pi = {};
+            if (CreateProcessW(nullptr, &cmd[0], nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi)) { CloseHandle(pi.hThread); CloseHandle(pi.hProcess); } else good = false; }
+    }
+    DestroyWindow(w); DeleteObject(f);
+    if (!good) MessageBoxW(parent ? parent : g_hwnd, L"La mise à jour n'a pas pu être téléchargée ou installée. Le logiciel reste inchangé.", L"Mise à jour", MB_OK | MB_ICONWARNING);
+    return good;
+}
+static bool updManual() {   // bouton « Rechercher et installer la mise à jour »
+    HWND top = formTop(g_hwnd);
+    if (g_txOn.load() || g_recAfOn) { MessageBoxW(top, L"Arrêtez l'émission et l'enregistrement avant de mettre à jour.", L"Mise à jour", MB_OK | MB_ICONINFORMATION); return false; }
+    HCURSOR oc = SetCursor(LoadCursor(nullptr, IDC_WAIT)); std::string tag = updLatestTag(); SetCursor(oc);
+    if (tag.empty()) { MessageBoxW(top, L"Impossible de joindre GitHub (connexion Internet ?).", L"Mise à jour", MB_OK | MB_ICONWARNING); return false; }
+    if (verVal(tag) <= verVal(std::string(APP_VER_A))) { MessageBoxW(top, L"Le logiciel est à jour (version " APP_VER L").", L"Mise à jour", MB_OK | MB_ICONINFORMATION); return false; }
+    if (MessageBoxW(top, (std::wstring(L"La version ") + widen(tag) + std::wstring(L" est disponible (vous avez la " APP_VER L").\n\nInstaller maintenant ? Le logiciel va se relancer ; vos réglages sont conservés.")).c_str(), L"Mise à jour", MB_YESNO | MB_ICONQUESTION) != IDYES) return false;
+    if (updInstall(tag, top)) { g_updPending = true; return true; }
+    return false;
+}
+static DWORD WINAPI updAutoProc(LPVOID) {   // au demarrage : verification discrete, puis demande d'installation au fil principal
+    Sleep(8000); std::string tag = updLatestTag(); if (!tag.empty() && verVal(tag) > verVal(std::string(APP_VER_A))) PostMessageW(g_hwnd, WM_APP + 41, 0, (LPARAM)new std::string(tag));
+    return 0;
+}
+
 static void openSettings() {      // fenetre de reglages a onglets : Affichage, Reception, Audio, Poste, Cle, Gain par bande, Memoires
     g_devs = AudioOut::listDevices();
     std::vector<std::wstring> devNames = { L"Sortie par défaut de Windows" }; int devSel = 0;
@@ -1460,6 +1532,15 @@ static void openSettings() {      // fenetre de reglages a onglets : Affichage, 
     F.push_back(FormField::Section(L"Fréquences et bandes"));
     F.push_back(FormField::Button(L"Mémoires de fréquences…", [&] { openMems(); return false; }));
     F.push_back(FormField::Button(L"Gestionnaire de bandes (FreqMgr)…", [&] { openFreqMgr(); return false; }));
+    bool au = g_autoUpd;
+    F.push_back(FormField::Tab(L"Mise à jour"));
+    F.push_back(FormField::Section(L"Mise à jour du logiciel (GitHub)"));
+    F.push_back(FormField::Label(L"Version installée : " APP_VER));
+    F.push_back(FormField::Button(L"Rechercher et installer la mise à jour…", [&] { return updManual(); }));
+    F.push_back(FormField::Check(L"Mettre à jour automatiquement au démarrage", &au));
+    F.push_back(FormField::Label(L"Une barre de progression s'affiche, puis le logiciel se relance tout seul."));
+    F.push_back(FormField::Label(L"Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe)."));
+    F.push_back(FormField::Label(L"Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée."));
     formAtOptions();
     bool ok = runForm(g_hwnd, L"Réglages ColibrinanoLink", F);
     if (!ok) { memcpy(g_agcT, bkT, sizeof bkT); memcpy(g_fpre, bkP, sizeof bkP); memcpy(g_lohi, bkL, sizeof bkL); g_palSel = oldPal; g_specStyle = oldSty; buildPal(); return; }
@@ -1471,7 +1552,7 @@ static void openSettings() {      // fenetre de reglages a onglets : Affichage, 
     if (sw != g_swap) { g_swap = sw; layoutAll(); }
     if (wu != g_wfUp) { g_wfUp = wu; g_wfStamp.assign(g_wfStamp.size(), -1); std::fill(g_wf.begin(), g_wf.end(), 0u); std::fill(g_afwf.begin(), g_afwf.end(), 0u); }
     if (sf != g_specFixed) { g_specFixed = sf; if (!sf) { ifRecenter(); updateMirror(); } }
-    g_peakHold = pk; g_utc = utc; g_sSmooth = smo;
+    g_peakHold = pk; g_utc = utc; g_sSmooth = smo; g_autoUpd = au;
     if (win != g_winType) { g_winType = win; applyFft(); applyAfFft(); }
     g_palSel = pal; g_specStyle = sty; for (int i = 0; i < 12; i++) g_bandGain[i] = bg[i]; updateBandGain();
     bool restart = aex != g_audioExcl; std::wstring dev = devSel > 0 ? g_devs[devSel - 1].first : L""; if (dev != g_audioDev) restart = true;
@@ -1481,6 +1562,7 @@ static void openSettings() {      // fenetre de reglages a onglets : Affichage, 
     g_gainTarget = gtg;
     if (calAfter) { formAtOptions(); openCalibration(); }
     if (gainAuto) gainAutoStart(gainAuto == 2);
+    if (g_updPending) DestroyWindow(g_hwnd);   // mise a jour installee : le logiciel se ferme, le script le relance
 }
 static void openCalibration() {   // SEUL endroit ou la calibration de la cle se modifie
     bool ifm = g_ifMode, mir = g_mirror, mirh = g_mirrorHigh, offInv = g_offInvert; double ifHz = g_ifHz, ifG = g_ifGlobal, clk = g_clock, mirk = g_mirrorKHz, s9 = g_s9Db, off[OFF_COUNT]; for (int k = 0; k < OFF_COUNT; k++) off[k] = g_off[k];
@@ -1552,7 +1634,7 @@ static void openMems() {
 }
 static void showHelp() {
     bool fr = g_langCode == L"fr";
-    MessageBoxW(g_hwnd, fr ? L"ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder ; clic maintenu + glisser : déplacer le spectre (après un zoom). Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n• Options > Réglages (onglets) : affichage (palettes, styles), réception par mode (filtres, AGC), audio, poste, clé, gain par bande (réglage automatique), diagnostic, mémoires.\n• Options > Langue : 23 langues (dossier lang à côté de l'exe).\n• Diagnostic : Options > Réglages > Diagnostic exporte un journal (et propose un essai d'entrée I/Q pour le Xiegu G90) à envoyer à f5pbg29@gmail.com avec un compte rendu d'essai.\n• NR / ANotch : clic droit = type (IA, Wiener, MMSE-LSA ; d'origine, adaptatif, spectral) avec le délai ajouté, et niveau 1 à 10 ; le type « actuel » garde la latence minimale.\n• HamRadioLink : si la liaison est activée mais injoignable, une alerte l'indique (serveur IP à activer dans HamRadioLink). Sans clé, le message « Clé / récepteur absent » s'affiche mais la télécommande du poste reste active.\n• La fenêtre peut être réduite très en dessous de la taille d'origine : toute l'interface (spectres, boutons, curseurs, textes, souris) est mise à l'échelle en gardant exactement la mise en page du plein écran, et la fenêtre garde les proportions de l'écran quand on tire sur un bord ou un coin (taille minimale environ 360x260).\n• Quand la réception n'est pas démarrée (clé absente ou arrêtée), « SANS RÉCEPTION » s'affiche en rouge au centre du spectre.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement." : L"ColibrinanoLink — low-latency ColibriNANO receiver\n\n• Click the waterfall or spectrum to tune; hold + drag to move the spectrum (after zooming). Wheel: tune (Shift = x10, Ctrl = zoom).\n• Drag the yellow lines of the spectrum: passband. Right-click + drag: zoom. Middle click: clear the offset.\n• Frequency digits: click top = +, click bottom = -, or wheel.\n• No keyboard shortcuts: everything is done with the mouse.\n• SDR-Device: IQ rate and ATT/Preamp (-31.5 to +6 dB, Auto mode). Options > Calibration: key settings (only place).\n• Radio IF: the key is on the radio IF output; HamRadioLink follows the radio frequency and mode (Control: sends them too).\n• REC: records audio to MP3 in Documents\\ColibrinanoLink. Closing during a REC asks whether to save the QSO.\n• Options > Reglages (tabs): display (palettes, styles), reception per mode (filters, AGC), audio, radio, key, gain per band (automatic setting), diagnostic, memories.\n• Options > Langue: 23 languages (lang folder next to the exe).\n• Diagnostic: Options > Reglages > Diagnostic exports a log (and offers an I/Q input test for the Xiegu G90) to send to f5pbg29@gmail.com with a test report.\n• NR / ANotch: right-click = type (AI, Wiener, MMSE-LSA; original, adaptive, spectral) with the added delay, and level 1 to 10; the 'current' type keeps the minimum latency.\n• HamRadioLink: if the link is enabled but unreachable, an alert says so (enable the IP server in HamRadioLink). With no key, a \"key / receiver absent\" message is shown but the radio remote control stays active.\n• The window can be shrunk far below its original size: the whole interface (spectra, buttons, sliders, text, mouse) is scaled keeping exactly the full-screen layout, and the window keeps the screen's aspect ratio when you drag an edge or a corner (minimum size about 360x260).\n• When reception is not running (key absent or stopped), a red \"NO RECEPTION\" banner is shown in the middle of the spectrum.\n\nAll settings are made on screen and saved automatically.", fr ? L"Aide" : L"Help", MB_OK | MB_ICONINFORMATION);
+    MessageBoxW(g_hwnd, fr ? L"ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder ; clic maintenu + glisser : déplacer le spectre (après un zoom). Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n• Options > Réglages (onglets) : affichage (palettes, styles), réception par mode (filtres, AGC), audio, poste, clé, gain par bande (réglage automatique), diagnostic, mémoires.\n• Options > Langue : 23 langues (dossier lang à côté de l'exe).\n• Diagnostic : Options > Réglages > Diagnostic exporte un journal (et propose un essai d'entrée I/Q pour le Xiegu G90) à envoyer à f5pbg29@gmail.com avec un compte rendu d'essai.\n• NR / ANotch : clic droit = type (IA, Wiener, MMSE-LSA ; d'origine, adaptatif, spectral) avec le délai ajouté, et niveau 1 à 10 ; le type « actuel » garde la latence minimale.\n• HamRadioLink : si la liaison est activée mais injoignable, une alerte l'indique (serveur IP à activer dans HamRadioLink). Sans clé, le message « Clé / récepteur absent » s'affiche mais la télécommande du poste reste active.\n• La fenêtre peut être réduite très en dessous de la taille d'origine : toute l'interface (spectres, boutons, curseurs, textes, souris) est mise à l'échelle en gardant exactement la mise en page du plein écran, et la fenêtre garde les proportions de l'écran quand on tire sur un bord ou un coin (taille minimale environ 360x260).\n• Quand la réception n'est pas démarrée (clé absente ou arrêtée), « SANS RÉCEPTION » s'affiche en rouge au centre du spectre.\n• Mise à jour : Options > Réglages > onglet « Mise à jour » (après « Mémoires »). Le bouton « Rechercher et installer la mise à jour » interroge GitHub, affiche une barre de progression puis relance le logiciel ; la coche « Mettre à jour automatiquement au démarrage » le fait toute seule au lancement. Réglages et mémoires sont conservés, la version précédente est gardée dans ColibrinanoLink-prev.exe.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement." : L"ColibrinanoLink — low-latency ColibriNANO receiver\n\n• Click the waterfall or spectrum to tune; hold + drag to move the spectrum (after zooming). Wheel: tune (Shift = x10, Ctrl = zoom).\n• Drag the yellow lines of the spectrum: passband. Right-click + drag: zoom. Middle click: clear the offset.\n• Frequency digits: click top = +, click bottom = -, or wheel.\n• No keyboard shortcuts: everything is done with the mouse.\n• SDR-Device: IQ rate and ATT/Preamp (-31.5 to +6 dB, Auto mode). Options > Calibration: key settings (only place).\n• Radio IF: the key is on the radio IF output; HamRadioLink follows the radio frequency and mode (Control: sends them too).\n• REC: records audio to MP3 in Documents\\ColibrinanoLink. Closing during a REC asks whether to save the QSO.\n• Options > Reglages (tabs): display (palettes, styles), reception per mode (filters, AGC), audio, radio, key, gain per band (automatic setting), diagnostic, memories.\n• Options > Langue: 23 languages (lang folder next to the exe).\n• Diagnostic: Options > Reglages > Diagnostic exports a log (and offers an I/Q input test for the Xiegu G90) to send to f5pbg29@gmail.com with a test report.\n• NR / ANotch: right-click = type (AI, Wiener, MMSE-LSA; original, adaptive, spectral) with the added delay, and level 1 to 10; the 'current' type keeps the minimum latency.\n• HamRadioLink: if the link is enabled but unreachable, an alert says so (enable the IP server in HamRadioLink). With no key, a \"key / receiver absent\" message is shown but the radio remote control stays active.\n• The window can be shrunk far below its original size: the whole interface (spectra, buttons, sliders, text, mouse) is scaled keeping exactly the full-screen layout, and the window keeps the screen's aspect ratio when you drag an edge or a corner (minimum size about 360x260).\n• When reception is not running (key absent or stopped), a red \"NO RECEPTION\" banner is shown in the middle of the spectrum.\n• Update: Options > Settings > \"Update\" tab (after \"Memories\"). The \"Search and install the update\" button queries GitHub, shows a progress bar, then restarts the software; the \"Update automatically at startup\" checkbox does it by itself at launch. Settings and memories are kept; the previous version is kept as ColibrinanoLink-prev.exe.\n\nAll settings are made on screen and saved automatically.", fr ? L"Aide" : L"Help", MB_OK | MB_ICONINFORMATION);
 }
 
 static std::wstring attName(int i) {   // 0 = +6 dB (preampli), 1 = 0 dB, puis -0,5 ... -31,5 dB
@@ -1779,6 +1861,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     switch (m) {
     case WM_CREATE: SetTimer(h, 1, 33, nullptr); return 0;
     case WM_SIZE: { int W_ = LOWORD(lp), H_ = HIWORD(lp); if (W_ > 0 && H_ > 0) { MONITORINFO mi_ = { sizeof(mi_) }; GetMonitorInfoW(MonitorFromWindow(h, MONITOR_DEFAULTTONEAREST), &mi_); double bw = std::max(1100L, mi_.rcMonitor.right - mi_.rcMonitor.left), bh = std::max(690L, mi_.rcMonitor.bottom - mi_.rcMonitor.top); double sc = std::min(1.0, std::min(W_ / bw, H_ / bh)); g_ui = sc; layout((int)ceil(W_ / sc), (int)ceil(H_ / sc)); } return 0; }
+    case WM_APP + 41: { std::string* t = (std::string*)lp; if (t) { if (IsWindowEnabled(h) && !g_txOn.load() && !g_recAfOn && !g_updPending) { std::string tg = *t; if (updInstall(tg, h)) { g_updPending = true; DestroyWindow(h); } } delete t; } return 0; }
     case WM_APP + 7: { std::wstring* m = (std::wstring*)lp; if (m) { g_status = *m; delete m; } return 0; }
     case WM_TIMER: {
         if (g_running && !g_baseSet && GetTickCount() - g_runStart > 2500) { g_lostBase = g_dev.overruns(); g_baseSet = true; }
@@ -1936,6 +2019,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, PWSTR, int nShow) {
     ShowWindow(g_hwnd, gi(L"zoomed", 0) ? SW_SHOWMAXIMIZED : nShow);
     g_hrlThr = CreateThread(nullptr, 0, hrlProc, nullptr, 0, nullptr);
     startAll();
+    if (g_autoUpd) CreateThread(nullptr, 0, updAutoProc, nullptr, 0, nullptr);
     MSG msg; while (GetMessageW(&msg, nullptr, 0, 0)) { TranslateMessage(&msg); DispatchMessageW(&msg); }
     gp::GdiplusShutdown(gdiTok);
     return 0;
