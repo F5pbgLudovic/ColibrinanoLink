@@ -71,3 +71,5 @@ Utilisateur francophone, Windows 11 (build 26200), **SDRplay RSP1B officiel 1DF7
 - Ne jamais lancer en meme temps la version en ligne et la version perso (une seule ouvre la cle).
 - Etat GitHub : release 1.04 publiee ; la 1.05 (indicateur SANS RECEPTION) est poussee sur main mais NON releasee (pas de tag ni de release) : a publier quand l'utilisateur le demande.
 - Sauvegarde du depot complet (avec la branche perso-sdrplay) : _ Hors github\sauvegardes\depot-git-2026-11-27.bundle.
+
+- 1.06 / perso v100.07 (2026-11-27) : fenetre redimensionnable bien en dessous de l ancienne taille minimale (360x260) ; toute l interface (dessin, boutons, curseurs, souris, menus) est reduite proportionnellement (g_ui dans main.cpp, base 1100x690). NON publiee, NON poussee (commit local seulement).

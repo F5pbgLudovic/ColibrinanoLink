@@ -32,7 +32,7 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #define APP_VER   L"1.00"
-#define APP_TITLE L"ColibrinanoLink 1.05 @F5PBG 2026"
+#define APP_TITLE L"ColibrinanoLink 1.06 @F5PBG 2026"
 
 // ================= etat global =================
 static ColibriDevice g_dev;
@@ -505,6 +505,8 @@ static int mapMode(std::string s, bool& lower) {
     return -1;
 }
 static void layoutAll();
+static double g_ui = 1.0;   // echelle d affichage (<1 quand la fenetre est plus petite que la taille de base : tout est reduit proportionnellement)
+static void ctsC(HWND hw, POINT* pp) { pp->x = (LONG)(pp->x * g_ui + 0.5); pp->y = (LONG)(pp->y * g_ui + 0.5); ClientToScreen(hw, pp); }
 static void applyRadioState() {
     g_rx.txMute = g_muteOnTx && g_hrlConn && g_txOn;
     if (!g_hrlConn || g_drag == 1) return;
@@ -1125,7 +1127,8 @@ static std::wstring buildTitle() {
     if (g_running && g_status.find(L"Enregistrement") != std::wstring::npos) t += L"  |  " + g_status;
     return t;
 }
-static void paint(HDC wdc, int W_, int H_) {
+static void paint(HDC wdc, int RW, int RH) {
+    int W_ = (int)ceil(RW / g_ui), H_ = (int)ceil(RH / g_ui);
     HDC dc = CreateCompatibleDC(wdc); HBITMAP bm = CreateCompatibleBitmap(wdc, W_, H_); HGDIOBJ ob = SelectObject(dc, bm);
     RECT all = { 0, 0, W_, H_ }; fillR(dc, all, RGB(0, 0, 0)); SetBkMode(dc, TRANSPARENT);
     gp::Graphics gr(dc); gr.SetSmoothingMode(gp::SmoothingModeAntiAlias); gr.SetPixelOffsetMode(gp::PixelOffsetModeHalf); gr.SetCompositingQuality(gp::CompositingQualityHighQuality); G = &gr;
@@ -1154,7 +1157,8 @@ static void paint(HDC wdc, int W_, int H_) {
           bool ps = g_recAf.paused.load(); bool bl = ((GetTickCount() / 500) & 1) != 0; txt(dc, 140, R_bot.top + 199, ps ? L"Recording: Paused" : L"Recording : AF", (ps || !bl) ? RGB(128, 128, 20) : RGB(255, 235, 0), fTiny);
       } }
     G = nullptr;
-    BitBlt(wdc, 0, 0, W_, H_, dc, 0, 0, SRCCOPY); SelectObject(dc, ob); DeleteObject(bm); DeleteDC(dc);
+    if (g_ui < 1.0) { SetStretchBltMode(wdc, HALFTONE); SetBrushOrgEx(wdc, 0, 0, nullptr); StretchBlt(wdc, 0, 0, RW, RH, dc, 0, 0, W_, H_, SRCCOPY); } else BitBlt(wdc, 0, 0, W_, H_, dc, 0, 0, SRCCOPY);
+    SelectObject(dc, ob); DeleteObject(bm); DeleteDC(dc);
 }
 
 // ================= enregistrement =================
@@ -1506,7 +1510,7 @@ static void openCalibration() {   // SEUL endroit ou la calibration de la cle se
     if (g_alignWant) { int w = g_alignWant; g_alignWant = 0; alignStart(w == 2); }
 }
 static void openFilters();
-static void formAtOptions() { for (auto& b : g_btns) if (b.id == B_OPT) { POINT p = { b.r.right, b.r.top }; ClientToScreen(g_hwnd, &p); g_formAtX = p.x; g_formAtY = p.y; g_formAtOn = true; } }   // la prochaine fenetre s ouvre ou s ouvre le menu Options
+static void formAtOptions() { for (auto& b : g_btns) if (b.id == B_OPT) { POINT p = { b.r.right, b.r.top }; ctsC(g_hwnd, &p); g_formAtX = p.x; g_formAtY = p.y; g_formAtOn = true; } }   // la prochaine fenetre s ouvre ou s ouvre le menu Options
 static void openFilters() {
     int md = g_rx.mode.load(); double lo = g_lohi[md][0], hi = g_lohi[md][1], shift = g_rx.ifShift.load(), order = g_filterOrder, thr = g_rx.agcThreshDb.load(), sq = g_rx.squelchDb.load() <= -199 ? -140 : g_rx.squelchDb.load(), nh = g_notchHz, pitch = (lo + hi) / 2, wid = hi - lo, widAm = hi * 2;
     int agc = g_agcSel; std::vector<FormField> F; F.push_back(FormField::Section(W(L"Bande passante — mode %s", MODE_W[md])));
@@ -1770,9 +1774,11 @@ static int afEdgeAt(int x) {
 #include "keys.inc"
 static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     if ((m == WM_LBUTTONDOWN || m == WM_RBUTTONDOWN || m == WM_MBUTTONDOWN || m == WM_LBUTTONDBLCLK) && g_optClosed && GetTickCount() - g_optClosed < 400) { g_optClosed = 0; return 0; }   // clic qui vient de fermer la fenetre Options : aucune commande
+    if (g_ui < 1.0 && (m == WM_MOUSEMOVE || m == WM_LBUTTONDOWN || m == WM_LBUTTONUP || m == WM_LBUTTONDBLCLK || m == WM_RBUTTONDOWN || m == WM_RBUTTONUP || m == WM_MBUTTONDOWN || m == WM_MBUTTONUP))
+        lp = (LPARAM)(((WORD)(short)(int)floor(GET_X_LPARAM(lp) / g_ui)) | (((DWORD)(WORD)(short)(int)floor(GET_Y_LPARAM(lp) / g_ui)) << 16));   // souris : coordonnees ramenees a la taille de base
     switch (m) {
     case WM_CREATE: SetTimer(h, 1, 33, nullptr); return 0;
-    case WM_SIZE: { int W_ = LOWORD(lp), H_ = HIWORD(lp); if (W_ > 0 && H_ > 0) layout(W_, H_); return 0; }
+    case WM_SIZE: { int W_ = LOWORD(lp), H_ = HIWORD(lp); if (W_ > 0 && H_ > 0) { double sc = std::min(1.0, std::min(W_ / 1100.0, H_ / 690.0)); g_ui = sc; layout((int)ceil(W_ / sc), (int)ceil(H_ / sc)); } return 0; }
     case WM_APP + 7: { std::wstring* m = (std::wstring*)lp; if (m) { g_status = *m; delete m; } return 0; }
     case WM_TIMER: {
         if (g_running && !g_baseSet && GetTickCount() - g_runStart > 2500) { g_lostBase = g_dev.overruns(); g_baseSet = true; }
@@ -1790,7 +1796,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         { static DWORD lt = 0; DWORD nw = GetTickCount(); if (nw - lt > 700) { lt = nw; std::wstring tt = buildTitle(); static std::wstring last; if (tt != last) { last = tt; SetWindowTextW(h, tt.c_str()); } } }
         if (g_running && !g_dev.running()) g_status = L"Flux interrompu";
         return 0; }
-    case WM_GETMINMAXINFO: { MINMAXINFO* mi = (MINMAXINFO*)lp; mi->ptMinTrackSize.x = 1100; mi->ptMinTrackSize.y = 720; return 0; }
+    case WM_GETMINMAXINFO: { MINMAXINFO* mi = (MINMAXINFO*)lp; mi->ptMinTrackSize.x = 360; mi->ptMinTrackSize.y = 260; return 0; }
     case WM_MOUSELEAVE: g_mx = g_my = -1; return 0;
     case WM_ERASEBKGND: return 1;
     case WM_PAINT: { PAINTSTRUCT ps; HDC dc = BeginPaint(h, &ps); RECT rc; GetClientRect(h, &rc); paint(dc, rc.right, rc.bottom); EndPaint(h, &ps); return 0; }
@@ -1821,8 +1827,8 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         return 0; }
     case WM_LBUTTONDOWN: {
         int x = GET_X_LPARAM(lp), y = GET_Y_LPARAM(lp); POINT pt = { x, y }; SetFocus(h);
-        for (auto& d : g_drops) if (PtInRect(&d.r, pt)) { POINT p = { d.r.left, d.r.bottom }; ClientToScreen(h, &p); d.open(p.x, p.y); return 0; }
-        for (auto& b : g_btns) if (PtInRect(&b.r, pt)) { if (b.id == B_OPT) { POINT p = { b.r.right, b.r.top }; ClientToScreen(h, &p); menuOptions(p.x, p.y); } else doButton(b.id); return 0; }
+        for (auto& d : g_drops) if (PtInRect(&d.r, pt)) { POINT p = { d.r.left, d.r.bottom }; ctsC(h, &p); d.open(p.x, p.y); return 0; }
+        for (auto& b : g_btns) if (PtInRect(&b.r, pt)) { if (b.id == B_OPT) { POINT p = { b.r.right, b.r.top }; ctsC(h, &p); menuOptions(p.x, p.y); } else doButton(b.id); return 0; }
         for (size_t i = 0; i < g_slds.size(); i++) { RECT r = g_slds[i].r; if (g_slds[i].vis && !g_slds[i].vis()) continue; if (g_slds[i].style == 0) r.left += 88; if (g_slds[i].style == 9) { r.left -= 6; r.right += 6; } if (PtInRect(&r, pt)) { g_drag = 5; g_dragSld = (int)i; sliderSetFromX((int)i, x, y); SetCapture(h); return 0; } }
         if (PtInRect(&R_freq, pt)) { digitStepRow(R_freq, true, x, y, (y > (R_freq.top + R_freq.bottom) / 2) ? -1 : +1); return 0; }
         if (PtInRect(&R_loRow, pt)) { digitStepRow(R_loRow, false, x, y, +1); return 0; }
@@ -1855,7 +1861,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
             bool au = g_rx.agcAuto.load(); double snr = g_rx.agcSnrDb.load();
             std::vector<FormField> F = { FormField::Section(L"AGC"), FormField::Check(L"Auto gain (le seuil suit le bruit de fond)", &au), FormField::Num(L"Signal/Noise", &snr, 6, 60, L"dB") };
             if (runForm(g_hwnd, L"AGC", F)) { g_rx.agcSnrDb = (float)snr; g_rx.agcAuto = au; saveSettings(); } return 0; }
-        for (auto& b : g_btns) if (b.id == B_PTT && PtInRect(&b.r, pt)) { POINT p = { b.r.left, b.r.bottom }; ClientToScreen(h, &p); pttMenu(p.x, p.y); return 0; }
+        for (auto& b : g_btns) if (b.id == B_PTT && PtInRect(&b.r, pt)) { POINT p = { b.r.left, b.r.bottom }; ctsC(h, &p); pttMenu(p.x, p.y); return 0; }
         for (auto& b : g_btns) if (b.id == B_RECDIR && PtInRect(&b.r, pt)) {
             BROWSEINFOW bi = {}; bi.hwndOwner = h; bi.lpszTitle = L"Dossier des enregistrements"; bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE; PIDLIST_ABSOLUTE pid = SHBrowseForFolderW(&bi);
             if (pid) { wchar_t pth[MAX_PATH] = {}; if (SHGetPathFromIDListW(pid, pth)) { g_recDir = pth; saveSettings(); g_status = trw(L"Dossier des enregistrements : ") + g_recDir; } CoTaskMemFree(pid); } return 0; }
@@ -1865,7 +1871,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
             for (int i = 0; i < 4; i++) AppendMenuW(mn, MF_STRING | (i == ty ? MF_CHECKED : 0), 2100 + i, names[i]);
             AppendMenuW(mn, MF_SEPARATOR, 0, nullptr); AppendMenuW(mn, MF_STRING | MF_GRAYED, 0, L"Niveau (types 1 à 3)");
             for (int i = 1; i <= 10; i++) AppendMenuW(mn, MF_STRING | (i == lv ? MF_CHECKED : 0) | (i == 6 ? MF_MENUBARBREAK : 0), 2200 + i, W(L"Niveau %d", i).c_str());
-            POINT p = { b.r.left, b.r.bottom }; ClientToScreen(h, &p); int c = popupAt(mn, p.x, p.y);
+            POINT p = { b.r.left, b.r.bottom }; ctsC(h, &p); int c = popupAt(mn, p.x, p.y);
             if (c >= 2100 && c < 2104) { ty = c - 2100; applyFx(); g_status = std::wstring(nr ? L"NR : " : L"ANotch : ") + trw(names[ty]); if (nr && g_rx.nrOn.load()) dspSelUpdate(1, true); if (!nr && g_rx.anotchOn.load()) dspSelUpdate(4, ty != 0); saveSettings(); }
             else if (c > 2200 && c <= 2210) { lv = c - 2200; applyFx(); saveSettings(); }
             return 0; }
@@ -1879,7 +1885,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         return 0; }   // clic milieu ailleurs : rien (le decalage de FI n'existe plus)
     case WM_LBUTTONUP: case WM_RBUTTONUP: if (g_drag) { bool tuneDrag = g_drag == 1; int xr = GET_X_LPARAM(lp); g_drag = 0; g_dragSld = -1; ReleaseCapture(); if (tuneDrag && !g_panMoved && m == WM_LBUTTONUP) userTune(snapStep(xToFreq(xr))); g_panMoved = false; } return 0;
     case WM_MOUSEWHEEL: {
-        POINT pt = { GET_X_LPARAM(lp), GET_Y_LPARAM(lp) }; ScreenToClient(h, &pt); int d = GET_WHEEL_DELTA_WPARAM(wp) > 0 ? 1 : -1;
+        POINT pt = { GET_X_LPARAM(lp), GET_Y_LPARAM(lp) }; ScreenToClient(h, &pt); pt.x = (LONG)(pt.x / g_ui); pt.y = (LONG)(pt.y / g_ui); int d = GET_WHEEL_DELTA_WPARAM(wp) > 0 ? 1 : -1;
         if (PtInRect(&R_freq, pt)) { digitStepRow(R_freq, true, pt.x, pt.y, d); return 0; }
         if (PtInRect(&R_loRow, pt)) { digitStepRow(R_loRow, false, pt.x, pt.y, d); return 0; }
         if (PtInRect(&R_afSpec, pt) && g_rx.notchOn.load()) { double bw = g_rx.notchBw.load(); bw = clampf(d > 0 ? bw * 1.25 : bw / 1.25, 5, 500); g_rx.notchBw = (float)bw; g_status = W(L"Largeur des notchs : %.0f Hz", bw); return 0; }
