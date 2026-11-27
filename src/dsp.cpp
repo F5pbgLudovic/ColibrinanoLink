@@ -137,10 +137,11 @@ void Receiver::demodSample(cd y) {
     for (size_t k = 0; k < chan_.size(); k++) { zr = bq(chan_[k], sI_[k], zr); zi = bq(chan_[k], sQ_[k], zi); }
     double mag2 = zr * zr + zi * zi, mag = sqrt(mag2);
     // S-metre
-    sAcc_ += mag2; if (++sCnt_ >= (int)(Fi_ * 0.02)) {
+    sAcc_ += mag2; if (mag2 > sMax_) sMax_ = mag2; if (++sCnt_ >= (int)(Fi_ * 0.02)) {
         double avg = sAcc_ / sCnt_; sAcc_ = 0; sCnt_ = 0;
         float db = (float)(10 * log10(avg + 1e-20)); sMeterDb.store(db);
         float pk = peakDb.load(); peakDb.store(std::max(db, pk - 0.5f));
+        { float pd = (float)(10 * log10(sMax_ + 1e-20)); sMax_ = 0; pepDb.store(std::max(pd, pepDb.load() - 1.0f)); }
     }
     // AGC (enveloppe)
     if (mag < nf_) nf_ += nfDn_ * (mag - nf_); else nf_ += nfUp_ * (mag - nf_);     // fond de bruit : descend vite, remonte lentement

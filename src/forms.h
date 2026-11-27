@@ -33,6 +33,8 @@ struct FormField {
     std::function<std::vector<std::wstring>()> itemsFn;   // COMBO : liste dynamique, relue apres chaque changement (ex. modeles d une marque)
     std::function<int()> liveSel;         // COMBO : selection suivie en direct (renvoie -1 = ne pas toucher)
     std::function<void()> change;         // COMBO / CHECK : appele quand l'utilisateur change la valeur (les variables sont deja lues ; les controles sont relus ensuite)
+    std::function<bool()> enabled;       // grise le champ quand elle renvoie false (evaluee toutes les 300 ms et apres chaque changement)
+    bool red = false;                     // BUTTON : bouton rouge (action destructive, ex. reinitialisation)
     std::function<bool()> action;         // BUTTON : appele au clic (les valeurs saisies sont deja lues) ; renvoie true = fermer la fenetre comme OK
     static FormField Section(const std::wstring& t) { FormField f; f.type = SECTION; f.label = t; return f; }
     static FormField Tab(const std::wstring& t) { FormField f; f.type = TAB; f.label = t; return f; }

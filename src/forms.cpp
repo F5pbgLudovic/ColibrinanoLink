@@ -28,7 +28,7 @@ bool langLoad(const std::wstring& dir, const std::wstring& code) {
 static HFONT uiFont() { static HFONT f = nullptr; if (!f) { LOGFONTW l = {}; l.lfHeight = -15; l.lfWeight = FW_NORMAL; wcscpy_s(l.lfFaceName, L"Segoe UI"); l.lfQuality = CLEARTYPE_QUALITY; f = CreateFontIndirectW(&l); } return f; }
 static void setFont(HWND h) { SendMessageW(h, WM_SETFONT, (WPARAM)uiFont(), TRUE); }
 
-struct FormState { std::vector<FormField>* f; std::vector<HWND> ctl, lab; bool ok = false, done = false; HWND wnd = nullptr; std::vector<std::vector<HWND>> pages; HWND tabc = nullptr; };
+struct FormState { std::vector<FormField>* f; std::vector<HWND> ctl, lab; std::vector<std::vector<HWND>> parts; bool ok = false, done = false; HWND wnd = nullptr; std::vector<std::vector<HWND>> pages; HWND tabc = nullptr; };
 static std::vector<HWND> g_formStack;
 HWND formTop(HWND def) { return g_formStack.empty() ? def : g_formStack.back(); }
 enum { ID_OK = 1, ID_CANCEL = 2, ID_BASE = 100, ID_TABC = 5000 };
@@ -36,6 +36,10 @@ enum { ID_OK = 1, ID_CANCEL = 2, ID_BASE = 100, ID_TABC = 5000 };
 static std::wstring fmtNum(double v) { wchar_t b[64]; if (v == floor(v) && fabs(v) < 1e15) swprintf(b, 64, L"%.0f", v); else swprintf(b, 64, L"%.6g", v); std::wstring s = b; for (auto& c : s) if (c == L'.') c = L','; return s; }
 static double parseNum(const wchar_t* t) { std::wstring s = t; for (auto& c : s) if (c == L',') c = L'.'; return wcstod(s.c_str(), nullptr); }
 
+static void formApplyEnabled(FormState* st) {   // grise les champs dont enabled() renvoie false
+    auto& F = *st->f; if (st->parts.size() != F.size()) return;
+    for (size_t k = 0; k < F.size(); k++) if (F[k].enabled) { BOOL e = F[k].enabled() ? TRUE : FALSE; for (HWND z : st->parts[k]) if (z && (IsWindowEnabled(z) ? TRUE : FALSE) != e) EnableWindow(z, e); }
+}
 static void formReadAll(FormState* st) {   // controles -> variables
     auto& F = *st->f;
     for (size_t k = 0; k < F.size(); k++) {
@@ -76,9 +80,9 @@ static LRESULT CALLBACK FormProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     case WM_COMMAND:
         if (!st) break;
         { int idc = (int)LOWORD(wp) - ID_BASE; if (idc >= 0 && idc < (int)st->f->size()) { auto& f = (*st->f)[idc];
-            if (f.change && ((f.type == FormField::COMBO && HIWORD(wp) == CBN_SELCHANGE) || (f.type == FormField::CHECK && HIWORD(wp) == BN_CLICKED))) { formReadAll(st); f.change(); formWriteAll(st); return 0; } } }
+            if (f.change && ((f.type == FormField::COMBO && HIWORD(wp) == CBN_SELCHANGE) || (f.type == FormField::CHECK && HIWORD(wp) == BN_CLICKED))) { formReadAll(st); f.change(); formWriteAll(st); formApplyEnabled(st); return 0; } } }
         if (LOWORD(wp) >= ID_BASE && LOWORD(wp) < ID_BASE + (int)st->f->size() && (*st->f)[LOWORD(wp) - ID_BASE].type == FormField::BUTTON) {
-            auto& bf = (*st->f)[LOWORD(wp) - ID_BASE]; formReadAll(st); bool closeIt = bf.action ? bf.action() : false; formWriteAll(st);
+            auto& bf = (*st->f)[LOWORD(wp) - ID_BASE]; formReadAll(st); bool closeIt = bf.action ? bf.action() : false; formWriteAll(st); formApplyEnabled(st);
             if (closeIt) { st->ok = true; st->done = true; } return 0;
         }
         if (LOWORD(wp) == ID_OK) {
@@ -100,6 +104,7 @@ static LRESULT CALLBACK FormProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         if (st && wp == 77) {
             auto& F = *st->f;
             for (size_t k = 0; k < F.size(); k++) { HWND c = st->ctl[k]; if (F[k].type == FormField::CHECK && c && F[k].b) *F[k].b = SendMessageW(c, BM_GETCHECK, 0, 0) == BST_CHECKED; }
+            formApplyEnabled(st);
             for (size_t k = 0; k < F.size(); k++) {
                 if (F[k].type == FormField::LABEL && F[k].live && st->lab[k]) { std::wstring t = trw(F[k].live()); wchar_t o[512] = {}; GetWindowTextW(st->lab[k], o, 512); if (t != o) SetWindowTextW(st->lab[k], t.c_str()); }
                 if (F[k].type == FormField::COMBO && F[k].liveSel && st->ctl[k] && !SendMessageW(st->ctl[k], CB_GETDROPPEDSTATE, 0, 0)) { int s = F[k].liveSel(); if (s >= 0 && s != (int)SendMessageW(st->ctl[k], CB_GETCURSEL, 0, 0)) SendMessageW(st->ctl[k], CB_SETCURSEL, s, 0); }
@@ -107,6 +112,15 @@ static LRESULT CALLBACK FormProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
             return 0;
         }
         break;
+    case WM_DRAWITEM: {
+        DRAWITEMSTRUCT* di = (DRAWITEMSTRUCT*)lp; int idc = (int)di->CtlID - ID_BASE;
+        if (st && di->CtlType == ODT_BUTTON && idc >= 0 && idc < (int)st->f->size() && (*st->f)[idc].red) {   // bouton rouge
+            bool dis = (di->itemState & ODS_DISABLED) != 0, dn = (di->itemState & ODS_SELECTED) != 0;
+            HBRUSH br = CreateSolidBrush(dis ? RGB(190, 150, 150) : dn ? RGB(150, 20, 20) : RGB(205, 35, 35)); FillRect(di->hDC, &di->rcItem, br); DeleteObject(br);
+            HBRUSH fb = CreateSolidBrush(RGB(110, 10, 10)); FrameRect(di->hDC, &di->rcItem, fb); DeleteObject(fb);
+            std::wstring t = trw((*st->f)[idc].label); SetBkMode(di->hDC, TRANSPARENT); SetTextColor(di->hDC, RGB(255, 255, 255)); HGDIOBJ of = SelectObject(di->hDC, uiFont());
+            DrawTextW(di->hDC, t.c_str(), -1, &di->rcItem, DT_CENTER | DT_VCENTER | DT_SINGLELINE); SelectObject(di->hDC, of); return TRUE; }
+        break; }
     case WM_CLOSE: if (st) { st->done = true; return 0; } break;
     }
     return DefWindowProcW(h, m, wp, lp);
@@ -134,7 +148,7 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
     RECT wr = { 0, 0, cw, ch }; AdjustWindowRect(&wr, WS_POPUP | WS_CAPTION | WS_SYSMENU, FALSE);
     int ww = wr.right - wr.left, wh = wr.bottom - wr.top; int wx = std::max(mx0, std::min(sx - ww, (int)(pr.left + (pr.right - pr.left - ww) / 2))), wy = std::max(my0, std::min(sy - wh, (int)(pr.top + 40)));
     if (g_formAtOn) { g_formAtOn = false; wx = std::max(mx0, std::min(sx - ww, g_formAtX)); wy = std::max(my0, std::min(sy - wh - 4, g_formAtY)); }
-    FormState st; st.f = &F; st.ctl.assign(F.size(), nullptr); st.lab.assign(F.size(), nullptr);
+    FormState st; st.f = &F; st.ctl.assign(F.size(), nullptr); st.lab.assign(F.size(), nullptr); st.parts.assign(F.size(), {});
     HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLForm", title.c_str(), WS_POPUP | WS_CAPTION | WS_SYSMENU, wx, wy, ww, wh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
     st.wnd = h; SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st); g_formStack.push_back(h);
     if (tabs) {
@@ -155,7 +169,7 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
             c = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", v.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, x + labW, y + 1, ctlW, 24, h, nullptr, nullptr, nullptr);
             if (!F[k].hint.empty()) { HWND hh = CreateWindowW(L"STATIC", F[k].hint.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x + labW + ctlW + 6, y + 4, 90, 22, h, nullptr, nullptr, nullptr); setFont(hh); ex = hh; }
             break; }
-        case FormField::BUTTON: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, x, y, colW - 16, 25, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); break;
+        case FormField::BUTTON: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | (F[k].red ? BS_OWNERDRAW : BS_PUSHBUTTON), x, y, colW - 16, 25, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); break;
         case FormField::CHECK: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTOCHECKBOX, x, y + 2, colW - 16, 24, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); SendMessageW(c, BM_SETCHECK, (F[k].b && *F[k].b) ? BST_CHECKED : BST_UNCHECKED, 0); break;
         case FormField::COMBO: {
             l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, labW, 22, h, nullptr, nullptr, nullptr);
@@ -163,7 +177,7 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
             for (auto& it : F[k].items) { std::wstring ti = trw(it); SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)ti.c_str()); }
             SendMessageW(c, CB_SETCURSEL, F[k].i ? *F[k].i : 0, 0); break; }
         }
-        if (l) setFont(l); if (c) setFont(c); st.ctl[k] = c;
+        if (l) setFont(l); if (c) setFont(c); st.ctl[k] = c; st.parts[k] = { l, c, ex };
         if (tabs) { int pgk = pageOf[k]; for (HWND z : { l, c, ex }) if (z) { st.pages[pgk].push_back(z); if (pgk != 0) ShowWindow(z, SW_HIDE); } }
     }
     if (tabs && g_formStartTab > 0 && g_formStartTab < npg) { TabCtrl_SetCurSel(st.tabc, g_formStartTab); for (size_t pg = 0; pg < st.pages.size(); pg++) for (HWND x : st.pages[pg]) ShowWindow(x, (int)pg == g_formStartTab ? SW_SHOW : SW_HIDE); }   // essais : onglet de depart
@@ -172,7 +186,7 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
     HWND bo = CreateWindowW(L"BUTTON", L"OK", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON, cw - 200, by, 90, 30, h, (HMENU)ID_OK, nullptr, nullptr); setFont(bo);
     HWND bc = CreateWindowW(L"BUTTON", L"Annuler", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, cw - 100, by, 90, 30, h, (HMENU)ID_CANCEL, nullptr, nullptr); setFont(bc);
     if (parent) EnableWindow(parent, FALSE);
-    ShowWindow(h, SW_SHOW); UpdateWindow(h); SetTimer(h, 77, 300, nullptr);
+    formApplyEnabled(&st); ShowWindow(h, SW_SHOW); UpdateWindow(h); SetTimer(h, 77, 300, nullptr);
     MSG msg;
     while (!st.done && GetMessageW(&msg, nullptr, 0, 0)) { if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
     if (parent) EnableWindow(parent, TRUE);

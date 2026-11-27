@@ -32,8 +32,8 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #ifndef APP_VER
-#define APP_VER   L"1.07"
-#define APP_VER_A "1.07"
+#define APP_VER   L"1.08"
+#define APP_VER_A "1.08"
 #endif
 #define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
@@ -84,7 +84,7 @@ static const wchar_t* const NR_TYPE_NAMES[4] = { L"Actuel : adaptatif (ALE) — 
 static const wchar_t* const DNF_TYPE_NAMES[4] = { L"Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms", L"D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms", L"Adaptatif (NLMS) — délai ≈ 0 ms", L"Spectral (FFT) — délai ≈ 43 ms" };
 static void applyFx() { g_rx.nrType = g_nrType; g_rx.nrLevel = g_nrLevel; g_rx.dnfType = g_dnfType; g_rx.dnfLevel = g_dnfLevel; }
 static const DWORD g_appT0 = GetTickCount();           // heure de lancement (alerte HamRadioLink)
-static bool g_gainAutoOn = false; static double g_gainTarget = -90;   // reglage automatique du gain par bande en cours ; niveau de bruit vise (dBFS par bin)
+static bool g_gainAutoOn = false; static double g_gainTarget = -100;   // reglage automatique du gain par bande en cours ; niveau de bruit vise (dBFS par bin)
 static int g_palSel = 0, g_specStyle = 0;            // palette de la cascade, style du spectre
 static const wchar_t* const PAL_NAMES[8] = { L"Classique (bleu, vert, jaune, rouge)", L"Arc-en-ciel", L"Chaud (noir, rouge, jaune, blanc)", L"Gris (noir et blanc)", L"Phosphore vert", L"Glace (bleu et cyan)", L"Plasma (violet, orange, jaune)", L"Ambre" };
 static const wchar_t* const SPEC_NAMES[6] = { L"Classique (vert, jaune, rouge)", L"Phosphore vert", L"Bleu glace", L"Ambre", L"Blanc", L"Violet" };
@@ -92,15 +92,26 @@ struct SpecSt { int line[3], top[3], bot[3]; };
 static const SpecSt SPEC_ST[6] = { { { 205, 212, 205 }, { 235, 40, 20 }, { 0, 40, 140 } }, { { 150, 255, 150 }, { 0, 230, 60 }, { 0, 60, 30 } }, { { 170, 220, 255 }, { 40, 170, 255 }, { 0, 30, 110 } },
     { { 255, 220, 140 }, { 255, 170, 0 }, { 80, 30, 0 } }, { { 255, 255, 255 }, { 200, 200, 200 }, { 40, 40, 50 } }, { { 235, 190, 255 }, { 190, 80, 255 }, { 50, 10, 100 } } };
 static void buildPal();
-static void initTables() {
-    static const float DEF[3][3] = { { 2, 80, 0 }, { 2, 400, 100 }, { 2, 2000, 500 } };
-    for (int m = 0; m < M_COUNT; m++) for (int l = 0; l < 3; l++) for (int k = 0; k < 3; k++) g_agcT[m][l][k] = DEF[l][k];
+static const float LOHI_DEF[M_COUNT][2] = { {300, 2700}, {300, 2700}, {500, 900}, {300, 2700}, {0, 4500}, {0, 4500}, {0, 7500} };   // filtres par defaut de chaque mode
+static void agcDefaults(int m, float o[3][3]) {   // AGC par defaut (rapide, moyen, lent) : attaque, decroissance, maintien (ms) ; CW et numerique : plus vif
+    static const float D[3][3] = { { 2, 80, 0 }, { 2, 400, 100 }, { 2, 2000, 500 } }, DC[3][3] = { { 1, 40, 0 }, { 2, 250, 60 }, { 2, 1200, 300 } };
+    const float(*P)[3] = (m == M_CW || m == M_DIG) ? DC : D; for (int l = 0; l < 3; l++) for (int k = 0; k < 3; k++) o[l][k] = P[l][k];
+}
+static void presetDefaults(int m, float o[4][2]) {   // 4 filtres rapides par defaut
     static const float SSB[4][2] = { { 10, 3000 }, { 100, 2900 }, { 200, 2800 }, { 300, 2700 } }, CWP[4][2] = { { 550, 1050 }, { 675, 925 }, { 750, 850 }, { 775, 825 } },
         DIGP[4][2] = { { 40, 3300 }, { 40, 3000 }, { 40, 2700 }, { 40, 2500 } }, AMP[4][2] = { { 0, 8000 }, { 0, 6000 }, { 0, 5000 }, { 0, 4000 } }, FMP[4][2] = { { 0, 8000 }, { 0, 7500 }, { 0, 6000 }, { 0, 5000 } };
-    for (int m = 0; m < M_COUNT; m++) { const float(*P)[2] = (m == M_CW) ? CWP : (m == M_DIG) ? DIGP : (m == M_AM || m == M_SAM) ? AMP : (m == M_FM) ? FMP : SSB; for (int i = 0; i < 4; i++) { g_fpre[m][i][0] = P[i][0]; g_fpre[m][i][1] = P[i][1]; } }
+    const float(*P)[2] = (m == M_CW) ? CWP : (m == M_DIG) ? DIGP : (m == M_AM || m == M_SAM) ? AMP : (m == M_FM) ? FMP : SSB; for (int i = 0; i < 4; i++) { o[i][0] = P[i][0]; o[i][1] = P[i][1]; }
+}
+static void initTables() {
+    for (int m = 0; m < M_COUNT; m++) { agcDefaults(m, g_agcT[m]); presetDefaults(m, g_fpre[m]); }
 }
 static void pushAgcTab() { memcpy(g_rx.agcTab, g_agcT, sizeof g_agcT); g_rx.agcVer++; }
 static int bandGainIdx(double f) { for (int i = 0; i < 11; i++) if (f >= BAND_GAIN_LIM[i][0] && f <= BAND_GAIN_LIM[i][1]) return i; return 11; }
+// echelle du S-metre en dBm : S0 = -100 ... S9 = -73 (pas irreguliers), puis S9 + n dB = -73 + n dBm
+static const double S_DBM[10] = { -100, -97, -94, -91, -87, -84, -81, -78, -75, -73 };
+static double dbmOfS(double s, double over) { if (s >= 9) return -73 + over; if (s <= 0) return S_DBM[0]; int i = (int)s; return S_DBM[i] + (s - i) * (S_DBM[i + 1] - S_DBM[i]); }
+static double sOfDbm(double d) { if (d >= -73) return 9.0 + (d + 73.0) / 6.0; if (d <= S_DBM[0]) return 0; for (int i = 0; i < 9; i++) if (d <= S_DBM[i + 1]) return i + (d - S_DBM[i]) / (S_DBM[i + 1] - S_DBM[i]); return 9; }
+static double dbmOfRaw(double raw) { return raw - g_s9Db - 73.0; }   // niveau interne (dBFS) -> dBm : le niveau "S9" etalonne correspond a -73 dBm
 static void updateBandGain() { float g = g_gainAutoOn ? 0.f : (float)g_bandGain[bandGainIdx(g_rxHz)]; if (g != g_rx.rxGainDb.load()) g_rx.rxGainDb = g; }
 static bool g_ifMode = true; static double g_ifHz = 69450000, g_ifGlobal = 0, g_clock = 122880000;
 enum { OFF_AM, OFF_FM, OFF_LSB, OFF_USB, OFF_CWU, OFF_CWL, OFF_DIGU, OFF_DIGL, OFF_COUNT };
@@ -171,7 +182,7 @@ static bool g_recAfOn = false, g_recIqOn = false;
 
 // ================= disposition =================
 static RECT R_wf, R_scale, R_spec, R_bot, R_freq, R_loRow, R_dial, R_meter, R_afWf, R_afScale, R_afSpec, R_status;
-static int g_mx = -1, g_my = -1; static bool g_meterDb = false;
+static int g_mx = -1, g_my = -1; static bool g_meterDb = false; static bool g_sPep = false;   // g_sPep : aiguille du S-metre en PEP (cretes, rapide) au lieu de RMS (moyenne)
 struct Btn { RECT r; std::wstring t; int id; int style = 0; };
 struct Drop { RECT r; std::function<std::wstring()> text; std::function<void(int, int)> open; };
 struct Label { int x, y; std::wstring t; bool strip = false; int mode = 0; int col = 0; };
@@ -363,7 +374,7 @@ static void loadSettings() {
     auto rs = [&](const wchar_t* k, const std::wstring& d) { wchar_t b[512]; GetPrivateProfileStringW(S, k, d.c_str(), b, 512, g_ini.c_str()); return std::wstring(b); };
     g_rxHz = rd(L"rxHz", g_rxHz); g_lo = rd(L"loHz", g_lo); g_rateCode = (int)ri(L"rate", 4); g_step = (int)ri(L"step", 1000); g_sync = ri(L"sync", 1) != 0; g_autoUpd = ri(L"autoUpd", 0) != 0; g_zoom = rd(L"zoom", 1); if (g_zoom < 1 || g_zoom > 512) g_zoom = 1; g_rfSplit = rd(L"rfSplit", 0.79); g_afSplit = rd(L"afSplit", 0.26); g_swap = ri(L"swap", 0) != 0; g_sSmooth = (int)ri(L"sSmooth", 2); if (g_sSmooth < 0 || g_sSmooth > 5) g_sSmooth = 2; g_specFixed = ri(L"specFixed", 0) != 0; g_winType = (int)ri(L"fftWin", 1); if (g_winType < 0 || g_winType > 10) g_winType = 1; g_wfUp = ri(L"wfUp", 0) != 0; g_utc = ri(L"utc", 1) != 0; if (g_rfSplit < 0.1 || g_rfSplit > 0.9) g_rfSplit = 0.79; if (g_afSplit < 0.1 || g_afSplit > 0.9) g_afSplit = 0.26;
     g_agcSel = (int)ri(L"agc", 2); g_rx.agcMode = g_agcSel; g_rx.volume = (float)rd(L"vol", 0.7); g_rx.agcThreshDb = (float)rd(L"agcThr", -105); g_rx.agcAuto = ri(L"agcAuto", 0) != 0; g_rx.agcSnrDb = (float)rd(L"agcSnr", 28); g_rx.squelchDb = (float)rd(L"squelch", -200); g_rx.ifShift = 0.f;   // le decalage de FI ne se conserve plus d un lancement a l autre (il decalait la reception par rapport au poste)
-    g_wfLo = (float)rd(L"wfLo", -130); g_wfHi = (float)rd(L"wfHi", -40); g_afLo = (float)rd(L"afLo", -110); g_afHi = (float)rd(L"afHi", -30); g_meterDb = ri(L"meterDb", 0) != 0; g_fftN = (int)ri(L"fftN", 32768); g_afN = (int)ri(L"afN", 4096); g_afAvgPct = rd(L"afAvg", 60); g_afRate = rd(L"afRate", 16); { double sp = rd(L"afSpan", 6000.0); g_afZoom = (sp >= 750.0 && sp <= 10000.0) ? 10000.0 / sp : 10000.0 / 6000.0; } g_afWfLo = (float)rd(L"afWfLo", -110); g_afWfHi = (float)rd(L"afWfHi", -30); if (g_fftN < 1024 || g_fftN > 65536) g_fftN = 32768; if (g_afN < 512 || g_afN > 16384) g_afN = 4096; g_refDb = (float)rd(L"ref", -45); g_rangeDb = (float)rd(L"range", 90); g_avgPct = rd(L"avg", 45); g_wfRate = rd(L"wfRate", 15); g_s9Db = rd(L"s9", -60); g_loLock = ri(L"loLock", 0) != 0; g_peakHold = ri(L"peak", 0) != 0;
+    g_wfLo = (float)rd(L"wfLo", -130); g_wfHi = (float)rd(L"wfHi", -40); g_afLo = (float)rd(L"afLo", -110); g_afHi = (float)rd(L"afHi", -30); g_meterDb = ri(L"meterDb", 0) != 0; g_fftN = (int)ri(L"fftN", 32768); g_afN = (int)ri(L"afN", 4096); g_afAvgPct = rd(L"afAvg", 60); g_afRate = rd(L"afRate", 16); { double sp = rd(L"afSpan", 6000.0); g_afZoom = (sp >= 750.0 && sp <= 10000.0) ? 10000.0 / sp : 10000.0 / 6000.0; } g_afWfLo = (float)rd(L"afWfLo", -110); g_afWfHi = (float)rd(L"afWfHi", -30); if (g_fftN < 1024 || g_fftN > 65536) g_fftN = 32768; if (g_afN < 512 || g_afN > 16384) g_afN = 4096; g_refDb = (float)rd(L"ref", -45); g_rangeDb = (float)rd(L"range", 90); g_avgPct = rd(L"avg", 45); g_wfRate = rd(L"wfRate", 15); g_s9Db = rd(L"s9", -60); g_loLock = ri(L"loLock", 0) != 0; g_peakHold = false;   /* maintien des cretes retire : le S-metre se regle par RMS / PEP */
     g_muteOnTx = ri(L"muteOnTx", 1) != 0; g_pttTimeout = rd(L"pttTimeout", 180); if (g_pttTimeout < 0 || g_pttTimeout > 3600) g_pttTimeout = 180; g_attDb = rd(L"attDb", 0.0); if (g_attDb < -31.5 || g_attDb > 6.0) g_attDb = 0.0; g_attAuto = ri(L"attAuto", 0) != 0;
     g_hrlOn = ri(L"hrlOn", 1) != 0; g_hrlCtl = ri(L"hrlCtl", 1) != 0; g_hrlHost = narrow(rs(L"hrlHost", L"127.0.0.1")); g_hrlPort = rd(L"hrlPort", 7809);
     g_rigIf = (int)clampf((double)ri(L"rigIf", 0), 0, 5); g_rigBrand = narrow(rs(L"rigBrand", L"Yaesu")); g_rigModel = narrow(rs(L"rigModel", L"FT-2000")); g_rigPort = rs(L"rigPort", L"COM1"); g_rigBaud = rd(L"rigBaud", 4800); g_rigStop = rd(L"rigStop", 2); g_rigRts = ri(L"rigRts", 1) != 0; g_rigDtr = ri(L"rigDtr", 0) != 0; g_rigCiv = narrow(rs(L"rigCiv", L"70")); g_rigAuto = ri(L"rigAuto", 0) != 0;
@@ -377,7 +388,7 @@ static void loadSettings() {
     for (int i = 0; i < 12; i++) g_bandGain[i] = clampf(rd(W(L"bgain%d", i).c_str(), 0), -30, 30);
     for (int m = 0; m < M_COUNT; m++) { g_userBw[m][0] = (float)rd(W(L"ubw%d_lo", m).c_str(), 0); g_userBw[m][1] = (float)rd(W(L"ubw%d_hi", m).c_str(), 0); }
     g_palSel = (int)ri(L"palette", 0); if (g_palSel < 0 || g_palSel > 7) g_palSel = 0; g_specStyle = (int)ri(L"specStyle", 0); if (g_specStyle < 0 || g_specStyle > 5) g_specStyle = 0;
-    g_gainTarget = clampf(rd(L"gainTarget", -90), -130, -40); g_nrType = (int)clampf((double)ri(L"nrType", 0), 0, 3); g_nrLevel = (int)clampf((double)ri(L"nrLevel", 5), 1, 10); g_dnfType = (int)clampf((double)ri(L"dnfType", 0), 0, 3); g_dnfLevel = (int)clampf((double)ri(L"dnfLevel", 5), 1, 10); applyFx(); pushAgcTab(); buildPal();
+    g_gainTarget = clampf(rd(L"gainTarget", -100), -130, -40); g_nrType = (int)clampf((double)ri(L"nrType", 0), 0, 3); g_nrLevel = (int)clampf((double)ri(L"nrLevel", 5), 1, 10); g_dnfType = (int)clampf((double)ri(L"dnfType", 0), 0, 3); g_dnfLevel = (int)clampf((double)ri(L"dnfLevel", 5), 1, 10); applyFx(); pushAgcTab(); buildPal();
     { wchar_t lb[16] = {}; GetPrivateProfileStringW(L"General", L"lang", L"", lb, 16, g_ini.c_str()); bool okL = false; for (auto& l : LANGS) if (lb[0] && !wcscmp(lb, l.code)) okL = true; setLanguage(okL ? std::wstring(lb) : detectLang()); }
     { wchar_t rd_[MAX_PATH] = {}; GetPrivateProfileStringW(L"General", L"recDir", L"", rd_, MAX_PATH, g_ini.c_str()); g_recDir = rd_[0] ? rd_ : g_docDir; }
     g_autoMin = (int)GetPrivateProfileIntW(L"General", L"memAuto", 0, g_ini.c_str()); g_memHist.clear();
@@ -1019,8 +1030,8 @@ static void drawFreq(HDC dc) {
 
 static void setSquelchFromDial(int x, int y) {   // l'aiguille de squelch suit la souris : angle > niveau en dB
     RECT r = R_dial; int cx = r.right - 10, cy = r.bottom - 8; double th = atan2((double)(cy - y), (double)(x - cx)); double fr = clampf((PI - th) / (PI / 2), 0, 1);
-    double val = fr <= 0.6 ? fr / 0.6 * 9.0 : 9.0 + (fr - 0.6) / 0.4 * 10.0; double db = (val - 9.0) * 6.0 + g_s9Db;
-    g_rx.squelchDb = db <= g_s9Db - 54 ? -200.f : (float)clampf(db, -140, -20);
+    double val = fr <= 0.6 ? fr / 0.6 * 9.0 : 9.0 + (fr - 0.6) / 0.4 * 10.0; double db = dbmOfS(val, (val - 9.0) * 6.0) + 73.0 + g_s9Db;
+    g_rx.squelchDb = val <= 0.0 ? -200.f : (float)clampf(db, -140, -20);
 }
 static const double S_SMOOTH_TAU[6] = { 0.0, 0.15, 0.3, 0.6, 1.0, 2.0 };
 static const wchar_t* const S_SMOOTH_NAMES[6] = { L"Aucun (instantané)", L"Très faible (0,15 s)", L"Faible (0,3 s)", L"Moyen (0,6 s)", L"Fort (1 s)", L"Très fort (2 s)" };
@@ -1030,9 +1041,11 @@ static float sMeterSmoothed() {   // niveau du S-metre moyenne dans le temps (un
     if (tau <= 0.0 || cur < -139.f || fabsf(raw - cur) > 60.f) cur = raw; else cur += (float)((raw - cur) * (1.0 - exp(-dt / tau)));
     return cur;
 }
+static float sMeterShown() { return g_sPep ? g_rx.pepDb.load() : sMeterSmoothed(); }
+static RECT pepBox() { return RECT{ R_dial.left + 2, R_dial.top + 2, R_dial.left + 40, R_dial.top + 18 }; }
 static void drawDial(HDC dc) {
     RECT r = R_dial; fillR(dc, r, RGB(0, 0, 0));
-    float db = sMeterSmoothed() + (float)g_sOff; float s9 = (float)g_s9Db; double val = (db - s9) / 6.0 + 9.0;
+    float s9 = (float)g_s9Db; double val = sOfDbm(dbmOfRaw(sMeterShown() + g_sOff));
     auto frac = [&](double v) { return v > 9 ? clampf(0.6 + (v - 9) * 6.0 / 60.0 * 0.4, 0, 1) : clampf(v / 9.0 * 0.6, 0, 0.6); };
     int cx = r.right - 10, cy = r.bottom - 8, rad = std::min(r.right - r.left - 20, r.bottom - r.top - 14);
     auto pt = [&](double fr, double rr) { double th = (180.0 - 90.0 * fr) * PI / 180.0; POINT p = { cx + (int)(rr * cos(th)), cy - (int)(rr * sin(th)) }; return p; };
@@ -1041,17 +1054,17 @@ static void drawDial(HDC dc) {
     SetBkMode(dc, TRANSPARENT);
     for (int i = 1; i <= 9; i += 2) { double fr = i / 9.0 * 0.6; POINT p1 = pt(fr, rad - 4), p2 = pt(fr, rad - 11), tp = pt(fr, rad - 21); lineD(dc, p1.x, p1.y, p2.x, p2.y, RGB(255, 255, 255)); txt(dc, tp.x, tp.y - 5, W(L"%d", i), RGB(255, 255, 255), fDial, TA_CENTER); }
     for (int i = 20; i <= 40; i += 20) { double fr = 0.6 + 0.4 * i / 60.0; POINT p1 = pt(fr, rad - 4), p2 = pt(fr, rad - 11), tp = pt(fr, rad - 31); lineD(dc, p1.x, p1.y, p2.x, p2.y, RGB(255, 255, 255)); txt(dc, tp.x, tp.y - 5, W(L"+%d", i), RGB(255, 255, 255), fDial, TA_CENTER); }
-    double pv = (g_rx.peakDb.load() - s9) / 6.0 + 9.0; POINT pk = pt(frac(pv), rad - 3); lineD(dc, pk.x - 2, pk.y, pk.x + 2, pk.y, RGB(255, 220, 0), 3);
-    if (g_rx.squelchDb.load() > -199) { double sv = (g_rx.squelchDb.load() - s9) / 6.0 + 9.0; POINT sq = pt(frac(sv), rad - 4); if (G) { gp::Pen sp(gp::Color(255, 140, 220, 255), 1.6f); G->DrawLine(&sp, (float)cx, (float)cy, (float)sq.x, (float)sq.y); gp::SolidBrush sb(gp::Color(255, 140, 220, 255)); G->FillEllipse(&sb, (float)sq.x - 4.f, (float)sq.y - 4.f, 8.f, 8.f); G->Flush(gp::FlushIntentionSync); } }
+    if (g_rx.squelchDb.load() > -199) { double sv = sOfDbm(dbmOfRaw(g_rx.squelchDb.load())); POINT sq = pt(frac(sv), rad - 4); if (G) { gp::Pen sp(gp::Color(255, 140, 220, 255), 1.6f); G->DrawLine(&sp, (float)cx, (float)cy, (float)sq.x, (float)sq.y); gp::SolidBrush sb(gp::Color(255, 140, 220, 255)); G->FillEllipse(&sb, (float)sq.x - 4.f, (float)sq.y - 4.f, 8.f, 8.f); G->Flush(gp::FlushIntentionSync); } }
     POINT n = pt(frac(val), rad - 6);
     if (G) { gp::Pen sh(gp::Color(90, 0, 0, 0), 3.f); G->DrawLine(&sh, (float)cx + 1, (float)cy + 1, (float)n.x + 1, (float)n.y + 1); gp::Pen nd(gp::Color(255, 240, 245, 255), 1.8f); nd.SetEndCap(gp::LineCapRound); G->DrawLine(&nd, (float)cx, (float)cy, (float)n.x, (float)n.y);
         gp::SolidBrush pb(gp::Color(255, 170, 215, 255)); G->FillEllipse(&pb, (float)cx - 5.f, (float)cy - 5.f, 10.f, 10.f); G->Flush(gp::FlushIntentionSync); }
+    { RECT pbR = pepBox(); gRoundBox(pbR, 0.5f, RGB(28, 46, 120), RGB(22, 38, 108), RGB(60, 90, 180)); txt(dc, (pbR.left + pbR.right) / 2, pbR.top + 1, g_sPep ? L"PEP" : L"RMS", RGB(235, 235, 255), fTiny, TA_CENTER); }
     txt(dc, r.left + 46, r.bottom - 34, L"S-units", RGB(230, 230, 230), fDial); txt(dc, r.left + 46, r.bottom - 22, L"Squelch", RGB(230, 230, 230), fDial);
 }
 static void drawMeter(HDC dc) {
     RECT r = R_meter; fillR(dc, r, RGB(0, 0, 0)); frameR(dc, r, RGB(150, 100, 20));
     if (g_hrlConn && g_txOn) { fillR(dc, r, RGB(150, 25, 25)); txt(dc, (r.left + r.right) / 2, r.top + 2, g_muteOnTx ? L"TX — son coupé" : L"TX", RGB(255, 255, 255), fSmall, TA_CENTER); return; }
-    float db = sMeterSmoothed() + (float)g_sOff; double val = (db - (float)g_s9Db) / 6.0 + 9.0;
+    double db = dbmOfRaw(sMeterShown() + g_sOff), val = sOfDbm(db);
     std::wstring sl = g_meterDb ? W(L"%.1f dBm", db) : (val <= 9 ? W(L"S%.0f +0 dB", std::max(0.0, val)) : W(L"S9 +%.0f dB", (val - 9) * 6.0));
     { std::wstring tt = trw(sl); SelectObject(dc, fSmall); SIZE sz = {}; GetTextExtentPoint32W(dc, tt.c_str(), (int)tt.size(), &sz);   // texte centre exactement dans le rectangle (horizontal et vertical)
       txt(dc, r.left + (r.right - r.left - sz.cx) / 2, r.top + (r.bottom - r.top - sz.cy) / 2, sl, RGB(255, 170, 0), fSmall); }
@@ -1323,10 +1336,17 @@ static float noiseNow() {
     int i0 = std::max(0, (int)binOf(g_lo - 25000)), i1 = std::min((int)g_sm.size() - 1, (int)binOf(g_lo + 25000)); if (i1 - i0 < 8) return -140.f;
     std::vector<float> v(g_sm.begin() + i0, g_sm.begin() + i1 + 1); size_t k = v.size() * 3 / 10; std::nth_element(v.begin(), v.begin() + k, v.end()); return v[k];
 }
-struct GainAutoSt { bool on = false, all = false; int stage = 0, bi = 0; DWORD t0 = 0, tS = 0; std::vector<float> samp; double origF = 0; std::wstring log; } g_ga;
+struct GainAutoSt { bool on = false, all = false; int stage = 0, bi = 0; DWORD t0 = 0, tS = 0; std::vector<float> samp; double origF = 0; std::wstring log; bool err = false; } g_ga;
+static int g_gaResume = -1; static bool g_gaSkipAsk = false; static void gainAutoStart(bool all);   // bande ou reprendre apres une interruption
 static void gainAutoFinish(const std::wstring& msg) {
     g_ga.on = false; g_gainAutoOn = false; g_status = msg; saveSettings();
-    MessageBoxW(g_hwnd, g_ga.log.empty() ? msg.c_str() : (g_ga.log + L"\n" + msg).c_str(), L"Gain par bande", MB_OK | MB_ICONINFORMATION);
+    std::wstring t = g_ga.log.empty() ? msg : (g_ga.log + L"\n" + msg); HWND ow = formTop(g_hwnd);
+    if (g_ga.err && g_gaResume >= 0 && g_gaResume < 11) {
+        t += W(L"\n\nLe réglage s'est arrêté avant la bande %s.\nReprendre à cette bande ?", BAND_GAIN_NAMES[g_gaResume]);
+        if (MessageBoxW(ow, t.c_str(), L"Gain par bande", MB_YESNO | MB_ICONQUESTION | MB_TOPMOST) == IDYES) { g_gaSkipAsk = true; gainAutoStart(true); }
+        return;
+    }
+    MessageBoxW(ow, t.c_str(), L"Gain par bande", MB_OK | MB_ICONINFORMATION | MB_TOPMOST);
 }
 static void gainAutoStart(bool all) {
     g_ga = GainAutoSt(); g_ga.all = all;
@@ -1334,19 +1354,21 @@ static void gainAutoStart(bool all) {
     if (g_al.on) { MessageBoxW(g_hwnd, L"Un réalignement est en cours.", L"Gain par bande", MB_OK | MB_ICONWARNING); return; }
     if (all) {
         if (!(g_ifMode && g_hrlConn && g_hrlCtl && g_sync && !g_vfoB && !g_txOn.load())) { MessageBoxW(g_hwnd, L"Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.", L"Gain par bande", MB_OK | MB_ICONWARNING); return; }
-        g_ga.origF = (double)g_radioHz.load(); g_ga.bi = 0; g_ga.stage = 11; g_status = L"Gain par bande : parcours des bandes…";
-    } else { g_ga.bi = bandGainIdx(g_rxHz); g_ga.stage = 3; g_ga.t0 = GetTickCount(); g_status = W(L"Gain par bande : mesure du bruit sur %s…", BAND_GAIN_NAMES[g_ga.bi]); }
+        int st = 0; if (g_gaResume > 0 && g_gaResume < 11) { if (g_gaSkipAsk) st = g_gaResume; else { int r = MessageBoxW(formTop(g_hwnd), W(L"Le réglage précédent s'est arrêté avant la bande %s.\n\nOui = reprendre à cette bande\nNon = recommencer depuis 160 m\nAnnuler = ne rien faire", BAND_GAIN_NAMES[g_gaResume]).c_str(), L"Gain par bande", MB_YESNOCANCEL | MB_ICONQUESTION | MB_TOPMOST); if (r == IDCANCEL) return; if (r == IDYES) st = g_gaResume; } }
+        g_gaSkipAsk = false; g_gaResume = -1;
+        g_ga.origF = (double)g_radioHz.load(); g_ga.bi = st; g_ga.stage = 11; g_status = L"Gain par bande : parcours des bandes…";
+    } else { g_ga.bi = bandGainIdx(g_rxHz); if (MessageBoxW(formTop(g_hwnd), W(L"Bande %s : accordez d'abord l'émetteur-récepteur (boîte de couplage, antenne) sur cette bande.\n\nCliquez sur OK seulement quand l'accord est terminé ; le bruit sera alors mesuré (6 s). Le programme n'émet jamais.", BAND_GAIN_NAMES[g_ga.bi]).c_str(), L"Gain par bande", MB_OKCANCEL | MB_ICONINFORMATION | MB_TOPMOST) != IDOK) return; g_ga.stage = 3; g_ga.t0 = GetTickCount(); g_status = W(L"Gain par bande : mesure du bruit sur %s…", BAND_GAIN_NAMES[g_ga.bi]); }
     g_ga.on = true; g_gainAutoOn = true;
 }
 static void gainAutoTick() {
     if (!g_ga.on) return; DWORD now = GetTickCount();
-    if (!g_running || (g_ga.all && g_ga.stage < 20 && g_ga.stage != 14 && (g_txOn.load() || !g_hrlConn))) { if (g_ga.all && g_running) { g_ga.log += L"Interrompu : émission en cours ou liaison HamRadioLink perdue.\n"; g_ga.stage = 20; } else { g_ga.log += L"Interrompu.\n"; gainAutoFinish(L"Réglage du gain interrompu."); return; } }
+    if (!g_running || (g_ga.all && g_ga.stage < 20 && g_ga.stage != 14 && (g_txOn.load() || !g_hrlConn))) { if (g_ga.all && g_running) { g_ga.log += L"Interrompu : émission en cours ou liaison HamRadioLink perdue.\n"; g_ga.err = true; g_gaResume = g_ga.bi; g_ga.stage = 20; } else { g_ga.log += L"Interrompu.\n"; if (g_ga.all) { g_ga.err = true; g_gaResume = g_ga.bi; } gainAutoFinish(L"Réglage du gain interrompu."); return; } }
     switch (g_ga.stage) {
     case 11: userTune(BAND_CENTER[g_ga.bi]); g_ga.t0 = now; g_ga.stage = 12; g_status = W(L"Gain par bande : %s (%d/11)…", BAND_GAIN_NAMES[g_ga.bi], g_ga.bi + 1); break;
     case 12: if ((now - g_ga.t0 > 2500 && fabs((double)g_radioHz.load() - BAND_CENTER[g_ga.bi]) < 2000) || now - g_ga.t0 > 8000) g_ga.stage = 13; break;
     case 13: {   // l'operateur regle d'abord la boite de couplage de la bande (rien n'est emis par le programme)
         g_ga.stage = 30;      // 30 = fenetre de dialogue ouverte (le timer ne fait rien pendant ce temps)
-        int r = MessageBoxW(g_hwnd, W(L"Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant", BAND_GAIN_NAMES[g_ga.bi], BAND_CENTER[g_ga.bi] / 1e6).c_str(), W(L"Gain par bande : %s (%d/11)", BAND_GAIN_NAMES[g_ga.bi], g_ga.bi + 1).c_str(), MB_YESNOCANCEL | MB_ICONQUESTION | MB_TOPMOST);
+        int r = MessageBoxW(g_hwnd, W(L"Bande %s : le poste est placé sur %.3f MHz.\n\nAccordez maintenant l'émetteur-récepteur sur cette bande (boîte de couplage, antenne) AVANT de cliquer sur Oui. C'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande (une fois l'accord terminé)\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant", BAND_GAIN_NAMES[g_ga.bi], BAND_CENTER[g_ga.bi] / 1e6).c_str(), W(L"Gain par bande : %s (%d/11)", BAND_GAIN_NAMES[g_ga.bi], g_ga.bi + 1).c_str(), MB_YESNOCANCEL | MB_ICONQUESTION | MB_TOPMOST);
         if (!g_ga.on) break;
         if (r == IDYES) { g_ga.t0 = GetTickCount(); g_ga.stage = 14; }
         else if (r == IDNO) { g_ga.log += W(L"%s : passée\n", BAND_GAIN_NAMES[g_ga.bi]); g_ga.bi++; g_ga.stage = g_ga.bi < 11 ? 11 : 20; }
@@ -1360,7 +1382,7 @@ static void gainAutoTick() {
         if (g_ga.samp.size() >= 16) {
             std::sort(g_ga.samp.begin(), g_ga.samp.end()); double raw = g_ga.samp[g_ga.samp.size() / 2], g = clampf(g_gainTarget - raw, -30, 30);
             g_bandGain[g_ga.bi] = std::round(g * 10) / 10; g_ga.log += W(L"%s : bruit %.1f dBFS → gain %+.1f dB\n", BAND_GAIN_NAMES[g_ga.bi], raw, g_bandGain[g_ga.bi]);
-            if (!g_ga.all) { g_ga.on = false; g_gainAutoOn = false; g_status = W(L"Gain %s : %+.1f dB", BAND_GAIN_NAMES[g_ga.bi], g_bandGain[g_ga.bi]); saveSettings(); break; }
+            if (!g_ga.all) { gainAutoFinish(W(L"Gain de la bande %s réglé à %+.1f dB.", BAND_GAIN_NAMES[g_ga.bi], g_bandGain[g_ga.bi])); break; }
             g_ga.samp.clear(); g_ga.bi++; g_ga.stage = g_ga.bi < 11 ? 11 : 20;
         }
         break;
@@ -1454,7 +1476,7 @@ static void openSettings() {      // fenetre de reglages a onglets : Affichage, 
     // ---- Audio / poste
     bool aex = g_audioExcl, mtx = g_muteOnTx, hon = g_hrlOn, hctl = g_hrlCtl; std::string host = g_hrlHost; double port = g_hrlPort;
     // ---- Gain par bande
-    double bg[12]; for (int i = 0; i < 12; i++) bg[i] = g_bandGain[i]; double gtg = g_gainTarget;
+    double bg[12], bg0[12]; for (int i = 0; i < 12; i++) bg0[i] = bg[i] = g_bandGain[i]; double gtg = g_gainTarget;
     bool calAfter = false; int gainAuto = 0;
     int nrt = g_nrType, dnt = g_dnfType; double nrl = g_nrLevel, dnl = g_dnfLevel;
     std::vector<std::wstring> nrNames(NR_TYPE_NAMES, NR_TYPE_NAMES + 4), dnfNames(DNF_TYPE_NAMES, DNF_TYPE_NAMES + 4);
@@ -1466,7 +1488,6 @@ static void openSettings() {      // fenetre de reglages a onglets : Affichage, 
     F.push_back(FormField::Check(L"Inverser la position spectre / cascade", &sw));
     F.push_back(FormField::Check(L"Cascade : défilement vers le haut", &wu));
     F.push_back(FormField::Check(L"Spectre fixe (la fréquence se balade dessus)", &sf));
-    F.push_back(FormField::Check(L"Maintien des crêtes (peak hold)", &pk));
     F.push_back(FormField::Combo(L"Fenêtre du spectre (FFT)", &win, winNames));
     { FormField f = FormField::Combo(L"Palette de la cascade", &pal, palNames); f.change = [&] { g_palSel = pal; buildPal(); std::fill(g_wf.begin(), g_wf.end(), 0u); std::fill(g_afwf.begin(), g_afwf.end(), 0u); }; F.push_back(f); }
     { FormField f = FormField::Combo(L"Style du spectre", &sty, styNames); f.change = [&] { g_specStyle = sty; }; F.push_back(f); }
@@ -1475,6 +1496,10 @@ static void openSettings() {      // fenetre de reglages a onglets : Affichage, 
     F.push_back(FormField::Button(L"Niveau automatique du spectre (une fois)", [&] { doButton(B_AUTO); return false; }));
     F.push_back(FormField::Tab(L"Réception"));
     { FormField f = FormField::Combo(L"Mode à régler", &em, modeNames); f.change = [&] { storeMode(emPrev); emPrev = em; loadMode(em); }; F.push_back(f); }
+    { FormField f = FormField::Button(L"Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)", [&] {
+        if (MessageBoxW(formTop(g_hwnd), W(L"Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?", MODE_W[em]).c_str(), L"Réception", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES) return false;
+        sLo = LOHI_DEF[em][0]; sHi = LOHI_DEF[em][1]; order = 8; float p[4][2], a[3][3]; presetDefaults(em, p); agcDefaults(em, a);
+        for (int i = 0; i < 4; i++) { sPre[i][0] = p[i][0]; sPre[i][1] = p[i][1]; } for (int l = 0; l < 3; l++) for (int k = 0; k < 3; k++) sAgc[l][k] = a[l][k]; agc = 2; thr = -105; return false; }); f.red = true; F.push_back(f); }
     F.push_back(FormField::Section(L"Filtre du mode"));
     F.push_back(FormField::Num(L"Bord bas (distance à la porteuse)", &sLo, 0, 6000, L"Hz"));
     F.push_back(FormField::Num(L"Bord haut (AM, SAM, FM : demi-largeur)", &sHi, 100, 15000, L"Hz"));
@@ -1516,31 +1541,34 @@ static void openSettings() {      // fenetre de reglages a onglets : Affichage, 
     auto rDefaults = [&] { auto fb = rigs::forBrand(brandsV[rBr]); if (rMo >= 0 && rMo < (int)fb.size()) { const rigs::RigModel* m = fb[rMo]; rBaud = m->baud; rStop = m->stopBits; if (m->proto == rigs::Protocol::Icom) { char b[8]; sprintf_s(b, "%02X", m->civ); rCiv = b; } } };
     auto rApply = [&] { g_rigIf = rIf; g_rigBrand = brandsV[rBr]; { auto fb = rigs::forBrand(g_rigBrand); if (rMo >= 0 && rMo < (int)fb.size()) g_rigModel = fb[rMo]->name; } if (rPo >= 0 && rPo < (int)rPorts.size()) g_rigPort = rPorts[rPo]; g_rigBaud = rBaud; g_rigStop = rStop; g_rigCiv = rCiv; g_rigRts = rRts; g_rigDtr = rDtr;
         g_tciHost = rTciH; g_tciPort = rTciP; g_hrdHost = rHrdH; g_hrdPort = rHrdP; g_hrdTx = rHrdTx; g_hamHost = rHamH; g_hamPort = rHamP; g_hamLaunch = rLaunch; g_rigctldPath = rCtl; g_omniNum = rOmni; };
+    auto E = [&](std::function<bool()> fn) { F.back().enabled = fn; };   // grise le dernier champ ajoute quand fn() renvoie false
+    auto isModel = [&] { return rIf == 1 || (rIf == 5 && rLaunch); };
+    auto isCiv = [&] { auto fb = rigs::forBrand(brandsV[rBr]); return isModel() && rMo >= 0 && rMo < (int)fb.size() && fb[rMo]->proto == rigs::Protocol::Icom; };
     F.push_back(FormField::Tab(L"Poste"));
     F.push_back(FormField::Section(L"HamRadioLink (fréquence et mode du poste)"));
-    F.push_back(FormField::Check(L"Se connecter à HamRadioLink pour suivre le poste", &hon));
-    F.push_back(FormField::Check(L"Piloter le poste (envoyer fréquence et mode)", &hctl));
-    F.push_back(FormField::Text(L"Adresse du serveur", &host)); F.push_back(FormField::Num(L"Port", &port, 1, 65535));
+    F.push_back(FormField::Check(L"Se connecter à HamRadioLink pour suivre le poste", &hon)); E([&] { return rIf == 0; });
+    F.push_back(FormField::Check(L"Piloter le poste (envoyer fréquence et mode)", &hctl)); E([&] { return rIf == 0 && hon; });
+    F.push_back(FormField::Text(L"Adresse du serveur", &host)); E([&] { return rIf == 0 && hon; }); F.push_back(FormField::Num(L"Port", &port, 1, 65535)); E([&] { return rIf == 0 && hon; });
     F.push_back(FormField::Section(L"Autres moyens de piloter le poste (comme SDRLink)"));
     F.push_back(FormField::Label(L"HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink."));
-    F.push_back(FormField::Combo(L"Interface", &rIf, ifNamesW));
-    F.push_back(FormField::Combo(L"Marque", &rBr, brandsW)); F.back().change = [&] { rMo = 0; rDefaults(); };
-    F.push_back(FormField::ComboFn(L"Modèle", &rMo, rModels)); F.back().change = [&] { rDefaults(); };
+    F.push_back(FormField::Combo(L"Interface", &rIf, ifNamesW)); F.back().change = [] {};
+    F.push_back(FormField::Combo(L"Marque", &rBr, brandsW)); F.back().change = [&] { rMo = 0; rDefaults(); }; E(isModel);
+    F.push_back(FormField::ComboFn(L"Modèle", &rMo, rModels)); F.back().change = [&] { rDefaults(); }; E(isModel);
     F.push_back(FormField::Section(L"Port COM (CAT direct) ou rigctld lancé par le logiciel"));
-    F.push_back(FormField::Combo(L"Port COM", &rPo, rPorts)); F.push_back(FormField::Num(L"Vitesse", &rBaud, 300, 1000000, L"bauds")); F.push_back(FormField::Num(L"Bits d'arrêt (1 ou 2)", &rStop, 1, 2));
-    F.push_back(FormField::Text(L"Adresse CI-V (Icom / Xiegu, hexadécimal)", &rCiv)); F.push_back(FormField::Check(L"RTS actif (FTdx10, FT-2000 : nécessaire)", &rRts)); F.push_back(FormField::Check(L"DTR actif", &rDtr));
+    F.push_back(FormField::Combo(L"Port COM", &rPo, rPorts)); E(isModel); F.push_back(FormField::Num(L"Vitesse", &rBaud, 300, 1000000, L"bauds")); E(isModel); F.push_back(FormField::Num(L"Bits d'arrêt (1 ou 2)", &rStop, 1, 2)); E(isModel);
+    F.push_back(FormField::Text(L"Adresse CI-V (Icom / Xiegu, hexadécimal)", &rCiv)); E(isCiv); F.push_back(FormField::Check(L"RTS actif (FTdx10, FT-2000 : nécessaire)", &rRts)); E(isModel); F.push_back(FormField::Check(L"DTR actif", &rDtr)); E(isModel);
     F.push_back(FormField::Section(L"OmniRig, TCI, Ham Radio Deluxe, Hamlib"));
-    F.push_back(FormField::Num(L"OmniRig : numéro du poste (1 ou 2)", &rOmni, 1, 2));
-    F.push_back(FormField::Text(L"TCI : adresse", &rTciH)); F.push_back(FormField::Num(L"TCI : port", &rTciP, 1, 65535));
-    F.push_back(FormField::Text(L"Ham Radio Deluxe : adresse", &rHrdH)); F.push_back(FormField::Num(L"Ham Radio Deluxe : port", &rHrdP, 1, 65535));
-    F.push_back(FormField::Combo(L"Ham Radio Deluxe : détection de l'émission", &rHrdTx, { L"Boutons MOX/TX/PTT", L"Boutons MOX/VOX/TX/PTT" }));
-    F.push_back(FormField::Text(L"Hamlib : adresse de rigctld", &rHamH)); F.push_back(FormField::Num(L"Hamlib : port de rigctld", &rHamP, 1, 65535));
-    F.push_back(FormField::Check(L"Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)", &rLaunch)); F.push_back(FormField::Text(L"Hamlib : rigctld.exe (vide = auto)", &rCtl));
+    F.push_back(FormField::Num(L"OmniRig : numéro du poste (1 ou 2)", &rOmni, 1, 2)); E([&] { return rIf == 2; });
+    F.push_back(FormField::Text(L"TCI : adresse", &rTciH)); E([&] { return rIf == 3; }); F.push_back(FormField::Num(L"TCI : port", &rTciP, 1, 65535)); E([&] { return rIf == 3; });
+    F.push_back(FormField::Text(L"Ham Radio Deluxe : adresse", &rHrdH)); E([&] { return rIf == 4; }); F.push_back(FormField::Num(L"Ham Radio Deluxe : port", &rHrdP, 1, 65535)); E([&] { return rIf == 4; });
+    F.push_back(FormField::Combo(L"Ham Radio Deluxe : détection de l'émission", &rHrdTx, { L"Boutons MOX/TX/PTT", L"Boutons MOX/VOX/TX/PTT" })); E([&] { return rIf == 4; });
+    F.push_back(FormField::Text(L"Hamlib : adresse de rigctld", &rHamH)); E([&] { return rIf == 5 && !rLaunch; }); F.push_back(FormField::Num(L"Hamlib : port de rigctld", &rHamP, 1, 65535)); E([&] { return rIf == 5; });
+    F.push_back(FormField::Check(L"Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)", &rLaunch)); E([&] { return rIf == 5; }); F.push_back(FormField::Text(L"Hamlib : rigctld.exe (vide = auto)", &rCtl)); E([&] { return rIf == 5 && rLaunch; });
     F.push_back(FormField::Section(L"Connexion"));
     F.push_back(FormField::Live([&] { return L"État : " + rigGetStatus(); }));
-    F.push_back(FormField::Button(L"Connecter", [&] { rApply(); if (g_rigIf == 0) { MessageBoxW(formTop(g_hwnd), L"Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).", L"Poste", MB_OK | MB_ICONINFORMATION); return false; } rigConnect(); return false; }));
-    F.push_back(FormField::Button(L"Déconnecter", [&] { rigDisconnect(); return false; }));
-    F.push_back(FormField::Check(L"Connexion automatique au démarrage", &rAuto));
+    F.push_back(FormField::Button(L"Connecter", [&] { rApply(); if (g_rigIf == 0) { MessageBoxW(formTop(g_hwnd), L"Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).", L"Poste", MB_OK | MB_ICONINFORMATION); return false; } rigConnect(); return false; })); E([&] { return rIf > 0; });
+    F.push_back(FormField::Button(L"Déconnecter", [&] { rigDisconnect(); return false; })); E([&] { return rIf > 0; });
+    F.push_back(FormField::Check(L"Connexion automatique au démarrage", &rAuto)); E([&] { return rIf > 0; });
     F.push_back(FormField::Tab(L"Clé"));
     F.push_back(FormField::Section(L"ColibriNANO"));
     F.push_back(FormField::Button(L"SDR-Device : cadence IQ, ATT / Preamp…", [&] { openDevice(); return false; }));
@@ -1553,7 +1581,7 @@ static void openSettings() {      // fenetre de reglages a onglets : Affichage, 
     F.push_back(FormField::Section(L"Réglage automatique"));
     F.push_back(FormField::Num(L"Niveau de bruit visé", &gtg, -130, -40, L"dBFS"));
     F.push_back(FormField::Live([] { int i = bandGainIdx(g_rxHz); return W(L"Niveau de bruit mesuré ici : %.1f dBFS (gain actuel %+.1f dB)", noiseNow(), g_bandGain[i]); }));
-    F.push_back(FormField::Button(L"Régler la bande actuelle (mesure de 6 s)", [&] { gainAuto = 1; return true; }));
+    F.push_back(FormField::Button(L"Régler la bande actuelle (mesure de 6 s)", [&] { gainAutoStart(false); return false; }));
     F.push_back(FormField::Button(L"Régler toutes les bandes (commande le poste)", [&] { gainAuto = 2; return true; }));
     F.push_back(FormField::Label(L"Toutes les bandes : le poste est accordé sur chaque bande, vous réglez la boîte de couplage,"));
     F.push_back(FormField::Label(L"puis vous confirmez ; le programme n'émet jamais. Même niveau de bruit visé sur chaque bande."));
@@ -1599,7 +1627,7 @@ static void openSettings() {      // fenetre de reglages a onglets : Affichage, 
     if (sf != g_specFixed) { g_specFixed = sf; if (!sf) { ifRecenter(); updateMirror(); } }
     g_peakHold = pk; g_utc = utc; g_sSmooth = smo; g_autoUpd = au;
     if (win != g_winType) { g_winType = win; applyFft(); applyAfFft(); }
-    g_palSel = pal; g_specStyle = sty; for (int i = 0; i < 12; i++) g_bandGain[i] = bg[i]; updateBandGain();
+    g_palSel = pal; g_specStyle = sty; for (int i = 0; i < 12; i++) if (bg[i] != bg0[i]) g_bandGain[i] = bg[i]; updateBandGain();
     bool restart = aex != g_audioExcl; std::wstring dev = devSel > 0 ? g_devs[devSel - 1].first : L""; if (dev != g_audioDev) restart = true;
     rApply(); g_rigAuto = rAuto; g_muteOnTx = mtx; g_hrlOn = hon; g_hrlCtl = hctl; g_hrlHost = host; g_hrlPort = port; g_audioExcl = aex; g_audioDev = dev;
     if (g_running && restart) startAll();
@@ -1632,7 +1660,7 @@ static void openCalibration() {   // SEUL endroit ou la calibration de la cle se
         FormField::Num(L"… plus dB au-dessus de S9", &rov, 0, 60, L"dB"),
         FormField::Button(L"Étalonner maintenant (mesure du signal reçu)", [&] {
             if (!g_running) { MessageBoxW(formTop(g_hwnd), L"Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.", L"Étalonnage du S-mètre", MB_OK | MB_ICONINFORMATION); return false; }
-            double mine = (double)sMeterSmoothed() - s9, radio = (rs - 9.0) * 6.0 + rov; sof = radio - mine; if (sof > 60) sof = 60; if (sof < -60) sof = -60;
+            double mine = (double)sMeterSmoothed() - s9, radio = dbmOfS(rs, rov) + 73.0; sof = radio - mine; if (sof > 60) sof = 60; if (sof < -60) sof = -60;
             MessageBoxW(formTop(g_hwnd), W(L"Offset calculé : %+.1f dB. Il sera appliqué en permanence en validant la fenêtre.", sof).c_str(), L"Étalonnage du S-mètre", MB_OK | MB_ICONINFORMATION); return false; }),
         FormField::Live([&] { return W(L"Offset du S-mètre appliqué : %+.1f dB", sof); }),
         FormField::Button(L"Remettre l'offset à 0", [&] { sof = 0; return false; }),
@@ -1690,7 +1718,7 @@ static void openMems() {
 }
 static void showHelp() {
     bool fr = g_langCode == L"fr";
-    MessageBoxW(g_hwnd, fr ? L"ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder ; clic maintenu + glisser : déplacer le spectre (après un zoom). Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n• Options > Réglages (onglets) : affichage (palettes, styles), réception par mode (filtres, AGC), audio, poste, clé, gain par bande (réglage automatique), diagnostic, mémoires.\n• Options > Langue : 23 langues (dossier lang à côté de l'exe).\n• Diagnostic : Options > Réglages > Diagnostic exporte un journal (et propose un essai d'entrée I/Q pour le Xiegu G90) à envoyer à f5pbg29@gmail.com avec un compte rendu d'essai.\n• NR / ANotch : clic droit = type (IA, Wiener, MMSE-LSA ; d'origine, adaptatif, spectral) avec le délai ajouté, et niveau 1 à 10 ; le type « actuel » garde la latence minimale.\n• HamRadioLink : si la liaison est activée mais injoignable, une alerte l'indique (serveur IP à activer dans HamRadioLink). Sans clé, le message « Clé / récepteur absent » s'affiche mais la télécommande du poste reste active.\n• La fenêtre peut être réduite très en dessous de la taille d'origine : toute l'interface (spectres, boutons, curseurs, textes, souris) est mise à l'échelle en gardant exactement la mise en page du plein écran, et la fenêtre garde les proportions de l'écran quand on tire sur un bord ou un coin (taille minimale environ 360x260).\n• Quand la réception n'est pas démarrée (clé absente ou arrêtée), « SANS RÉCEPTION » s'affiche en rouge au centre du spectre.\n• Mise à jour : Options > Réglages > onglet « Mise à jour » (après « Mémoires »). Le bouton « Rechercher et installer la mise à jour » interroge GitHub, affiche une barre de progression puis relance le logiciel ; la coche « Mettre à jour automatiquement au démarrage » le fait toute seule au lancement. Réglages et mémoires sont conservés, la version précédente est gardée dans ColibrinanoLink-prev.exe.\n• Étalonnage du S-mètre (Options > Calibration) : avec un signal stable, entrez la valeur lue sur le S-mètre du poste (S de 0 à 9 + dB au-dessus de S9), cliquez « Étalonner maintenant » : l'offset est calculé puis appliqué en permanence en validant la fenêtre (affiché dans la fenêtre, remis à 0 par Réinit).\n• Poste : Options > Réglages > Poste, section « Autres moyens de piloter le poste » : choisissez Interface (Port COM CAT direct, OmniRig, TCI, Ham Radio Deluxe, Hamlib), Marque et Modèle (menus déroulants comme dans SDRLink : Yaesu, Icom, Kenwood, Elecraft, Xiegu), réglez port COM / vitesse / adresse CI-V ou adresse réseau, puis « Connecter ». La coche « Connexion automatique au démarrage » reconnecte seule. Cette liaison remplace HamRadioLink tant qu'elle est connectée (VFO A seulement).\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement." : L"ColibrinanoLink — low-latency ColibriNANO receiver\n\n• Click the waterfall or spectrum to tune; hold + drag to move the spectrum (after zooming). Wheel: tune (Shift = x10, Ctrl = zoom).\n• Drag the yellow lines of the spectrum: passband. Right-click + drag: zoom. Middle click: clear the offset.\n• Frequency digits: click top = +, click bottom = -, or wheel.\n• No keyboard shortcuts: everything is done with the mouse.\n• SDR-Device: IQ rate and ATT/Preamp (-31.5 to +6 dB, Auto mode). Options > Calibration: key settings (only place).\n• Radio IF: the key is on the radio IF output; HamRadioLink follows the radio frequency and mode (Control: sends them too).\n• REC: records audio to MP3 in Documents\\ColibrinanoLink. Closing during a REC asks whether to save the QSO.\n• Options > Reglages (tabs): display (palettes, styles), reception per mode (filters, AGC), audio, radio, key, gain per band (automatic setting), diagnostic, memories.\n• Options > Langue: 23 languages (lang folder next to the exe).\n• Diagnostic: Options > Reglages > Diagnostic exports a log (and offers an I/Q input test for the Xiegu G90) to send to f5pbg29@gmail.com with a test report.\n• NR / ANotch: right-click = type (AI, Wiener, MMSE-LSA; original, adaptive, spectral) with the added delay, and level 1 to 10; the 'current' type keeps the minimum latency.\n• HamRadioLink: if the link is enabled but unreachable, an alert says so (enable the IP server in HamRadioLink). With no key, a \"key / receiver absent\" message is shown but the radio remote control stays active.\n• The window can be shrunk far below its original size: the whole interface (spectra, buttons, sliders, text, mouse) is scaled keeping exactly the full-screen layout, and the window keeps the screen's aspect ratio when you drag an edge or a corner (minimum size about 360x260).\n• When reception is not running (key absent or stopped), a red \"NO RECEPTION\" banner is shown in the middle of the spectrum.\n• Update: Options > Settings > \"Update\" tab (after \"Memories\"). The \"Search and install the update\" button queries GitHub, shows a progress bar, then restarts the software; the \"Update automatically at startup\" checkbox does it by itself at launch. Settings and memories are kept; the previous version is kept as ColibrinanoLink-prev.exe.\n• S-meter calibration (Options > Calibration): with a steady signal, enter the value read on the radio S-meter (S 0 to 9 + dB over S9), click Calibrate now: the offset is computed and applied permanently when you validate the window (shown in the window, reset to 0 by Reset).\n• Radio: Options > Settings > Radio tab, \"Other ways to control the radio\" section: choose Interface (COM port direct CAT, OmniRig, TCI, Ham Radio Deluxe, Hamlib), Brand and Model (drop-down menus as in SDRLink: Yaesu, Icom, Kenwood, Elecraft, Xiegu), set COM port / speed / CI-V address or network address, then Connect. The \"Automatic connection at startup\" checkbox reconnects by itself. This link replaces HamRadioLink while connected (VFO A only).\n\nAll settings are made on screen and saved automatically.", fr ? L"Aide" : L"Help", MB_OK | MB_ICONINFORMATION);
+    MessageBoxW(g_hwnd, fr ? L"ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder ; clic maintenu + glisser : déplacer le spectre (après un zoom). Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n• Options > Réglages (onglets) : affichage (palettes, styles), réception par mode (filtres, AGC), audio, poste, clé, gain par bande (réglage automatique), diagnostic, mémoires.\n• Options > Langue : 23 langues (dossier lang à côté de l'exe).\n• Diagnostic : Options > Réglages > Diagnostic exporte un journal (et propose un essai d'entrée I/Q pour le Xiegu G90) à envoyer à f5pbg29@gmail.com avec un compte rendu d'essai.\n• NR / ANotch : clic droit = type (IA, Wiener, MMSE-LSA ; d'origine, adaptatif, spectral) avec le délai ajouté, et niveau 1 à 10 ; le type « actuel » garde la latence minimale.\n• HamRadioLink : si la liaison est activée mais injoignable, une alerte l'indique (serveur IP à activer dans HamRadioLink). Sans clé, le message « Clé / récepteur absent » s'affiche mais la télécommande du poste reste active.\n• La fenêtre peut être réduite très en dessous de la taille d'origine : toute l'interface (spectres, boutons, curseurs, textes, souris) est mise à l'échelle en gardant exactement la mise en page du plein écran, et la fenêtre garde les proportions de l'écran quand on tire sur un bord ou un coin (taille minimale environ 360x260).\n• Quand la réception n'est pas démarrée (clé absente ou arrêtée), « SANS RÉCEPTION » s'affiche en rouge au centre du spectre.\n• Mise à jour : Options > Réglages > onglet « Mise à jour » (après « Mémoires »). Le bouton « Rechercher et installer la mise à jour » interroge GitHub, affiche une barre de progression puis relance le logiciel ; la coche « Mettre à jour automatiquement au démarrage » le fait toute seule au lancement. Réglages et mémoires sont conservés, la version précédente est gardée dans ColibrinanoLink-prev.exe.\n• Étalonnage du S-mètre (Options > Calibration) : avec un signal stable, entrez la valeur lue sur le S-mètre du poste (S de 0 à 9 + dB au-dessus de S9), cliquez « Étalonner maintenant » : l'offset est calculé puis appliqué en permanence en validant la fenêtre (affiché dans la fenêtre, remis à 0 par Réinit).\n• Poste : Options > Réglages > Poste, section « Autres moyens de piloter le poste » : choisissez Interface (Port COM CAT direct, OmniRig, TCI, Ham Radio Deluxe, Hamlib), Marque et Modèle (menus déroulants comme dans SDRLink : Yaesu, Icom, Kenwood, Elecraft, Xiegu), réglez port COM / vitesse / adresse CI-V ou adresse réseau, puis « Connecter ». La coche « Connexion automatique au démarrage » reconnecte seule. Cette liaison remplace HamRadioLink tant qu'elle est connectée (VFO A seulement).\n• S-mètre : échelle en dBm (S0 = −100, S9 = −73 dBm, puis S9 + n dB = −73 + n dBm). Un clic sur le rectangle RMS / PEP, en haut du cadran, bascule l'aiguille entre la valeur moyenne lissée (RMS) et les crêtes rapides sans moyenne (PEP).\n• Gain par bande : niveau de bruit visé −100 dBFS par défaut ; l'accord de l'émetteur-récepteur est demandé avant la mesure ; si le réglage de toutes les bandes s'arrête, il propose de reprendre à la bande où il s'est arrêté.\n• Options > Réglages > Réception : bouton rouge de réinitialisation du mode (filtres, 4 filtres rapides, AGC). Onglet Poste : les champs inutiles pour l'interface choisie sont grisés.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement." : L"ColibrinanoLink — low-latency ColibriNANO receiver\n\n• Click the waterfall or spectrum to tune; hold + drag to move the spectrum (after zooming). Wheel: tune (Shift = x10, Ctrl = zoom).\n• Drag the yellow lines of the spectrum: passband. Right-click + drag: zoom. Middle click: clear the offset.\n• Frequency digits: click top = +, click bottom = -, or wheel.\n• No keyboard shortcuts: everything is done with the mouse.\n• SDR-Device: IQ rate and ATT/Preamp (-31.5 to +6 dB, Auto mode). Options > Calibration: key settings (only place).\n• Radio IF: the key is on the radio IF output; HamRadioLink follows the radio frequency and mode (Control: sends them too).\n• REC: records audio to MP3 in Documents\\ColibrinanoLink. Closing during a REC asks whether to save the QSO.\n• Options > Reglages (tabs): display (palettes, styles), reception per mode (filters, AGC), audio, radio, key, gain per band (automatic setting), diagnostic, memories.\n• Options > Langue: 23 languages (lang folder next to the exe).\n• Diagnostic: Options > Reglages > Diagnostic exports a log (and offers an I/Q input test for the Xiegu G90) to send to f5pbg29@gmail.com with a test report.\n• NR / ANotch: right-click = type (AI, Wiener, MMSE-LSA; original, adaptive, spectral) with the added delay, and level 1 to 10; the 'current' type keeps the minimum latency.\n• HamRadioLink: if the link is enabled but unreachable, an alert says so (enable the IP server in HamRadioLink). With no key, a \"key / receiver absent\" message is shown but the radio remote control stays active.\n• The window can be shrunk far below its original size: the whole interface (spectra, buttons, sliders, text, mouse) is scaled keeping exactly the full-screen layout, and the window keeps the screen's aspect ratio when you drag an edge or a corner (minimum size about 360x260).\n• When reception is not running (key absent or stopped), a red \"NO RECEPTION\" banner is shown in the middle of the spectrum.\n• Update: Options > Settings > \"Update\" tab (after \"Memories\"). The \"Search and install the update\" button queries GitHub, shows a progress bar, then restarts the software; the \"Update automatically at startup\" checkbox does it by itself at launch. Settings and memories are kept; the previous version is kept as ColibrinanoLink-prev.exe.\n• S-meter calibration (Options > Calibration): with a steady signal, enter the value read on the radio S-meter (S 0 to 9 + dB over S9), click Calibrate now: the offset is computed and applied permanently when you validate the window (shown in the window, reset to 0 by Reset).\n• Radio: Options > Settings > Radio tab, \"Other ways to control the radio\" section: choose Interface (COM port direct CAT, OmniRig, TCI, Ham Radio Deluxe, Hamlib), Brand and Model (drop-down menus as in SDRLink: Yaesu, Icom, Kenwood, Elecraft, Xiegu), set COM port / speed / CI-V address or network address, then Connect. The \"Automatic connection at startup\" checkbox reconnects by itself. This link replaces HamRadioLink while connected (VFO A only).\n• S-meter: dBm scale (S0 = -100, S9 = -73 dBm, then S9 + n dB = -73 + n dBm). Clicking the RMS / PEP box at the top of the dial switches the needle between the smoothed average (RMS) and fast peaks without averaging (PEP).\n• Gain per band: target noise level -100 dBFS by default; you are asked to tune the transceiver before each measurement; if the all-bands adjustment stops, it offers to resume at the band where it stopped.\n• Options > Settings > Reception: red button to reset the mode (filters, 4 quick filters, AGC). Radio tab: fields not needed for the chosen interface are greyed out.\n\nAll settings are made on screen and saved automatically.", fr ? L"Aide" : L"Help", MB_OK | MB_ICONINFORMATION);
 }
 
 static std::wstring attName(int i) {   // 0 = +6 dB (preampli), 1 = 0 dB, puis -0,5 ... -31,5 dB
@@ -1746,7 +1774,7 @@ static HWND g_optWnd = nullptr; static bool g_optBusy = false; static DWORD g_op
 static void menuOptions(int px, int py);
 struct OptItem { int id; const wchar_t* t; bool grey; };
 static const OptItem OPT_ITEMS[] = { { 20, L"Réglages…  (onglets)", false }, { 2, L"Calibration…", false }, { 21, L"Langue", false }, { 0, nullptr, false },
-    { 915, L"Inverser la position spectre / cascade", false }, { 916, L"Cascade : défilement vers le haut", false }, { 918, L"Spectre fixe (la fréquence se balade dessus)", false }, { 7, L"Maintien des crêtes (Peak hold)", false },
+    { 915, L"Inverser la position spectre / cascade", false }, { 916, L"Cascade : défilement vers le haut", false }, { 918, L"Spectre fixe (la fréquence se balade dessus)", false }, 
     { 957, L"Afficher l'heure en UTC", false }, { 950, L"Démarrage automatique", false }, { 0, nullptr, false },
     { 13, L"Mémoires de fréquences…", false }, { 8, L"Égaliseur…", false }, { 9, L"Niveau automatique du spectre", false } };
 static bool optChecked(int id) { return id == 915 ? g_swap : id == 916 ? g_wfUp : id == 918 ? g_specFixed : id == 950 ? g_autostart : id == 957 ? g_utc : id == 7 ? g_peakHold : false; }
@@ -1981,6 +2009,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         if (PtInRect(&R_freq, pt)) { digitStepRow(R_freq, true, x, y, (y > (R_freq.top + R_freq.bottom) / 2) ? -1 : +1); return 0; }
         if (PtInRect(&R_loRow, pt)) { digitStepRow(R_loRow, false, x, y, +1); return 0; }
         if (PtInRect(&R_meter, pt)) { g_meterDb = !g_meterDb; return 0; }
+        { RECT pb = pepBox(); if (PtInRect(&pb, pt)) { g_sPep = !g_sPep; return 0; } }
         if (PtInRect(&R_dial, pt)) { g_drag = 8; setSquelchFromDial(x, y); SetCapture(h); return 0; }
         { RECT a = R_scale; InflateRect(&a, 0, 3); if (PtInRect(&a, pt) && (y <= R_scale.top + 4 || y >= R_scale.bottom - 4 || true)) { g_drag = 9; SetCapture(h); return 0; } }
         { RECT a = R_afScale; InflateRect(&a, 0, 3); if (PtInRect(&a, pt)) { g_drag = 10; SetCapture(h); return 0; } }

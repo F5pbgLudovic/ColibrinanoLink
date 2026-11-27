@@ -200,7 +200,7 @@ public:
     std::atomic<float> eqDb[10];
     // ---- mesures ----
     std::atomic<float> sMeterDb{-140};         // niveau dans la bande passante (dBFS)
-    std::atomic<float> peakDb{-140};
+    std::atomic<float> peakDb{-140}; std::atomic<float> pepDb{-140};   // pepDb : crete (puissance instantanee maximale sur 20 ms), pour le mode PEP du S-metre
     std::atomic<uint64_t> samplesIn{0};
     std::atomic<int> audioFillTarget{384};
     std::atomic<Recorder*> recAf{nullptr}, recIq{nullptr};
@@ -244,6 +244,6 @@ private:
     // anneaux
     std::vector<std::complex<float>> ring_; std::atomic<uint32_t> ringW_{0};
     std::vector<float> afRing_; std::atomic<uint32_t> afW_{0};
-    double sAcc_ = 0; int sCnt_ = 0;
+    double sAcc_ = 0, sMax_ = 0; int sCnt_ = 0;
     double volCur_ = 0, sqGate_ = 1.0;
 };
