@@ -55,11 +55,14 @@ static void formWriteAll(FormState* st) {   // variables -> controles
         switch (F[k].type) {
         case FormField::NUM: if (F[k].d) SetWindowTextW(c, fmtNum(*F[k].d).c_str()); break;
         case FormField::CHECK: if (F[k].b) SendMessageW(c, BM_SETCHECK, *F[k].b ? BST_CHECKED : BST_UNCHECKED, 0); break;
-        case FormField::COMBO: if (F[k].i) SendMessageW(c, CB_SETCURSEL, *F[k].i, 0); break;
+        case FormField::COMBO:
+            if (F[k].itemsFn) { std::vector<std::wstring> nv = F[k].itemsFn(); if (nv != F[k].items) { F[k].items = nv; SendMessageW(c, CB_RESETCONTENT, 0, 0); for (auto& it : nv) { std::wstring ti = trw(it); SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)ti.c_str()); } } }
+            if (F[k].i) SendMessageW(c, CB_SETCURSEL, *F[k].i, 0); break;
         case FormField::TEXT: if (F[k].sa) { int n = MultiByteToWideChar(CP_UTF8, 0, F[k].sa->c_str(), -1, nullptr, 0); std::wstring v(n ? n - 1 : 0, 0); if (n) MultiByteToWideChar(CP_UTF8, 0, F[k].sa->c_str(), -1, &v[0], n); SetWindowTextW(c, v.c_str()); } break;
         default: break; }
     }
 }
+int g_formStartTab = 0;   // essais : onglet affiche a l ouverture (variable COLIBRI_OPENTAB)
 static LRESULT CALLBACK FormProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     FormState* st = (FormState*)GetWindowLongPtrW(h, GWLP_USERDATA);
     switch (m) {
@@ -163,6 +166,8 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
         if (l) setFont(l); if (c) setFont(c); st.ctl[k] = c;
         if (tabs) { int pgk = pageOf[k]; for (HWND z : { l, c, ex }) if (z) { st.pages[pgk].push_back(z); if (pgk != 0) ShowWindow(z, SW_HIDE); } }
     }
+    if (tabs && g_formStartTab > 0 && g_formStartTab < npg) { TabCtrl_SetCurSel(st.tabc, g_formStartTab); for (size_t pg = 0; pg < st.pages.size(); pg++) for (HWND x : st.pages[pg]) ShowWindow(x, (int)pg == g_formStartTab ? SW_SHOW : SW_HIDE); }   // essais : onglet de depart
+    g_formStartTab = 0;
     int by = top + usedRows * rowH + 12;
     HWND bo = CreateWindowW(L"BUTTON", L"OK", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON, cw - 200, by, 90, 30, h, (HMENU)ID_OK, nullptr, nullptr); setFont(bo);
     HWND bc = CreateWindowW(L"BUTTON", L"Annuler", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, cw - 100, by, 90, 30, h, (HMENU)ID_CANCEL, nullptr, nullptr); setFont(bc);

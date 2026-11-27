@@ -30,6 +30,7 @@ struct FormField {
     double mn = -1e18, mx = 1e18;         // NUM
     std::wstring hint;                    // info a droite
     std::function<std::wstring()> live;   // LABEL : texte rafraichi toutes les 300 ms
+    std::function<std::vector<std::wstring>()> itemsFn;   // COMBO : liste dynamique, relue apres chaque changement (ex. modeles d une marque)
     std::function<int()> liveSel;         // COMBO : selection suivie en direct (renvoie -1 = ne pas toucher)
     std::function<void()> change;         // COMBO / CHECK : appele quand l'utilisateur change la valeur (les variables sont deja lues ; les controles sont relus ensuite)
     std::function<bool()> action;         // BUTTON : appele au clic (les valeurs saisies sont deja lues) ; renvoie true = fermer la fenetre comme OK
@@ -38,6 +39,7 @@ struct FormField {
     static FormField Label(const std::wstring& t) { FormField f; f.type = LABEL; f.label = t; return f; }
     static FormField Num(const std::wstring& t, double* p, double mn = -1e18, double mx = 1e18, const std::wstring& hint = L"") { FormField f; f.type = NUM; f.label = t; f.d = p; f.mn = mn; f.mx = mx; f.hint = hint; return f; }
     static FormField Live(const std::function<std::wstring()>& g) { FormField f; f.type = LABEL; f.live = g; return f; }
+    static FormField ComboFn(const std::wstring& t, int* p, const std::function<std::vector<std::wstring>()>& fn) { FormField f; f.type = COMBO; f.label = t; f.i = p; f.itemsFn = fn; f.items = fn(); return f; }
     static FormField Check(const std::wstring& t, bool* p) { FormField f; f.type = CHECK; f.label = t; f.b = p; return f; }
     static FormField Combo(const std::wstring& t, int* p, const std::vector<std::wstring>& it) { FormField f; f.type = COMBO; f.label = t; f.i = p; f.items = it; return f; }
     static FormField Button(const std::wstring& t, std::function<bool()> a) { FormField f; f.type = BUTTON; f.label = t; f.action = a; return f; }
@@ -47,7 +49,7 @@ struct FormField {
 // Affiche la fenetre (modale). Renvoie true si OK (les variables pointees sont alors mises a jour).
 // Position imposee de la prochaine fenetre (ecran) ; remise a zero apres usage
 static inline RECT monWork(HWND p) { MONITORINFO mi = { sizeof mi }; GetMonitorInfoW(MonitorFromWindow(p ? p : GetDesktopWindow(), MONITOR_DEFAULTTONEAREST), &mi); return mi.rcWork; }   // zone de travail de l ecran de la fenetre p
-extern bool g_formAtOn; extern int g_formAtX, g_formAtY;
+extern int g_formStartTab; extern bool g_formAtOn; extern int g_formAtX, g_formAtY;
 HWND formTop(HWND def);   // fenetre de reglages ouverte en dernier (parent a donner a une fenetre ouverte depuis un bouton d'une fenetre)
 bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& fields);
 
