@@ -6,7 +6,7 @@
 Auteur / author : F5PBG — licence MIT. Contact : f5pbg29@gmail.com
 
 ## Télécharger / Download
-Dernière version : onglet **Releases** (`ColibrinanoLink-1.04.zip` = `ColibrinanoLink.exe` + `ftd2xx.dll` + dossier `lang` + `LISEZMOI.txt`). Aucun installateur : décompresser (en gardant le dossier `lang` à côté de l'exe) et lancer. / Latest build: **Releases** tab; unzip (keep the `lang` folder next to the exe) and run.
+Dernière version : onglet **Releases** (`ColibrinanoLink-1.06.zip` = `ColibrinanoLink.exe` + `ftd2xx.dll` + dossier `lang` + `LISEZMOI.txt`). Aucun installateur : décompresser (en gardant le dossier `lang` à côté de l'exe) et lancer. / Latest build: **Releases** tab; unzip (keep the `lang` folder next to the exe) and run.
 
 ## Fonctions / Features
 | FR | EN |
