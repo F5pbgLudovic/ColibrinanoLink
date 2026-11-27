@@ -32,7 +32,7 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #define APP_VER   L"1.00"
-#define APP_TITLE L"ColibrinanoLink 1.07 @F5PBG 2026"
+#define APP_TITLE L"ColibrinanoLink 1.06 @F5PBG 2026"
 
 // ================= etat global =================
 static ColibriDevice g_dev;
@@ -1796,6 +1796,15 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         { static DWORD lt = 0; DWORD nw = GetTickCount(); if (nw - lt > 700) { lt = nw; std::wstring tt = buildTitle(); static std::wstring last; if (tt != last) { last = tt; SetWindowTextW(h, tt.c_str()); } } }
         if (g_running && !g_dev.running()) g_status = L"Flux interrompu";
         return 0; }
+    case WM_SIZING: {   // garde les proportions du plein ecran quand on redimensionne
+        RECT* wr = (RECT*)lp; RECT cr, or_; GetClientRect(h, &cr); GetWindowRect(h, &or_);
+        int fw = (or_.right - or_.left) - cr.right, fh = (or_.bottom - or_.top) - cr.bottom;
+        MONITORINFO mi_ = { sizeof(mi_) }; GetMonitorInfoW(MonitorFromWindow(h, MONITOR_DEFAULTTONEAREST), &mi_);
+        double ar = (double)(mi_.rcMonitor.right - mi_.rcMonitor.left) / std::max(1L, mi_.rcMonitor.bottom - mi_.rcMonitor.top);
+        int cw = (wr->right - wr->left) - fw, ch = (wr->bottom - wr->top) - fh;
+        if (wp == WMSZ_TOP || wp == WMSZ_BOTTOM) { cw = (int)(ch * ar + 0.5); wr->right = wr->left + cw + fw; }
+        else { ch = (int)(cw / ar + 0.5); if (wp == WMSZ_TOPLEFT || wp == WMSZ_TOPRIGHT) wr->top = wr->bottom - ch - fh; else wr->bottom = wr->top + ch + fh; }
+        return TRUE; }
     case WM_GETMINMAXINFO: { MINMAXINFO* mi = (MINMAXINFO*)lp; mi->ptMinTrackSize.x = 360; mi->ptMinTrackSize.y = 260; return 0; }
     case WM_MOUSELEAVE: g_mx = g_my = -1; return 0;
     case WM_ERASEBKGND: return 1;
