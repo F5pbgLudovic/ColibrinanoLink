@@ -1,5 +1,13 @@
 # REPRISE RAPIDE — ColibrinanoLink (lire ceci seulement ; REPRENDRE.txt = journal historique, ~40 Ko, à ne lire que pour un point précis)
 
+## DEUX PROJETS EN PARALLELE (2026-11-27)
+1. **Version EN LIGNE** (ce dossier, dépôt git) = **1.03 publiée**, sans source SDRplay. Rien de propriétaire dedans. Prochaine : 1.04.
+2. **Version PERSO hors GitHub** = dossier `_ Hors github\` (ignoré par git, NE JAMAIS pousser) : titre `ColibrinanoLink v2.05 2026` (sans @F5PBG), source SDRplay, + `pilotes\` (archive d'installation : pilotes FTDI 2.12.36.20, API SDRplay 3.15 officielle, spec PDF, `INSTALLER-LES-PILOTES.bat`). Lire `_ Hors github\REPRISE-PERSO.md`.
+- Pourquoi : la licence de l'API SDRplay n'autorise pas (à confirmer) sa redistribution. 2 mails envoyés à support@sdrplay.com ; réponse attendue.
+- Le travail SDRplay + alerte HamRadioLink de la 1.04/1.05 est conservé dans la branche git locale **`perso-sdrplay`** (commits `51c346c` = 1.04 alerte HamRadioLink/pas de commande sans réception, `ac0d5e5` = source SDRplay, `c9dc30f` docs, `36ada0a` lien de téléchargement API). `51c346c` peut être repris seul dans la version en ligne (`git cherry-pick 51c346c`, sans SDRplay). Si SDRplay accepte : `git cherry-pick ac0d5e5 36ada0a`.
+- Notes de release 1.05 avec marche à suivre essayeurs (SDRplay/RX888/G90) : `_ Hors github
+otes-release-1.05-sdrplay.md`.
+
 ## État (2026-11-26)
 **ColibrinanoLink 1.03** (publiée sur GitHub F5pbgLudovic/ColibrinanoLink, MIT). Livrable : `dist\ColibrinanoLink.exe` + `ftd2xx.dll` + `LISEZMOI.txt` (FR+EN) + dossier `dist\lang\` (22 fichiers) ; zip `dist\ColibrinanoLink-1.03.zip`. Prochaine version : 1.04 (changer `APP_TITLE` dans `src\main.cpp`).
 Récepteur actif : **ColibriNANO seulement**. RX888 / clé « MSI.SDR » (clone RSP1, AliExpress) = **NON implémentés** (catalogue + diagnostic seulement, voir ci-dessous).

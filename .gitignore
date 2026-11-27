@@ -29,3 +29,6 @@ tests/*.ini
 dist/lang/
 tests/*.json
 !tests/master_final.txt
+
+# version perso (jamais en ligne)
+_ Hors github/
