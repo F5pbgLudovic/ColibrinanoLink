@@ -287,7 +287,6 @@ static double snapStep(double f) { double st = (double)g_step; return floor(f / 
 static void userTune(double f) {
     f = clampf(f, 10000, MAXF);
     if (g_tuneLock) { g_status = L"Accord verrouillé (Maj+T pour déverrouiller)"; return; }
-    if (!g_running && g_hrlOn && g_hrlConn && g_hrlCtl) { g_status = L"Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste"; return; }      // sans reception (pas de cle, ou arretee) on ne commande pas le poste
     if (!g_sync) {      // Sync coupe : accord libre dans la bande visible, aucune commande envoyee au poste
         double fs0 = ColibriDevice::rateHz(g_rateCode); if (g_ifMode) f = clampf(f, g_lo - 0.36 * fs0, g_lo + 0.36 * fs0);
         setRx(f); return;
@@ -533,7 +532,7 @@ static std::string radioModeName(int m, bool alt = false) {   // nom de mode acc
 
 
 static void radioSetMode(int m, bool alt) {   // mode du VFO choisi (A : « Mode », B : « Mode2 » ; Sync et Piloter requis)
-    if (!(g_sync && g_hrlCtl && g_hrlConn && g_running)) return;
+    if (!(g_sync && g_hrlCtl && g_hrlConn)) return;
     std::string nm = radioModeName(m, alt);
     std::lock_guard<std::mutex> l(g_hrlMu); if (g_vfoB) g_setModeBReq = nm; else g_setModeReq = nm;
 }
