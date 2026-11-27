@@ -104,6 +104,19 @@ void Receiver::process(const float* iq, int n) {
     samplesIn += n;
 }
 
+// DNR / DNF portes de SDRLink : cree le traitement a la demande (dans le fil DSP), applique niveau et remise a zero, traite un echantillon
+double Receiver::fxRun(std::unique_ptr<FxCore>& core, int& cur, int& curLvl, bool& needReset, bool isNr, int t, int lvl, double in) {
+    int rate = (int)floor(Fi_ + 0.5);
+    if (rate != fxRate_) { nrFx_.reset(); dnfFx_.reset(); nrFxType_ = dnfFxType_ = 0; fxRate_ = rate; }
+    if (!core || cur != t) { core.reset(isNr ? makeDnr(t, rate) : makeDnf(t, rate)); cur = t; curLvl = -1; needReset = false; if (core) { float d = (float)(core->delaySamples() * 1000.0 / rate); if (isNr) nrDelayMs = d; else dnfDelayMs = d; } }
+    if (!core) return in;
+    if (curLvl != lvl) { core->setLevel(lvl); curLvl = lvl; }
+    if (needReset) { core->reset(); needReset = false; }
+    float xi = (float)in, yo = 0; core->process(&xi, 1, &yo);
+    if (yo != yo || yo > 1e6f || yo < -1e6f) { core->reset(); return 0; }
+    return yo;
+}
+
 void Receiver::demodSample(cd y) {
     const int md = mode.load();
     if (conj_) y = std::conj(y);
@@ -163,8 +176,8 @@ void Receiver::demodSample(cd y) {
     // squelch
     float sq = squelchDb.load(); double target = (sMeterDb.load() >= sq) ? 1.0 : 0.0; sqGate_ += 0.002 * (target - sqGate_); out *= sqGate_;
     // notch automatique puis reduction de bruit (ALE)
-    if (anotchOn.load() && md != M_CW) out = an2_.run(out);
-    if (nrOn.load()) { double e; double y2 = nr_.run(out, 0.006, e); double am = nrAmount.load(); out = am * y2 + (1.0 - am) * out; }
+    if (anotchOn.load() && md != M_CW) { int t = dnfType.load(); if (t == 0) out = an2_.run(out); else out = fxRun(dnfFx_, dnfFxType_, dnfFxLevel_, dnfFxReset_, false, t, dnfLevel.load(), out); } else dnfFxReset_ = true;
+    if (nrOn.load()) { int t = nrType.load(); if (t == 0) { double e; double y2 = nr_.run(out, 0.006, e); double am = nrAmount.load(); out = am * y2 + (1.0 - am) * out; } else out = fxRun(nrFx_, nrFxType_, nrFxLevel_, nrFxReset_, true, t, nrLevel.load(), out); } else nrFxReset_ = true;
     // notch manuel
     if (notchOn.load()) { int nn = notchN.load(); float bw = notchBw.load(); for (int i = 0; i < nn && i < 10; i++) { float f = notchF[i].load(); if (f < 20.f) continue; if (f != lastNF_[i] || bw != lastNBw_) { lastNF_[i] = f; nt10_[i].notch(Fi_, f, std::max(1.0, (double)f / std::max(5.0f, bw))); } out = bq(nt10_[i], nts10_[i], out); } lastNBw_ = bw; }
     // egaliseur 10 bandes

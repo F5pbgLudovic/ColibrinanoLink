@@ -360,3 +360,21 @@ en préparation (essai d'entrée disponible)	en preparación (prueba de entrada 
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Toma «I/Q» jack de 3,5 mm estéreo en la parte trasera (manual): para conectar a la entrada de línea estéreo del PC.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Velocidad anunciada 48 kHz, banda esperada ±24 kHz; nivel y orden I/Q no documentados.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Utilice la prueba de entrada I/Q (Ajustes > Diagnóstico) y después envíe el registro.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Actual: adaptativo (ALE) — retardo ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	IA (RNNoise) — retardo ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Clásico (Wiener) — retardo ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Mejorado (MMSE-LSA) — retardo ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Actual: automático (FFT + filtro notch) — retardo ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Original de SDRLink (notch de seguimiento) — retardo ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptativo (NLMS) — retardo ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Espectral (FFT) — retardo ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Reducción de ruido (NR): tipo y retardo añadido
+Notch automatique (ANotch) : type et délai ajouté	Notch automático (ANotch): tipo y retardo añadido
+Niveau (types 1 à 3)	Nivel (tipos 1 a 3)
+Niveau %d	Nivel %d
+Réduction de bruit et notch automatique (types de SDRLink)	Reducción de ruido y notch automático (tipos de SDRLink)
+Type de réduction de bruit (NR)	Tipo de reducción de ruido (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	Nivel del NR (tipos 1 a 3: 1 a 10)
+Type de notch automatique (ANotch)	Tipo de notch automático (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Nivel del ANotch (tipos 1 a 3: 1 a 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Del menor al mayor retardo; el retardo se suma a la latencia (mostrada en el título).

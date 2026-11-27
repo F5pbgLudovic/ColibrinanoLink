@@ -359,3 +359,21 @@ en préparation (essai d'entrée disponible)	em preparação (teste de entrada d
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Tomada «I/Q» jack de 3,5 mm estéreo na parte de trás (manual): a ligar à entrada de linha estéreo do PC.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Taxa anunciada 48 kHz, banda esperada ±24 kHz; nível e ordem I/Q não documentados.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Utilize o teste da entrada I/Q (Definições > Diagnóstico) e depois envie o registo.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Atual: adaptativo (ALE) — atraso ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	IA (RNNoise) — atraso ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Clássico (Wiener) — atraso ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Melhorado (MMSE-LSA) — atraso ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Atual: automático (FFT + filtro notch) — atraso ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Original do SDRLink (notch de rastreamento) — atraso ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptativo (NLMS) — atraso ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Espectral (FFT) — atraso ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Redução de ruído (NR): tipo e atraso adicionado
+Notch automatique (ANotch) : type et délai ajouté	Notch automático (ANotch): tipo e atraso adicionado
+Niveau (types 1 à 3)	Nível (tipos 1 a 3)
+Niveau %d	Nível %d
+Réduction de bruit et notch automatique (types de SDRLink)	Redução de ruído e notch automático (tipos do SDRLink)
+Type de réduction de bruit (NR)	Tipo de redução de ruído (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	Nível do NR (tipos 1 a 3: 1 a 10)
+Type de notch automatique (ANotch)	Tipo de notch automático (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Nível do ANotch (tipos 1 a 3: 1 a 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Do menor ao maior atraso; o atraso soma-se à latência (exibida no título).

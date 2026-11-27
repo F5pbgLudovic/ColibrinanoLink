@@ -367,3 +367,21 @@ en préparation (essai d'entrée disponible)	ettevalmistamisel (sisendi katse on
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Tagapaneelil «I/Q» 3,5 mm stereo jackpesa (käsiraamat): ühendada arvuti stereo-liinisisendiga.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Teatatud kiirus 48 kHz, oodatav riba ±24 kHz; tase ja I/Q järjekord ei ole dokumenteeritud.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Kasutage I/Q sisendi katset (Sätted > Diagnostika) ja saatke seejärel logi.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Praegune: adaptiivne (ALE) — viivitus ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	TI (RNNoise) — viivitus ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klassikaline (Wiener) — viivitus ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Täiustatud (MMSE-LSA) — viivitus ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Praegune: automaatne (FFT + notch-filter) — viivitus ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	SDRLinki algne (jälgivad notch-filtrid) — viivitus ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptiivne (NLMS) — viivitus ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektraalne (FFT) — viivitus ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Müravähendus (NR): tüüp ja lisatud viivitus
+Notch automatique (ANotch) : type et délai ajouté	Automaatne notch (ANotch): tüüp ja lisatud viivitus
+Niveau (types 1 à 3)	Tase (tüübid 1–3)
+Niveau %d	Tase %d
+Réduction de bruit et notch automatique (types de SDRLink)	Müravähendus ja automaatne notch (SDRLinki tüübid)
+Type de réduction de bruit (NR)	Müravähenduse tüüp (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	NR tase (tüübid 1–3: 1–10)
+Type de notch automatique (ANotch)	Automaatse notchi tüüp (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotchi tase (tüübid 1–3: 1–10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Väikseimast suurima viivituseni; viivitus lisandub latentsusele (kuvatakse tiitlis).

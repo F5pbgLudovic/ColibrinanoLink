@@ -360,3 +360,21 @@ en préparation (essai d'entrée disponible)	в подготовка (изпит
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Гнездо «I/Q» стерео жак 3,5 mm отзад (ръководство): да се свърже към стерео линейния вход на компютъра.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Обявена скорост 48 kHz, очаквана лента ±24 kHz; нивото и редът на I/Q не са документирани.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Използвайте изпитването на I/Q входа (Настройки > Диагностика), след това изпратете дневника.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Текущ: адаптивен (ALE) — забавяне ≈ 0 мс
+IA (RNNoise) — délai ≈ 20 ms	ИИ (RNNoise) — забавяне ≈ 20 мс
+Classique (Wiener) — délai ≈ 21 ms	Класически (Wiener) — забавяне ≈ 21 мс
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Подобрен (MMSE-LSA) — забавяне ≈ 21 мс
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Текущ: автоматичен (FFT + режекторен филтър) — забавяне ≈ 0 мс
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Оригинален SDRLink (следящи режекторни филтри) — забавяне ≈ 0 мс
+Adaptatif (NLMS) — délai ≈ 0 ms	Адаптивен (NLMS) — забавяне ≈ 0 мс
+Spectral (FFT) — délai ≈ 43 ms	Спектрален (FFT) — забавяне ≈ 43 мс
+Réduction de bruit (NR) : type et délai ajouté	Намаляване на шума (NR): тип и добавено забавяне
+Notch automatique (ANotch) : type et délai ajouté	Автоматичен нотч (ANotch): тип и добавено забавяне
+Niveau (types 1 à 3)	Ниво (типове 1 до 3)
+Niveau %d	Ниво %d
+Réduction de bruit et notch automatique (types de SDRLink)	Намаляване на шума и автоматичен нотч (типове на SDRLink)
+Type de réduction de bruit (NR)	Тип намаляване на шума (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	Ниво на NR (типове 1 до 3: 1 до 10)
+Type de notch automatique (ANotch)	Тип автоматичен нотч (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Ниво на ANotch (типове 1 до 3: 1 до 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	От най-малкото до най-голямото забавяне; забавянето се добавя към латентността (показана в заглавието).

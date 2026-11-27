@@ -351,3 +351,21 @@ en préparation (essai d'entrée disponible)	in preparation (input test availabl
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	"I/Q" stereo 3.5 mm jack on the back (manual): to be connected to the PC's stereo line input.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Stated rate 48 kHz, expected band ±24 kHz; level and I/Q order not documented.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Use the I/Q input test (Settings > Diagnostics) then send the log.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Current: adaptive (ALE) — delay ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	AI (RNNoise) — delay ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Classic (Wiener) — delay ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Improved (MMSE-LSA) — delay ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Current: automatic (FFT + notch) — delay ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Original SDRLink (tracking notch) — delay ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptive (NLMS) — delay ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spectral (FFT) — delay ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Noise reduction (NR): type and added delay
+Notch automatique (ANotch) : type et délai ajouté	Automatic notch (ANotch): type and added delay
+Niveau (types 1 à 3)	Level (types 1 to 3)
+Niveau %d	Level %d
+Réduction de bruit et notch automatique (types de SDRLink)	Noise reduction and automatic notch (SDRLink types)
+Type de réduction de bruit (NR)	Noise reduction type (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	NR level (types 1 to 3: 1 to 10)
+Type de notch automatique (ANotch)	Automatic notch type (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch level (types 1 to 3: 1 to 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	From lowest to highest delay; the delay adds to the latency (shown in the title).

@@ -367,3 +367,21 @@ en préparation (essai d'entrée disponible)	sagatavošanā (ieejas pārbaude pi
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Aizmugurē «I/Q» 3,5 mm stereo jack ligzda (rokasgrāmata): savienot ar datora stereo līnijas ieeju.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Paziņotais ātrums 48 kHz, gaidāmā josla ±24 kHz; līmenis un I/Q secība nav dokumentēti.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Izmantojiet I/Q ieejas pārbaudi (Iestatījumi > Diagnostika), pēc tam nosūtiet žurnālu.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Pašreizējais: adaptīvs (ALE) — aizture ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	MI (RNNoise) — aizture ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klasisks (Wiener) — aizture ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Uzlabots (MMSE-LSA) — aizture ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Pašreizējais: automātisks (FFT + notch filtrs) — aizture ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	SDRLink oriģinālais (sekojoši notch filtri) — aizture ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptīvs (NLMS) — aizture ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektrāls (FFT) — aizture ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Trokšņu samazināšana (NR): veids un pievienotā aizture
+Notch automatique (ANotch) : type et délai ajouté	Automātiskais notch (ANotch): veids un pievienotā aizture
+Niveau (types 1 à 3)	Līmenis (1.–3. veids)
+Niveau %d	Līmenis %d
+Réduction de bruit et notch automatique (types de SDRLink)	Trokšņu samazināšana un automātiskais notch (SDRLink veidi)
+Type de réduction de bruit (NR)	Trokšņu samazināšanas veids (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	NR līmenis (1.–3. veids: 1–10)
+Type de notch automatique (ANotch)	Automātiskā notch veids (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch līmenis (1.–3. veids: 1–10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	No mazākās līdz lielākajai aizturei; aizture pievienojas latentumam (rādīts virsrakstā).

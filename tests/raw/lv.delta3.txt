@@ -1,0 +1,18 @@
+414|Pašreizējais: adaptīvs (ALE) — aizture ≈ 0 ms
+415|MI (RNNoise) — aizture ≈ 20 ms
+416|Klasisks (Wiener) — aizture ≈ 21 ms
+417|Uzlabots (MMSE-LSA) — aizture ≈ 21 ms
+418|Pašreizējais: automātisks (FFT + notch filtrs) — aizture ≈ 0 ms
+419|SDRLink oriģinālais (sekojoši notch filtri) — aizture ≈ 0 ms
+420|Adaptīvs (NLMS) — aizture ≈ 0 ms
+421|Spektrāls (FFT) — aizture ≈ 43 ms
+422|Trokšņu samazināšana (NR): veids un pievienotā aizture
+423|Automātiskais notch (ANotch): veids un pievienotā aizture
+424|Līmenis (1.–3. veids)
+425|Līmenis %d
+426|Trokšņu samazināšana un automātiskais notch (SDRLink veidi)
+427|Trokšņu samazināšanas veids (NR)
+428|NR līmenis (1.–3. veids: 1–10)
+429|Automātiskā notch veids (ANotch)
+430|ANotch līmenis (1.–3. veids: 1–10)
+431|No mazākās līdz lielākajai aizturei; aizture pievienojas latentumam (rādīts virsrakstā).

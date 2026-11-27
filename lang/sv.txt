@@ -360,3 +360,21 @@ en préparation (essai d'entrée disponible)	under utveckling (ingångstest till
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	"I/Q"-uttag 3,5 mm stereojack på baksidan (manual): ska anslutas till datorns stereolinjeingång.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Angiven hastighet 48 kHz, förväntat band ±24 kHz; nivå och I/Q-ordning är inte dokumenterade.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Använd I/Q-ingångstestet (Inställningar > Diagnostik) och skicka sedan loggen.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Nuvarande: adaptiv (ALE) — fördröjning ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	AI (RNNoise) — fördröjning ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klassisk (Wiener) — fördröjning ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Förbättrad (MMSE-LSA) — fördröjning ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Nuvarande: automatisk (FFT + spärrfilter) — fördröjning ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Original SDRLink (följande spärrfilter) — fördröjning ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptiv (NLMS) — fördröjning ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektral (FFT) — fördröjning ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Brusreducering (NR): typ och tillagd fördröjning
+Notch automatique (ANotch) : type et délai ajouté	Automatiskt spärrfilter (ANotch): typ och tillagd fördröjning
+Niveau (types 1 à 3)	Nivå (typ 1 till 3)
+Niveau %d	Nivå %d
+Réduction de bruit et notch automatique (types de SDRLink)	Brusreducering och automatiskt spärrfilter (SDRLink-typer)
+Type de réduction de bruit (NR)	Typ av brusreducering (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	NR-nivå (typ 1 till 3: 1 till 10)
+Type de notch automatique (ANotch)	Typ av automatiskt spärrfilter (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch-nivå (typ 1 till 3: 1 till 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Från lägsta till högsta fördröjning; fördröjningen läggs till latensen (visas i titeln).

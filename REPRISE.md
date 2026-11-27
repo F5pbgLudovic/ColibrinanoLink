@@ -1,7 +1,7 @@
 # REPRISE RAPIDE — ColibrinanoLink (lire ceci seulement ; REPRENDRE.txt = journal historique, ~40 Ko, à ne lire que pour un point précis)
 
 ## État (2026-11-26)
-**ColibrinanoLink 1.02** (publiée sur GitHub F5pbgLudovic/ColibrinanoLink, MIT). Livrable : `dist\ColibrinanoLink.exe` + `ftd2xx.dll` + `LISEZMOI.txt` (FR+EN) + dossier `dist\lang\` (22 fichiers) ; zip `dist\ColibrinanoLink-1.02.zip`. Prochaine version : 1.03 (changer `APP_TITLE` dans `src\main.cpp`).
+**ColibrinanoLink 1.03** (publiée sur GitHub F5pbgLudovic/ColibrinanoLink, MIT). Livrable : `dist\ColibrinanoLink.exe` + `ftd2xx.dll` + `LISEZMOI.txt` (FR+EN) + dossier `dist\lang\` (22 fichiers) ; zip `dist\ColibrinanoLink-1.03.zip`. Prochaine version : 1.04 (changer `APP_TITLE` dans `src\main.cpp`).
 Récepteur actif : **ColibriNANO seulement**. RX888 / clé « MSI.SDR » (clone RSP1, AliExpress) = **NON implémentés** (catalogue + diagnostic seulement, voir ci-dessous).
 
 ## Build / test / publication
@@ -36,8 +36,25 @@ Sources : `tests\master_final.txt` (lignes `N|français`), traductions brutes `t
 - Fait en 1.02 : **essai d'entrée I/Q en lecture seule** (`srcincap.cpp/.h` : liste des entrées WASAPI, capture partagée 4 s dans un thread, FFT de I+jQ : niveaux, continu, raie dominante, réjection d'image, côté de la raie ; `runInputTest`/`aiReport`/`aiLog` dans `src\diag.inc` ; onglet Réglages > Diagnostic ; entrées audio aussi listées dans l'export). Doc essayeur : `ESSAI-XIEGU-G90.md`. Test machine : `COLIBRI_DIAG=1 COLIBRI_AITEST=1` (ATTENTION : capture la 1re entrée audio de l'utilisateur, 2 s, rien n'est enregistré).
 - **PAS fait** : la vraie source « Carte son I/Q » dans SDR-Device (capture continue → anneau `g_iq`, cases échanger/inverser I/Q, correction DC, option correction gain/phase, accord via HamRadioLink). À écrire seulement après retour d'un rapport (mail f5pbg29@gmail.com) montrant un signal stéréo exploitable ; la ColibriNANO doit rester source par défaut et son chemin inchangé.
 
+## DNR / DNF de SDRLink (1.03)
+- `src\dnr.h/.cpp` + `src
+nn_weights.inc` : portage de `J:\claude\SDRLink\src\Dnr.cs` et `Notch.cs`. DNR : 1 IA RNNoise (≈ 20 ms mesurés), 2 Wiener (21,3 ms), 3 MMSE-LSA (21,3 ms) ; DNF : 1 d'origine (0 ms), 2 adaptatif NLMS (0 ms), 3 spectral (42,7 ms). Type 0 = réglages d'origine (ALE `nr_`, AutoNotch `an2_`) = **défaut, latence nulle**.
+- Dans `dsp.cpp` (`demodSample`, `fxRun`) : types choisis par `nrType/nrLevel/dnfType/dnfLevel` (atomiques) ; création dans le fil DSP ; `fxDelayMs()` ajouté à la latence du titre. UI : clic droit sur NR / ANotch (menu type + niveau), Réglages > Réception, curseur vertical = niveau (`g_dspSel` 4 = ANotch). Persistance ini : nrType, nrLevel, dnfType, dnfLevel.
+- Essais hors ligne : `tests\dnrtest.cpp` (algorithmes seuls : cohérence 1/480 échantillons, retard, réduction) et `tests
+xtest.cpp` (chaîne Receiver complète). Licence : RNNoise BSD, voir `THIRD-PARTY-NOTICES.md`.
+
+## Autres changements 1.03
+- Clic gauche maintenu + glisser dans spectre/cascade = **déplace la vue** (`g_panX0/g_panC0/g_panMoved`, zoom > 1 requis, spectre fixe activé automatiquement) ; un clic simple (< 4 px) accorde au relâchement. Le poste n'est plus accordé pendant le glissement.
+- Bouton **USER** des filtres rapides : en quittant une largeur personnalisée pour un filtre rapide, elle est mémorisée par mode (`g_userBw`, ini `ubw<mode>_lo/hi`) et USER la retrouve.
+- Catalogue SDR : toute la famille SDRplay détectée par VID 1DF7 (`vpMatch`, pid 0xFFFF, hors 1DF7:2500 = MSI.SDR) ; libellés longs sur 2 lignes dans les fenêtres de réglages.
+- Essais : `COLIBRI_FXON=1` active NR + ANotch au démarrage. Piège PowerShell : `$H` et `$h` sont la même variable (insensible à la casse) -> utiliser `$CH` pour la hauteur client.
+
 ## Idées ExpertSDR3 non faites (inventaire du 2026-11-26)
 Spots sur le spectre, stations mémorisées avec import/export, RIT/XIT, enregistreur I/Q (+ lecture), filtres notch de bande multiples, filtre de crêtes audio, binaural/RX2, profils complets, base EiBi (horaires radiodiffusion). Les plus utiles pour l'utilisateur : RIT, profils, spots (palettes déjà faites).
 
 ## À vérifier par l'utilisateur (non testé en réel)
 Réalignement/gain « toutes les bandes » sur le poste (non essayé), PTT en émission, Mute et carte son pour Discord, double écran, qualité des traductions (automatiques), préampli +6 dB.
+
+
+## Premier rapport d'essayeur (2026-11-27, version 1.01)
+Utilisateur francophone, Windows 11 (build 26200), **SDRplay RSP1B officiel 1DF7:3050 (pilote WinUSB installe)**, FTdx10 + HamRadioLink. Rapport : ftd2xx.dll introuvable (exe lance sans dll, normal sans ColibriNANO), HamRadioLink 'connected 0' alors qu'il l'etait cote HamRadioLink (verifier port 7809 / serveur IP actif). 1.03 detecte toute la famille SDRplay (VID 1DF7 hors MSi2500, pMatch 0xFFFF). Piste : support RSP1B via l'API officielle sdrplay_api (DLL proprietaire, licence a verifier) ; rien d'ecrit.

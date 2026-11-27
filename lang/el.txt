@@ -360,3 +360,21 @@ en préparation (essai d'entrée disponible)	υπό προετοιμασία (δ
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Υποδοχή «I/Q» στερεοφωνικό jack 3,5 mm στο πίσω μέρος (εγχειρίδιο): να συνδεθεί στη στερεοφωνική είσοδο line του υπολογιστή.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Ανακοινωμένος ρυθμός 48 kHz, αναμενόμενο εύρος ζώνης ±24 kHz· η στάθμη και η σειρά I/Q δεν τεκμηριώνονται.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Χρησιμοποιήστε τη δοκιμή εισόδου I/Q (Ρυθμίσεις > Διαγνωστικά) και μετά στείλτε το αρχείο καταγραφής.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Τρέχον: προσαρμοστικό (ALE) — καθυστέρηση ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	ΤΝ (RNNoise) — καθυστέρηση ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Κλασικό (Wiener) — καθυστέρηση ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Βελτιωμένο (MMSE-LSA) — καθυστέρηση ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Τρέχον: αυτόματο (FFT + φίλτρο notch) — καθυστέρηση ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Αρχικό SDRLink (notch με παρακολούθηση) — καθυστέρηση ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Προσαρμοστικό (NLMS) — καθυστέρηση ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Φασματικό (FFT) — καθυστέρηση ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Μείωση θορύβου (NR): τύπος και προστιθέμενη καθυστέρηση
+Notch automatique (ANotch) : type et délai ajouté	Αυτόματο notch (ANotch): τύπος και προστιθέμενη καθυστέρηση
+Niveau (types 1 à 3)	Επίπεδο (τύποι 1 έως 3)
+Niveau %d	Επίπεδο %d
+Réduction de bruit et notch automatique (types de SDRLink)	Μείωση θορύβου και αυτόματο notch (τύποι SDRLink)
+Type de réduction de bruit (NR)	Τύπος μείωσης θορύβου (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	Επίπεδο NR (τύποι 1 έως 3: 1 έως 10)
+Type de notch automatique (ANotch)	Τύπος αυτόματου notch (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Επίπεδο ANotch (τύποι 1 έως 3: 1 έως 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Από τη μικρότερη στη μεγαλύτερη καθυστέρηση· η καθυστέρηση προστίθεται στον λανθάνοντα χρόνο (εμφανίζεται στον τίτλο).

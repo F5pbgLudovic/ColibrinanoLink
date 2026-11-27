@@ -369,3 +369,21 @@ en préparation (essai d'entrée disponible)	v príprave (test vstupu je k dispo
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Zásuvka „I/Q“ jack 3,5 mm stereo vzadu (návod): prepojte so stereo linkovým vstupom počítača.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Udávaná rýchlosť 48 kHz, očakávané pásmo ±24 kHz; úroveň a poradie I/Q nie sú zdokumentované.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Použite test vstupu I/Q (Nastavenia > Diagnostika) a potom odošlite denník.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Aktuálny: adaptívny (ALE) — oneskorenie ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	AI (RNNoise) — oneskorenie ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klasický (Wiener) — oneskorenie ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Vylepšený (MMSE-LSA) — oneskorenie ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Aktuálny: automatický (FFT + pásmová zádrž) — oneskorenie ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Pôvodný SDRLink (sledovacia pásmová zádrž) — oneskorenie ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptívny (NLMS) — oneskorenie ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektrálny (FFT) — oneskorenie ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Redukcia šumu (NR): typ a pridané oneskorenie
+Notch automatique (ANotch) : type et délai ajouté	Automatický notch (ANotch): typ a pridané oneskorenie
+Niveau (types 1 à 3)	Úroveň (typy 1 až 3)
+Niveau %d	Úroveň %d
+Réduction de bruit et notch automatique (types de SDRLink)	Redukcia šumu a automatický notch (typy SDRLink)
+Type de réduction de bruit (NR)	Typ redukcie šumu (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	Úroveň NR (typy 1 až 3: 1 až 10)
+Type de notch automatique (ANotch)	Typ automatického notcha (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Úroveň ANotch (typy 1 až 3: 1 až 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Od najmenšieho po najväčšie oneskorenie; oneskorenie sa pripočítava k latencii (zobrazenej v titulku).

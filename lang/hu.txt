@@ -369,3 +369,21 @@ en préparation (essai d'entrée disponible)	előkészületben (a bemenet tesztj
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	„I/Q” 3,5 mm-es sztereó jack aljzat hátul (kézikönyv): kösse a számítógép sztereó vonalbemenetére.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Közölt adatsebesség 48 kHz, várt sáv ±24 kHz; a szint és az I/Q sorrend nincs dokumentálva.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Használja az I/Q bemenet tesztjét (Beállítások > Diagnosztika), majd küldje el a naplót.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Jelenlegi: adaptív (ALE) — késleltetés ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	MI (RNNoise) — késleltetés ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klasszikus (Wiener) — késleltetés ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Továbbfejlesztett (MMSE-LSA) — késleltetés ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Jelenlegi: automatikus (FFT + sávzáró) — késleltetés ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Eredeti SDRLink (követő sávzáró) — késleltetés ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptív (NLMS) — késleltetés ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektrális (FFT) — késleltetés ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Zajcsökkentés (NR): típus és hozzáadott késleltetés
+Notch automatique (ANotch) : type et délai ajouté	Automatikus notch (ANotch): típus és hozzáadott késleltetés
+Niveau (types 1 à 3)	Szint (1–3. típus)
+Niveau %d	Szint %d
+Réduction de bruit et notch automatique (types de SDRLink)	Zajcsökkentés és automatikus notch (SDRLink típusok)
+Type de réduction de bruit (NR)	Zajcsökkentés típusa (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	NR szint (1–3. típus: 1–10)
+Type de notch automatique (ANotch)	Automatikus notch típusa (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch szint (1–3. típus: 1–10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	A legkisebbtől a legnagyobb késleltetésig; a késleltetés hozzáadódik a látenciához (a címsorban látható).

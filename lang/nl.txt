@@ -360,3 +360,20 @@ en préparation (essai d'entrée disponible)	in voorbereiding (ingangstest besch
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	"I/Q"-aansluiting 3,5 mm stereojack aan de achterkant (handleiding): aan te sluiten op de stereo-lijningang van de pc.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Opgegeven snelheid 48 kHz, verwachte band ±24 kHz; niveau en I/Q-volgorde niet gedocumenteerd.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Gebruik de I/Q-ingangstest (Instellingen > Diagnose) en verstuur daarna het logboek.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Huidig: adaptief (ALE) — vertraging ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	AI (RNNoise) — vertraging ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klassiek (Wiener) — vertraging ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Verbeterd (MMSE-LSA) — vertraging ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Huidig: automatisch (FFT + notchfilter) — vertraging ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Origineel SDRLink (volgend notchfilter) — vertraging ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptief (NLMS) — vertraging ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spectraal (FFT) — vertraging ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Ruisonderdrukking (NR): type en toegevoegde vertraging
+Notch automatique (ANotch) : type et délai ajouté	Automatisch notchfilter (ANotch): type en toegevoegde vertraging
+Niveau (types 1 à 3)	Niveau (types 1 tot 3)
+Réduction de bruit et notch automatique (types de SDRLink)	Ruisonderdrukking en automatisch notchfilter (SDRLink-types)
+Type de réduction de bruit (NR)	Type ruisonderdrukking (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	NR-niveau (types 1 tot 3: 1 tot 10)
+Type de notch automatique (ANotch)	Type automatisch notchfilter (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch-niveau (types 1 tot 3: 1 tot 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Van laagste naar hoogste vertraging; de vertraging komt bij de latentie (getoond in de titel).

@@ -370,3 +370,21 @@ en préparation (essai d'entrée disponible)	v pripravi (preizkus vhoda je na vo
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Vtičnica »I/Q« jack 3,5 mm stereo zadaj (priročnik): povežite s stereo linijskim vhodom računalnika.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Navedena hitrost 48 kHz, pričakovani pas ±24 kHz; raven in vrstni red I/Q nista dokumentirana.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Uporabite preizkus vhoda I/Q (Nastavitve > Diagnostika), nato pošljite dnevnik.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Trenutno: prilagodljiv (ALE) — zakasnitev ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	UI (RNNoise) — zakasnitev ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klasičen (Wiener) — zakasnitev ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Izboljšan (MMSE-LSA) — zakasnitev ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Trenutno: samodejen (FFT + pasovna zapora) — zakasnitev ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Izvirni SDRLink (sledilna pasovna zapora) — zakasnitev ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Prilagodljiv (NLMS) — zakasnitev ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektralen (FFT) — zakasnitev ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Zmanjšanje šuma (NR): vrsta in dodana zakasnitev
+Notch automatique (ANotch) : type et délai ajouté	Samodejni notch (ANotch): vrsta in dodana zakasnitev
+Niveau (types 1 à 3)	Raven (vrste 1 do 3)
+Niveau %d	Raven %d
+Réduction de bruit et notch automatique (types de SDRLink)	Zmanjšanje šuma in samodejni notch (vrste SDRLink)
+Type de réduction de bruit (NR)	Vrsta zmanjšanja šuma (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	Raven NR (vrste 1 do 3: 1 do 10)
+Type de notch automatique (ANotch)	Vrsta samodejnega notcha (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Raven ANotch (vrste 1 do 3: 1 do 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Od najmanjše do največje zakasnitve; zakasnitev se prišteje latenci (prikazani v naslovu).

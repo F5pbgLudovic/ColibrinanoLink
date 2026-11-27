@@ -363,3 +363,21 @@ en préparation (essai d'entrée disponible)	valmisteilla (tulon testi käytett�
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	»I/Q»-liitäntä, 3,5 mm stereojakki takana (käyttöohje): kytke tietokoneen stereo-linjatuloon.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Ilmoitettu nopeus 48 kHz, odotettu kaista ±24 kHz; tasoa ja I/Q-järjestystä ei ole dokumentoitu.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Käytä I/Q-tulon testiä (Asetukset > Diagnostiikka) ja lähetä sitten loki.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Nykyinen: adaptiivinen (ALE) — viive ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	Tekoäly (RNNoise) — viive ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klassinen (Wiener) — viive ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Parannettu (MMSE-LSA) — viive ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Nykyinen: automaattinen (FFT + kaistanesto) — viive ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Alkuperäinen SDRLink (seuraava kaistanesto) — viive ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptiivinen (NLMS) — viive ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektrinen (FFT) — viive ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Kohinanvaimennus (NR): tyyppi ja lisätty viive
+Notch automatique (ANotch) : type et délai ajouté	Automaattinen notch (ANotch): tyyppi ja lisätty viive
+Niveau (types 1 à 3)	Taso (tyypit 1–3)
+Niveau %d	Taso %d
+Réduction de bruit et notch automatique (types de SDRLink)	Kohinanvaimennus ja automaattinen notch (SDRLinkin tyypit)
+Type de réduction de bruit (NR)	Kohinanvaimennuksen tyyppi (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	NR-taso (tyypit 1–3: 1–10)
+Type de notch automatique (ANotch)	Automaattisen notchin tyyppi (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch-taso (tyypit 1–3: 1–10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Pienimmästä suurimpaan viiveeseen; viive lisätään latenssiin (näkyy otsikossa).

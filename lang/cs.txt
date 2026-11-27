@@ -363,3 +363,21 @@ en préparation (essai d'entrée disponible)	v přípravě (test vstupu je k dis
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Zdířka „I/Q“ jack 3,5 mm stereo vzadu (návod): propojte se stereo linkovým vstupem počítače.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Udávaná rychlost 48 kHz, očekávané pásmo ±24 kHz; úroveň a pořadí I/Q nejsou zdokumentovány.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Použijte test vstupu I/Q (Nastavení > Diagnostika) a poté odešlete deník.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Aktuální: adaptivní (ALE) — zpoždění ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	AI (RNNoise) — zpoždění ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klasický (Wiener) — zpoždění ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Vylepšený (MMSE-LSA) — zpoždění ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Aktuální: automatický (FFT + pásmová zádrž) — zpoždění ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Původní SDRLink (sledovací pásmová zádrž) — zpoždění ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptivní (NLMS) — zpoždění ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektrální (FFT) — zpoždění ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Redukce šumu (NR): typ a přidané zpoždění
+Notch automatique (ANotch) : type et délai ajouté	Automatický notch (ANotch): typ a přidané zpoždění
+Niveau (types 1 à 3)	Úroveň (typy 1 až 3)
+Niveau %d	Úroveň %d
+Réduction de bruit et notch automatique (types de SDRLink)	Redukce šumu a automatický notch (typy SDRLink)
+Type de réduction de bruit (NR)	Typ redukce šumu (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	Úroveň NR (typy 1 až 3: 1 až 10)
+Type de notch automatique (ANotch)	Typ automatického notche (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Úroveň ANotch (typy 1 až 3: 1 až 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Od nejmenšího po největší zpoždění; zpoždění se přičítá k latenci (zobrazené v titulku).

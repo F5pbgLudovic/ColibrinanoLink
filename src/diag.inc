@@ -24,7 +24,8 @@ static std::vector<UsbDev> usbEnum() {      // liste des peripheriques USB prese
     }
     SetupDiDestroyDeviceInfoList(h); return v;
 }
-static bool usbHas(const std::vector<UsbDev>& v, unsigned vid, unsigned pid) { for (auto& u : v) if (u.vid == vid && u.pid == pid) return true; return false; }
+static bool vpMatch(unsigned p0, unsigned p1, unsigned vid, unsigned pid) { return p0 && p0 == vid && (p1 == pid || (p1 == 0xFFFF && pid != 0x2500)); }   // 0xFFFF = tout produit de ce fabricant (SDRplay : toute la famille officielle, hors MSi2500 1DF7:2500)
+static bool usbHas(const std::vector<UsbDev>& v, unsigned vid, unsigned pid) { for (auto& u : v) if (vpMatch(vid, pid, u.vid, u.pid)) return true; return false; }
 static std::wstring readTextFile(const std::wstring& p, size_t maxBytes = 70000) {
     FILE* f = _wfopen(p.c_str(), L"rb"); if (!f) return L""; std::string b; char buf[4096]; size_t n; while ((n = fread(buf, 1, sizeof buf, f)) > 0 && b.size() < maxBytes) b.append(buf, n); fclose(f);
     if (b.size() >= 2 && (unsigned char)b[0] == 0xFF && (unsigned char)b[1] == 0xFE) return std::wstring((const wchar_t*)(b.data() + 2), (b.size() - 2) / 2);
@@ -39,7 +40,7 @@ static const SdrRef SDR_REFS[] = {
     { L"RX888 mk2 / mk3 (carte SDDC)", L"en préparation (essais par un tiers)", { L"USB 3 Cypress FX3 : 04B4:00F3 au démarrage, puis 04B4:00F1 après chargement du firmware.", L"ADC LTC2208 16 bits, flux 16 bits jusqu'à 135 MS/s ; horloge et gain par commandes USB.", L"Commandes documentées (MIT) : AA marche, AB arrêt, B2 horloge ADC, B6 atténuateur / VGA.", L"Pas encore branché : il manque un essai sur la vraie carte (utiliser l'export de diagnostic)." }, { { 0x04B4, 0x00F3 }, { 0x04B4, 0x00F1 }, { 0, 0 } } },
     { L"SDR 12 bits « MSI.SDR » (clone RSP1, AliExpress)", L"en préparation", { L"Puces Mirics MSi001 + MSi2500, USB 1DF7:2500, 12 bits, bande de 10 MHz.", L"10 kHz à 2 GHz annoncés ; plusieurs entrées d'antenne selon le vendeur (4 ou 5).", L"Pilote libre libmirisdr (GPL) ou API SDRplay : à choisir avant tout développement.", L"Un acheteur signale une annonce « 4 ports » non reconnue en USB : à vérifier d'abord." }, { { 0x1DF7, 0x2500 }, { 0, 0 }, { 0, 0 } } },
     { L"Xiegu G90 (sortie I/Q par carte son)", L"en préparation (essai d'entrée disponible)", { L"Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.", L"Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.", L"Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.", L"" }, { { 0, 0 }, { 0, 0 }, { 0, 0 } } },
-    { L"SDRplay RSP1A / RSPdx (officiels)", L"possible, non prévu", { L"12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.", L"Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).", L"", L"" }, { { 0, 0 }, { 0, 0 }, { 0, 0 } } },
+    { L"SDRplay RSP1A / RSPdx (officiels)", L"possible, non prévu", { L"12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.", L"Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).", L"", L"" }, { { 0x1DF7, 0xFFFF }, { 0, 0 }, { 0, 0 } } },
     { L"Airspy R2 / Mini", L"possible, non prévu", { L"12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.", L"Bibliothèque libairspy sous licence libre (BSD).", L"", L"" }, { { 0x1D50, 0x60A1 }, { 0, 0 }, { 0, 0 } } },
     { L"HackRF One", L"possible, non prévu", { L"8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.", L"Bibliothèque libhackrf sous licence libre (BSD).", L"", L"" }, { { 0x1D50, 0x6089 }, { 0, 0 }, { 0, 0 } } },
     { L"RTL-SDR (RTL2832U)", L"possible, non prévu", { L"8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.", L"librtlsdr sous licence GPL : à examiner avant toute diffusion.", L"", L"" }, { { 0x0BDA, 0x2832 }, { 0x0BDA, 0x2838 }, { 0, 0 } } } };
@@ -107,7 +108,7 @@ static void exportDiag() {      // ecrit un fichier texte a envoyer avec un comp
     o += std::wstring(L"Status: ") + g_status + L"\r\nWindow title: " + [] { wchar_t b[400] = {}; GetWindowTextW(g_hwnd, b, 400); return std::wstring(b); }() + L"\r\n";
     o += L"\r\n--- USB devices present (read only, none opened) ---\r\n";
     std::vector<UsbDev> usb = usbEnum();
-    for (auto& u : usb) { if (u.id.find(L"&MI_") != std::wstring::npos) continue; std::wstring known; for (auto& r : SDR_REFS) for (auto& p : r.vp) if (p[0] && p[0] == u.vid && p[1] == u.pid) known = std::wstring(L"   <== ") + r.name; o += W(L"%04X:%04X  ", u.vid, u.pid) + u.desc + L"  | " + u.mfg + L"  | service " + u.svc + L"  | " + u.id + known + L"\r\n"; }
+    for (auto& u : usb) { if (u.id.find(L"&MI_") != std::wstring::npos) continue; std::wstring known; for (auto& r : SDR_REFS) for (auto& p : r.vp) if (vpMatch(p[0], p[1], u.vid, u.pid)) known = std::wstring(L"   <== ") + r.name; o += W(L"%04X:%04X  ", u.vid, u.pid) + u.desc + L"  | " + u.mfg + L"  | service " + u.svc + L"  | " + u.id + known + L"\r\n"; }
     o += L"\r\n--- Audio inputs (capture endpoints, mix format) ---\r\n"; for (auto& di : aiList()) o += di.name + W(L"  |  %d ch  |  %d Hz\r\n", di.channels, di.rate);
     o += L"\r\n--- Audio outputs ---\r\n"; for (auto& d : AudioOut::listDevices()) o += d.second + L"\r\n";
     o += L"\r\n--- Settings (reglages.ini) ---\r\n" + readTextFile(g_ini) + L"\r\n";

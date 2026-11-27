@@ -411,3 +411,21 @@
 411|Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.
 412|Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.
 413|Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.
+414|Actuel : adaptatif (ALE) — délai ≈ 0 ms
+415|IA (RNNoise) — délai ≈ 20 ms
+416|Classique (Wiener) — délai ≈ 21 ms
+417|Amélioré (MMSE-LSA) — délai ≈ 21 ms
+418|Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms
+419|D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms
+420|Adaptatif (NLMS) — délai ≈ 0 ms
+421|Spectral (FFT) — délai ≈ 43 ms
+422|Réduction de bruit (NR) : type et délai ajouté
+423|Notch automatique (ANotch) : type et délai ajouté
+424|Niveau (types 1 à 3)
+425|Niveau %d
+426|Réduction de bruit et notch automatique (types de SDRLink)
+427|Type de réduction de bruit (NR)
+428|Niveau du NR (types 1 à 3 : 1 à 10)
+429|Type de notch automatique (ANotch)
+430|Niveau de l'ANotch (types 1 à 3 : 1 à 10)
+431|Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).

@@ -14,7 +14,7 @@ Le **Xiegu G90** a, à l'arrière, une prise **« I/Q signal output »** (jack s
 - Une **entrée ligne stéréo** du PC (prise bleue « Line In ») ou une **carte son USB stéréo**. L'entrée **micro mono ne convient pas** (une seule voie : I et Q ne peuvent pas être lus).
 
 ## Marche à suivre
-1. Télécharger **`ColibrinanoLink-1.02.zip`** sur <https://github.com/F5pbgLudovic/ColibrinanoLink/releases/latest>, le décompresser **en gardant le dossier `lang` à côté de l'exe**.
+1. Télécharger **`ColibrinanoLink-1.03.zip`** sur <https://github.com/F5pbgLudovic/ColibrinanoLink/releases/latest>, le décompresser **en gardant le dossier `lang` à côté de l'exe**.
 2. Relier la prise **I/Q** du G90 (à l'arrière, entre COMM et ACC) à l'entrée ligne du PC.
 3. Windows : *Paramètres > Système > Son > Entrée* (ou panneau « Enregistrement » classique) : sélectionner cette entrée, **niveau vers 60–80 %**, format **stéréo 48 000 Hz** si le choix existe. Si Windows refuse l'accès, activer *Paramètres > Confidentialité > Microphone > « Autoriser les applications de bureau »*.
 4. Allumer le G90 sur **une bande avec un signal stable**. Idéal : une **porteuse de radiodiffusion** ou un signal CW, en **mode AM ou CW**, réglé de façon que la porteuse soit environ **1 kHz AU-DESSUS de la fréquence affichée par le poste**. Noter : fréquence affichée, mode, fréquence réelle de la porteuse.
@@ -44,7 +44,7 @@ The **Xiegu G90** has a rear **"I/Q signal output"** (3.5 mm stereo jack) intend
 - A **stereo line input** on the PC (blue "Line In" jack) or a **stereo USB sound card**. A **mono microphone input is not suitable** (one channel only).
 
 ## Steps
-1. Download **`ColibrinanoLink-1.02.zip`** from <https://github.com/F5pbgLudovic/ColibrinanoLink/releases/latest> and unzip it **keeping the `lang` folder next to the exe**.
+1. Download **`ColibrinanoLink-1.03.zip`** from <https://github.com/F5pbgLudovic/ColibrinanoLink/releases/latest> and unzip it **keeping the `lang` folder next to the exe**.
 2. Connect the G90 **I/Q** jack (rear panel, between COMM and ACC) to the PC line input.
 3. Windows: *Settings > System > Sound > Input* (or the classic Recording panel): select that input, **level about 60–80 %**, **stereo 48,000 Hz** format if offered. If Windows refuses access, enable *Settings > Privacy > Microphone > "Let desktop apps access your microphone"*.
 4. Tune the G90 to **a band with a stable signal**. Ideal: a **broadcast carrier** or a CW signal, in **AM or CW mode**, set so that the carrier is about **1 kHz ABOVE the frequency shown by the radio**. Note: displayed frequency, mode, real carrier frequency.

@@ -1,0 +1,18 @@
+414|Bieżący: adaptacyjny (ALE) — opóźnienie ≈ 0 ms
+415|AI (RNNoise) — opóźnienie ≈ 20 ms
+416|Klasyczny (Wiener) — opóźnienie ≈ 21 ms
+417|Ulepszony (MMSE-LSA) — opóźnienie ≈ 21 ms
+418|Bieżący: automatyczny (FFT + filtr wycinający) — opóźnienie ≈ 0 ms
+419|Oryginalny SDRLink (śledzący filtr wycinający) — opóźnienie ≈ 0 ms
+420|Adaptacyjny (NLMS) — opóźnienie ≈ 0 ms
+421|Spektralny (FFT) — opóźnienie ≈ 43 ms
+422|Redukcja szumów (NR): typ i dodane opóźnienie
+423|Automatyczny notch (ANotch): typ i dodane opóźnienie
+424|Poziom (typy 1 do 3)
+425|Poziom %d
+426|Redukcja szumów i automatyczny notch (typy SDRLink)
+427|Typ redukcji szumów (NR)
+428|Poziom NR (typy 1 do 3: 1 do 10)
+429|Typ automatycznego notcha (ANotch)
+430|Poziom ANotch (typy 1 do 3: 1 do 10)
+431|Od najmniejszego do największego opóźnienia; opóźnienie dodaje się do latencji (widocznej w tytule).

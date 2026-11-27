@@ -368,3 +368,21 @@ en préparation (essai d'entrée disponible)	ruošiama (įvesties bandymas priei
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Galinis „I/Q“ 3,5 mm stereo lizdas (vadovas): jungti prie kompiuterio stereo linijinės įvesties.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Skelbiamas spartos dažnis 48 kHz, tikėtina juosta ±24 kHz; lygis ir I/Q tvarka nedokumentuoti.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Naudokite I/Q įvesties bandymą (Nustatymai > Diagnostika), tada išsiųskite žurnalą.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Dabartinis: adaptyvus (ALE) — vėlinimas ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	DI (RNNoise) — vėlinimas ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klasikinis (Wiener) — vėlinimas ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Patobulintas (MMSE-LSA) — vėlinimas ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Dabartinis: automatinis (FFT + notch filtras) — vėlinimas ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Originalus SDRLink (sekantys notch filtrai) — vėlinimas ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptyvus (NLMS) — vėlinimas ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektrinis (FFT) — vėlinimas ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Triukšmo mažinimas (NR): tipas ir pridėtas vėlinimas
+Notch automatique (ANotch) : type et délai ajouté	Automatinis notch (ANotch): tipas ir pridėtas vėlinimas
+Niveau (types 1 à 3)	Lygis (1–3 tipai)
+Niveau %d	Lygis %d
+Réduction de bruit et notch automatique (types de SDRLink)	Triukšmo mažinimas ir automatinis notch (SDRLink tipai)
+Type de réduction de bruit (NR)	Triukšmo mažinimo tipas (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	NR lygis (1–3 tipai: 1–10)
+Type de notch automatique (ANotch)	Automatinio notch tipas (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch lygis (1–3 tipai: 1–10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Nuo mažiausio iki didžiausio vėlinimo; vėlinimas pridedamas prie delsos (rodomos pavadinime).

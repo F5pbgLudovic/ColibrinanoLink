@@ -1,0 +1,18 @@
+414|Nykyinen: adaptiivinen (ALE) — viive ≈ 0 ms
+415|Tekoäly (RNNoise) — viive ≈ 20 ms
+416|Klassinen (Wiener) — viive ≈ 21 ms
+417|Parannettu (MMSE-LSA) — viive ≈ 21 ms
+418|Nykyinen: automaattinen (FFT + kaistanesto) — viive ≈ 0 ms
+419|Alkuperäinen SDRLink (seuraava kaistanesto) — viive ≈ 0 ms
+420|Adaptiivinen (NLMS) — viive ≈ 0 ms
+421|Spektrinen (FFT) — viive ≈ 43 ms
+422|Kohinanvaimennus (NR): tyyppi ja lisätty viive
+423|Automaattinen notch (ANotch): tyyppi ja lisätty viive
+424|Taso (tyypit 1–3)
+425|Taso %d
+426|Kohinanvaimennus ja automaattinen notch (SDRLinkin tyypit)
+427|Kohinanvaimennuksen tyyppi (NR)
+428|NR-taso (tyypit 1–3: 1–10)
+429|Automaattisen notchin tyyppi (ANotch)
+430|ANotch-taso (tyypit 1–3: 1–10)
+431|Pienimmästä suurimpaan viiveeseen; viive lisätään latenssiin (näkyy otsikossa).

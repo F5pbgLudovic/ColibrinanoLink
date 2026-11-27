@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <mutex>
 #include <stdint.h>
+#include <memory>
+#include "dnr.h"
 
 static const double PI = 3.14159265358979323846;
 
@@ -184,6 +186,9 @@ public:
     std::atomic<bool> notchOn{false}; std::atomic<float> notchHz{1000};
     std::atomic<float> notchF[10]; std::atomic<int> notchN{0}; std::atomic<float> notchBw{50};   // jusqu'a 10 notchs manuels
     std::atomic<bool> nbRfOn{false}, nbIfOn{false}; std::atomic<float> nbLevel{6}, nbIfLevel{6};
+    std::atomic<int> nrType{0}, nrLevel{5}, dnfType{0}, dnfLevel{5};     // type de DNR (0 = ALE d'origine, 1 IA, 2 Wiener, 3 MMSE-LSA) et de DNF (0 = AutoNotch d'origine, 1 d'origine SDRLink, 2 adaptatif, 3 spectral) ; niveaux 1 a 10
+    std::atomic<float> nrDelayMs{0}, dnfDelayMs{0};                     // retard theorique des types actifs (ms)
+    float fxDelayMs() const { return (nrOn.load() && nrType.load() ? nrDelayMs.load() : 0.f) + (anotchOn.load() && dnfType.load() && mode.load() != M_CW ? dnfDelayMs.load() : 0.f); }
     std::atomic<bool> nrOn{false}; std::atomic<float> nrAmount{0.5f};     // reduction de bruit (ALE)
     std::atomic<bool> anotchOn{false};                                   // notch automatique
     std::atomic<bool> afcOn{false};
@@ -220,6 +225,9 @@ private:
     bool conj_ = false;
     // AGC
     double env_ = 1e-4; double atk_ = 0, dec_ = 0; int hangN_ = 0, hangCnt_ = 0;
+    // DNR / DNF portes de SDRLink
+    std::unique_ptr<FxCore> nrFx_, dnfFx_; int nrFxType_ = 0, nrFxLevel_ = 0, dnfFxType_ = 0, dnfFxLevel_ = 0, fxRate_ = 0; bool nrFxReset_ = false, dnfFxReset_ = false;
+    double fxRun(std::unique_ptr<FxCore>& core, int& cur, int& curLvl, bool& needReset, bool isNr, int t, int lvl, double in);
     // detecteurs
     double dc_ = 0, samTheta_ = 0, samInt_ = 0; std::complex<double> prev_{1, 0};
     double afcW_ = 0, afcPh_ = 0;

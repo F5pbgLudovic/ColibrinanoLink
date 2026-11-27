@@ -360,3 +360,21 @@ en préparation (essai d'entrée disponible)	in preparazione (prova dell'ingress
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Presa «I/Q» jack stereo da 3,5 mm sul retro (manuale): da collegare all'ingresso line stereo del PC.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Velocità dichiarata 48 kHz, banda prevista ±24 kHz; livello e ordine I/Q non documentati.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Usare la prova dell'ingresso I/Q (Impostazioni > Diagnostica) poi inviare il registro.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Attuale: adattivo (ALE) — ritardo ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	IA (RNNoise) — ritardo ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Classico (Wiener) — ritardo ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Migliorato (MMSE-LSA) — ritardo ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Attuale: automatico (FFT + filtro notch) — ritardo ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Originale SDRLink (notch inseguitori) — ritardo ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adattivo (NLMS) — ritardo ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spettrale (FFT) — ritardo ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Riduzione del rumore (NR): tipo e ritardo aggiunto
+Notch automatique (ANotch) : type et délai ajouté	Notch automatico (ANotch): tipo e ritardo aggiunto
+Niveau (types 1 à 3)	Livello (tipi da 1 a 3)
+Niveau %d	Livello %d
+Réduction de bruit et notch automatique (types de SDRLink)	Riduzione del rumore e notch automatico (tipi di SDRLink)
+Type de réduction de bruit (NR)	Tipo di riduzione del rumore (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	Livello dell'NR (tipi da 1 a 3: da 1 a 10)
+Type de notch automatique (ANotch)	Tipo di notch automatico (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Livello dell'ANotch (tipi da 1 a 3: da 1 a 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Dal minore al maggiore ritardo; il ritardo si aggiunge alla latenza (mostrata nel titolo).

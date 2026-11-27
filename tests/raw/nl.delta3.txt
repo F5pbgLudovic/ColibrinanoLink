@@ -1,0 +1,18 @@
+414|Huidig: adaptief (ALE) — vertraging ≈ 0 ms
+415|AI (RNNoise) — vertraging ≈ 20 ms
+416|Klassiek (Wiener) — vertraging ≈ 21 ms
+417|Verbeterd (MMSE-LSA) — vertraging ≈ 21 ms
+418|Huidig: automatisch (FFT + notchfilter) — vertraging ≈ 0 ms
+419|Origineel SDRLink (volgend notchfilter) — vertraging ≈ 0 ms
+420|Adaptief (NLMS) — vertraging ≈ 0 ms
+421|Spectraal (FFT) — vertraging ≈ 43 ms
+422|Ruisonderdrukking (NR): type en toegevoegde vertraging
+423|Automatisch notchfilter (ANotch): type en toegevoegde vertraging
+424|Niveau (types 1 tot 3)
+425|Niveau %d
+426|Ruisonderdrukking en automatisch notchfilter (SDRLink-types)
+427|Type ruisonderdrukking (NR)
+428|NR-niveau (types 1 tot 3: 1 tot 10)
+429|Type automatisch notchfilter (ANotch)
+430|ANotch-niveau (types 1 tot 3: 1 tot 10)
+431|Van laagste naar hoogste vertraging; de vertraging komt bij de latentie (getoond in de titel).

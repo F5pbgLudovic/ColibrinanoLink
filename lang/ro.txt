@@ -353,3 +353,21 @@ en préparation (essai d'entrée disponible)	în pregătire (test de intrare dis
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Mufa «I/Q» jack stereo de 3,5 mm de pe spate (manual): de conectat la intrarea line stereo a PC-ului.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Rată anunțată 48 kHz, bandă așteptată ±24 kHz; nivelul și ordinea I/Q nu sunt documentate.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Folosiți testul de intrare I/Q (Setări > Diagnosticare), apoi trimiteți jurnalul.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Actual: adaptiv (ALE) — întârziere ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	IA (RNNoise) — întârziere ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Clasic (Wiener) — întârziere ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Îmbunătățit (MMSE-LSA) — întârziere ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Actual: automat (FFT + filtru notch) — întârziere ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Original SDRLink (notch cu urmărire) — întârziere ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptiv (NLMS) — întârziere ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spectral (FFT) — întârziere ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Reducerea zgomotului (NR): tip și întârziere adăugată
+Notch automatique (ANotch) : type et délai ajouté	Notch automat (ANotch): tip și întârziere adăugată
+Niveau (types 1 à 3)	Nivel (tipurile 1 la 3)
+Niveau %d	Nivel %d
+Réduction de bruit et notch automatique (types de SDRLink)	Reducerea zgomotului și notch automat (tipuri SDRLink)
+Type de réduction de bruit (NR)	Tipul reducerii zgomotului (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	Nivel NR (tipurile 1 la 3: 1 la 10)
+Type de notch automatique (ANotch)	Tipul notch-ului automat (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Nivel ANotch (tipurile 1 la 3: 1 la 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	De la cea mai mică la cea mai mare întârziere; întârzierea se adaugă la latență (afișată în titlu).

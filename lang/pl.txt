@@ -362,3 +362,21 @@ en préparation (essai d'entrée disponible)	w przygotowaniu (test wejścia dost
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Gniazdo „I/Q” jack 3,5 mm stereo z tyłu (instrukcja): połącz z wejściem liniowym stereo komputera.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Podana przepływność 48 kHz, oczekiwane pasmo ±24 kHz; poziom i kolejność I/Q nie są udokumentowane.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Użyj testu wejścia I/Q (Ustawienia > Diagnostyka), a następnie wyślij dziennik.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Bieżący: adaptacyjny (ALE) — opóźnienie ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	AI (RNNoise) — opóźnienie ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klasyczny (Wiener) — opóźnienie ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Ulepszony (MMSE-LSA) — opóźnienie ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Bieżący: automatyczny (FFT + filtr wycinający) — opóźnienie ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Oryginalny SDRLink (śledzący filtr wycinający) — opóźnienie ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptacyjny (NLMS) — opóźnienie ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektralny (FFT) — opóźnienie ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Redukcja szumów (NR): typ i dodane opóźnienie
+Notch automatique (ANotch) : type et délai ajouté	Automatyczny notch (ANotch): typ i dodane opóźnienie
+Niveau (types 1 à 3)	Poziom (typy 1 do 3)
+Niveau %d	Poziom %d
+Réduction de bruit et notch automatique (types de SDRLink)	Redukcja szumów i automatyczny notch (typy SDRLink)
+Type de réduction de bruit (NR)	Typ redukcji szumów (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	Poziom NR (typy 1 do 3: 1 do 10)
+Type de notch automatique (ANotch)	Typ automatycznego notcha (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Poziom ANotch (typy 1 do 3: 1 do 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Od najmniejszego do największego opóźnienia; opóźnienie dodaje się do latencji (widocznej w tytule).

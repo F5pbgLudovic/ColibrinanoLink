@@ -1,0 +1,18 @@
+414|Current: adaptive (ALE) — delay ≈ 0 ms
+415|AI (RNNoise) — delay ≈ 20 ms
+416|Classic (Wiener) — delay ≈ 21 ms
+417|Improved (MMSE-LSA) — delay ≈ 21 ms
+418|Current: automatic (FFT + notch) — delay ≈ 0 ms
+419|Original SDRLink (tracking notch) — delay ≈ 0 ms
+420|Adaptive (NLMS) — delay ≈ 0 ms
+421|Spectral (FFT) — delay ≈ 43 ms
+422|Noise reduction (NR): type and added delay
+423|Automatic notch (ANotch): type and added delay
+424|Level (types 1 to 3)
+425|Level %d
+426|Noise reduction and automatic notch (SDRLink types)
+427|Noise reduction type (NR)
+428|NR level (types 1 to 3: 1 to 10)
+429|Automatic notch type (ANotch)
+430|ANotch level (types 1 to 3: 1 to 10)
+431|From lowest to highest delay; the delay adds to the latency (shown in the title).

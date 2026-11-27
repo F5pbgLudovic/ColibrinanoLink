@@ -358,3 +358,20 @@ en préparation (essai d'entrée disponible)	under udvikling (indgangstest tilg�
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	"I/Q"-stik 3,5 mm stereojack på bagsiden (manual): skal sluttes til pc'ens stereolinjeindgang.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Oplyst hastighed 48 kHz, forventet bånd ±24 kHz; niveau og I/Q-rækkefølge er ikke dokumenteret.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Brug I/Q-indgangstesten (Indstillinger > Diagnosticering) og send derefter loggen.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Nuværende: adaptiv (ALE) — forsinkelse ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	AI (RNNoise) — forsinkelse ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klassisk (Wiener) — forsinkelse ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Forbedret (MMSE-LSA) — forsinkelse ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Nuværende: automatisk (FFT + notchfilter) — forsinkelse ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Original SDRLink (sporende notchfilter) — forsinkelse ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptiv (NLMS) — forsinkelse ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektral (FFT) — forsinkelse ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Støjreduktion (NR): type og tilføjet forsinkelse
+Notch automatique (ANotch) : type et délai ajouté	Automatisk notchfilter (ANotch): type og tilføjet forsinkelse
+Niveau (types 1 à 3)	Niveau (type 1 til 3)
+Réduction de bruit et notch automatique (types de SDRLink)	Støjreduktion og automatisk notchfilter (SDRLink-typer)
+Type de réduction de bruit (NR)	Type støjreduktion (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	NR-niveau (type 1 til 3: 1 til 10)
+Type de notch automatique (ANotch)	Type automatisk notchfilter (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch-niveau (type 1 til 3: 1 til 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Fra laveste til højeste forsinkelse; forsinkelsen lægges til latensen (vist i titlen).

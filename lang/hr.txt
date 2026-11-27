@@ -368,3 +368,21 @@ en préparation (essai d'entrée disponible)	u pripremi (ispitivanje ulaza je do
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	Utičnica »I/Q« jack 3,5 mm stereo straga (priručnik): spojite na stereo linijski ulaz računala.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Najavljena brzina 48 kHz, očekivani pojas ±24 kHz; razina i redoslijed I/Q nisu dokumentirani.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Upotrijebite ispitivanje I/Q ulaza (Postavke > Dijagnostika), zatim pošaljite dnevnik.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Trenutno: adaptivni (ALE) — odgoda ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	AI (RNNoise) — odgoda ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klasični (Wiener) — odgoda ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Poboljšani (MMSE-LSA) — odgoda ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Trenutno: automatski (FFT + pojasna brana) — odgoda ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Izvorni SDRLink (prateća pojasna brana) — odgoda ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptivni (NLMS) — odgoda ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektralni (FFT) — odgoda ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Smanjenje šuma (NR): vrsta i dodana odgoda
+Notch automatique (ANotch) : type et délai ajouté	Automatski notch (ANotch): vrsta i dodana odgoda
+Niveau (types 1 à 3)	Razina (vrste 1 do 3)
+Niveau %d	Razina %d
+Réduction de bruit et notch automatique (types de SDRLink)	Smanjenje šuma i automatski notch (vrste SDRLink)
+Type de réduction de bruit (NR)	Vrsta smanjenja šuma (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	Razina NR (vrste 1 do 3: 1 do 10)
+Type de notch automatique (ANotch)	Vrsta automatskog notcha (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Razina ANotch (vrste 1 do 3: 1 do 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Od najmanje do najveće odgode; odgoda se pribraja latenciji (prikazanoj u naslovu).

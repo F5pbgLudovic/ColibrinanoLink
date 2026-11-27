@@ -1,0 +1,18 @@
+414|Attuale: adattivo (ALE) — ritardo ≈ 0 ms
+415|IA (RNNoise) — ritardo ≈ 20 ms
+416|Classico (Wiener) — ritardo ≈ 21 ms
+417|Migliorato (MMSE-LSA) — ritardo ≈ 21 ms
+418|Attuale: automatico (FFT + filtro notch) — ritardo ≈ 0 ms
+419|Originale SDRLink (notch inseguitori) — ritardo ≈ 0 ms
+420|Adattivo (NLMS) — ritardo ≈ 0 ms
+421|Spettrale (FFT) — ritardo ≈ 43 ms
+422|Riduzione del rumore (NR): tipo e ritardo aggiunto
+423|Notch automatico (ANotch): tipo e ritardo aggiunto
+424|Livello (tipi da 1 a 3)
+425|Livello %d
+426|Riduzione del rumore e notch automatico (tipi di SDRLink)
+427|Tipo di riduzione del rumore (NR)
+428|Livello dell'NR (tipi da 1 a 3: da 1 a 10)
+429|Tipo di notch automatico (ANotch)
+430|Livello dell'ANotch (tipi da 1 a 3: da 1 a 10)
+431|Dal minore al maggiore ritardo; il ritardo si aggiunge alla latenza (mostrata nel titolo).

@@ -6,7 +6,7 @@
 Auteur / author : F5PBG — licence MIT. Contact : f5pbg29@gmail.com
 
 ## Télécharger / Download
-Dernière version : onglet **Releases** (`ColibrinanoLink-1.02.zip` = `ColibrinanoLink.exe` + `ftd2xx.dll` + dossier `lang` + `LISEZMOI.txt`). Aucun installateur : décompresser (en gardant le dossier `lang` à côté de l'exe) et lancer. / Latest build: **Releases** tab; unzip (keep the `lang` folder next to the exe) and run.
+Dernière version : onglet **Releases** (`ColibrinanoLink-1.03.zip` = `ColibrinanoLink.exe` + `ftd2xx.dll` + dossier `lang` + `LISEZMOI.txt`). Aucun installateur : décompresser (en gardant le dossier `lang` à côté de l'exe) et lancer. / Latest build: **Releases** tab; unzip (keep the `lang` folder next to the exe) and run.
 
 ## Fonctions / Features
 | FR | EN |
@@ -14,6 +14,7 @@ Dernière version : onglet **Releases** (`ColibrinanoLink-1.02.zip` = `Colibrina
 | Spectre + cascade RF (heures), spectre + cascade audio, S-mètre (lissage réglable), zoom linéaire, bande entière affichée au choix d'une bande, liseret rouge sur les bandes amateurs et la CB | RF spectrum + waterfall (time stamps), AF spectrum + waterfall, S-meter (adjustable smoothing), linear zoom, whole band shown when a band is chosen, red strip over amateur and CB bands |
 | Modes LSB USB CW DIG AM SAM FM, **AGC par mode et par vitesse (attaque, décroissance, maintien)**, **4 filtres rapides par mode**, NR, NB RF/IF, AFC, notch, AutoNotch, squelch | Modes LSB USB CW DIG AM SAM FM, **AGC per mode and speed (attack, decay, hang)**, **4 quick filters per mode**, NR, NB RF/IF, AFC, notch, AutoNotch, squelch |
 | **8 palettes de cascade, 6 styles de spectre**, fenêtres FFT (11), égaliseur 10 bandes, FreqMgr (bandes comme HDSDR), clavier de fréquence + Mem | **8 waterfall palettes, 6 spectrum styles**, FFT windows (11), 10-band equalizer, FreqMgr (HDSDR-style bands), frequency keypad + Mem |
+| **NR et ANotch : tous les types de SDRLink** (IA RNNoise, Wiener, MMSE-LSA ; d'origine, adaptatif NLMS, spectral), classés par délai ajouté, avec le type « actuel » à latence nulle conservé | **NR and ANotch: every SDRLink type** (AI RNNoise, Wiener, MMSE-LSA; original, NLMS adaptive, spectral), sorted by added delay, current zero-delay type kept |
 | **Réglages à onglets** (Options > Réglages) | **Tabbed settings** (Options > Reglages) |
 | **Gain de réception par bande** + **réglage automatique** (l'opérateur règle la boîte de couplage avant chaque bande, le programme n'émet jamais) | **Gain per band** + **automatic setting** (the operator adjusts the antenna tuner before each band, the program never transmits) |
 | REC audio → MP3 (pause, stop, dossier au clic droit) ; fermeture pendant un REC : demande d'enregistrer le QSO | Audio REC → MP3 (pause, stop, folder on right-click); closing during a REC asks to save the QSO |
@@ -23,8 +24,10 @@ Dernière version : onglet **Releases** (`ColibrinanoLink-1.02.zip` = `Colibrina
 | **23 langues** comme SDRLink (Options > Langue) | **23 languages** like SDRLink (Options > Langue) |
 | **Diagnostic** : export d'un journal (USB, réglages, événements), liste des récepteurs SDR connus | **Diagnostic**: log export (USB, settings, events), list of known SDR receivers |
 
+**Spectre** : clic gauche maintenu + glisser = déplace la vue (zoom requis), clic simple = accord ; bouton USER = retrouve la largeur personnalisée. / **Spectrum**: hold + drag moves the view (zoom needed), simple click tunes; USER button recalls the custom passband.
+
 ## Autres récepteurs (RX888, MSI.SDR…) / Other receivers
-Seule la ColibriNANO est prise en charge. Le **RX888 mk2/mk3** et la clé 12 bits **« MSI.SDR »** (clone RSP1, AliExpress) sont documentés et détectés (liste USB, sans rien ouvrir) pour préparer un pilote. **Vous avez l'un de ces matériels et voulez aider ? Suivez [ESSAIS-AUTRES-RECEPTEURS.md](ESSAIS-AUTRES-RECEPTEURS.md) et envoyez le rapport à f5pbg29@gmail.com.**
+Seule la ColibriNANO est prise en charge. Le **RX888 mk2/mk3** et la clé 12 bits **« MSI.SDR »** (clone RSP1, AliExpress) sont documentés et détectés (liste USB, sans rien ouvrir) pour préparer un pilote ; les **SDRplay** (RSP1B…) sont aussi détectés. **Vous avez l'un de ces matériels et voulez aider ? Suivez [ESSAIS-AUTRES-RECEPTEURS.md](ESSAIS-AUTRES-RECEPTEURS.md) et envoyez le rapport à f5pbg29@gmail.com.**
 Only the ColibriNANO is supported. The **RX888 mk2/mk3** and the 12-bit **"MSI.SDR"** key (RSP1 clone) are documented and detected (USB list, nothing is opened) to prepare a driver. **Own one and want to help? Follow [ESSAIS-AUTRES-RECEPTEURS.md](ESSAIS-AUTRES-RECEPTEURS.md) and send the report to f5pbg29@gmail.com.**
 
 **Xiegu G90** (sortie « I/Q » sur l'entrée ligne du PC) : l'onglet Diagnostic propose un **essai d'entrée I/Q** en lecture seule (niveaux, ordre I/Q, réjection d'image) → [ESSAI-XIEGU-G90.md](ESSAI-XIEGU-G90.md). / **Xiegu G90** ("I/Q" output into the PC line input): the Diagnostic tab offers a read-only **I/Q input test** (levels, I/Q order, image rejection) → [ESSAI-XIEGU-G90.md](ESSAI-XIEGU-G90.md).

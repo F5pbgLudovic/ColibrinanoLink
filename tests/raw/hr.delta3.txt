@@ -1,0 +1,18 @@
+414|Trenutno: adaptivni (ALE) — odgoda ≈ 0 ms
+415|AI (RNNoise) — odgoda ≈ 20 ms
+416|Klasični (Wiener) — odgoda ≈ 21 ms
+417|Poboljšani (MMSE-LSA) — odgoda ≈ 21 ms
+418|Trenutno: automatski (FFT + pojasna brana) — odgoda ≈ 0 ms
+419|Izvorni SDRLink (prateća pojasna brana) — odgoda ≈ 0 ms
+420|Adaptivni (NLMS) — odgoda ≈ 0 ms
+421|Spektralni (FFT) — odgoda ≈ 43 ms
+422|Smanjenje šuma (NR): vrsta i dodana odgoda
+423|Automatski notch (ANotch): vrsta i dodana odgoda
+424|Razina (vrste 1 do 3)
+425|Razina %d
+426|Smanjenje šuma i automatski notch (vrste SDRLink)
+427|Vrsta smanjenja šuma (NR)
+428|Razina NR (vrste 1 do 3: 1 do 10)
+429|Vrsta automatskog notcha (ANotch)
+430|Razina ANotch (vrste 1 do 3: 1 do 10)
+431|Od najmanje do najveće odgode; odgoda se pribraja latenciji (prikazanoj u naslovu).

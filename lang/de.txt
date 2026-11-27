@@ -360,3 +360,21 @@ en préparation (essai d'entrée disponible)	in Vorbereitung (Eingangstest verf�
 Prise « I/Q » jack 3,5 mm stéréo à l'arrière (manuel) : à relier à l'entrée ligne stéréo du PC.	„I/Q“-Buchse 3,5-mm-Stereoklinke auf der Rückseite (Handbuch): mit dem Stereo-Line-Eingang des PCs zu verbinden.
 Débit annoncé 48 kHz, bande attendue ±24 kHz ; niveau et ordre I/Q non documentés.	Angegebene Rate 48 kHz, erwartetes Band ±24 kHz; Pegel und I/Q-Reihenfolge nicht dokumentiert.
 Utiliser l'essai d'entrée I/Q (Réglages > Diagnostic) puis envoyer le journal.	Den I/Q-Eingangstest verwenden (Einstellungen > Diagnose) und dann das Protokoll senden.
+Actuel : adaptatif (ALE) — délai ≈ 0 ms	Aktuell: adaptiv (ALE) — Verzögerung ≈ 0 ms
+IA (RNNoise) — délai ≈ 20 ms	KI (RNNoise) — Verzögerung ≈ 20 ms
+Classique (Wiener) — délai ≈ 21 ms	Klassisch (Wiener) — Verzögerung ≈ 21 ms
+Amélioré (MMSE-LSA) — délai ≈ 21 ms	Verbessert (MMSE-LSA) — Verzögerung ≈ 21 ms
+Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms	Aktuell: automatisch (FFT + Notch) — Verzögerung ≈ 0 ms
+D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms	Original SDRLink (nachführender Notch) — Verzögerung ≈ 0 ms
+Adaptatif (NLMS) — délai ≈ 0 ms	Adaptiv (NLMS) — Verzögerung ≈ 0 ms
+Spectral (FFT) — délai ≈ 43 ms	Spektral (FFT) — Verzögerung ≈ 43 ms
+Réduction de bruit (NR) : type et délai ajouté	Rauschminderung (NR): Typ und zusätzliche Verzögerung
+Notch automatique (ANotch) : type et délai ajouté	Automatischer Notch (ANotch): Typ und zusätzliche Verzögerung
+Niveau (types 1 à 3)	Stufe (Typen 1 bis 3)
+Niveau %d	Stufe %d
+Réduction de bruit et notch automatique (types de SDRLink)	Rauschminderung und automatischer Notch (SDRLink-Typen)
+Type de réduction de bruit (NR)	Rauschminderungstyp (NR)
+Niveau du NR (types 1 à 3 : 1 à 10)	NR-Stufe (Typen 1 bis 3: 1 bis 10)
+Type de notch automatique (ANotch)	Typ des automatischen Notch (ANotch)
+Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch-Stufe (Typen 1 bis 3: 1 bis 10)
+Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Von der geringsten zur größten Verzögerung; die Verzögerung addiert sich zur Latenz (im Titel angezeigt).
