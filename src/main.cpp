@@ -1035,7 +1035,6 @@ static void drawDial(HDC dc) {
     POINT n = pt(frac(val), rad - 6);
     if (G) { gp::Pen sh(gp::Color(90, 0, 0, 0), 3.f); G->DrawLine(&sh, (float)cx + 1, (float)cy + 1, (float)n.x + 1, (float)n.y + 1); gp::Pen nd(gp::Color(255, 240, 245, 255), 1.8f); nd.SetEndCap(gp::LineCapRound); G->DrawLine(&nd, (float)cx, (float)cy, (float)n.x, (float)n.y);
         gp::SolidBrush pb(gp::Color(255, 170, 215, 255)); G->FillEllipse(&pb, (float)cx - 5.f, (float)cy - 5.f, 10.f, 10.f); G->Flush(gp::FlushIntentionSync); }
-    RECT pbR = { r.left + 2, r.top + 2, r.left + 40, r.top + 18 }; gRoundBox(pbR, 0.5f, RGB(28, 46, 120), RGB(22, 38, 108), RGB(60, 90, 180)); txt(dc, (pbR.left + pbR.right) / 2, pbR.top + 1, L"Peak", RGB(235, 235, 255), fTiny, TA_CENTER);
     txt(dc, r.left + 46, r.bottom - 34, L"S-units", RGB(230, 230, 230), fDial); txt(dc, r.left + 46, r.bottom - 22, L"Squelch", RGB(230, 230, 230), fDial);
 }
 static void drawMeter(HDC dc) {
