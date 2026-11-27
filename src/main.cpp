@@ -32,7 +32,7 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #define APP_VER   L"1.00"
-#define APP_TITLE L"ColibrinanoLink 1.04 @F5PBG 2026"
+#define APP_TITLE L"ColibrinanoLink 1.05 @F5PBG 2026"
 
 // ================= etat global =================
 static ColibriDevice g_dev;
@@ -1130,6 +1130,11 @@ static void paint(HDC wdc, int W_, int H_) {
     RECT all = { 0, 0, W_, H_ }; fillR(dc, all, RGB(0, 0, 0)); SetBkMode(dc, TRANSPARENT);
     gp::Graphics gr(dc); gr.SetSmoothingMode(gp::SmoothingModeAntiAlias); gr.SetPixelOffsetMode(gp::PixelOffsetModeHalf); gr.SetCompositingQuality(gp::CompositingQualityHighQuality); G = &gr;
     drawWaterfall(dc); drawScale(dc); drawSpectrum(dc);
+    if (!g_running) {   // indicateur permanent : pas de reception (cle / recepteur absent ou arrete), rien n'est bloque
+        int cx = (R_spec.left + R_spec.right) / 2, cy = (R_spec.top + R_spec.bottom) / 2 - 18;
+        txt(dc, cx + 2, cy + 2, L"SANS RÉCEPTION", RGB(0, 0, 0), fBig, TA_CENTER); txt(dc, cx, cy, L"SANS RÉCEPTION", RGB(255, 40, 40), fBig, TA_CENTER);
+        txt(dc, cx + 1, cy + 41, L"Clé / récepteur absent ou arrêté (la télécommande du poste reste active)", RGB(0, 0, 0), fSmall, TA_CENTER); txt(dc, cx, cy + 40, L"Clé / récepteur absent ou arrêté (la télécommande du poste reste active)", RGB(255, 120, 120), fSmall, TA_CENTER);
+    }
     fillR(dc, R_bot, RGB(0, 0, 0));
     lineD(dc, 0, R_bot.top, W_, R_bot.top, RGB(90, 90, 90));
     drawDial(dc); drawMeter(dc); drawFreq(dc);
