@@ -1,0 +1,1 @@
+434|No reception (key missing or stopped): no command is sent to the transceiver

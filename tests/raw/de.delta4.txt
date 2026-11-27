@@ -1,0 +1,2 @@
+432|Verbindung zu HamRadioLink nicht möglich (%hs:%d).\n\nPrüfen Sie, ob HamRadioLink gestartet ist und sein IP-Server auf diesem Port aktiviert ist (in HamRadioLink).\nDer Port wird unter Optionen > Einstellungen > Gerät geändert.\n\nJa = nicht mehr versuchen, sich mit HamRadioLink zu verbinden\nNein = weiter versuchen
+433|nicht verbunden (IP-Server aktiviert?)

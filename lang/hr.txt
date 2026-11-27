@@ -386,3 +386,6 @@ Niveau du NR (types 1 à 3 : 1 à 10)	Razina NR (vrste 1 do 3: 1 do 10)
 Type de notch automatique (ANotch)	Vrsta automatskog notcha (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Razina ANotch (vrste 1 do 3: 1 do 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Od najmanje do najveće odgode; odgoda se pribraja latenciji (prikazanoj u naslovu).
+Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer	Povezivanje s HamRadioLink nije moguće (%hs:%d).\n\nProvjerite je li HamRadioLink pokrenut i je li njegov IP poslužitelj omogućen na ovom portu (u HamRadioLink).\nPort se mijenja u Opcije > Postavke > Radio.\n\nDa = više ne pokušavaj povezati se s HamRadioLink\nNe = nastavi pokušavati
+non connecté (serveur IP activé ?)	nije povezano (IP poslužitelj omogućen?)
+Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste	Nema prijema (ključ nedostaje ili je zaustavljen): primopredajniku se ne šalje nijedna naredba

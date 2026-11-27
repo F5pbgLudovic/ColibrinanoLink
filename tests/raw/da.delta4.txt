@@ -1,0 +1,2 @@
+432|Kan ikke oprette forbindelse til HamRadioLink (%hs:%d).\n\nKontrollér, at HamRadioLink er startet, og at dens IP-server er aktiveret på denne port (i HamRadioLink).\nPorten ændres under Indstillinger > Opsætning > Radio.\n\nJa = stop med at forsøge at oprette forbindelse til HamRadioLink\nNej = fortsæt med at forsøge
+433|ikke forbundet (IP-server aktiveret?)

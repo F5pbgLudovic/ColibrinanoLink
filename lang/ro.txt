@@ -371,3 +371,6 @@ Niveau du NR (types 1 à 3 : 1 à 10)	Nivel NR (tipurile 1 la 3: 1 la 10)
 Type de notch automatique (ANotch)	Tipul notch-ului automat (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Nivel ANotch (tipurile 1 la 3: 1 la 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	De la cea mai mică la cea mai mare întârziere; întârzierea se adaugă la latență (afișată în titlu).
+Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer	Conectarea la HamRadioLink nu este posibilă (%hs:%d).\n\nVerificați dacă HamRadioLink este pornit și dacă serverul său IP este activat pe acest port (în HamRadioLink).\nPortul se schimbă în Opțiuni > Setări > Stație.\n\nDa = nu mai încerca să te conectezi la HamRadioLink\nNu = continuă să încerci
+non connecté (serveur IP activé ?)	neconectat (server IP activat?)
+Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste	Fără recepție (cheia lipsește sau este oprită): nicio comandă nu este trimisă transceiverului

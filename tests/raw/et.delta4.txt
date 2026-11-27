@@ -1,0 +1,2 @@
+432|HamRadioLinkiga ei saa ühendust (%hs:%d).\n\nKontrollige, et HamRadioLink töötab ja selle IP-server on sellel pordil lubatud (HamRadioLinkis).\nPorti muudetakse menüüs Valikud > Seaded > Raadio.\n\nJah = ära enam proovi HamRadioLinkiga ühenduda\nEi = jätka proovimist
+433|ühendus puudub (IP-server lubatud?)

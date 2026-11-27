@@ -1,0 +1,1 @@
+434|Ni sprejema (ključ manjka ali je ustavljen): oddajniku-sprejemniku se ne pošilja noben ukaz

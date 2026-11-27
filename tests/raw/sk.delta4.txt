@@ -1,0 +1,2 @@
+432|Nepodarilo sa pripojiť k HamRadioLink (%hs:%d).\n\nSkontrolujte, či je HamRadioLink spustený a či je na tomto porte zapnutý jeho server IP (v HamRadioLink).\nPort sa mení v Možnosti > Nastavenia > Rádio.\n\nÁno = prestať sa pripájať k HamRadioLink\nNie = pokračovať v skúšaní
+433|nepripojené (server IP zapnutý?)

@@ -1,0 +1,1 @@
+434|Žiadny príjem (kľúč chýba alebo je zastavený): do transceivera sa neposiela žiadny príkaz

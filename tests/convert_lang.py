@@ -19,7 +19,7 @@ for code in codes:
     use = rp
     tr = {}
     extra = ''
-    for suf in ('.delta.txt', '.delta2.txt', '.delta3.txt'):
+    for suf in ('.delta.txt', '.delta2.txt', '.delta3.txt', '.delta4.txt', '.delta5.txt'):
         dl = os.path.join(rawdir, code + suf)
         if os.path.exists(dl): extra += chr(10) + io.open(dl, encoding='utf-8').read()
     for l in (io.open(use, encoding='utf-8').read() + chr(10) + extra).split(chr(10)):

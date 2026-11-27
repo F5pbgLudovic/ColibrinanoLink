@@ -66,3 +66,5 @@ Réalignement/gain « toutes les bandes » sur le poste (non essayé), PTT en é
 
 ## Premier rapport d'essayeur (2026-11-27, version 1.01)
 Utilisateur francophone, Windows 11 (build 26200), **SDRplay RSP1B officiel 1DF7:3050 (pilote WinUSB installe)**, FTdx10 + HamRadioLink. Rapport : ftd2xx.dll introuvable (exe lance sans dll, normal sans ColibriNANO), HamRadioLink 'connected 0' alors qu'il l'etait cote HamRadioLink (verifier port 7809 / serveur IP actif). 1.03 detecte toute la famille SDRplay (VID 1DF7 hors MSi2500, pMatch 0xFFFF). Piste : support RSP1B via l'API officielle sdrplay_api (DLL proprietaire, licence a verifier) ; rien d'ecrit.
+
+Etat local : dist = 1.04 (alerte HamRadioLink, pas de commande au poste sans reception), NON publiee ; derniere release GitHub = 1.03.

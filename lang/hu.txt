@@ -387,3 +387,6 @@ Niveau du NR (types 1 à 3 : 1 à 10)	NR szint (1–3. típus: 1–10)
 Type de notch automatique (ANotch)	Automatikus notch típusa (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch szint (1–3. típus: 1–10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	A legkisebbtől a legnagyobb késleltetésig; a késleltetés hozzáadódik a látenciához (a címsorban látható).
+Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer	Nem sikerült csatlakozni a HamRadioLinkhez (%hs:%d).\n\nEllenőrizze, hogy a HamRadioLink fut-e, és hogy az IP-kiszolgálója be van-e kapcsolva ezen a porton (a HamRadioLinkben).\nA port az Opciók > Beállítások > Rádió menüben módosítható.\n\nIgen = ne próbáljon többé csatlakozni a HamRadioLinkhez\nNem = próbálkozás folytatása
+non connecté (serveur IP activé ?)	nincs kapcsolat (IP-kiszolgáló bekapcsolva?)
+Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste	Nincs vétel (a kulcs hiányzik vagy le van állítva): nem megy parancs az adóvevőnek

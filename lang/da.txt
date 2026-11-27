@@ -375,3 +375,6 @@ Niveau du NR (types 1 à 3 : 1 à 10)	NR-niveau (type 1 til 3: 1 til 10)
 Type de notch automatique (ANotch)	Type automatisk notchfilter (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch-niveau (type 1 til 3: 1 til 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Fra laveste til højeste forsinkelse; forsinkelsen lægges til latensen (vist i titlen).
+Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer	Kan ikke oprette forbindelse til HamRadioLink (%hs:%d).\n\nKontrollér, at HamRadioLink er startet, og at dens IP-server er aktiveret på denne port (i HamRadioLink).\nPorten ændres under Indstillinger > Opsætning > Radio.\n\nJa = stop med at forsøge at oprette forbindelse til HamRadioLink\nNej = fortsæt med at forsøge
+non connecté (serveur IP activé ?)	ikke forbundet (IP-server aktiveret?)
+Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste	Ingen modtagelse (nøglen mangler eller er stoppet): ingen kommando sendes til transceiveren

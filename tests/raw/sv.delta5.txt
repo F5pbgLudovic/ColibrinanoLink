@@ -1,0 +1,1 @@
+434|Ingen mottagning (nyckeln saknas eller är stoppad): inget kommando skickas till transceivern

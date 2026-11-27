@@ -32,7 +32,7 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #define APP_VER   L"1.00"
-#define APP_TITLE L"ColibrinanoLink 1.03 @F5PBG 2026"
+#define APP_TITLE L"ColibrinanoLink 1.04 @F5PBG 2026"
 
 // ================= etat global =================
 static ColibriDevice g_dev;
@@ -80,6 +80,7 @@ static int g_nrType = 0, g_nrLevel = 5, g_dnfType = 0, g_dnfLevel = 5;   // DNR 
 static const wchar_t* const NR_TYPE_NAMES[4] = { L"Actuel : adaptatif (ALE) — délai ≈ 0 ms", L"IA (RNNoise) — délai ≈ 20 ms", L"Classique (Wiener) — délai ≈ 21 ms", L"Amélioré (MMSE-LSA) — délai ≈ 21 ms" };
 static const wchar_t* const DNF_TYPE_NAMES[4] = { L"Actuel : automatique (FFT + coupe-bande) — délai ≈ 0 ms", L"D'origine SDRLink (coupe-bande suiveurs) — délai ≈ 0 ms", L"Adaptatif (NLMS) — délai ≈ 0 ms", L"Spectral (FFT) — délai ≈ 43 ms" };
 static void applyFx() { g_rx.nrType = g_nrType; g_rx.nrLevel = g_nrLevel; g_rx.dnfType = g_dnfType; g_rx.dnfLevel = g_dnfLevel; }
+static const DWORD g_appT0 = GetTickCount();           // heure de lancement (alerte HamRadioLink)
 static bool g_gainAutoOn = false; static double g_gainTarget = -90;   // reglage automatique du gain par bande en cours ; niveau de bruit vise (dBFS par bin)
 static int g_palSel = 0, g_specStyle = 0;            // palette de la cascade, style du spectre
 static const wchar_t* const PAL_NAMES[8] = { L"Classique (bleu, vert, jaune, rouge)", L"Arc-en-ciel", L"Chaud (noir, rouge, jaune, blanc)", L"Gris (noir et blanc)", L"Phosphore vert", L"Glace (bleu et cyan)", L"Plasma (violet, orange, jaune)", L"Ambre" };
@@ -286,6 +287,7 @@ static double snapStep(double f) { double st = (double)g_step; return floor(f / 
 static void userTune(double f) {
     f = clampf(f, 10000, MAXF);
     if (g_tuneLock) { g_status = L"Accord verrouillé (Maj+T pour déverrouiller)"; return; }
+    if (!g_running && g_hrlOn && g_hrlConn && g_hrlCtl) { g_status = L"Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste"; return; }      // sans reception (pas de cle, ou arretee) on ne commande pas le poste
     if (!g_sync) {      // Sync coupe : accord libre dans la bande visible, aucune commande envoyee au poste
         double fs0 = ColibriDevice::rateHz(g_rateCode); if (g_ifMode) f = clampf(f, g_lo - 0.36 * fs0, g_lo + 0.36 * fs0);
         setRx(f); return;
@@ -531,7 +533,7 @@ static std::string radioModeName(int m, bool alt = false) {   // nom de mode acc
 
 
 static void radioSetMode(int m, bool alt) {   // mode du VFO choisi (A : « Mode », B : « Mode2 » ; Sync et Piloter requis)
-    if (!(g_sync && g_hrlCtl && g_hrlConn)) return;
+    if (!(g_sync && g_hrlCtl && g_hrlConn && g_running)) return;
     std::string nm = radioModeName(m, alt);
     std::lock_guard<std::mutex> l(g_hrlMu); if (g_vfoB) g_setModeBReq = nm; else g_setModeReq = nm;
 }
@@ -1118,7 +1120,7 @@ static std::wstring buildTitle() {
         t += W(L"perdus : %llu", (unsigned long long)(g_dev.overruns() - g_lostBase)); t += W(L"  |  %s%s", MODE_W[g_rx.mode.load()], g_rx.invert.load() ? trw(L" miroir").c_str() : L"");
     } else t += L"  |  " + trw(g_status);
     if (g_hrlOn) { std::string rm; { std::lock_guard<std::mutex> l(g_hrlMu); rm = g_radioMode; }
-        t += L"  |  " + (g_hrlConn ? W(L"HamRadioLink : %s %lld Hz %s", g_hrlCtl ? trw(L"pilotage").c_str() : trw(L"lecture").c_str(), (long long)g_radioHz.load(), widen(rm).c_str()) : W(L"HamRadioLink : %s", trw(L"connexion…").c_str())); }
+        t += L"  |  " + (g_hrlConn ? W(L"HamRadioLink : %s %lld Hz %s", g_hrlCtl ? trw(L"pilotage").c_str() : trw(L"lecture").c_str(), (long long)g_radioHz.load(), widen(rm).c_str()) : W(L"HamRadioLink : %s", (GetTickCount() - g_appT0 > 12000 ? trw(L"non connecté (serveur IP activé ?)") : trw(L"connexion…")).c_str())); }
     if (!g_running && g_status.find(L"rreur") == std::wstring::npos) return t;
     if (g_running && g_status.find(L"Enregistrement") != std::wstring::npos) t += L"  |  " + g_status;
     return t;
@@ -1772,6 +1774,8 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         { static bool gqInit = false, gqDone = false; static DWORD gqT = 0; static wchar_t gq[8] = {}; if (!gqInit) { gqInit = true; GetEnvironmentVariableW(L"COLIBRI_GAINQ", gq, 8); gqT = GetTickCount(); } if (gq[0] && !gqDone && g_running && GetTickCount() - gqT > 10000) { gqDone = true; gainAutoStart(false); } }   // essai : mesure automatique du gain de la bande en cours
         { static bool dgInit = false, dgDone = false; static DWORD dgT = 0; static wchar_t dg[8] = {}; if (!dgInit) { dgInit = true; GetEnvironmentVariableW(L"COLIBRI_DIAG", dg, 8); dgT = GetTickCount(); } if (dg[0] && !dgDone && GetTickCount() - dgT > 6000) { dgDone = true; wchar_t ai[4] = {}; if (GetEnvironmentVariableW(L"COLIBRI_AITEST", ai, 4)) { auto dv = aiList(); if (!dv.empty()) { InTest tt; aiRun(dv[0].id, 2.0, tt); aiLog(tt, dv[0].name); std::wstring rp = aiReport(tt, dv[0].name); logEv(L"report ok"); } } exportDiag(); } }   // essai : exporte le diagnostic
         { static bool fxInit = false; if (!fxInit) { fxInit = true; wchar_t fx[8] = {}; if (GetEnvironmentVariableW(L"COLIBRI_FXON", fx, 8)) { g_rx.nrOn = true; g_rx.anotchOn = true; } } }   // essai : active NR et ANotch au demarrage
+        { static bool hrShown = false; if (!hrShown && g_hrlOn && !g_hrlConn && GetTickCount() - g_appT0 > 12000 && GetForegroundWindow() == g_hwnd && !g_optWnd) {      // HamRadioLink active mais injoignable : alerte (une seule fois par lancement)
+            hrShown = true; int r = MessageBoxW(g_hwnd, W(L"Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer", g_hrlHost.c_str(), (int)g_hrlPort).c_str(), L"HamRadioLink", MB_YESNO | MB_ICONWARNING); if (r == IDYES) { g_hrlOn = false; g_hrlConn = false; saveSettings(); } } }
         applyRadioState(); evTick(); gainAutoTick(); updateBandGain(); memAutoTick(); updateSpectrum(); InvalidateRect(h, nullptr, FALSE); alignTick(); attAutoTick(); pttTick();
         { static bool osInit = false, osOn = false; static DWORD osT = 0; static wchar_t os[8] = {}; if (!osInit) { osInit = true; GetEnvironmentVariableW(L"COLIBRI_OPENSETTINGS", os, 8); osT = GetTickCount(); }   // essai : ouvre la fenetre de reglages puis la ferme
           if (os[0] && !osOn && GetTickCount() - osT > 9000) { osOn = true; wchar_t w0 = os[0]; os[0] = 0; osT = GetTickCount(); if (w0 == L'2') openCalibration(); else if (w0 == L'3') { formAtOptions(); openDevice(); } else if (w0 == L'4') openSdrCatalog(); else openSettings(); }

@@ -1,0 +1,1 @@
+434|Ingen mottak (nøkkelen mangler eller er stoppet): ingen kommando sendes til transceiveren

@@ -1,0 +1,1 @@
+434|Sin recepción (llave ausente o detenida): no se envía ningún comando al equipo

@@ -1,0 +1,2 @@
+432|Conectarea la HamRadioLink nu este posibilă (%hs:%d).\n\nVerificați dacă HamRadioLink este pornit și dacă serverul său IP este activat pe acest port (în HamRadioLink).\nPortul se schimbă în Opțiuni > Setări > Stație.\n\nDa = nu mai încerca să te conectezi la HamRadioLink\nNu = continuă să încerci
+433|neconectat (server IP activat?)

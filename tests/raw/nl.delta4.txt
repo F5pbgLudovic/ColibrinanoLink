@@ -1,0 +1,2 @@
+432|Verbinden met HamRadioLink is niet mogelijk (%hs:%d).\n\nControleer of HamRadioLink is gestart en of de IP-server op deze poort is ingeschakeld (in HamRadioLink).\nDe poort wijzig je via Opties > Instellingen > Radio.\n\nJa = niet meer proberen verbinding te maken met HamRadioLink\nNee = blijven proberen
+433|niet verbonden (IP-server ingeschakeld?)

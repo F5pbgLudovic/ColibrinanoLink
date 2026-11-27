@@ -1,0 +1,2 @@
+432|Povezivanje s HamRadioLink nije moguće (%hs:%d).\n\nProvjerite je li HamRadioLink pokrenut i je li njegov IP poslužitelj omogućen na ovom portu (u HamRadioLink).\nPort se mijenja u Opcije > Postavke > Radio.\n\nDa = više ne pokušavaj povezati se s HamRadioLink\nNe = nastavi pokušavati
+433|nije povezano (IP poslužitelj omogućen?)

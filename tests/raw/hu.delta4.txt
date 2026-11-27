@@ -1,0 +1,2 @@
+432|Nem sikerült csatlakozni a HamRadioLinkhez (%hs:%d).\n\nEllenőrizze, hogy a HamRadioLink fut-e, és hogy az IP-kiszolgálója be van-e kapcsolva ezen a porton (a HamRadioLinkben).\nA port az Opciók > Beállítások > Rádió menüben módosítható.\n\nIgen = ne próbáljon többé csatlakozni a HamRadioLinkhez\nNem = próbálkozás folytatása
+433|nincs kapcsolat (IP-kiszolgáló bekapcsolva?)

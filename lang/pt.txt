@@ -377,3 +377,6 @@ Niveau du NR (types 1 à 3 : 1 à 10)	Nível do NR (tipos 1 a 3: 1 a 10)
 Type de notch automatique (ANotch)	Tipo de notch automático (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Nível do ANotch (tipos 1 a 3: 1 a 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Do menor ao maior atraso; o atraso soma-se à latência (exibida no título).
+Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer	Não foi possível ligar ao HamRadioLink (%hs:%d).\n\nVerifique se o HamRadioLink está em execução e se o seu servidor IP está ativado nesta porta (no HamRadioLink).\nA porta altera-se em Opções > Definições > Rádio.\n\nSim = deixar de tentar ligar ao HamRadioLink\nNão = continuar a tentar
+non connecté (serveur IP activé ?)	não ligado (servidor IP ativado?)
+Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste	Sem receção (chave ausente ou parada): nenhum comando é enviado ao rádio

@@ -378,3 +378,6 @@ Niveau du NR (types 1 à 3 : 1 à 10)	Επίπεδο NR (τύποι 1 έως 3: 
 Type de notch automatique (ANotch)	Τύπος αυτόματου notch (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Επίπεδο ANotch (τύποι 1 έως 3: 1 έως 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Από τη μικρότερη στη μεγαλύτερη καθυστέρηση· η καθυστέρηση προστίθεται στον λανθάνοντα χρόνο (εμφανίζεται στον τίτλο).
+Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer	Δεν είναι δυνατή η σύνδεση με το HamRadioLink (%hs:%d).\n\nΕλέγξτε ότι το HamRadioLink εκτελείται και ότι ο διακομιστής IP του είναι ενεργοποιημένος σε αυτή τη θύρα (στο HamRadioLink).\nΗ θύρα αλλάζει από Επιλογές > Ρυθμίσεις > Ραδιοφωνικός σταθμός.\n\nΝαι = να μη γίνονται πλέον προσπάθειες σύνδεσης με το HamRadioLink\nΌχι = συνέχιση των προσπαθειών
+non connecté (serveur IP activé ?)	χωρίς σύνδεση (ενεργοποιημένος διακομιστής IP;)
+Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste	Καμία λήψη (το κλειδί λείπει ή είναι σταματημένο): δεν στέλνεται καμία εντολή στον πομποδέκτη

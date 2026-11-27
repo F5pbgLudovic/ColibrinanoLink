@@ -378,3 +378,6 @@ Niveau du NR (types 1 à 3 : 1 à 10)	Ниво на NR (типове 1 до 3: 1
 Type de notch automatique (ANotch)	Тип автоматичен нотч (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Ниво на ANotch (типове 1 до 3: 1 до 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	От най-малкото до най-голямото забавяне; забавянето се добавя към латентността (показана в заглавието).
+Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer	Не може да се осъществи връзка с HamRadioLink (%hs:%d).\n\nПроверете дали HamRadioLink е стартиран и дали неговият IP сървър е включен на този порт (в HamRadioLink).\nПортът се променя от Опции > Настройки > Радио.\n\nДа = да не се опитва повече да се свързва с HamRadioLink\nНе = да продължи да опитва
+non connecté (serveur IP activé ?)	няма връзка (IP сървърът включен ли е?)
+Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste	Няма приемане (ключът липсва или е спрян): към трансивъра не се изпраща команда

@@ -1,0 +1,2 @@
+432|Não foi possível ligar ao HamRadioLink (%hs:%d).\n\nVerifique se o HamRadioLink está em execução e se o seu servidor IP está ativado nesta porta (no HamRadioLink).\nA porta altera-se em Opções > Definições > Rádio.\n\nSim = deixar de tentar ligar ao HamRadioLink\nNão = continuar a tentar
+433|não ligado (servidor IP ativado?)
