@@ -32,3 +32,8 @@ tests/*.json
 
 # version perso (jamais en ligne)
 _ Hors github/
+
+# outil de test RX888 : firmware tiers non redistribue, rapports
+tools/rx888test/*.img
+tools/rx888test/RX888-rapport-*.txt
+tools/rx888test/*.zip
