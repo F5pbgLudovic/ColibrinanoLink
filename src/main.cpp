@@ -1501,7 +1501,7 @@ static void openSettings() {      // fenetre de reglages a onglets : Affichage, 
     F.push_back(FormField::Num(L"S-mètre : constante de temps de retombée", &sDec, 0.05, 10, L"s"));
     F.push_back(FormField::Check(L"Afficher l'heure en UTC (décoché : heure locale)", &utc));
     F.push_back(FormField::Section(L"Fenêtre"));
-    F.push_back(FormField::Check(L"Respect des proportions (décoché : taille fixe, l'affichage est masqué quand la fenêtre est réduite)", &kp));
+    F.push_back(FormField::Check(L"Respect des proportions (sinon l'affichage est masqué)", &kp));
     F.push_back(FormField::Button(L"Niveau automatique du spectre (une fois)", [&] { doButton(B_AUTO); return false; }));
     F.push_back(FormField::Tab(L"Réception"));
     { FormField f = FormField::Combo(L"Mode à régler", &em, modeNames); f.change = [&] { storeMode(emPrev); emPrev = em; loadMode(em); }; F.push_back(f); }
