@@ -32,8 +32,8 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #ifndef APP_VER
-#define APP_VER   L"1.10"
-#define APP_VER_A "1.10"
+#define APP_VER   L"1.11"
+#define APP_VER_A "1.11"
 #endif
 #define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
@@ -160,6 +160,24 @@ static std::wstring g_rigPort = L"COM1";
 static double g_rigBaud = 4800, g_rigStop = 2, g_tciPort = 40001, g_hrdPort = 7809, g_hamPort = 4532, g_omniNum = 1;
 static bool g_rigRts = true, g_rigDtr = false, g_rigAuto = false, g_hamLaunch = false; static int g_hrdTx = 0;
 static std::atomic<bool> g_rigWant{false}, g_hrlBusy{false};   // mise a jour : coche automatique ; mise a jour lancee
+struct UCol { const wchar_t* name; COLORREF def, cur; UCol(const wchar_t* n, COLORREF d) : name(n), def(d), cur(d) {} };
+static UCol g_ucol[] = {   // couleurs de l interface modifiables (Options > Reglages > Couleurs) : chaque couleur d origine est remplacee partout ou elle est utilisee
+    { L"Fond (noir, ombres des textes)", RGB(0, 0, 0) }, { L"Texte et graduations (blanc)", RGB(255, 255, 255) }, { L"Fond des spectres", RGB(0, 0, 14) }, { L"Grille des spectres", RGB(60, 28, 40) },
+    { L"Jaune (bande passante, repères)", RGB(255, 235, 0) }, { L"Jaune de survol (VFO A)", RGB(255, 235, 60) }, { L"Curseur de syntonisation (rouge)", RGB(255, 60, 60) }, { L"Rouge vif (graduations, REC)", RGB(255, 30, 30) },
+    { L"Orange (valeurs, dBm)", RGB(255, 175, 0) }, { L"Orange clair (échelle audio)", RGB(255, 170, 0) }, { L"Vert (heure, spectre audio)", RGB(0, 255, 0) }, { L"Chiffres de la fréquence", RGB(185, 198, 235) }, { L"Fond des chiffres de la fréquence", RGB(40, 50, 80) },
+    { L"Bouton : fond", RGB(28, 54, 132) }, { L"Bouton : bord", RGB(64, 96, 186) }, { L"Bouton : texte", RGB(190, 205, 248) }, { L"Bouton : survol", RGB(42, 74, 166) },
+    { L"Bouton actif : fond (vert)", RGB(0, 170, 70) }, { L"Bouton actif : bord", RGB(90, 235, 130) }, { L"Bouton actif : survol", RGB(0, 190, 80) },
+    { L"Boutons de gauche : fond", RGB(0, 62, 62) }, { L"Boutons de gauche : bord", RGB(0, 110, 110) }, { L"Boutons de gauche : texte", RGB(240, 230, 185) }, { L"Boutons de gauche : survol", RGB(0, 88, 88) },
+    { L"Start / SDR-Device actif : fond", RGB(0, 205, 0) }, { L"Start / SDR-Device actif : bord", RGB(60, 255, 60) },
+    { L"Boutons de mode : fond", RGB(66, 76, 100) }, { L"Boutons de mode actifs : fond", RGB(92, 105, 134) }, { L"Boutons de mode : texte", RGB(238, 238, 244) },
+    { L"Carrés RMS / SQ : fond", RGB(28, 46, 120) }, { L"Carrés RMS / SQ : bord", RGB(60, 90, 180) }, { L"Carrés RMS / SQ : texte", RGB(235, 235, 255) },
+    { L"Cadran : arc vert", RGB(40, 205, 70) }, { L"Cadran : arc rouge", RGB(235, 40, 40) }, { L"Cadran : aiguille de squelch", RGB(140, 220, 255) },
+    { L"Curseurs : piste", RGB(225, 228, 235) }, { L"Curseurs : bouton", RGB(150, 215, 255) }, { L"Listes déroulantes : fond", RGB(8, 8, 10) }, { L"Listes déroulantes : bord", RGB(120, 120, 128) } };
+#define UCOL_N ((int)(sizeof g_ucol / sizeof g_ucol[0]))
+static bool g_ucolOn = false;
+static void ucolUpdate() { g_ucolOn = false; for (auto& u : g_ucol) if (u.def != u.cur) g_ucolOn = true; }
+static COLORREF UM(COLORREF c) { if (!g_ucolOn) return c; c &= 0xFFFFFF; for (auto& u : g_ucol) if (u.def == c) return u.cur; return c; }   // couleur d origine -> couleur choisie
+static float g_sqSaved = -95.f;   // dernier niveau de squelch (dBFS) : retrouve en cliquant SQ
 static bool g_keepProp = true;   // fenetre : true = tout est mis a l echelle en gardant les proportions ; false = taille fixe, l affichage est masque quand la fenetre est trop petite
 static double g_rfSplit = 0.79, g_afSplit = 0.26; static bool g_swap = false, g_collapse = false, g_wfUp = false;   // g_wfUp : la cascade defile vers le haut (nouvelles lignes en bas)
 static std::vector<double> g_notches;   // notchs manuels (Hz audio), 10 au maximum
@@ -192,7 +210,7 @@ static int g_dspSel = 0;   // fonction reglee par le curseur vertical : 1 NR, 2 
 static double nbToS(double k) { return std::max(0.0, std::min(1.0, 1.0 - (k - 2.0) / 18.0)); } static double sToNb(double sv) { return 2.0 + (1.0 - sv) * 18.0; }
 static std::vector<Btn> g_btns; static std::vector<Sld> g_slds; static std::vector<Drop> g_drops; static std::vector<Label> g_labels;
 enum { B_START = 1, B_MODE = 10, B_AGC = 30, B_INV = 40, B_NOTCH, B_NB, B_NBIF, B_NR, B_ANOTCH, B_AFC, B_MUTE, B_LOCK, B_LOEQ, B_ZOOMP, B_ZOOMM, B_PEAK, B_AUTO, B_IF, B_HRL, B_CTL,
-       B_SET, B_FILT, B_EQ, B_MEM, B_RECAF, B_RECIQ, B_STEPM, B_STEPP, B_HELP, B_SPL, B_SPR, B_AFSPL, B_AFSPR, B_SDRDEV, B_SOUND, B_OPT, B_FULL, B_MINI, B_EXIT, B_AGCCYC, B_VFO, B_SYNC, B_MUTEPTT, B_LATMIN, B_PTT, B_PAUSE, B_STOPREC, B_PLAY, B_RW, B_FF, B_LOOP, B_RECDIR, B_RATE = 100, B_BAND = 130, B_FPRE = 600 };
+       B_SET, B_FILT, B_EQ, B_MEM, B_RECAF, B_RECIQ, B_STEPM, B_STEPP, B_HELP, B_SPL, B_SPR, B_AFSPL, B_AFSPR, B_SDRDEV, B_SOUND, B_OPT, B_FULL, B_MINI, B_EXIT, B_AGCCYC, B_VFO, B_SYNC, B_MUTEPTT, B_LATMIN, B_PTT, B_PAUSE, B_STOPREC, B_PLAY, B_RW, B_FF, B_LOOP, B_RECDIR, B_ATTAUTO, B_AGCAUTO, B_RATE = 100, B_BAND = 130, B_FPRE = 600 };
 
 // Frequency Manager : bandes (Name;Tune;Mode;Start;Stop;Step), valeurs par defaut = celles d'HDSDR (region ITU 1, relevees dans HDSDR.exe)
 static std::vector<MgrBand> g_bands;
@@ -344,7 +362,7 @@ static void saveSettings() {
     auto wd = [&](const wchar_t* k, double v) { WritePrivateProfileStringW(S, k, W(L"%.4f", v).c_str(), g_ini.c_str()); };
     auto ws = [&](const wchar_t* k, const std::wstring& v) { WritePrivateProfileStringW(S, k, v.c_str(), g_ini.c_str()); };
     wd(L"rxHz", g_rxHz); wd(L"loHz", g_lo); wi(L"mode", g_rx.mode.load()); wi(L"rate", g_rateCode); wi(L"step", g_step); wd(L"zoom", g_zoom); wi(L"sync", g_sync ? 1 : 0); wi(L"autoUpd", g_autoUpd ? 1 : 0); wi(L"rigIf", g_rigIf); ws(L"rigBrand", widen(g_rigBrand)); ws(L"rigModel", widen(g_rigModel)); ws(L"rigPort", g_rigPort); wd(L"rigBaud", g_rigBaud); wd(L"rigStop", g_rigStop); wi(L"rigRts", g_rigRts ? 1 : 0); wi(L"rigDtr", g_rigDtr ? 1 : 0); ws(L"rigCiv", widen(g_rigCiv)); wi(L"rigAuto", g_rigAuto ? 1 : 0); ws(L"tciHost", widen(g_tciHost)); wd(L"tciPort", g_tciPort); ws(L"hrdHost", widen(g_hrdHost)); wd(L"hrdPort", g_hrdPort); wi(L"hrdTx", g_hrdTx); ws(L"hamHost", widen(g_hamHost)); wd(L"hamPort", g_hamPort); wi(L"hamLaunch", g_hamLaunch ? 1 : 0); ws(L"rigctldPath", widen(g_rigctldPath)); wd(L"omniNum", g_omniNum); wd(L"rfSplit", g_rfSplit); wd(L"afSplit", g_afSplit); wi(L"swap", g_swap); wi(L"keepProp", g_keepProp); wd(L"sHold", g_sHold); wd(L"sDecay", g_sDecay); wi(L"specFixed", g_specFixed ? 1 : 0); wi(L"fftWin", g_winType); wi(L"wfUp", g_wfUp ? 1 : 0); wi(L"utc", g_utc ? 1 : 0);
-    wi(L"agc", g_agcSel); wd(L"vol", g_rx.volume.load()); wd(L"agcThr", g_rx.agcThreshDb.load()); wi(L"agcAuto", g_rx.agcAuto.load() ? 1 : 0); wd(L"agcSnr", g_rx.agcSnrDb.load()); wd(L"squelch", g_rx.squelchDb.load()); wd(L"ifShift", g_rx.ifShift.load());
+    wi(L"agc", g_agcSel); wd(L"vol", g_rx.volume.load()); wd(L"agcThr", g_rx.agcThreshDb.load()); wi(L"agcAuto", g_rx.agcAuto.load() ? 1 : 0); wd(L"agcSnr", g_rx.agcSnrDb.load()); wd(L"squelch", g_rx.squelchDb.load()); wd(L"sqSaved", g_sqSaved); for (int i = 0; i < UCOL_N; i++) wi(W(L"col%d", i).c_str(), (long long)g_ucol[i].cur); wd(L"ifShift", g_rx.ifShift.load());
     wd(L"wfLo", g_wfLo); wd(L"wfHi", g_wfHi); wd(L"afLo", g_afLo); wd(L"afHi", g_afHi); wi(L"meterDb", g_meterDb); wi(L"fftN", g_fftN); wi(L"afN", g_afN); wd(L"afAvg", g_afAvgPct); wd(L"afRate", g_afRate); wd(L"afSpan", 10000.0 / g_afZoom); wd(L"afWfLo", g_afWfLo); wd(L"afWfHi", g_afWfHi); wd(L"ref", g_refDb); wd(L"range", g_rangeDb); wd(L"avg", g_avgPct); wd(L"wfRate", g_wfRate); wd(L"s9", g_s9Db); wi(L"loLock", g_loLock); wi(L"peak", g_peakHold);
     wi(L"muteOnTx", g_muteOnTx); wd(L"attDb", g_attDb); wd(L"pttTimeout", g_pttTimeout); wi(L"attAuto", g_attAuto ? 1 : 0);
     wi(L"hrlOn", g_hrlOn); wi(L"hrlCtl", g_hrlCtl); ws(L"hrlHost", widen(g_hrlHost)); wd(L"hrlPort", g_hrlPort);
@@ -374,7 +392,7 @@ static void loadSettings() {
     auto ri = [&](const wchar_t* k, long long d) { return (long long)llround(rd(k, (double)d)); };
     auto rs = [&](const wchar_t* k, const std::wstring& d) { wchar_t b[512]; GetPrivateProfileStringW(S, k, d.c_str(), b, 512, g_ini.c_str()); return std::wstring(b); };
     g_rxHz = rd(L"rxHz", g_rxHz); g_lo = rd(L"loHz", g_lo); g_rateCode = (int)ri(L"rate", 4); g_step = (int)ri(L"step", 1000); g_sync = ri(L"sync", 1) != 0; g_autoUpd = ri(L"autoUpd", 0) != 0; g_zoom = rd(L"zoom", 1); if (g_zoom < 1 || g_zoom > 512) g_zoom = 1; g_rfSplit = rd(L"rfSplit", 0.79); g_afSplit = rd(L"afSplit", 0.26); g_swap = ri(L"swap", 0) != 0; g_keepProp = ri(L"keepProp", 1) != 0; g_sHold = clampf(rd(L"sHold", 0.3), 0, 5); g_sDecay = clampf(rd(L"sDecay", 1.0), 0.05, 10); g_specFixed = ri(L"specFixed", 0) != 0; g_winType = (int)ri(L"fftWin", 1); if (g_winType < 0 || g_winType > 10) g_winType = 1; g_wfUp = ri(L"wfUp", 0) != 0; g_utc = ri(L"utc", 1) != 0; if (g_rfSplit < 0.1 || g_rfSplit > 0.9) g_rfSplit = 0.79; if (g_afSplit < 0.1 || g_afSplit > 0.9) g_afSplit = 0.26;
-    g_agcSel = (int)ri(L"agc", 2); g_rx.agcMode = g_agcSel; g_rx.volume = (float)rd(L"vol", 0.7); g_rx.agcThreshDb = (float)rd(L"agcThr", -105); g_rx.agcAuto = ri(L"agcAuto", 0) != 0; g_rx.agcSnrDb = (float)rd(L"agcSnr", 28); g_rx.squelchDb = (float)rd(L"squelch", -200); g_rx.ifShift = 0.f;   // le decalage de FI ne se conserve plus d un lancement a l autre (il decalait la reception par rapport au poste)
+    g_agcSel = (int)ri(L"agc", 2); g_rx.agcMode = g_agcSel; g_rx.volume = (float)rd(L"vol", 0.7); g_rx.agcThreshDb = (float)rd(L"agcThr", -105); g_rx.agcAuto = ri(L"agcAuto", 0) != 0; g_rx.agcSnrDb = (float)rd(L"agcSnr", 28); g_rx.squelchDb = (float)rd(L"squelch", -200); g_sqSaved = (float)clampf(rd(L"sqSaved", -95), -140, -20); for (int i = 0; i < UCOL_N; i++) { long long v = ri(W(L"col%d", i).c_str(), -1); g_ucol[i].cur = (v >= 0 && v <= 0xFFFFFF) ? (COLORREF)v : g_ucol[i].def; } ucolUpdate(); g_rx.ifShift = 0.f;   // le decalage de FI ne se conserve plus d un lancement a l autre (il decalait la reception par rapport au poste)
     g_wfLo = (float)rd(L"wfLo", -130); g_wfHi = (float)rd(L"wfHi", -40); g_afLo = (float)rd(L"afLo", -110); g_afHi = (float)rd(L"afHi", -30); g_meterDb = ri(L"meterDb", 0) != 0; g_fftN = (int)ri(L"fftN", 32768); g_afN = (int)ri(L"afN", 4096); g_afAvgPct = rd(L"afAvg", 60); g_afRate = rd(L"afRate", 16); { double sp = rd(L"afSpan", 6000.0); g_afZoom = (sp >= 750.0 && sp <= 10000.0) ? 10000.0 / sp : 10000.0 / 6000.0; } g_afWfLo = (float)rd(L"afWfLo", -110); g_afWfHi = (float)rd(L"afWfHi", -30); if (g_fftN < 1024 || g_fftN > 65536) g_fftN = 32768; if (g_afN < 512 || g_afN > 16384) g_afN = 4096; g_refDb = (float)rd(L"ref", -45); g_rangeDb = (float)rd(L"range", 90); g_avgPct = rd(L"avg", 45); g_wfRate = rd(L"wfRate", 15); g_s9Db = rd(L"s9", -60); g_loLock = ri(L"loLock", 0) != 0; g_peakHold = false;   /* maintien des cretes retire : le S-metre se regle par RMS / PEP */
     g_muteOnTx = ri(L"muteOnTx", 1) != 0; g_pttTimeout = rd(L"pttTimeout", 180); if (g_pttTimeout < 0 || g_pttTimeout > 3600) g_pttTimeout = 180; g_attDb = rd(L"attDb", 0.0); if (g_attDb < -31.5 || g_attDb > 6.0) g_attDb = 0.0; g_attAuto = ri(L"attAuto", 0) != 0;
     g_hrlOn = ri(L"hrlOn", 1) != 0; g_hrlCtl = ri(L"hrlCtl", 1) != 0; g_hrlHost = narrow(rs(L"hrlHost", L"127.0.0.1")); g_hrlPort = rd(L"hrlPort", 7809);
@@ -751,12 +769,13 @@ static void updateSpectrum() {
 
 // ================= dessin =================
 static HFONT fSmall, fBig, fMed, fTiny, fStamp, fDial, fFreq;
-static void txt(HDC dc, int x, int y, const std::wstring& s0, COLORREF c, HFONT f, UINT al = TA_LEFT) { const std::wstring s = trw(s0); SelectObject(dc, f); SetTextColor(dc, c); SetTextAlign(dc, al | TA_TOP); TextOutW(dc, x, y, s.c_str(), (int)s.size()); }
-static void fillR(HDC dc, const RECT& r, COLORREF c) { HBRUSH b = CreateSolidBrush(c); FillRect(dc, &r, b); DeleteObject(b); }
-static void frameR(HDC dc, const RECT& r, COLORREF c) { HBRUSH b = CreateSolidBrush(c); FrameRect(dc, &r, b); DeleteObject(b); }
+static void txt(HDC dc, int x, int y, const std::wstring& s0, COLORREF c, HFONT f, UINT al = TA_LEFT) { const std::wstring s = trw(s0); SelectObject(dc, f); SetTextColor(dc, UM(c)); SetTextAlign(dc, al | TA_TOP); TextOutW(dc, x, y, s.c_str(), (int)s.size()); }
+static void fillR(HDC dc, const RECT& r, COLORREF c) { HBRUSH b = CreateSolidBrush(UM(c)); FillRect(dc, &r, b); DeleteObject(b); }
+static void frameR(HDC dc, const RECT& r, COLORREF c) { HBRUSH b = CreateSolidBrush(UM(c)); FrameRect(dc, &r, b); DeleteObject(b); }
 namespace gp = Gdiplus;
 static gp::Graphics* G = nullptr;
-static gp::Color GC(COLORREF c, int a = 255) { return gp::Color((BYTE)a, GetRValue(c), GetGValue(c), GetBValue(c)); }
+static gp::Color GC(COLORREF c, int a = 255) { c = UM(c); return gp::Color((BYTE)a, GetRValue(c), GetGValue(c), GetBValue(c)); }
+static gp::Color GCm(int a, int r, int g, int b) { COLORREF m = UM(RGB(r, g, b)); return gp::Color((BYTE)a, GetRValue(m), GetGValue(m), GetBValue(m)); }   // couleur GDI+ litterale passee par la table des couleurs
 static COLORREF shade(COLORREF c, int d) { return RGB(std::max(0, std::min(255, (int)GetRValue(c) + d)), std::max(0, std::min(255, (int)GetGValue(c) + d)), std::max(0, std::min(255, (int)GetBValue(c) + d))); }
 static void gRoundPath(gp::GraphicsPath& p, const gp::RectF& r, float rad) { float d = rad * 2; p.AddArc(r.X, r.Y, d, d, 180, 90); p.AddArc(r.X + r.Width - d, r.Y, d, d, 270, 90); p.AddArc(r.X + r.Width - d, r.Y + r.Height - d, d, d, 0, 90); p.AddArc(r.X, r.Y + r.Height - d, d, d, 90, 90); p.CloseFigure(); }
 static void gRoundBox(const RECT& r, float rad, COLORREF top, COLORREF bot, COLORREF border, int alpha = 255) {
@@ -767,7 +786,7 @@ static void gRoundBox(const RECT& r, float rad, COLORREF top, COLORREF bot, COLO
 }
 static void lineD(HDC dc, int x1, int y1, int x2, int y2, COLORREF c, int w = 1, int style = PS_SOLID) {
     if (G && x1 != x2 && y1 != y2) { gp::Pen pen(GC(c), (float)w); if (style == PS_DOT) pen.SetDashStyle(gp::DashStyleDot); G->DrawLine(&pen, (float)x1, (float)y1, (float)x2, (float)y2); G->Flush(gp::FlushIntentionSync); return; }
-    HPEN p = CreatePen(style, w, c); HGDIOBJ o = SelectObject(dc, p); MoveToEx(dc, x1, y1, 0); LineTo(dc, x2, y2); SelectObject(dc, o); DeleteObject(p); }
+    HPEN p = CreatePen(style, w, UM(c)); HGDIOBJ o = SelectObject(dc, p); MoveToEx(dc, x1, y1, 0); LineTo(dc, x2, y2); SelectObject(dc, o); DeleteObject(p); }
 
 static std::wstring fpLabel(int i) {
     int m = g_rx.mode.load(); if (i >= 4) return L"USER";
@@ -787,7 +806,7 @@ static bool btnOn(int id) {
     if (id == B_IF) return g_ifMode; if (id == B_HRL) return g_hrlOn && g_hrlConn; if (id == B_CTL) return g_hrlCtl;
     if (id == B_AGCCYC) return g_agcSel != 0;
     if (id >= B_FPRE && id < B_FPRE + 5) { int i = id - B_FPRE; if (i == 4) { for (int j = 0; j < 4; j++) if (fabsf(g_rx.bwLo.load() - g_fpre[m][j][0]) < 0.5f && fabsf(g_rx.bwHi.load() - g_fpre[m][j][1]) < 0.5f) return false; return true; } return fabsf(g_rx.bwLo.load() - g_fpre[m][i][0]) < 0.5f && fabsf(g_rx.bwHi.load() - g_fpre[m][i][1]) < 0.5f; }
-    if (id == B_PTT) return g_hrlConn && g_txOn; if (id == B_LATMIN) return g_audioExcl; if (id == B_SYNC) return g_sync; if (id == B_MUTEPTT) return g_muteOnTx; if (id == B_EQ) return g_eqOn; if (id == B_RECAF) return g_recAfOn; if (id == B_PAUSE) return g_recAfOn && g_recAf.paused.load(); if (id == B_RECIQ) return g_recIqOn;
+    if (id == B_PTT) return g_hrlConn && g_txOn; if (id == B_LATMIN) return g_audioExcl; if (id == B_SYNC) return g_sync; if (id == B_MUTEPTT) return g_muteOnTx; if (id == B_EQ) return g_eqOn; if (id == B_ATTAUTO) return g_attAuto; if (id == B_AGCAUTO) return g_rx.agcAuto.load(); if (id == B_RECAF) return g_recAfOn; if (id == B_PAUSE) return g_recAfOn && g_recAf.paused.load(); if (id == B_RECIQ) return g_recIqOn;
     if (id >= B_RATE && id < B_RATE + 7) return g_rateCode == RATE_CODES[id - B_RATE];
     return false;
 }
@@ -835,7 +854,13 @@ static void layout(int W_, int H_) {
     static const wchar_t* d2[] = { L"Mute", L"AGC", L"Notch", L"ANotch" }; static const int d2i[] = { B_MUTE, B_AGCCYC, B_NOTCH, B_ANOTCH };
     x = cx; for (int i = 0; i < 4; i++) { add(x, y0 + 252, 58, 20, d1[i], d1i[i], 3); x += 62; }
     x = cx; for (int i = 0; i < 4; i++) { add(x, y0 + 276, 58, 20, d2[i], d2i[i], 3); x += 62; }
-    add(cx + 150, y0 + 160, 32, 20, L"EQ", B_EQ, 3);
+    add(cx + 142, y0 + 158, 24, 24, L"EQ", B_EQ, 3);
+    // ATT / preampli de la cle (+6 a -31,5 dB, pas de 0,5 dB) : curseur ou molette, et bouton Auto
+    sld(cx + 191, y0 + 162, 135, 16, L"Gain", 4, -31.5, 6.0, [] { return g_attDb; },
+        [](double v) { v = clampf(std::floor(v * 2.0 + 0.5) / 2.0, -31.5, 6.0); g_attAuto = false; if (v != g_attDb) { g_attDb = v; g_dev.setAttenuation(g_attDb); g_adcPk = 0.f; } },
+        [](double v) { wchar_t b[24]; swprintf(b, 24, L"%+.1f dB", v); for (wchar_t* q = b; *q; q++) if (*q == L'.') *q = L','; return std::wstring(b); });
+    add(cx + 330, y0 + 160, 36, 20, L"Auto", B_ATTAUTO, 3);
+    add(cx + 250, y0 + 122, 36, 20, L"Auto", B_AGCAUTO, 3);   // CAG auto : meme bouton que celui du gain
     for (int i = 0; i < 5; i++) add(cx + i * 58, y0 + 196, 55, 20, L"", B_FPRE + i, 3);   // 4 filtres rapides du mode + USER
     add(cx + 250, y0 + 252, 87, 44, L"PTT", B_PTT, 3);   // meme hauteur que AFC + ANotch avec leur intervalle, 1,5 fois la largeur d AFC
     { Sld d; SetRect(&d.r, cx + 346, y0 + 261, cx + 358, y0 + 355); d.style = 9; d.mn = 0; d.mx = 1;
@@ -964,7 +989,7 @@ static void drawSpectrum(HDC dc) {
     for (int d = 0; d <= (int)g_rangeDb; d += 10) { double db = g_refDb - d; int y = r.top + (int)((double)d / g_rangeDb * H_); txt(dc, 3, y + 1, W(L"%d", (int)db), RGB(255, 255, 255), fTiny); }
     double f1, f2; passband(f1, f2); int x1 = freqToX(f1), x2 = freqToX(f2), xc = freqToX(g_rxHz);
     int xa = std::max<int>(r.left, x1), xb = std::min<int>(r.right, std::max(x2, x1 + 1));
-    if (xb > xa && G) { gp::SolidBrush sb(gp::Color(70, 90, 160, 255)); G->FillRectangle(&sb, xa, r.top, xb - xa, H_); G->Flush(gp::FlushIntentionSync); }
+    if (xb > xa && G) { gp::SolidBrush sb(GCm(70, 90, 160, 255)); G->FillRectangle(&sb, xa, r.top, xb - xa, H_); G->Flush(gp::FlushIntentionSync); }
     lineD(dc, xc, r.top, xc, r.bottom, RGB(255, 70, 70));
     float mx = -200; for (float v : g_line) mx = std::max(mx, v);
     txt(dc, r.right - 6, r.top + 3, W(L"RF %s%d dBFS", mx > -35 ? L"" : L"< ", (int)(mx > -35 ? mx : -35)), RGB(255, 170, 0), fTiny, TA_RIGHT);
@@ -1032,8 +1057,8 @@ static void drawFreq(HDC dc) {
 
 static void setSquelchFromDial(int x, int y) {   // l'aiguille de squelch suit la souris : angle > niveau en dB
     RECT r = R_dial; int cx = r.right - 10, cy = r.bottom - 8; double th = atan2((double)(cy - y), (double)(x - cx)); double fr = clampf((PI - th) / (PI / 2), 0, 1);
-    double val = fr <= 0.6 ? fr / 0.6 * 9.0 : 9.0 + (fr - 0.6) / 0.4 * 10.0; double db = dbmOfS(val, (val - 9.0) * 6.0) + 73.0 + g_s9Db;
-    g_rx.squelchDb = val <= 0.0 ? -200.f : (float)clampf(db, -140, -20);
+    double val = fr <= 0.6 ? fr / 0.6 * 9.0 : 9.0 + (fr - 0.6) / 0.4 * 10.0; double db = dbmOfS(val, (val - 9.0) * 6.0) + 73.0 + g_s9Db - g_sOff;   // inverse de l affichage : l aiguille de squelch suit la souris a la meme echelle que celle du signal
+    g_rx.squelchDb = val <= 0.0 ? -200.f : (float)clampf(db, -140, -20); if (g_rx.squelchDb.load() > -199) g_sqSaved = g_rx.squelchDb.load();
 }
 static const double S_PRE[5][2] = { { 0.0, 0.05 }, { 0.2, 0.5 }, { 0.3, 1.0 }, { 0.6, 2.0 }, { 1.0, 4.0 } };   // retenue (s), constante de retombee (s)
 static const wchar_t* const S_PRE_NAMES[5] = { L"Très rapide (retenue 0 s, retombée 0,05 s)", L"Rapide (0,2 s, 0,5 s)", L"Moyen (0,3 s, 1 s)", L"Lent (0,6 s, 2 s)", L"Très lent (1 s, 4 s)" };
@@ -1048,6 +1073,7 @@ static float sMeterSmoothed() {   // S-metre type condensateur : monte tout de s
     return cur;
 }
 static float sMeterShown() { return g_sPep ? g_rx.pepDb.load() : sMeterSmoothed(); }
+static RECT sqBox() { return RECT{ R_dial.left + 2, R_dial.top + 20, R_dial.left + 24, R_dial.top + 36 }; }   // carre SQ : sous le rectangle RMS, aligne a gauche
 static RECT pepBox() { return RECT{ R_dial.left + 2, R_dial.top + 2, R_dial.left + 40, R_dial.top + 18 }; }
 static void drawDial(HDC dc) {
     RECT r = R_dial; fillR(dc, r, RGB(0, 0, 0));
@@ -1055,17 +1081,17 @@ static void drawDial(HDC dc) {
     auto frac = [&](double v) { return v > 9 ? clampf(0.6 + (v - 9) * 6.0 / 60.0 * 0.4, 0, 1) : clampf(v / 9.0 * 0.6, 0, 0.6); };
     int cx = r.right - 10, cy = r.bottom - 8, rad = std::min(r.right - r.left - 20, r.bottom - r.top - 14);
     auto pt = [&](double fr, double rr) { double th = (180.0 - 90.0 * fr) * PI / 180.0; POINT p = { cx + (int)(rr * cos(th)), cy - (int)(rr * sin(th)) }; return p; };
-    if (G) { gp::Pen gpn(gp::Color(255, 40, 205, 70), 4.f), rpn(gp::Color(255, 235, 40, 40), 4.f); gpn.SetStartCap(gp::LineCapRound); rpn.SetEndCap(gp::LineCapRound);
+    if (G) { gp::Pen gpn(GCm(255, 40, 205, 70), 4.f), rpn(GCm(255, 235, 40, 40), 4.f); gpn.SetStartCap(gp::LineCapRound); rpn.SetEndCap(gp::LineCapRound);
         G->DrawArc(&gpn, (float)(cx - rad), (float)(cy - rad), (float)(2 * rad), (float)(2 * rad), 180.f, 54.f); G->DrawArc(&rpn, (float)(cx - rad), (float)(cy - rad), (float)(2 * rad), (float)(2 * rad), 234.f, 36.f); G->Flush(gp::FlushIntentionSync); }
     SetBkMode(dc, TRANSPARENT);
     for (int i = 1; i <= 9; i += 2) { double fr = i / 9.0 * 0.6; POINT p1 = pt(fr, rad - 4), p2 = pt(fr, rad - 11), tp = pt(fr, rad - 21); lineD(dc, p1.x, p1.y, p2.x, p2.y, RGB(255, 255, 255)); txt(dc, tp.x, tp.y - 5, W(L"%d", i), RGB(255, 255, 255), fDial, TA_CENTER); }
-    for (int i = 20; i <= 40; i += 20) { double fr = 0.6 + 0.4 * i / 60.0; POINT p1 = pt(fr, rad - 4), p2 = pt(fr, rad - 11), tp = pt(fr, rad - 31); lineD(dc, p1.x, p1.y, p2.x, p2.y, RGB(255, 255, 255)); txt(dc, tp.x, tp.y - 5, W(L"+%d", i), RGB(255, 255, 255), fDial, TA_CENTER); }
-    if (g_rx.squelchDb.load() > -199) { double sv = sOfDbm(dbmOfRaw(g_rx.squelchDb.load())); POINT sq = pt(frac(sv), rad - 4); if (G) { gp::Pen sp(gp::Color(255, 140, 220, 255), 1.6f); G->DrawLine(&sp, (float)cx, (float)cy, (float)sq.x, (float)sq.y); gp::SolidBrush sb(gp::Color(255, 140, 220, 255)); G->FillEllipse(&sb, (float)sq.x - 4.f, (float)sq.y - 4.f, 8.f, 8.f); G->Flush(gp::FlushIntentionSync); } }
+    for (int i = 20; i <= 40; i += 20) { double fr = 0.6 + 0.4 * i / 60.0; POINT p1 = pt(fr, rad - 4), p2 = pt(fr, rad - 11), tp = pt(fr, i == 20 ? rad - 21 : rad - 14); lineD(dc, p1.x, p1.y, p2.x, p2.y, RGB(255, 255, 255)); txt(dc, tp.x, tp.y - 5, W(L"+%d", i), RGB(255, 255, 255), fDial, TA_CENTER); }
+    if (g_rx.squelchDb.load() > -199) { double sv = sOfDbm(dbmOfRaw(g_rx.squelchDb.load() + g_sOff));   /* meme echelle que l aiguille du signal (avec l offset d etalonnage) */ POINT sq = pt(frac(sv), rad - 4); if (G) { gp::Pen sp(GCm(255, 140, 220, 255), 1.6f); G->DrawLine(&sp, (float)cx, (float)cy, (float)sq.x, (float)sq.y); gp::SolidBrush sb(GCm(255, 140, 220, 255)); G->FillEllipse(&sb, (float)sq.x - 4.f, (float)sq.y - 4.f, 8.f, 8.f); G->Flush(gp::FlushIntentionSync); } }
     POINT n = pt(frac(val), rad - 6);
-    if (G) { gp::Pen sh(gp::Color(90, 0, 0, 0), 3.f); G->DrawLine(&sh, (float)cx + 1, (float)cy + 1, (float)n.x + 1, (float)n.y + 1); gp::Pen nd(gp::Color(255, 240, 245, 255), 1.8f); nd.SetEndCap(gp::LineCapRound); G->DrawLine(&nd, (float)cx, (float)cy, (float)n.x, (float)n.y);
-        gp::SolidBrush pb(gp::Color(255, 170, 215, 255)); G->FillEllipse(&pb, (float)cx - 5.f, (float)cy - 5.f, 10.f, 10.f); G->Flush(gp::FlushIntentionSync); }
+    if (G) { gp::Pen sh(GCm(90, 0, 0, 0), 3.f); G->DrawLine(&sh, (float)cx + 1, (float)cy + 1, (float)n.x + 1, (float)n.y + 1); gp::Pen nd(GCm(255, 240, 245, 255), 1.8f); nd.SetEndCap(gp::LineCapRound); G->DrawLine(&nd, (float)cx, (float)cy, (float)n.x, (float)n.y);
+        gp::SolidBrush pb(GCm(255, 170, 215, 255)); G->FillEllipse(&pb, (float)cx - 5.f, (float)cy - 5.f, 10.f, 10.f); G->Flush(gp::FlushIntentionSync); }
     { RECT pbR = pepBox(); gRoundBox(pbR, 0.5f, RGB(28, 46, 120), RGB(22, 38, 108), RGB(60, 90, 180)); txt(dc, (pbR.left + pbR.right) / 2, pbR.top + 1, g_sPep ? L"PEP" : L"RMS", RGB(235, 235, 255), fTiny, TA_CENTER); }
-    txt(dc, r.left + 46, r.bottom - 34, L"S-units", RGB(230, 230, 230), fDial); txt(dc, r.left + 46, r.bottom - 22, L"Squelch", RGB(230, 230, 230), fDial);
+    { RECT sbR = sqBox(); bool on = g_rx.squelchDb.load() > -199; if (on) gRoundBox(sbR, 0.5f, RGB(0, 170, 70), RGB(0, 150, 62), RGB(90, 235, 130)); else gRoundBox(sbR, 0.5f, RGB(28, 46, 120), RGB(22, 38, 108), RGB(60, 90, 180)); txt(dc, (sbR.left + sbR.right) / 2, sbR.top + 1, L"SQ", on ? RGB(255, 255, 255) : RGB(160, 170, 210), fTiny, TA_CENTER); }
 }
 static void drawMeter(HDC dc) {
     RECT r = R_meter; fillR(dc, r, RGB(0, 0, 0)); frameR(dc, r, RGB(150, 100, 20));
@@ -1080,9 +1106,9 @@ static bool g_recBlink = false;
 static void drawTransport(HDC dc, const Btn& b, bool hot) {
     RECT r = b.r; fillR(dc, r, RGB(60, 60, 64)); if (hot) { RECT in = r; InflateRect(&in, -2, -2); fillR(dc, in, RGB(76, 80, 100)); frameR(dc, in, RGB(90, 120, 190)); }
     int cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2; bool rec = g_recAfOn, ps = rec && g_recAf.paused.load(); HBRUSH ob;
-    auto poly = [&](COLORREF c, POINT* p, int n) { HBRUSH br = CreateSolidBrush(c); HPEN pn = CreatePen(PS_SOLID, 1, c); HGDIOBJ o1 = SelectObject(dc, br), o2 = SelectObject(dc, pn); Polygon(dc, p, n); SelectObject(dc, o1); SelectObject(dc, o2); DeleteObject(br); DeleteObject(pn); };
+    auto poly = [&](COLORREF c, POINT* p, int n) { HBRUSH br = CreateSolidBrush(UM(c)); HPEN pn = CreatePen(PS_SOLID, 1, UM(c)); HGDIOBJ o1 = SelectObject(dc, br), o2 = SelectObject(dc, pn); Polygon(dc, p, n); SelectObject(dc, o1); SelectObject(dc, o2); DeleteObject(br); DeleteObject(pn); };
     (void)ob;
-    if (b.id == B_RECAF) { COLORREF c = rec ? RGB(255, 30, 30) : RGB(150, 20, 20); HBRUSH br = CreateSolidBrush(c); HPEN pn = CreatePen(PS_SOLID, 1, c); HGDIOBJ o1 = SelectObject(dc, br), o2 = SelectObject(dc, pn); Ellipse(dc, cx - 6, cy - 6, cx + 7, cy + 7); SelectObject(dc, o1); SelectObject(dc, o2); DeleteObject(br); DeleteObject(pn); }
+    if (b.id == B_RECAF) { COLORREF c = UM(rec ? RGB(255, 30, 30) : RGB(150, 20, 20)); HBRUSH br = CreateSolidBrush(c); HPEN pn = CreatePen(PS_SOLID, 1, c); HGDIOBJ o1 = SelectObject(dc, br), o2 = SelectObject(dc, pn); Ellipse(dc, cx - 6, cy - 6, cx + 7, cy + 7); SelectObject(dc, o1); SelectObject(dc, o2); DeleteObject(br); DeleteObject(pn); }
     else if (b.id == B_PAUSE) { COLORREF c = ps ? RGB(255, 40, 40) : RGB(255, 230, 0); RECT a = { cx - 6, cy - 6, cx - 2, cy + 6 }, d = { cx + 2, cy - 6, cx + 6, cy + 6 }; fillR(dc, a, c); fillR(dc, d, c); }
     else if (b.id == B_STOPREC) { RECT a = { cx - 5, cy - 5, cx + 6, cy + 6 }; fillR(dc, a, RGB(245, 245, 245)); }
     else if (b.id == B_RECDIR) { RECT tab = { cx - 9, cy - 7, cx - 1, cy - 3 }, body = { cx - 9, cy - 4, cx + 10, cy + 7 }, front = { cx - 9, cy - 1, cx + 10, cy + 7 }; fillR(dc, tab, RGB(222, 168, 40)); fillR(dc, body, RGB(240, 196, 64)); fillR(dc, front, RGB(255, 214, 92)); frameR(dc, body, RGB(150, 110, 20)); }   // dossier de l explorateur
@@ -1107,31 +1133,35 @@ static void drawBtn(HDC dc, const Btn& b, bool hot) {
     if (b.id == B_PTT) { bg = on ? RGB(235, 20, 20) : RGB(150, 28, 28); bd = on ? RGB(255, 120, 120) : RGB(205, 70, 70); fg = RGB(255, 255, 255); if (hot && !on) bg = RGB(180, 36, 36);
         if (on) { t = L"● TX"; if (g_pttByBtn && g_pttTimeout > 0) { int rest = (int)g_pttTimeout - (int)((GetTickCount() - g_pttT0) / 1000); if (rest < 0) rest = 0; t += W(L" %d:%02d", rest / 60, rest % 60); } } }
     t = trw(t);
-    if (G) gRoundBox(b.r, 0.5f, shade(bg, 5), shade(bg, -4), bd); else { fillR(dc, b.r, bg); frameR(dc, b.r, bd); }
+    if (G) gRoundBox(b.r, 0.5f, shade(UM(bg), 5), shade(UM(bg), -4), bd); else { fillR(dc, b.r, bg); frameR(dc, b.r, bd); }
     HFONT use = (b.id == B_PTT) ? fMed : (st == 1 || st == 3 || st == 2 || st == 6) ? fSmall : fTiny; SIZE sz; SelectObject(dc, use); GetTextExtentPoint32W(dc, t.c_str(), (int)t.size(), &sz);
     if (sz.cx > b.r.right - b.r.left - 6) { use = fTiny; SelectObject(dc, use); GetTextExtentPoint32W(dc, t.c_str(), (int)t.size(), &sz); }
     HRGN rg = CreateRectRgn(b.r.left + 2, b.r.top + 1, b.r.right - 2, b.r.bottom - 1); SelectClipRgn(dc, rg);
-    SetTextColor(dc, fg); SetTextAlign(dc, TA_CENTER | TA_TOP); SetBkMode(dc, TRANSPARENT);
+    SetTextColor(dc, UM(fg)); SetTextAlign(dc, TA_CENTER | TA_TOP); SetBkMode(dc, TRANSPARENT);
     TextOutW(dc, (b.r.left + b.r.right) / 2, b.r.top + (b.r.bottom - b.r.top - sz.cy) / 2, t.c_str(), (int)t.size());
     SelectClipRgn(dc, nullptr); DeleteObject(rg);
-    if (st == 2 && on) { gp::Pen up(gp::Color(255, 255, 235, 60), 2.f); if (G) { G->DrawLine(&up, (float)b.r.left + 5, (float)b.r.bottom - 3.5f, (float)b.r.right - 5, (float)b.r.bottom - 3.5f); G->Flush(gp::FlushIntentionSync); } }
+    if (st == 2 && on) { gp::Pen up(GCm(255, 255, 235, 60), 2.f); if (G) { G->DrawLine(&up, (float)b.r.left + 5, (float)b.r.bottom - 3.5f, (float)b.r.right - 5, (float)b.r.bottom - 3.5f); G->Flush(gp::FlushIntentionSync); } }
 }
 static void drawDrop(HDC dc, const Drop& d) {
     if (G) gRoundBox(d.r, 0.5f, RGB(8, 8, 10), RGB(4, 4, 6), RGB(120, 120, 128)); else { fillR(dc, d.r, RGB(8, 8, 8)); frameR(dc, d.r, RGB(110, 110, 110)); }
     RECT cl = { d.r.left + 2, d.r.top + 1, d.r.right - 14, d.r.bottom - 1 }; HRGN rg = CreateRectRgnIndirect(&cl); SelectClipRgn(dc, rg);
     txt(dc, d.r.left + 6, d.r.top + (d.r.bottom - d.r.top - 15) / 2, d.text(), RGB(255, 175, 0), fSmall); SelectClipRgn(dc, nullptr); DeleteObject(rg);
-    if (G) { float cy = (float)(d.r.top + (d.r.bottom - d.r.top) / 2); gp::PointF p[3] = { gp::PointF((float)d.r.right - 12, cy - 2.f), gp::PointF((float)d.r.right - 5, cy - 2.f), gp::PointF((float)d.r.right - 8.5f, cy + 2.5f) }; gp::SolidBrush sb(gp::Color(255, 215, 215, 220)); G->FillPolygon(&sb, p, 3); G->Flush(gp::FlushIntentionSync); }
+    if (G) { float cy = (float)(d.r.top + (d.r.bottom - d.r.top) / 2); gp::PointF p[3] = { gp::PointF((float)d.r.right - 12, cy - 2.f), gp::PointF((float)d.r.right - 5, cy - 2.f), gp::PointF((float)d.r.right - 8.5f, cy + 2.5f) }; gp::SolidBrush sb(GCm(255, 215, 215, 220)); G->FillPolygon(&sb, p, 3); G->Flush(gp::FlushIntentionSync); }
+}
+static int sldVw4() {   // zone du chiffre du curseur Gain : largeur du texte le plus large (-30,0 dB) + 4 px (environ 1 mm) pour que la regle ne touche jamais le signe moins
+    static int v = 0; if (!v) { HDC d = GetDC(nullptr); HGDIOBJ o = SelectObject(d, fTiny); int w = 0; const wchar_t* t[] = { L"-30,0 dB", L"-20,0 dB", L"-28,5 dB", L"-31,5 dB" }; for (auto q : t) { SIZE sz = {}; GetTextExtentPoint32W(d, q, (int)wcslen(q), &sz); w = std::max<int>(w, sz.cx); } SelectObject(d, o); ReleaseDC(nullptr, d); v = w + 4; }
+    return v;
 }
 static void drawSlider(HDC dc, const Sld& s) {
     RECT r = s.r; double v = s.get(); double t = clampf((v - s.mn) / (s.mx - s.mn), 0, 1);
-    auto track = [&](float x1, float x2, float y) { if (!G) { lineD(dc, (int)x1, (int)y, (int)x2, (int)y, RGB(200, 200, 200), 2); return; } gp::Pen p1(gp::Color(255, 225, 228, 235), 2.f), p2(gp::Color(255, 60, 62, 72), 1.f); p1.SetStartCap(gp::LineCapRound); p1.SetEndCap(gp::LineCapRound); G->DrawLine(&p1, x1, y, x2, y); G->DrawLine(&p2, x1, y + 1.5f, x2, y + 1.5f); };
+    auto track = [&](float x1, float x2, float y) { if (!G) { lineD(dc, (int)x1, (int)y, (int)x2, (int)y, RGB(200, 200, 200), 2); return; } gp::Pen p1(GCm(255, 225, 228, 235), 2.f), p2(GCm(255, 60, 62, 72), 1.f); p1.SetStartCap(gp::LineCapRound); p1.SetEndCap(gp::LineCapRound); G->DrawLine(&p1, x1, y, x2, y); G->DrawLine(&p2, x1, y + 1.5f, x2, y + 1.5f); };
     auto knob = [&](float kx, float cy, float w, float h) { if (!G) { RECT k = { (int)(kx - w / 2), (int)(cy - h / 2), (int)(kx + w / 2), (int)(cy + h / 2) }; fillR(dc, k, RGB(95, 100, 110)); return; } RECT k = { (int)(kx - w / 2), (int)(cy - h / 2), (int)(kx + w / 2), (int)(cy + h / 2) }; gRoundBox(k, 0.5f, RGB(110, 114, 126), RGB(84, 88, 100), RGB(225, 228, 238)); };
     if (s.style == 9) { if (s.vis && !s.vis()) return; int mx = (r.left + r.right) / 2; txt(dc, mx, r.top - 14, s.fmt(0), RGB(255, 255, 255), fTiny, TA_CENTER);
         lineD(dc, mx, r.top + 3, mx, r.bottom - 3, RGB(200, 200, 205), 2); int ky = r.bottom - 5 - (int)(t * (r.bottom - r.top - 10)); RECT k = { r.left, ky - 4, r.right, ky + 4 }; fillR(dc, k, RGB(120, 124, 136)); frameR(dc, k, RGB(210, 214, 225)); return; }
     if (s.style == 3) { float ty = (float)(r.top + r.bottom) / 2; track((float)r.left, (float)r.right, ty); float kx = r.left + (float)t * (r.right - r.left - 8) + 4;
-        if (G) { gp::SolidBrush kb(gp::Color(255, 150, 215, 255)); gp::Pen kp(gp::Color(255, 240, 250, 255), 1.f); G->FillEllipse(&kb, kx - 4.5f, ty - 4.5f, 9.f, 9.f); G->DrawEllipse(&kp, kx - 4.5f, ty - 4.5f, 9.f, 9.f); G->Flush(gp::FlushIntentionSync); } return; }
+        if (G) { gp::SolidBrush kb(GCm(255, 150, 215, 255)); gp::Pen kp(GCm(255, 240, 250, 255), 1.f); G->FillEllipse(&kb, kx - 4.5f, ty - 4.5f, 9.f, 9.f); G->DrawEllipse(&kp, kx - 4.5f, ty - 4.5f, 9.f, 9.f); G->Flush(gp::FlushIntentionSync); } return; }
     if (s.style == 2) { float ty = (float)(r.top + r.bottom) / 2; float tx1 = (float)r.left + 4, tx2 = (float)r.right - 4; track(tx1, tx2, ty); knob(tx1 + (float)t * (tx2 - tx1), ty, 9.f, (float)(r.bottom - r.top - 2)); return; }
-    int lw = 92, vw = 44; txt(dc, r.left, r.top + 1, (s.label == L"AGC Thresh." && g_rx.agcAuto.load()) ? std::wstring(L"AGC Auto") : s.label, RGB(255, 255, 255), fSmall);
+    int lw = s.style == 4 ? 36 : 92, vw = s.style == 4 ? sldVw4() : 44; txt(dc, r.left, r.top + (s.style == 4 ? -2 : 1), (s.label == L"AGC Thresh." && g_rx.agcAuto.load()) ? std::wstring(L"AGC Auto") : s.label, RGB(255, 255, 255), fSmall);
     float tx1 = (float)(r.left + lw), tx2 = (float)(r.right - vw), ty = (float)(r.top + r.bottom) / 2;
     track(tx1, tx2, ty); knob(tx1 + (float)t * (tx2 - tx1), ty, 10.f, (float)(r.bottom - r.top - 2));
     std::wstring vt = s.fmt(v); if (!vt.empty()) txt(dc, r.right, r.top + 1, vt, RGB(255, 175, 0), fTiny, TA_RIGHT);
@@ -1152,6 +1182,7 @@ static std::wstring buildTitle() {
     if (g_running) {
         double lat = 0; int rt = ColibriDevice::rateHz(g_rateCode); lat = rt ? (84.0 * std::max(2, (int)(rt * 0.002 / 84.0 + 0.5)) / rt * 1000.0) : 0; double ring = g_rx.audio.fill() * 1000.0 / std::max(1, g_aud.rate);
         std::wstring audTxt = g_audReleased ? std::wstring(L"audio libéré (Mute)") : W(L"audio %s %.1f ms, latence ≈ %.0f ms", g_aud.exclusiveMode ? trw(L"exclusif").c_str() : trw(L"partagé").c_str(), g_aud.periodMs, lat + 3.0 + g_aud.periodMs + ring + g_rx.fxDelayMs());
+        if (g_aud.underruns) audTxt += W(L", trous audio : %llu (marge +%d)", (unsigned long long)g_aud.underruns, g_rx.audio.extra.load());   // images audio manquantes (file vide) depuis le demarrage : cause de craquements
         t += W(L"  |  SR: %d > %d  |  LO %s Hz%s  |  %s  |  ", rt, g_aud.rate, fmtFreq(hwLo()).c_str(), g_ifMode ? L" (FI)" : L"", audTxt.c_str());
         t += W(L"perdus : %llu", (unsigned long long)(g_dev.overruns() - g_lostBase)); t += W(L"  |  %s%s", MODE_W[g_rx.mode.load()], g_rx.invert.load() ? trw(L" miroir").c_str() : L"");
     } else t += L"  |  " + trw(g_status);
@@ -1466,6 +1497,65 @@ static DWORD WINAPI updAutoProc(LPVOID) {   // au demarrage : verification discr
     return 0;
 }
 
+// ================= selecteur de couleur : palette de 64 couleurs + saisie RVB =================
+struct ColPick { COLORREF cur = 0, orig = 0, def = 0; HWND ed[3] = {}; bool done = false, ok = false, busy = false; COLORREF pal[64] = {}; };
+static ColPick* g_cp = nullptr;
+static COLORREF cpHsl(double h, double s, double l) {
+    double c = (1.0 - fabs(2.0 * l - 1.0)) * s, hp = h / 60.0, x = c * (1.0 - fabs(fmod(hp, 2.0) - 1.0)), r = 0, g = 0, b = 0;
+    if (hp < 1) { r = c; g = x; } else if (hp < 2) { r = x; g = c; } else if (hp < 3) { g = c; b = x; } else if (hp < 4) { g = x; b = c; } else if (hp < 5) { r = x; b = c; } else { r = c; b = x; }
+    double m = l - c / 2.0; return RGB((int)((r + m) * 255 + 0.5), (int)((g + m) * 255 + 0.5), (int)((b + m) * 255 + 0.5));
+}
+static void cpFillPalette(COLORREF* p) {   // rangee 0 : gris ; rangees 1 a 7 : 8 teintes (rouge, orange, jaune, vert, cyan, bleu, violet, magenta) du clair au fonce
+    for (int i = 0; i < 8; i++) { int v = (int)(i * 255.0 / 7.0 + 0.5); p[i] = RGB(v, v, v); }
+    static const double H[8] = { 0, 30, 60, 120, 180, 220, 270, 320 }; static const double L[7] = { 0.85, 0.72, 0.60, 0.50, 0.40, 0.28, 0.16 };
+    for (int r = 0; r < 7; r++) for (int c = 0; c < 8; c++) p[8 + r * 8 + c] = cpHsl(H[c], 0.9, L[r]);
+}
+static RECT cpCell(int i) { int x = 10 + (i % 8) * 30, y = 10 + (i / 8) * 26; return RECT{ x, y, x + 28, y + 24 }; }
+static void cpToEdits(HWND h) { ColPick* c = g_cp; c->busy = true; SetWindowTextW(c->ed[0], std::to_wstring(GetRValue(c->cur)).c_str()); SetWindowTextW(c->ed[1], std::to_wstring(GetGValue(c->cur)).c_str()); SetWindowTextW(c->ed[2], std::to_wstring(GetBValue(c->cur)).c_str()); c->busy = false; InvalidateRect(h, nullptr, FALSE); }
+static LRESULT CALLBACK ColPickProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
+    ColPick* c = g_cp; if (!c) return DefWindowProcW(h, m, wp, lp);
+    HFONT gf = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
+    switch (m) {
+    case WM_CREATE: {
+        const wchar_t* nm[3] = { L"Rouge", L"Vert", L"Bleu" };
+        for (int i = 0; i < 3; i++) {
+            HWND st = CreateWindowExW(0, L"STATIC", nm[i], WS_CHILD | WS_VISIBLE, 262, 102 + i * 30 + 3, 50, 18, h, nullptr, GetModuleHandleW(nullptr), nullptr); SendMessageW(st, WM_SETFONT, (WPARAM)gf, TRUE);
+            c->ed[i] = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_NUMBER | ES_CENTER, 316, 102 + i * 30, 52, 22, h, (HMENU)(INT_PTR)(101 + i), GetModuleHandleW(nullptr), nullptr);
+            SendMessageW(c->ed[i], EM_LIMITTEXT, 3, 0); SendMessageW(c->ed[i], WM_SETFONT, (WPARAM)gf, TRUE); }
+        HWND t = CreateWindowExW(0, L"STATIC", L"Couleur RVB (0 à 255) :", WS_CHILD | WS_VISIBLE, 262, 80, 130, 18, h, nullptr, GetModuleHandleW(nullptr), nullptr); SendMessageW(t, WM_SETFONT, (WPARAM)gf, TRUE);
+        struct B { const wchar_t* t; int id; int x; int w; DWORD st; } bt[3] = { { L"OK", IDOK, 10, 80, BS_DEFPUSHBUTTON }, { L"Annuler", IDCANCEL, 100, 80, BS_PUSHBUTTON }, { L"Par défaut", 110, 190, 100, BS_PUSHBUTTON } };
+        for (auto& b : bt) { HWND hb = CreateWindowExW(0, L"BUTTON", b.t, WS_CHILD | WS_VISIBLE | WS_TABSTOP | b.st, b.x, 232, b.w, 28, h, (HMENU)(INT_PTR)b.id, GetModuleHandleW(nullptr), nullptr); SendMessageW(hb, WM_SETFONT, (WPARAM)gf, TRUE); }
+        cpToEdits(h); return 0; }
+    case WM_PAINT: {
+        PAINTSTRUCT ps; HDC dc = BeginPaint(h, &ps);
+        for (int i = 0; i < 64; i++) { RECT r = cpCell(i); HBRUSH b = CreateSolidBrush(c->pal[i]); FillRect(dc, &r, b); DeleteObject(b); HBRUSH fb = CreateSolidBrush(c->pal[i] == c->cur ? RGB(255, 255, 255) : RGB(90, 90, 90)); FrameRect(dc, &r, fb); if (c->pal[i] == c->cur) { InflateRect(&r, -1, -1); FrameRect(dc, &r, (HBRUSH)GetStockObject(BLACK_BRUSH)); } DeleteObject(fb); }
+        RECT a = { 262, 10, 315, 58 }, n = { 315, 10, 368, 58 }; HBRUSH b1 = CreateSolidBrush(c->orig), b2 = CreateSolidBrush(c->cur); FillRect(dc, &a, b1); FillRect(dc, &n, b2); DeleteObject(b1); DeleteObject(b2);
+        FrameRect(dc, &a, (HBRUSH)GetStockObject(BLACK_BRUSH)); FrameRect(dc, &n, (HBRUSH)GetStockObject(BLACK_BRUSH));
+        SelectObject(dc, gf); SetBkMode(dc, TRANSPARENT); SetTextColor(dc, RGB(0, 0, 0)); TextOutW(dc, 262, 60, L"Actuelle", 8); TextOutW(dc, 318, 60, L"Nouvelle", 8);
+        EndPaint(h, &ps); return 0; }
+    case WM_LBUTTONDOWN: { POINT p = { GET_X_LPARAM(lp), GET_Y_LPARAM(lp) }; for (int i = 0; i < 64; i++) { RECT r = cpCell(i); if (PtInRect(&r, p)) { c->cur = c->pal[i]; cpToEdits(h); break; } } return 0; }
+    case WM_COMMAND: {
+        int id = LOWORD(wp), code = HIWORD(wp);
+        if (id >= 101 && id <= 103 && code == EN_CHANGE && !c->busy) { int v[3]; for (int i = 0; i < 3; i++) { wchar_t b[8] = {}; GetWindowTextW(c->ed[i], b, 8); v[i] = std::max(0, std::min(255, _wtoi(b))); } c->cur = RGB(v[0], v[1], v[2]); InvalidateRect(h, nullptr, FALSE); return 0; }
+        if (id == IDOK) { c->ok = true; c->done = true; return 0; } if (id == IDCANCEL) { c->done = true; return 0; }
+        if (id == 110) { c->cur = c->def; cpToEdits(h); return 0; }
+        break; }
+    case WM_CLOSE: c->done = true; return 0;
+    }
+    return DefWindowProcW(h, m, wp, lp);
+}
+static bool pickColor(HWND parent, COLORREF& col, COLORREF def, const std::wstring& title) {
+    static bool reg = false; if (!reg) { WNDCLASSW wc = {}; wc.lpfnWndProc = ColPickProc; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"CLColPick"; wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1); wc.hCursor = LoadCursor(nullptr, IDC_ARROW); RegisterClassW(&wc); reg = true; }
+    ColPick cp; cp.cur = cp.orig = col & 0xFFFFFF; cp.def = def; cpFillPalette(cp.pal); g_cp = &cp;
+    RECT cr = { 0, 0, 380, 272 }; AdjustWindowRectEx(&cr, WS_POPUP | WS_CAPTION | WS_SYSMENU, FALSE, WS_EX_DLGMODALFRAME); int w = cr.right - cr.left, hh = cr.bottom - cr.top;
+    RECT pr; GetWindowRect(parent ? parent : g_hwnd, &pr); int x = pr.left + ((pr.right - pr.left) - w) / 2, y = pr.top + ((pr.bottom - pr.top) - hh) / 2; if (x < 0) x = 0; if (y < 0) y = 0;
+    HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLColPick", title.c_str(), WS_POPUP | WS_CAPTION | WS_SYSMENU, x, y, w, hh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
+    if (!h) { g_cp = nullptr; return false; }
+    if (parent) EnableWindow(parent, FALSE); ShowWindow(h, SW_SHOW); UpdateWindow(h);
+    MSG ms; while (!cp.done && GetMessageW(&ms, nullptr, 0, 0) > 0) { if (!IsDialogMessageW(h, &ms)) { TranslateMessage(&ms); DispatchMessageW(&ms); } }
+    if (parent) EnableWindow(parent, TRUE); DestroyWindow(h); if (parent) SetForegroundWindow(parent); g_cp = nullptr;
+    if (cp.ok) { col = cp.cur; return true; } return false;
+}
 static void openSettings() {      // fenetre de reglages a onglets : Affichage, Reception, Audio, Poste, Cle, Gain par bande, Memoires
     g_devs = AudioOut::listDevices();
     std::vector<std::wstring> devNames = { L"Sortie par défaut de Windows" }; int devSel = 0;
@@ -1614,6 +1704,16 @@ static void openSettings() {      // fenetre de reglages a onglets : Affichage, 
     F.push_back(FormField::Section(L"Fréquences et bandes"));
     F.push_back(FormField::Button(L"Mémoires de fréquences…", [&] { openMems(); return false; }));
     F.push_back(FormField::Button(L"Gestionnaire de bandes (FreqMgr)…", [&] { openFreqMgr(); return false; }));
+    int colSel = 0;
+    F.push_back(FormField::Tab(L"Couleurs"));
+    F.push_back(FormField::Section(L"Couleurs de l'interface"));
+    F.push_back(FormField::Label(L"Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255)."));
+    F.push_back(FormField::Label(L"Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage)."));
+    { std::vector<std::wstring> cn; for (int i = 0; i < UCOL_N; i++) cn.push_back(g_ucol[i].name); FormField cc = FormField::Combo(L"Élément", &colSel, cn); cc.change = [] {}; F.push_back(cc); }
+    F.push_back(FormField::Live([&]() -> std::wstring { int i = std::max(0, std::min(UCOL_N - 1, colSel)); COLORREF c = g_ucol[i].cur, d = g_ucol[i].def; return W(L"Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)", (int)GetRValue(c), (int)GetGValue(c), (int)GetBValue(c), (int)GetRValue(d), (int)GetGValue(d), (int)GetBValue(d)); }));
+    F.push_back(FormField::Button(L"Choisir la couleur…", [&] { int i = std::max(0, std::min(UCOL_N - 1, colSel)); COLORREF c = g_ucol[i].cur; if (pickColor(formTop(g_hwnd), c, g_ucol[i].def, g_ucol[i].name)) { g_ucol[i].cur = c; ucolUpdate(); saveSettings(); InvalidateRect(g_hwnd, nullptr, FALSE); } return false; }));
+    F.push_back(FormField::Button(L"Remettre cette couleur par défaut", [&] { int i = std::max(0, std::min(UCOL_N - 1, colSel)); g_ucol[i].cur = g_ucol[i].def; ucolUpdate(); saveSettings(); InvalidateRect(g_hwnd, nullptr, FALSE); return false; }));
+    { FormField rb = FormField::Button(L"Remettre toutes les couleurs par défaut", [&] { for (auto& u : g_ucol) u.cur = u.def; ucolUpdate(); saveSettings(); InvalidateRect(g_hwnd, nullptr, FALSE); return false; }); rb.red = true; F.push_back(rb); }
     bool au = g_autoUpd;
     F.push_back(FormField::Tab(L"Mise à jour"));
     F.push_back(FormField::Section(L"Mise à jour du logiciel (GitHub)"));
@@ -1728,7 +1828,7 @@ static void openMems() {
 }
 static void showHelp() {
     bool fr = g_langCode == L"fr";
-    MessageBoxW(g_hwnd, fr ? L"ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder ; clic maintenu + glisser : déplacer le spectre (après un zoom). Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n• Options > Réglages (onglets) : affichage (palettes, styles), réception par mode (filtres, AGC), audio, poste, clé, gain par bande (réglage automatique), diagnostic, mémoires.\n• Options > Langue : 23 langues (dossier lang à côté de l'exe).\n• Diagnostic : Options > Réglages > Diagnostic exporte un journal (et propose un essai d'entrée I/Q pour le Xiegu G90) à envoyer à f5pbg29@gmail.com avec un compte rendu d'essai.\n• NR / ANotch : clic droit = type (IA, Wiener, MMSE-LSA ; d'origine, adaptatif, spectral) avec le délai ajouté, et niveau 1 à 10 ; le type « actuel » garde la latence minimale.\n• HamRadioLink : si la liaison est activée mais injoignable, une alerte l'indique (serveur IP à activer dans HamRadioLink). Sans clé, le message « Clé / récepteur absent » s'affiche mais la télécommande du poste reste active.\n• La fenêtre peut être réduite très en dessous de la taille d'origine : toute l'interface (spectres, boutons, curseurs, textes, souris) est mise à l'échelle en gardant exactement la mise en page du plein écran, et la fenêtre garde les proportions de l'écran quand on tire sur un bord ou un coin (taille minimale environ 360x260).\n• Quand la réception n'est pas démarrée (clé absente ou arrêtée), « SANS RÉCEPTION » s'affiche en rouge au centre du spectre.\n• Mise à jour : Options > Réglages > onglet « Mise à jour » (après « Mémoires »). Le bouton « Rechercher et installer la mise à jour » interroge GitHub, affiche une barre de progression puis relance le logiciel ; la coche « Mettre à jour automatiquement au démarrage » le fait toute seule au lancement. Réglages et mémoires sont conservés, la version précédente est gardée dans ColibrinanoLink-prev.exe.\n• Étalonnage du S-mètre (Options > Calibration) : avec un signal stable, entrez la valeur lue sur le S-mètre du poste (S de 0 à 9 + dB au-dessus de S9), cliquez « Étalonner maintenant » : l'offset est calculé puis appliqué en permanence en validant la fenêtre (affiché dans la fenêtre, remis à 0 par Réinit).\n• Poste : Options > Réglages > Poste, section « Autres moyens de piloter le poste » : choisissez Interface (Port COM CAT direct, OmniRig, TCI, Ham Radio Deluxe, Hamlib), Marque et Modèle (menus déroulants comme dans SDRLink : Yaesu, Icom, Kenwood, Elecraft, Xiegu), réglez port COM / vitesse / adresse CI-V ou adresse réseau, puis « Connecter ». La coche « Connexion automatique au démarrage » reconnecte seule. Cette liaison remplace HamRadioLink tant qu'elle est connectée (VFO A seulement).\n• S-mètre : échelle en dBm (S0 = −100, S9 = −73 dBm, puis S9 + n dB = −73 + n dBm). Un clic sur le rectangle RMS / PEP, en haut du cadran, bascule l'aiguille entre la valeur moyenne lissée (RMS) et les crêtes rapides sans moyenne (PEP).\n• Gain par bande : niveau de bruit visé −100 dBFS par défaut ; l'accord de l'émetteur-récepteur est demandé avant la mesure ; si le réglage de toutes les bandes s'arrête, il propose de reprendre à la bande où il s'est arrêté.\n• Options > Réglages > Réception : bouton rouge de réinitialisation du mode (filtres, 4 filtres rapides, AGC). Onglet Poste : les champs inutiles pour l'interface choisie sont grisés.\n• S-mètre à condensateur : l'aiguille et la valeur numérique montent tout de suite au maximum, le gardent un temps réglable (retenue), puis retombent avec une constante de temps réglable. Réglage : Options > Réglages > Affichage (« temps de retenue du maximum » 0 à 5 s, « constante de temps de retombée » 0,05 à 10 s) ou clic sur le S-mètre (5 préréglages). Le mode PEP reste inchangé.\n• Fenêtre : Options > Réglages > Affichage > « Respect des proportions ». Coché (par défaut) : la fenêtre garde ses proportions et tout est mis à l'échelle. Décoché : la fenêtre se redimensionne librement mais l'affichage garde sa taille ; il est simplement masqué quand la fenêtre est trop petite (la cascade et le spectre disparaissent en premier, il peut ne rester que les commandes).\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement." : L"ColibrinanoLink — low-latency ColibriNANO receiver\n\n• Click the waterfall or spectrum to tune; hold + drag to move the spectrum (after zooming). Wheel: tune (Shift = x10, Ctrl = zoom).\n• Drag the yellow lines of the spectrum: passband. Right-click + drag: zoom. Middle click: clear the offset.\n• Frequency digits: click top = +, click bottom = -, or wheel.\n• No keyboard shortcuts: everything is done with the mouse.\n• SDR-Device: IQ rate and ATT/Preamp (-31.5 to +6 dB, Auto mode). Options > Calibration: key settings (only place).\n• Radio IF: the key is on the radio IF output; HamRadioLink follows the radio frequency and mode (Control: sends them too).\n• REC: records audio to MP3 in Documents\\ColibrinanoLink. Closing during a REC asks whether to save the QSO.\n• Options > Reglages (tabs): display (palettes, styles), reception per mode (filters, AGC), audio, radio, key, gain per band (automatic setting), diagnostic, memories.\n• Options > Langue: 23 languages (lang folder next to the exe).\n• Diagnostic: Options > Reglages > Diagnostic exports a log (and offers an I/Q input test for the Xiegu G90) to send to f5pbg29@gmail.com with a test report.\n• NR / ANotch: right-click = type (AI, Wiener, MMSE-LSA; original, adaptive, spectral) with the added delay, and level 1 to 10; the 'current' type keeps the minimum latency.\n• HamRadioLink: if the link is enabled but unreachable, an alert says so (enable the IP server in HamRadioLink). With no key, a \"key / receiver absent\" message is shown but the radio remote control stays active.\n• The window can be shrunk far below its original size: the whole interface (spectra, buttons, sliders, text, mouse) is scaled keeping exactly the full-screen layout, and the window keeps the screen's aspect ratio when you drag an edge or a corner (minimum size about 360x260).\n• When reception is not running (key absent or stopped), a red \"NO RECEPTION\" banner is shown in the middle of the spectrum.\n• Update: Options > Settings > \"Update\" tab (after \"Memories\"). The \"Search and install the update\" button queries GitHub, shows a progress bar, then restarts the software; the \"Update automatically at startup\" checkbox does it by itself at launch. Settings and memories are kept; the previous version is kept as ColibrinanoLink-prev.exe.\n• S-meter calibration (Options > Calibration): with a steady signal, enter the value read on the radio S-meter (S 0 to 9 + dB over S9), click Calibrate now: the offset is computed and applied permanently when you validate the window (shown in the window, reset to 0 by Reset).\n• Radio: Options > Settings > Radio tab, \"Other ways to control the radio\" section: choose Interface (COM port direct CAT, OmniRig, TCI, Ham Radio Deluxe, Hamlib), Brand and Model (drop-down menus as in SDRLink: Yaesu, Icom, Kenwood, Elecraft, Xiegu), set COM port / speed / CI-V address or network address, then Connect. The \"Automatic connection at startup\" checkbox reconnects by itself. This link replaces HamRadioLink while connected (VFO A only).\n• S-meter: dBm scale (S0 = -100, S9 = -73 dBm, then S9 + n dB = -73 + n dBm). Clicking the RMS / PEP box at the top of the dial switches the needle between the smoothed average (RMS) and fast peaks without averaging (PEP).\n• Gain per band: target noise level -100 dBFS by default; you are asked to tune the transceiver before each measurement; if the all-bands adjustment stops, it offers to resume at the band where it stopped.\n• Options > Settings > Reception: red button to reset the mode (filters, 4 quick filters, AGC). Radio tab: fields not needed for the chosen interface are greyed out.\n• Capacitor-style S-meter: the needle and the numeric value jump to the maximum at once, hold it for an adjustable time (hold), then fall back with an adjustable time constant. Settings: Options > Settings > Display (\"hold time of the maximum\" 0 to 5 s, \"decay time constant\" 0.05 to 10 s) or click the S-meter (5 presets). PEP mode is unchanged.\n• Window: Options > Settings > Display > \"Keep proportions\". Checked (default): the window keeps its proportions and everything is scaled. Unchecked: the window can be resized freely but the display keeps its size; it is simply hidden when the window is too small (the waterfall and the spectrum disappear first, only the controls may remain).\n\nAll settings are made on screen and saved automatically.", fr ? L"Aide" : L"Help", MB_OK | MB_ICONINFORMATION);
+    MessageBoxW(g_hwnd, fr ? L"ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder ; clic maintenu + glisser : déplacer le spectre (après un zoom). Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n• Options > Réglages (onglets) : affichage (palettes, styles), réception par mode (filtres, AGC), audio, poste, clé, gain par bande (réglage automatique), diagnostic, mémoires.\n• Options > Langue : 23 langues (dossier lang à côté de l'exe).\n• Diagnostic : Options > Réglages > Diagnostic exporte un journal (et propose un essai d'entrée I/Q pour le Xiegu G90) à envoyer à f5pbg29@gmail.com avec un compte rendu d'essai.\n• NR / ANotch : clic droit = type (IA, Wiener, MMSE-LSA ; d'origine, adaptatif, spectral) avec le délai ajouté, et niveau 1 à 10 ; le type « actuel » garde la latence minimale.\n• HamRadioLink : si la liaison est activée mais injoignable, une alerte l'indique (serveur IP à activer dans HamRadioLink). Sans clé, le message « Clé / récepteur absent » s'affiche mais la télécommande du poste reste active.\n• La fenêtre peut être réduite très en dessous de la taille d'origine : toute l'interface (spectres, boutons, curseurs, textes, souris) est mise à l'échelle en gardant exactement la mise en page du plein écran, et la fenêtre garde les proportions de l'écran quand on tire sur un bord ou un coin (taille minimale environ 360x260).\n• Quand la réception n'est pas démarrée (clé absente ou arrêtée), « SANS RÉCEPTION » s'affiche en rouge au centre du spectre.\n• Mise à jour : Options > Réglages > onglet « Mise à jour » (après « Mémoires »). Le bouton « Rechercher et installer la mise à jour » interroge GitHub, affiche une barre de progression puis relance le logiciel ; la coche « Mettre à jour automatiquement au démarrage » le fait toute seule au lancement. Réglages et mémoires sont conservés, la version précédente est gardée dans ColibrinanoLink-prev.exe.\n• Étalonnage du S-mètre (Options > Calibration) : avec un signal stable, entrez la valeur lue sur le S-mètre du poste (S de 0 à 9 + dB au-dessus de S9), cliquez « Étalonner maintenant » : l'offset est calculé puis appliqué en permanence en validant la fenêtre (affiché dans la fenêtre, remis à 0 par Réinit).\n• Poste : Options > Réglages > Poste, section « Autres moyens de piloter le poste » : choisissez Interface (Port COM CAT direct, OmniRig, TCI, Ham Radio Deluxe, Hamlib), Marque et Modèle (menus déroulants comme dans SDRLink : Yaesu, Icom, Kenwood, Elecraft, Xiegu), réglez port COM / vitesse / adresse CI-V ou adresse réseau, puis « Connecter ». La coche « Connexion automatique au démarrage » reconnecte seule. Cette liaison remplace HamRadioLink tant qu'elle est connectée (VFO A seulement).\n• S-mètre : échelle en dBm (S0 = −100, S9 = −73 dBm, puis S9 + n dB = −73 + n dBm). Un clic sur le rectangle RMS / PEP, en haut du cadran, bascule l'aiguille entre la valeur moyenne lissée (RMS) et les crêtes rapides sans moyenne (PEP).\n• Gain par bande : niveau de bruit visé −100 dBFS par défaut ; l'accord de l'émetteur-récepteur est demandé avant la mesure ; si le réglage de toutes les bandes s'arrête, il propose de reprendre à la bande où il s'est arrêté.\n• Options > Réglages > Réception : bouton rouge de réinitialisation du mode (filtres, 4 filtres rapides, AGC). Onglet Poste : les champs inutiles pour l'interface choisie sont grisés.\n• S-mètre à condensateur : l'aiguille et la valeur numérique montent tout de suite au maximum, le gardent un temps réglable (retenue), puis retombent avec une constante de temps réglable. Réglage : Options > Réglages > Affichage (« temps de retenue du maximum » 0 à 5 s, « constante de temps de retombée » 0,05 à 10 s) ou clic sur le S-mètre (5 préréglages). Le mode PEP reste inchangé.\n• Fenêtre : Options > Réglages > Affichage > « Respect des proportions ». Coché (par défaut) : la fenêtre garde ses proportions et tout est mis à l'échelle. Décoché : la fenêtre se redimensionne librement mais l'affichage garde sa taille ; il est simplement masqué quand la fenêtre est trop petite (la cascade et le spectre disparaissent en premier, il peut ne rester que les commandes).\n• ATT / préampli de la clé : à droite du bouton EQ, un curseur de +6 à −31,5 dB (molette sur le curseur = pas fin de 0,5 dB) et un bouton « Auto » (l'atténuation suit le niveau du convertisseur ; toucher le curseur repasse en manuel).\n• Couleurs : Options > Réglages > onglet « Couleurs » (après « Mémoires ») : choisissez un élément de l'interface, puis sa couleur dans une palette de 64 couleurs ou en saisissant Rouge, Vert, Bleu (0 à 255). « Remettre toutes les couleurs par défaut » restaure l'aspect d'origine.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement." : L"ColibrinanoLink — low-latency ColibriNANO receiver\n\n• Click the waterfall or spectrum to tune; hold + drag to move the spectrum (after zooming). Wheel: tune (Shift = x10, Ctrl = zoom).\n• Drag the yellow lines of the spectrum: passband. Right-click + drag: zoom. Middle click: clear the offset.\n• Frequency digits: click top = +, click bottom = -, or wheel.\n• No keyboard shortcuts: everything is done with the mouse.\n• SDR-Device: IQ rate and ATT/Preamp (-31.5 to +6 dB, Auto mode). Options > Calibration: key settings (only place).\n• Radio IF: the key is on the radio IF output; HamRadioLink follows the radio frequency and mode (Control: sends them too).\n• REC: records audio to MP3 in Documents\\ColibrinanoLink. Closing during a REC asks whether to save the QSO.\n• Options > Reglages (tabs): display (palettes, styles), reception per mode (filters, AGC), audio, radio, key, gain per band (automatic setting), diagnostic, memories.\n• Options > Langue: 23 languages (lang folder next to the exe).\n• Diagnostic: Options > Reglages > Diagnostic exports a log (and offers an I/Q input test for the Xiegu G90) to send to f5pbg29@gmail.com with a test report.\n• NR / ANotch: right-click = type (AI, Wiener, MMSE-LSA; original, adaptive, spectral) with the added delay, and level 1 to 10; the 'current' type keeps the minimum latency.\n• HamRadioLink: if the link is enabled but unreachable, an alert says so (enable the IP server in HamRadioLink). With no key, a \"key / receiver absent\" message is shown but the radio remote control stays active.\n• The window can be shrunk far below its original size: the whole interface (spectra, buttons, sliders, text, mouse) is scaled keeping exactly the full-screen layout, and the window keeps the screen's aspect ratio when you drag an edge or a corner (minimum size about 360x260).\n• When reception is not running (key absent or stopped), a red \"NO RECEPTION\" banner is shown in the middle of the spectrum.\n• Update: Options > Settings > \"Update\" tab (after \"Memories\"). The \"Search and install the update\" button queries GitHub, shows a progress bar, then restarts the software; the \"Update automatically at startup\" checkbox does it by itself at launch. Settings and memories are kept; the previous version is kept as ColibrinanoLink-prev.exe.\n• S-meter calibration (Options > Calibration): with a steady signal, enter the value read on the radio S-meter (S 0 to 9 + dB over S9), click Calibrate now: the offset is computed and applied permanently when you validate the window (shown in the window, reset to 0 by Reset).\n• Radio: Options > Settings > Radio tab, \"Other ways to control the radio\" section: choose Interface (COM port direct CAT, OmniRig, TCI, Ham Radio Deluxe, Hamlib), Brand and Model (drop-down menus as in SDRLink: Yaesu, Icom, Kenwood, Elecraft, Xiegu), set COM port / speed / CI-V address or network address, then Connect. The \"Automatic connection at startup\" checkbox reconnects by itself. This link replaces HamRadioLink while connected (VFO A only).\n• S-meter: dBm scale (S0 = -100, S9 = -73 dBm, then S9 + n dB = -73 + n dBm). Clicking the RMS / PEP box at the top of the dial switches the needle between the smoothed average (RMS) and fast peaks without averaging (PEP).\n• Gain per band: target noise level -100 dBFS by default; you are asked to tune the transceiver before each measurement; if the all-bands adjustment stops, it offers to resume at the band where it stopped.\n• Options > Settings > Reception: red button to reset the mode (filters, 4 quick filters, AGC). Radio tab: fields not needed for the chosen interface are greyed out.\n• Capacitor-style S-meter: the needle and the numeric value jump to the maximum at once, hold it for an adjustable time (hold), then fall back with an adjustable time constant. Settings: Options > Settings > Display (\"hold time of the maximum\" 0 to 5 s, \"decay time constant\" 0.05 to 10 s) or click the S-meter (5 presets). PEP mode is unchanged.\n• Window: Options > Settings > Display > \"Keep proportions\". Checked (default): the window keeps its proportions and everything is scaled. Unchecked: the window can be resized freely but the display keeps its size; it is simply hidden when the window is too small (the waterfall and the spectrum disappear first, only the controls may remain).\n• Key ATT / preamp: right of the EQ button, a slider from +6 to -31.5 dB (mouse wheel on the slider = fine 0.5 dB steps) and an \"Auto\" button (the attenuation follows the converter level; touching the slider returns to manual).\n• Colors: Options > Settings > 'Colors' tab (after 'Memories'): choose an interface element, then its color from a 64-color palette or by entering Red, Green, Blue (0 to 255). 'Reset all colors to default' restores the original look.\n\nAll settings are made on screen and saved automatically.", fr ? L"Aide" : L"Help", MB_OK | MB_ICONINFORMATION);
 }
 
 static std::wstring attName(int i) {   // 0 = +6 dB (preampli), 1 = 0 dB, puis -0,5 ... -31,5 dB
@@ -1915,6 +2015,8 @@ static void doButton(int id) {
     else if (id == B_AUTO) { float mx = -200; double s = 0; int c = 0; for (float v : g_line) { mx = std::max(mx, v); s += v; c++; } float mn = c ? (float)(s / c) : -120; g_refDb = std::min(0.f, mx + 10); g_rangeDb = std::max(40.f, g_refDb - (mn - 8)); }
     else if (id == B_HRL) { g_hrlOn = !g_hrlOn; if (!g_hrlOn) g_hrlConn = false; }
     else if (id == B_CTL) g_hrlCtl = !g_hrlCtl;
+    else if (id == B_AGCAUTO) { g_rx.agcAuto = !g_rx.agcAuto.load(); saveSettings(); g_status = g_rx.agcAuto.load() ? L"CAG automatique : seuil = fond de bruit + rapport S/N" : L"CAG manuel (curseur AGC Thresh.)"; }
+    else if (id == B_ATTAUTO) { g_attAuto = !g_attAuto; saveSettings(); g_status = g_attAuto ? L"ATT automatique : l'atténuation suit le niveau du convertisseur" : L"ATT manuel (curseur ou molette, pas de 0,5 dB)"; }
     else if (id == B_SET) openSettings(); else if (id == B_EQ) openEq(); else if (id == B_MEM) openFreqMgr(); else if (id == B_HELP) showHelp();
     else if (id == B_RECAF) { if (!g_recAfOn) toggleRecAf(); } else if (id == B_RECIQ) toggleRecIq();
     else if (id == B_VFO) {   // VFO A <-> VFO B : la frequence affichee est celle du VFO choisi
@@ -1931,7 +2033,7 @@ static void doButton(int id) {
     else if (id >= B_BAND && id < B_BAND + (int)g_bands.size()) setBandIdx(id - B_BAND);
 }
 static void sliderSetFromX(int i, int x, int y = 0) { Sld& s = g_slds[i];
-    if (s.style == 9) { double t = clampf(1.0 - (double)(y - (s.r.top + 5)) / (s.r.bottom - s.r.top - 10), 0, 1); s.set(s.mn + t * (s.mx - s.mn)); return; } int lw = (s.style == 2 || s.style == 3) ? 4 : 92, vw = (s.style == 2 || s.style == 3) ? 4 : 44; int tx1 = s.r.left + lw, tx2 = s.r.right - vw; double t = clampf((double)(x - tx1) / (tx2 - tx1), 0, 1); s.set(s.mn + t * (s.mx - s.mn)); }
+    if (s.style == 9) { double t = clampf(1.0 - (double)(y - (s.r.top + 5)) / (s.r.bottom - s.r.top - 10), 0, 1); s.set(s.mn + t * (s.mx - s.mn)); return; } int lw = (s.style == 2 || s.style == 3) ? 4 : (s.style == 4 ? 36 : 92), vw = (s.style == 2 || s.style == 3) ? 4 : (s.style == 4 ? sldVw4() : 44); int tx1 = s.r.left + lw, tx2 = s.r.right - vw; double t = clampf((double)(x - tx1) / (tx2 - tx1), 0, 1); s.set(s.mn + t * (s.mx - s.mn)); }
 static void digitStepRow(const RECT& row, bool tune, int x, int y, int dir) {
     int xs[8]; wchar_t dg[8]; int fi; double base = tune ? g_rxHz : g_lo; freqDigits(base, row, xs, dg, &fi);
     int pos = -1; for (int i = fi; i < 8; i++) if (x >= xs[i] && x < xs[i] + DIGW) { pos = i; break; }
@@ -1964,7 +2066,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         { static bool fxInit = false; if (!fxInit) { fxInit = true; wchar_t fx[8] = {}; if (GetEnvironmentVariableW(L"COLIBRI_FXON", fx, 8)) { g_rx.nrOn = true; g_rx.anotchOn = true; } } }   // essai : active NR et ANotch au demarrage
         { static bool hrShown = false; if (!hrShown && g_hrlOn && !g_rigWant && !g_hrlConn && GetTickCount() - g_appT0 > 12000 && GetForegroundWindow() == g_hwnd && !g_optWnd) {      // HamRadioLink active mais injoignable : alerte (une seule fois par lancement)
             hrShown = true; int r = MessageBoxW(g_hwnd, W(L"Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer", g_hrlHost.c_str(), (int)g_hrlPort).c_str(), L"HamRadioLink", MB_YESNO | MB_ICONWARNING); if (r == IDYES) { g_hrlOn = false; g_hrlConn = false; saveSettings(); } } }
-        applyRadioState(); evTick(); gainAutoTick(); updateBandGain(); memAutoTick(); updateSpectrum(); InvalidateRect(h, nullptr, FALSE); alignTick(); attAutoTick(); pttTick();
+        applyRadioState(); evTick(); gainAutoTick(); updateBandGain(); memAutoTick(); updateSpectrum(); g_rx.sShownDb = sMeterShown(); InvalidateRect(h, nullptr, FALSE); alignTick(); attAutoTick(); pttTick();
         { static bool osInit = false, osOn = false; static DWORD osT = 0; static wchar_t os[8] = {}; if (!osInit) { osInit = true; GetEnvironmentVariableW(L"COLIBRI_OPENSETTINGS", os, 8); { wchar_t ot[8] = {}; if (GetEnvironmentVariableW(L"COLIBRI_OPENTAB", ot, 8)) g_formStartTab = _wtoi(ot); } osT = GetTickCount(); }   // essai : ouvre la fenetre de reglages puis la ferme
           if (os[0] && !osOn && GetTickCount() - osT > 9000) { osOn = true; wchar_t w0 = os[0]; os[0] = 0; osT = GetTickCount(); if (w0 == L'2') openCalibration(); else if (w0 == L'3') { formAtOptions(); openDevice(); } else if (w0 == L'4') openSdrCatalog(); else openSettings(); }
           if (osOn && GetTickCount() - osT > 9000) { HWND fw = FindWindowW(L"CLForm", nullptr); if (fw) PostMessageW(fw, WM_CLOSE, 0, 0); osOn = false; } }
@@ -2016,11 +2118,12 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         int x = GET_X_LPARAM(lp), y = GET_Y_LPARAM(lp); POINT pt = { x, y }; SetFocus(h);
         for (auto& d : g_drops) if (PtInRect(&d.r, pt)) { POINT p = { d.r.left, d.r.bottom }; ctsC(h, &p); d.open(p.x, p.y); return 0; }
         for (auto& b : g_btns) if (PtInRect(&b.r, pt)) { if (b.id == B_OPT) { POINT p = { b.r.right, b.r.top }; ctsC(h, &p); menuOptions(p.x, p.y); } else doButton(b.id); return 0; }
-        for (size_t i = 0; i < g_slds.size(); i++) { RECT r = g_slds[i].r; if (g_slds[i].vis && !g_slds[i].vis()) continue; if (g_slds[i].style == 0) r.left += 88; if (g_slds[i].style == 9) { r.left -= 6; r.right += 6; } if (PtInRect(&r, pt)) { g_drag = 5; g_dragSld = (int)i; sliderSetFromX((int)i, x, y); SetCapture(h); return 0; } }
+        for (size_t i = 0; i < g_slds.size(); i++) { RECT r = g_slds[i].r; if (g_slds[i].vis && !g_slds[i].vis()) continue; if (g_slds[i].style == 0) r.left += 88; if (g_slds[i].style == 4) r.left += 34; if (g_slds[i].style == 9) { r.left -= 6; r.right += 6; } if (PtInRect(&r, pt)) { g_drag = 5; g_dragSld = (int)i; sliderSetFromX((int)i, x, y); SetCapture(h); return 0; } }
         if (PtInRect(&R_freq, pt)) { digitStepRow(R_freq, true, x, y, (y > (R_freq.top + R_freq.bottom) / 2) ? -1 : +1); return 0; }
         if (PtInRect(&R_loRow, pt)) { digitStepRow(R_loRow, false, x, y, +1); return 0; }
         if (PtInRect(&R_meter, pt)) { g_meterDb = !g_meterDb; return 0; }
         { RECT pb = pepBox(); if (PtInRect(&pb, pt)) { g_sPep = !g_sPep; return 0; } }
+        { RECT sb = sqBox(); if (PtInRect(&sb, pt)) { if (g_rx.squelchDb.load() > -199) { g_sqSaved = g_rx.squelchDb.load(); g_rx.squelchDb = -200.f; } else g_rx.squelchDb = g_sqSaved; saveSettings(); return 0; } }
         if (PtInRect(&R_dial, pt)) { g_drag = 8; setSquelchFromDial(x, y); SetCapture(h); return 0; }
         { RECT a = R_scale; InflateRect(&a, 0, 3); if (PtInRect(&a, pt) && (y <= R_scale.top + 4 || y >= R_scale.bottom - 4 || true)) { g_drag = 9; SetCapture(h); return 0; } }
         { RECT a = R_afScale; InflateRect(&a, 0, 3); if (PtInRect(&a, pt)) { g_drag = 10; SetCapture(h); return 0; } }
@@ -2078,7 +2181,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         if (PtInRect(&R_loRow, pt)) { digitStepRow(R_loRow, false, pt.x, pt.y, d); return 0; }
         if (PtInRect(&R_afSpec, pt) && g_rx.notchOn.load()) { double bw = g_rx.notchBw.load(); bw = clampf(d > 0 ? bw * 1.25 : bw / 1.25, 5, 500); g_rx.notchBw = (float)bw; g_status = W(L"Largeur des notchs : %.0f Hz", bw); return 0; }
         if (PtInRect(&R_meter, pt) || PtInRect(&R_dial, pt)) return 0;   // le niveau S9 ne se regle que dans Calibration
-        for (size_t i = 0; i < g_slds.size(); i++) if ((!g_slds[i].vis || g_slds[i].vis()) && PtInRect(&g_slds[i].r, pt)) { Sld& s = g_slds[i]; s.set(clampf(s.get() + d * (s.mx - s.mn) / 50.0, s.mn, s.mx)); return 0; }
+        for (size_t i = 0; i < g_slds.size(); i++) if ((!g_slds[i].vis || g_slds[i].vis()) && PtInRect(&g_slds[i].r, pt)) { Sld& s = g_slds[i]; s.set(clampf(s.get() + d * (s.style == 4 ? 0.5 : (s.mx - s.mn) / 50.0), s.mn, s.mx)); return 0; }
         if (!(PtInRect(&R_wf, pt) || PtInRect(&R_scale, pt) || PtInRect(&R_spec, pt))) return 0;
         if (GetKeyState(VK_SHIFT) & 0x8000) { if (d > 0 && g_zoom < 512) { g_zoom *= 2; g_viewC = g_rxHz; } else if (d < 0 && g_zoom > 1) { g_zoom = std::max(1.0, g_zoom / 2); g_viewC = (g_zoom == 1) ? g_lo : g_rxHz; } return 0; }
         if (g_wheelInv) d = -d;

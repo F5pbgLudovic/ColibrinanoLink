@@ -175,7 +175,7 @@ void Receiver::demodSample(cd y) {
         cd d = zc * std::conj(prev_); prev_ = zc; out = atan2(d.imag(), d.real()) * Fi_ / (2 * PI * 5000.0) * 0.5;
     }
     // squelch
-    float sq = squelchDb.load(); double target = (sMeterDb.load() >= sq) ? 1.0 : 0.0; sqGate_ += 0.002 * (target - sqGate_); out *= sqGate_;
+    float sq = squelchDb.load(); double target = (sShownDb.load() >= sq) ? 1.0 : 0.0;   /* meme niveau que l aiguille (avec retenue) : sinon le squelch se declenche alors que l aiguille de squelch est sous le S-metre */ sqGate_ += 0.002 * (target - sqGate_); out *= sqGate_;
     // notch automatique puis reduction de bruit (ALE)
     if (anotchOn.load() && md != M_CW) { int t = dnfType.load(); if (t == 0) out = an2_.run(out); else out = fxRun(dnfFx_, dnfFxType_, dnfFxLevel_, dnfFxReset_, false, t, dnfLevel.load(), out); } else dnfFxReset_ = true;
     if (nrOn.load()) { int t = nrType.load(); if (t == 0) { double e; double y2 = nr_.run(out, 0.006, e); double am = nrAmount.load(); out = am * y2 + (1.0 - am) * out; } else out = fxRun(nrFx_, nrFxType_, nrFxLevel_, nrFxReset_, true, t, nrLevel.load(), out); } else nrFxReset_ = true;
@@ -188,7 +188,7 @@ void Receiver::demodSample(cd y) {
     }
     // reechantillonnage Hermite vers audioRate, avec asservissement du remplissage
     h_[0] = h_[1]; h_[1] = h_[2]; h_[2] = h_[3]; h_[3] = out;
-    double err = (double)audio.fill() - audioFillTarget.load();
+    double err = (double)audio.fill() - (audioFillTarget.load() + audio.extra.load());
     double adj = 1.0 + std::max(-0.01, std::min(0.01, err * 1e-5));
     double ratio = Fi_ / audioRate * adj;
     float v = volume.load(); double vol = (double)v * v * 4.0; if (mute.load()) vol = 0;

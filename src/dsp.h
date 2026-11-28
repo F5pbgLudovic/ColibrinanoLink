@@ -42,8 +42,9 @@ public:
     void push(float v) { uint32_t w = wr.load(std::memory_order_relaxed); buf[w & mask] = v; wr.store(w + 1, std::memory_order_release); }
     bool pop(float& v) { uint32_t r = rd.load(std::memory_order_relaxed); if (r == wr.load(std::memory_order_acquire)) return false; v = buf[r & mask]; rd.store(r + 1, std::memory_order_release); return true; }
     int fill() const { return (int)(wr.load(std::memory_order_acquire) - rd.load(std::memory_order_acquire)); }
-    void clear() { rd.store(wr.load()); }
+    void clear() { rd.store(wr.load()); extra.store(0); }
     std::atomic<int> devPad{0};
+    std::atomic<int> extra{0};      // marge ajoutee a la cible de remplissage apres des trous audio (gigue du systeme) : s adapte toute seule, redescend quand tout va bien
     uint32_t pushed() const { return wr.load(); } uint32_t popped() const { return rd.load(); }
 private:
     std::vector<float> buf; uint32_t mask; std::atomic<uint32_t> wr{0}, rd{0};
@@ -199,6 +200,7 @@ public:
     std::atomic<bool> eqOn{false};             // egaliseur audio 10 bandes
     std::atomic<float> eqDb[10];
     // ---- mesures ----
+    std::atomic<float> sShownDb{0};            // niveau AFFICHE par le S-metre (condensateur : retenue + retombee) : c est lui que le squelch compare, comme l aiguille
     std::atomic<float> sMeterDb{-140};         // niveau dans la bande passante (dBFS)
     std::atomic<float> peakDb{-140}; std::atomic<float> pepDb{-140};   // pepDb : crete (puissance instantanee maximale sur 20 ms), pour le mode PEP du S-metre
     std::atomic<uint64_t> samplesIn{0};

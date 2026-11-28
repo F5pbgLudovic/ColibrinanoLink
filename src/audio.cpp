@@ -130,7 +130,7 @@ void AudioOut::loop() {
     // pre-remplissage de silence
     { BYTE* d = nullptr; if (SUCCEEDED(rc->GetBuffer(bufferFrames, &d))) rc->ReleaseBuffer(bufferFrames, AUDCLNT_BUFFERFLAGS_SILENT); }
     cl->Start();
-    float last = 0;
+    float last = 0; DWORD holeT = 0, decT = 0, t0 = GetTickCount();
     while (run_) {
         if (WaitForSingleObject(ev_, 200) != WAIT_OBJECT_0) continue;
         UINT32 pad = 0;
@@ -146,12 +146,15 @@ void AudioOut::loop() {
         if (n == 0) continue;
         BYTE* d = nullptr; if (FAILED(rc->GetBuffer(n, &d))) continue;
         float* f = (float*)d; short* s16 = (short*)d;
+        int holeRun = 0;
         for (UINT32 i = 0; i < n; i++) {
             float v;
-            if (ring_->pop(v)) last = v; else { v = last * 0.9f; last = v; underruns++; }
+            if (ring_->pop(v)) last = v; else { v = last * 0.9f; last = v; underruns++; holeRun++; }
             if (isFloat_) { for (int c = 0; c < channels_; c++) f[i * channels_ + c] = v; }
             else { float q = v * 32767.f; if (q > 32767.f) q = 32767.f; if (q < -32768.f) q = -32768.f; short sv = (short)q; for (int c = 0; c < channels_; c++) s16[i * channels_ + c] = sv; }
         }
+        { DWORD tk = GetTickCount(); int e = ring_->extra.load();   // gigue : un trou agrandit la cible de remplissage (jusqu a 240 trames = 5 ms), puis elle redescend d une trame toutes les 2 s apres 8 s sans trou
+          if (holeRun && tk - t0 < 2500) { /* remplissage initial : on ne compte pas */ } else if (holeRun) { holeT = tk; ring_->extra.store(std::min(240, e + holeRun + 2)); } else if (e > 0 && tk - holeT > 8000 && tk - decT > 2000) { decT = tk; ring_->extra.store(e - 1); } }
         rc->ReleaseBuffer(n, 0);
         evCount++; padSum += pad; nSum += n;
     }
