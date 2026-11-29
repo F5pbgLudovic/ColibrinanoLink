@@ -380,3 +380,41 @@ Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée
 Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer	Verbinden met HamRadioLink is niet mogelijk (%hs:%d).\n\nControleer of HamRadioLink is gestart en of de IP-server op deze poort is ingeschakeld (in HamRadioLink).\nDe poort wijzig je via Opties > Instellingen > Radio.\n\nJa = niet meer proberen verbinding te maken met HamRadioLink\nNee = blijven proberen
 non connecté (serveur IP activé ?)	niet verbonden (IP-server ingeschakeld?)
 Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste	Geen ontvangst (stick ontbreekt of is gestopt): er wordt geen commando naar de transceiver gestuurd
+Source de réception : ColibriNANO, RX888 ou RTL-SDR (essai)…	Ontvangstbron: ColibriNANO, RX888 of RTL-SDR (proef)…
+Source de réception : ColibriNANO, SDRplay, RX888 ou RTL-SDR (essai)…	Ontvangstbron: ColibriNANO, SDRplay, RX888 of RTL-SDR (proef)…
+Source de réception	Ontvangstbron
+Récepteur	Ontvanger
+ColibriNANO (par défaut)	ColibriNANO (standaard)
+RX888 mk2 / mk3 (essai, pilote Cypress CYUSB3)	RX888 mk2 / mk3 (proef, Cypress-driver CYUSB3)
+RTL-SDR (essai, NooElec NESDR, RTL-SDR Blog : rtlsdr.dll 32 bits + WinUSB)	RTL-SDR (proef, NooElec NESDR, RTL-SDR Blog: rtlsdr.dll 32-bits + WinUSB)
+RX888 : horloge du convertisseur	RX888: klok van de omzetter
+61,44 MHz (par défaut : 0 à 30 MHz, mêmes cadences IQ)	61,44 MHz (standaard: 0 tot 30 MHz, dezelfde IQ-snelheden)
+122,88 MHz (couvre aussi les 50 MHz, processeur plus chargé)	122,88 MHz (dekt ook 50 MHz, zwaardere processorbelasting)
+RX888 : réception directe des ondes courtes (pas de mode FI) ; l'accord suit la Sync. Le firmware SDDC_FX3.img (projet ExtIO_sddc, MIT) est chargé en mémoire de la carte à chaque démarrage ; s'il manque, le logiciel propose de le télécharger.	RX888: directe bemonstering van de kortegolf (geen IF-modus); de afstemming volgt Sync. De firmware SDDC_FX3.img (project ExtIO_sddc, MIT) wordt bij elke start in het geheugen van de kaart geladen; ontbreekt die, dan stelt het programma voor hem te downloaden.
+RTL-SDR : 24 à 1766 MHz (VHF, UHF), accord direct sans mode FI ; nécessite rtlsdr.dll 32 bits + libusb-1.0.dll à côté du programme (non fournis) et le pilote WinUSB du dongle (Zadig). Gain : curseur Gain du logiciel (28 dB + valeur).	RTL-SDR: 24 tot 1766 MHz (VHF, UHF), directe afstemming zonder IF-modus; vereist rtlsdr.dll 32-bits + libusb-1.0.dll naast het programma (niet meegeleverd) en het WinUSB-stuurprogramma van de dongle (Zadig). Gain: Gain-schuif van het programma (28 dB + waarde).
+Le changement de source redémarre la réception.	Het wijzigen van de bron start de ontvangst opnieuw.
+La carte RX888 attend son firmware (fichier SDDC_FX3.img), qui n'est pas fourni avec ColibrinanoLink.\n\nLe télécharger maintenant depuis le dépôt public de son auteur (github.com/ik1xpv/ExtIO_sddc, licence MIT) ?\nIl sera enregistré dans le dossier Documents\\ColibrinanoLink, vérifié, puis chargé seulement en mémoire de la carte (rien n'est écrit dedans).\n\nSinon, copiez vous-même SDDC_FX3.img à côté du programme.	De RX888-kaart wacht op zijn firmware (bestand SDDC_FX3.img), die niet met ColibrinanoLink wordt meegeleverd.\n\nNu downloaden uit de openbare repository van de auteur (github.com/ik1xpv/ExtIO_sddc, MIT-licentie)?\nHet wordt opgeslagen in de map Documents\\ColibrinanoLink, gecontroleerd en alleen in het geheugen van de kaart geladen (er wordt niets op weggeschreven).\n\nAnders kopieert u SDDC_FX3.img zelf naast het programma.
+La source RTL-SDR a besoin de la bibliothèque rtlsdr.dll (version 32 bits, avec libusb-1.0.dll), qui n'est pas fournie avec ColibrinanoLink.\n\nCopiez ces deux fichiers à côté de ColibrinanoLink.exe (binaires osmocom « rtl-sdr », dossier x32). Le dongle doit avoir le pilote WinUSB (Zadig), comme pour SDR#.\n\nOuvrir la page des binaires osmocom dans le navigateur ?	De bron RTL-SDR heeft de bibliotheek rtlsdr.dll nodig (32-bitsversie, met libusb-1.0.dll), die niet met ColibrinanoLink wordt meegeleverd.\n\nKopieer deze twee bestanden naast ColibrinanoLink.exe (osmocom-binaries « rtl-sdr », map x32). De dongle moet het WinUSB-stuurprogramma hebben (Zadig), zoals voor SDR#.\n\nDe pagina met osmocom-binaries in de browser openen?
+Essai d'entrée I/Q abandonné : pas de réponse du périphérique	Proef met I/Q-ingang afgebroken: geen antwoord van het apparaat
+RX888 introuvable (ni 04B4:00F3 ni 04B4:00F1) : carte non branchee en USB 3 ou pilote Cypress CYUSB3 absent	RX888 niet gevonden (noch 04B4:00F3 noch 04B4:00F1): kaart niet aangesloten op USB 3 of Cypress-stuurprogramma CYUSB3 ontbreekt
+RX888 : firmware SDDC_FX3.img introuvable	RX888: firmware SDDC_FX3.img niet gevonden
+RX888 : la carte n'est pas revenue en 04B4:00F1 apres le chargement du firmware (20 s)	RX888: de kaart is na het laden van de firmware niet teruggekomen als 04B4:00F1 (20 s)
+RX888 : ouverture impossible apres le chargement du firmware (pilote Cypress pour 04B4:00F1 ?)	RX888: openen onmogelijk na het laden van de firmware (Cypress-stuurprogramma voor 04B4:00F1?)
+RX888 non ouverte	RX888 niet geopend
+RX888 : commande GPIO refusee	RX888: GPIO-opdracht geweigerd
+RX888 : reglage de l'horloge du convertisseur refuse	RX888: instelling van de omzetterklok geweigerd
+RX888 : demarrage du flux refuse	RX888: start van de stroom geweigerd
+cadence non realisable avec cette horloge	snelheid niet haalbaar met deze klok
+rtlsdr.dll introuvable (32 bits, avec libusb-1.0.dll) : a placer a cote du programme	rtlsdr.dll niet gevonden (32-bits, met libusb-1.0.dll): naast het programma plaatsen
+RTL-SDR introuvable : dongle non branche, ou pilote WinUSB absent (a installer avec Zadig, comme pour SDR#)	RTL-SDR niet gevonden: dongle niet aangesloten of WinUSB-stuurprogramma ontbreekt (installeren met Zadig, zoals voor SDR#)
+RTL-SDR : ouverture impossible (un autre logiciel utilise-t-il le dongle ?)	RTL-SDR: openen onmogelijk (gebruikt een ander programma de dongle?)
+RTL-SDR non ouvert	RTL-SDR niet geopend
+RTL-SDR : cadence refusee	RTL-SDR: snelheid geweigerd
+RTL-SDR : frequence refusee	RTL-SDR: frequentie geweigerd
+cadence non realisable	snelheid niet haalbaar
+disponible en essai (Options > SDR-Device > Source de réception)	beschikbaar als proef (Opties > SDR-Device > Ontvangstbron)
+Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Firmware SDDC_FX3.img (MIT) naast het programma te plaatsen, of met uw toestemming te downloaden. Getest met een RX888 mk2; nog te valideren met een antenne.
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 bits, 2,4 MS/s, USB 0BDA:2832 of 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
+24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24 tot 1766 MHz (R820T). Gebruikt rtlsdr.dll 32-bits + libusb-1.0.dll (osmocom), tijdens het uitvoeren geladen, niet meegeleverd (GPL).
+Pilote WinUSB du dongle (Zadig) requis, comme pour SDR#.	WinUSB-stuurprogramma van de dongle (Zadig) vereist, zoals voor SDR#.
+Testé hors ligne avec une fausse DLL ; à valider avec un vrai dongle.	Offline getest met een nep-DLL; nog te valideren met een echte dongle.

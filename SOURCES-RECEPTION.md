@@ -77,7 +77,7 @@ Pour toutes les sources non-ColibriNANO : pas de mode FI ; l'accord suit la **Sy
 
 **Ce qu'il faut**
 - Le pilote **WinUSB** du dongle, installé avec **Zadig** (comme pour SDR#) : le dongle apparaît alors comme « Bulk-In, Interface (Interface 0) » ou « RTL2838UHIDIR » avec le service WinUSB.
-- **`rtlsdr.dll`** en version **32 bits** (ColibrinanoLink est une application 32 bits) et **`libusb-1.0.dll`** (32 bits), des binaires osmocom « rtl-sdr » (dossier **x32**), à placer **à côté de `ColibrinanoLink.exe`**. Ils ne sont **pas fournis** (licence GPL de la bibliothèque) : ColibrinanoLink ne contient aucun de leurs codes et les charge au démarrage. Si `rtlsdr.dll` manque, le logiciel propose d'ouvrir la page des binaires (https://ftp.osmocom.org/binaries/windows/rtl-sdr/) ; rien n'est téléchargé automatiquement.
+- **`rtlsdr.dll`** (nommée **`librtlsdr.dll`** dans les binaires osmocom, les deux noms sont acceptés) en version **32 bits** (ColibrinanoLink est une application 32 bits) et **`libusb-1.0.dll`** (32 bits), des binaires osmocom « rtl-sdr » (zip « rtl-sdr-32bit-… » ; avec ses dépendances `libgcc_s_sjlj-1.dll` et `libwinpthread-1.dll`), à placer **à côté de `ColibrinanoLink.exe`**. Ils ne sont **pas fournis** (licence GPL de la bibliothèque) : ColibrinanoLink ne contient aucun de leurs codes et les charge au démarrage. Si `rtlsdr.dll` manque, le logiciel propose d'ouvrir la page des binaires (https://ftp.osmocom.org/binaries/windows/rtl-sdr/) ; rien n'est téléchargé automatiquement.
 
 **Fonctionnement**
 - Accord **direct** (pas de mode FI) : la fréquence centrale suit la **Sync** (HamRadioLink ou interface du poste) ou le clic dans la cascade. La limite de fréquence passe à 1766 MHz pour cette source seulement.
@@ -98,7 +98,7 @@ Pour toutes les sources non-ColibriNANO : pas de mode FI ; l'accord suit la **Sy
 
 **You need**
 - The dongle's **WinUSB** driver, installed with **Zadig** (as for SDR#).
-- **`rtlsdr.dll`** in its **32-bit** version (ColibrinanoLink is a 32-bit application) and **`libusb-1.0.dll`** (32-bit), from the osmocom "rtl-sdr" binaries (**x32** folder), placed **next to `ColibrinanoLink.exe`**. They are **not supplied** (the library is GPL): ColibrinanoLink contains none of their code and loads them at start. If `rtlsdr.dll` is missing the software offers to open the binaries page (https://ftp.osmocom.org/binaries/windows/rtl-sdr/); nothing is downloaded automatically.
+- **`rtlsdr.dll`** (named **`librtlsdr.dll`** in the osmocom binaries, both names are accepted) in its **32-bit** version (ColibrinanoLink is a 32-bit application) and **`libusb-1.0.dll`** (32-bit), from the osmocom "rtl-sdr" binaries ("rtl-sdr-32bit-…" zip; with its dependencies `libgcc_s_sjlj-1.dll` and `libwinpthread-1.dll`), placed **next to `ColibrinanoLink.exe`**. They are **not supplied** (the library is GPL): ColibrinanoLink contains none of their code and loads them at start. If `rtlsdr.dll` is missing the software offers to open the binaries page (https://ftp.osmocom.org/binaries/windows/rtl-sdr/); nothing is downloaded automatically.
 
 **How it works**
 - **Direct** tuning (no IF mode): the centre frequency follows **Sync** (HamRadioLink or radio interface) or a click in the waterfall. The frequency limit is raised to 1766 MHz for this source only.

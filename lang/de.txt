@@ -381,3 +381,41 @@ Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée
 Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer	Verbindung zu HamRadioLink nicht möglich (%hs:%d).\n\nPrüfen Sie, ob HamRadioLink gestartet ist und sein IP-Server auf diesem Port aktiviert ist (in HamRadioLink).\nDer Port wird unter Optionen > Einstellungen > Gerät geändert.\n\nJa = nicht mehr versuchen, sich mit HamRadioLink zu verbinden\nNein = weiter versuchen
 non connecté (serveur IP activé ?)	nicht verbunden (IP-Server aktiviert?)
 Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste	Kein Empfang (Stick fehlt oder angehalten): Es wird kein Befehl an das Funkgerät gesendet
+Source de réception : ColibriNANO, RX888 ou RTL-SDR (essai)…	Empfangsquelle: ColibriNANO, RX888 oder RTL-SDR (Test)…
+Source de réception : ColibriNANO, SDRplay, RX888 ou RTL-SDR (essai)…	Empfangsquelle: ColibriNANO, SDRplay, RX888 oder RTL-SDR (Test)…
+Source de réception	Empfangsquelle
+Récepteur	Empfänger
+ColibriNANO (par défaut)	ColibriNANO (Standard)
+RX888 mk2 / mk3 (essai, pilote Cypress CYUSB3)	RX888 mk2 / mk3 (Test, Cypress-Treiber CYUSB3)
+RTL-SDR (essai, NooElec NESDR, RTL-SDR Blog : rtlsdr.dll 32 bits + WinUSB)	RTL-SDR (Test, NooElec NESDR, RTL-SDR Blog: rtlsdr.dll 32 Bit + WinUSB)
+RX888 : horloge du convertisseur	RX888: Takt des Wandlers
+61,44 MHz (par défaut : 0 à 30 MHz, mêmes cadences IQ)	61,44 MHz (Standard: 0 bis 30 MHz, gleiche IQ-Raten)
+122,88 MHz (couvre aussi les 50 MHz, processeur plus chargé)	122,88 MHz (deckt auch 50 MHz ab, höhere Prozessorlast)
+RX888 : réception directe des ondes courtes (pas de mode FI) ; l'accord suit la Sync. Le firmware SDDC_FX3.img (projet ExtIO_sddc, MIT) est chargé en mémoire de la carte à chaque démarrage ; s'il manque, le logiciel propose de le télécharger.	RX888: Direktabtastung der Kurzwelle (kein ZF-Modus); die Abstimmung folgt der Sync. Die Firmware SDDC_FX3.img (Projekt ExtIO_sddc, MIT) wird bei jedem Start in den Speicher der Platine geladen; fehlt sie, bietet die Software den Download an.
+RTL-SDR : 24 à 1766 MHz (VHF, UHF), accord direct sans mode FI ; nécessite rtlsdr.dll 32 bits + libusb-1.0.dll à côté du programme (non fournis) et le pilote WinUSB du dongle (Zadig). Gain : curseur Gain du logiciel (28 dB + valeur).	RTL-SDR: 24 bis 1766 MHz (VHF, UHF), direkte Abstimmung ohne ZF-Modus; benötigt rtlsdr.dll 32 Bit + libusb-1.0.dll neben dem Programm (nicht enthalten) und den WinUSB-Treiber des Sticks (Zadig). Gain: Gain-Regler der Software (28 dB + Wert).
+Le changement de source redémarre la réception.	Ein Wechsel der Quelle startet den Empfang neu.
+La carte RX888 attend son firmware (fichier SDDC_FX3.img), qui n'est pas fourni avec ColibrinanoLink.\n\nLe télécharger maintenant depuis le dépôt public de son auteur (github.com/ik1xpv/ExtIO_sddc, licence MIT) ?\nIl sera enregistré dans le dossier Documents\\ColibrinanoLink, vérifié, puis chargé seulement en mémoire de la carte (rien n'est écrit dedans).\n\nSinon, copiez vous-même SDDC_FX3.img à côté du programme.	Der RX888-Platine fehlt ihre Firmware (Datei SDDC_FX3.img), die nicht mit ColibrinanoLink geliefert wird.\n\nJetzt aus dem öffentlichen Repository des Autors herunterladen (github.com/ik1xpv/ExtIO_sddc, MIT-Lizenz)?\nSie wird im Ordner Documents\\ColibrinanoLink gespeichert, geprüft und nur in den Speicher der Platine geladen (es wird nichts darauf geschrieben).\n\nAndernfalls kopieren Sie SDDC_FX3.img selbst neben das Programm.
+La source RTL-SDR a besoin de la bibliothèque rtlsdr.dll (version 32 bits, avec libusb-1.0.dll), qui n'est pas fournie avec ColibrinanoLink.\n\nCopiez ces deux fichiers à côté de ColibrinanoLink.exe (binaires osmocom « rtl-sdr », dossier x32). Le dongle doit avoir le pilote WinUSB (Zadig), comme pour SDR#.\n\nOuvrir la page des binaires osmocom dans le navigateur ?	Die Quelle RTL-SDR benötigt die Bibliothek rtlsdr.dll (32-Bit-Version, mit libusb-1.0.dll), die nicht mit ColibrinanoLink geliefert wird.\n\nKopieren Sie diese beiden Dateien neben ColibrinanoLink.exe (osmocom-Binärdateien « rtl-sdr », Ordner x32). Der Stick muss den WinUSB-Treiber haben (Zadig), wie bei SDR#.\n\nDie Seite der osmocom-Binärdateien im Browser öffnen?
+Essai d'entrée I/Q abandonné : pas de réponse du périphérique	Test der I/Q-Eingabe abgebrochen: keine Antwort des Geräts
+RX888 introuvable (ni 04B4:00F3 ni 04B4:00F1) : carte non branchee en USB 3 ou pilote Cypress CYUSB3 absent	RX888 nicht gefunden (weder 04B4:00F3 noch 04B4:00F1): Platine nicht an USB 3 angeschlossen oder Cypress-Treiber CYUSB3 fehlt
+RX888 : firmware SDDC_FX3.img introuvable	RX888: Firmware SDDC_FX3.img nicht gefunden
+RX888 : la carte n'est pas revenue en 04B4:00F1 apres le chargement du firmware (20 s)	RX888: Platine ist nach dem Laden der Firmware nicht als 04B4:00F1 zurückgekehrt (20 s)
+RX888 : ouverture impossible apres le chargement du firmware (pilote Cypress pour 04B4:00F1 ?)	RX888: Öffnen nach dem Laden der Firmware nicht möglich (Cypress-Treiber für 04B4:00F1?)
+RX888 non ouverte	RX888 nicht geöffnet
+RX888 : commande GPIO refusee	RX888: GPIO-Befehl abgelehnt
+RX888 : reglage de l'horloge du convertisseur refuse	RX888: Einstellung des Wandlertakts abgelehnt
+RX888 : demarrage du flux refuse	RX888: Start des Datenstroms abgelehnt
+cadence non realisable avec cette horloge	Rate mit diesem Takt nicht realisierbar
+rtlsdr.dll introuvable (32 bits, avec libusb-1.0.dll) : a placer a cote du programme	rtlsdr.dll nicht gefunden (32 Bit, mit libusb-1.0.dll): neben das Programm legen
+RTL-SDR introuvable : dongle non branche, ou pilote WinUSB absent (a installer avec Zadig, comme pour SDR#)	RTL-SDR nicht gefunden: Stick nicht angeschlossen oder WinUSB-Treiber fehlt (mit Zadig installieren, wie bei SDR#)
+RTL-SDR : ouverture impossible (un autre logiciel utilise-t-il le dongle ?)	RTL-SDR: Öffnen nicht möglich (nutzt eine andere Software den Stick?)
+RTL-SDR non ouvert	RTL-SDR nicht geöffnet
+RTL-SDR : cadence refusee	RTL-SDR: Rate abgelehnt
+RTL-SDR : frequence refusee	RTL-SDR: Frequenz abgelehnt
+cadence non realisable	Rate nicht realisierbar
+disponible en essai (Options > SDR-Device > Source de réception)	als Test verfügbar (Optionen > SDR-Device > Empfangsquelle)
+Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Firmware SDDC_FX3.img (MIT) neben das Programm zu legen oder mit Ihrer Zustimmung herunterzuladen. Mit einem RX888 mk2 getestet; mit einer Antenne zu validieren.
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 Bit, 2,4 MS/s, USB 0BDA:2832 oder 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
+24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24 bis 1766 MHz (R820T). Verwendet rtlsdr.dll 32 Bit + libusb-1.0.dll (osmocom), zur Laufzeit geladen, nicht mitgeliefert (GPL).
+Pilote WinUSB du dongle (Zadig) requis, comme pour SDR#.	WinUSB-Treiber des Sticks (Zadig) erforderlich, wie bei SDR#.
+Testé hors ligne avec une fausse DLL ; à valider avec un vrai dongle.	Offline mit einer Schein-DLL getestet; mit einem echten Stick zu validieren.

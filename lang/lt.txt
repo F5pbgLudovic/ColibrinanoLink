@@ -389,3 +389,41 @@ Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée
 Connexion à HamRadioLink impossible (%hs:%d).\n\nVérifiez que HamRadioLink est lancé et que son serveur IP est activé sur ce port (dans HamRadioLink).\nLe port se change dans Options > Réglages > Poste.\n\nOui = ne plus essayer de se connecter à HamRadioLink\nNon = continuer à essayer	Nepavyksta prisijungti prie HamRadioLink (%hs:%d).\n\nPatikrinkite, ar HamRadioLink paleista ir ar jos IP serveris šiame prievade įjungtas (HamRadioLink programoje).\nPrievadas keičiamas skiltyje Parinktys > Nustatymai > Radijas.\n\nTaip = nebebandyti jungtis prie HamRadioLink\nNe = toliau bandyti
 non connecté (serveur IP activé ?)	neprisijungta (IP serveris įjungtas?)
 Pas de réception (clé absente ou arrêtée) : aucune commande n'est envoyée au poste	Nėra priėmimo (raktas nerastas arba sustabdytas): siųstuvui-imtuvui nesiunčiama jokia komanda
+Source de réception : ColibriNANO, RX888 ou RTL-SDR (essai)…	Priėmimo šaltinis: ColibriNANO, RX888 arba RTL-SDR (bandomasis)…
+Source de réception : ColibriNANO, SDRplay, RX888 ou RTL-SDR (essai)…	Priėmimo šaltinis: ColibriNANO, SDRplay, RX888 arba RTL-SDR (bandomasis)…
+Source de réception	Priėmimo šaltinis
+Récepteur	Imtuvas
+ColibriNANO (par défaut)	ColibriNANO (numatytasis)
+RX888 mk2 / mk3 (essai, pilote Cypress CYUSB3)	RX888 mk2 / mk3 (bandomasis, Cypress tvarkyklė CYUSB3)
+RTL-SDR (essai, NooElec NESDR, RTL-SDR Blog : rtlsdr.dll 32 bits + WinUSB)	RTL-SDR (bandomasis, NooElec NESDR, RTL-SDR Blog: rtlsdr.dll 32 bitų + WinUSB)
+RX888 : horloge du convertisseur	RX888: keitiklio taktinis dažnis
+61,44 MHz (par défaut : 0 à 30 MHz, mêmes cadences IQ)	61,44 MHz (numatytasis: nuo 0 iki 30 MHz, tie patys IQ sparta)
+122,88 MHz (couvre aussi les 50 MHz, processeur plus chargé)	122,88 MHz (apima ir 50 MHz, didesnė procesoriaus apkrova)
+RX888 : réception directe des ondes courtes (pas de mode FI) ; l'accord suit la Sync. Le firmware SDDC_FX3.img (projet ExtIO_sddc, MIT) est chargé en mémoire de la carte à chaque démarrage ; s'il manque, le logiciel propose de le télécharger.	RX888: tiesioginis trumpųjų bangų diskretizavimas (be IF režimo); derinimas seka Sync. Programinė įranga SDDC_FX3.img (projektas ExtIO_sddc, MIT) kiekvieną kartą paleidus įkeliama į plokštės atmintį; jei jos nėra, programa siūlo ją atsisiųsti.
+RTL-SDR : 24 à 1766 MHz (VHF, UHF), accord direct sans mode FI ; nécessite rtlsdr.dll 32 bits + libusb-1.0.dll à côté du programme (non fournis) et le pilote WinUSB du dongle (Zadig). Gain : curseur Gain du logiciel (28 dB + valeur).	RTL-SDR: nuo 24 iki 1766 MHz (VHF, UHF), tiesioginis derinimas be IF režimo; reikia rtlsdr.dll 32 bitų + libusb-1.0.dll šalia programos (nepateikiami) ir raktelio WinUSB tvarkyklės (Zadig). Gain: programos Gain šliaužiklis (28 dB + reikšmė).
+Le changement de source redémarre la réception.	Pakeitus šaltinį, priėmimas paleidžiamas iš naujo.
+La carte RX888 attend son firmware (fichier SDDC_FX3.img), qui n'est pas fourni avec ColibrinanoLink.\n\nLe télécharger maintenant depuis le dépôt public de son auteur (github.com/ik1xpv/ExtIO_sddc, licence MIT) ?\nIl sera enregistré dans le dossier Documents\\ColibrinanoLink, vérifié, puis chargé seulement en mémoire de la carte (rien n'est écrit dedans).\n\nSinon, copiez vous-même SDDC_FX3.img à côté du programme.	RX888 plokštė laukia savo programinės įrangos (failas SDDC_FX3.img), kuri nepateikiama kartu su ColibrinanoLink.\n\nAtsisiųsti ją dabar iš autoriaus viešos saugyklos (github.com/ik1xpv/ExtIO_sddc, MIT licencija)?\nJi bus įrašyta į aplanką Documents\\ColibrinanoLink, patikrinta ir įkelta tik į plokštės atmintį (į ją nieko neįrašoma).\n\nJei ne, patys nukopijuokite SDDC_FX3.img šalia programos.
+La source RTL-SDR a besoin de la bibliothèque rtlsdr.dll (version 32 bits, avec libusb-1.0.dll), qui n'est pas fournie avec ColibrinanoLink.\n\nCopiez ces deux fichiers à côté de ColibrinanoLink.exe (binaires osmocom « rtl-sdr », dossier x32). Le dongle doit avoir le pilote WinUSB (Zadig), comme pour SDR#.\n\nOuvrir la page des binaires osmocom dans le navigateur ?	RTL-SDR šaltiniui reikia bibliotekos rtlsdr.dll (32 bitų versija, kartu su libusb-1.0.dll), kuri nepateikiama kartu su ColibrinanoLink.\n\nNukopijuokite šiuos du failus šalia ColibrinanoLink.exe (osmocom dvejetainiai failai « rtl-sdr », aplankas x32). Raktelis turi turėti WinUSB tvarkyklę (Zadig), kaip ir SDR#.\n\nAtidaryti osmocom dvejetainių failų puslapį naršyklėje?
+Essai d'entrée I/Q abandonné : pas de réponse du périphérique	I/Q įvesties bandymas nutrauktas: įrenginys neatsako
+RX888 introuvable (ni 04B4:00F3 ni 04B4:00F1) : carte non branchee en USB 3 ou pilote Cypress CYUSB3 absent	RX888 nerasta (nei 04B4:00F3, nei 04B4:00F1): plokštė neprijungta prie USB 3 arba trūksta Cypress tvarkyklės CYUSB3
+RX888 : firmware SDDC_FX3.img introuvable	RX888: programinė įranga SDDC_FX3.img nerasta
+RX888 : la carte n'est pas revenue en 04B4:00F1 apres le chargement du firmware (20 s)	RX888: įkėlus programinę įrangą plokštė negrįžo kaip 04B4:00F1 (20 s)
+RX888 : ouverture impossible apres le chargement du firmware (pilote Cypress pour 04B4:00F1 ?)	RX888: įkėlus programinę įrangą atidaryti nepavyksta (Cypress tvarkyklė 04B4:00F1?)
+RX888 non ouverte	RX888 neatidaryta
+RX888 : commande GPIO refusee	RX888: GPIO komanda atmesta
+RX888 : reglage de l'horloge du convertisseur refuse	RX888: keitiklio taktinio dažnio nustatymas atmestas
+RX888 : demarrage du flux refuse	RX888: srauto paleidimas atmestas
+cadence non realisable avec cette horloge	sparta neįmanoma su šiuo taktiniu dažniu
+rtlsdr.dll introuvable (32 bits, avec libusb-1.0.dll) : a placer a cote du programme	rtlsdr.dll nerasta (32 bitų, kartu su libusb-1.0.dll): reikia padėti šalia programos
+RTL-SDR introuvable : dongle non branche, ou pilote WinUSB absent (a installer avec Zadig, comme pour SDR#)	RTL-SDR nerastas: raktelis neprijungtas arba trūksta WinUSB tvarkyklės (įdiekite su Zadig, kaip SDR#)
+RTL-SDR : ouverture impossible (un autre logiciel utilise-t-il le dongle ?)	RTL-SDR: atidaryti nepavyksta (gal raktelį naudoja kita programa?)
+RTL-SDR non ouvert	RTL-SDR neatidarytas
+RTL-SDR : cadence refusee	RTL-SDR: sparta atmesta
+RTL-SDR : frequence refusee	RTL-SDR: dažnis atmestas
+cadence non realisable	sparta neįmanoma
+disponible en essai (Options > SDR-Device > Source de réception)	prieinama kaip bandomoji (Parinktys > SDR-Device > Priėmimo šaltinis)
+Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Programinė įranga SDDC_FX3.img (MIT) turi būti padėta šalia programos arba atsisiųsta jums sutikus. Išbandyta su RX888 mk2; reikia patikrinti su antena.
+8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 bitų, 2,4 MS/s, USB 0BDA:2832 arba 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
+24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	Nuo 24 iki 1766 MHz (R820T). Naudoja rtlsdr.dll 32 bitų + libusb-1.0.dll (osmocom), įkeliamas vykdymo metu, nepateikiamos (GPL).
+Pilote WinUSB du dongle (Zadig) requis, comme pour SDR#.	Reikalinga raktelio WinUSB tvarkyklė (Zadig), kaip ir SDR#.
+Testé hors ligne avec une fausse DLL ; à valider avec un vrai dongle.	Išbandyta neprisijungus su netikra DLL; reikia patikrinti su tikru raktelių.

@@ -1,0 +1,82 @@
+RX888Test 1.0 — test de la carte RX888 mk2 / mk3 pour ColibrinanoLink
+=====================================================================
+
+À QUOI ÇA SERT
+Vérifier, en 1 minute et sans rien régler, que la RX888 peut être pilotée directement par ColibrinanoLink
+(comme la ColibriNANO) : chargement du firmware, version, flux de données à 64 MHz.
+Le programme fait TOUT seul et écrit un rapport complet. Vous n'avez qu'à me l'envoyer.
+
+CE QUE LE PROGRAMME FAIT / NE FAIT PAS
+- Il charge le firmware de la carte EN MÉMOIRE seulement (jamais dans la mémoire permanente) :
+  débrancher puis rebrancher l'USB remet la carte exactement dans l'état de départ.
+- Il n'envoie rien à une radio, n'utilise pas Internet sauf pour télécharger le firmware (voir plus bas),
+  et n'installe rien. Il ne touche pas au pilote Windows.
+- Il ne met PAS de tension sur l'entrée antenne (pas de bias-T) ; une antenne n'est pas nécessaire.
+- Il ne modifie aucun réglage de vos autres logiciels.
+
+AVANT DE COMMENCER (2 minutes)
+1. Branchez la RX888 sur un port USB 3 (prise BLEUE, directement sur la carte mère de préférence,
+   pas sur un hub) avec le câble fourni ou un câble court de bonne qualité.
+2. FERMEZ tous les logiciels qui peuvent utiliser la carte : HDSDR, SDR#, SDR Console, ExtIO, ColibrinanoLink...
+   (une seule application à la fois peut ouvrir la carte).
+3. Gardez le pilote qui est déjà installé (« Cypress FX3 USB BootLoader Device » avec le service CYUSB3) :
+   votre rapport précédent montre qu'il est correct. Ne le changez pas (pas de Zadig).
+4. Décompressez le zip ENTIER dans un dossier de votre choix (par exemple Bureau\RX888Test).
+   Ne lancez pas le programme depuis l'intérieur du zip.
+
+LANCER LE TEST
+1. Double-cliquez sur RX888Test.exe.
+   Windows SmartScreen peut afficher « Windows a protégé votre ordinateur » (le programme n'est pas signé) :
+   cliquez sur « Informations complémentaires » puis « Exécuter quand même ».
+   Un antivirus peut aussi réclamer : le programme ne fait que parler à la carte USB et télécharger un fichier.
+2. Une fenêtre noire s'ouvre et affiche l'avancement. Ne touchez à rien. Durée : 30 à 60 secondes.
+3. À la fin, une ligne « VERDICT » s'affiche, le dossier du rapport s'ouvre, et le rapport est COPIÉ
+   dans le presse-papiers. Appuyez sur Entrée pour fermer.
+
+LES ÉTAPES (ce que vous verrez)
+ 1 Carte détectée        : la carte est vue en 04B4:00F3 (sans firmware) ou 04B4:00F1 (firmware déjà chargé).
+ 2 Pilote CYUSB3         : le programme ouvre la carte et trouve tout seul les codes du pilote Cypress.
+ 3 Firmware              : lit SDDC_FX3.img à côté du programme ; s'il n'y est pas, le télécharge depuis le
+                           dépôt public de son auteur (https://github.com/ik1xpv/ExtIO_sddc, licence MIT) et
+                           vérifie sa somme de contrôle. Taille attendue : 146 268 octets.
+ 4 Chargement RAM        : envoi du firmware (≈ 146 Ko) puis lancement.
+ 5 Re-énumération        : la carte se déconnecte et revient en 04B4:00F1 en quelques secondes
+                           (Windows peut faire un petit bruit de reconnexion : c'est normal).
+ 6 Commande TESTFX3      : lit la version du matériel et du firmware.
+ 7 Flux de données       : démarre l'ADC à 64 MHz pendant 3 secondes, mesure le débit (≈ 128 Mo/s attendus,
+                           donc 64 millions d'échantillons par seconde) et analyse le signal (niveau, raie
+                           principale, bruit de fond, bits bloqués). Puis arrête le flux.
+
+CE QU'IL FAUT ME ENVOYER
+Le fichier  RX888-rapport-AAAAMMJJ-HHMMSS.txt  (dans le même dossier que le programme),
+OU collez simplement le contenu du presse-papiers (Ctrl+V) dans votre message.
+À envoyer à : f5pbg29@gmail.com
+Si possible, dites-moi aussi : le modèle exact de la carte (mk2 ou mk3, version de la carte), le type de port USB,
+et si le test a été fait avec ou sans antenne. Le rapport ne contient que : version de Windows, nombre de
+processeurs, la quantité de mémoire, et les périphériques USB Cypress (aucun nom d'utilisateur ni fichier personnel).
+
+SI UNE ÉTAPE ÉCHOUE (ne vous inquiétez pas, le rapport m'indique la cause)
+- Étape 1 « aucun 04B4:00F3 ni 04B4:00F1 » : carte mal branchée, câble défaillant, autre port USB à essayer.
+- Étape 2 « ouverture impossible » : un autre logiciel utilise la carte (fermez-le, voir plus haut) ou
+  il faut lancer le programme en tant qu'administrateur (clic droit > Exécuter en tant qu'administrateur).
+- Étape 2 « code IOCTL introuvable » : envoyez le rapport, je corrige le programme.
+- Étape 3 « téléchargement impossible » : pas d'Internet ou proxy. Téléchargez à la main
+  https://raw.githubusercontent.com/ik1xpv/ExtIO_sddc/master/SDDC_FX3.img  (clic droit > Enregistrer sous) puis
+  placez le fichier SDDC_FX3.img à côté de RX888Test.exe et relancez.
+- Étape 5 « 04B4:00F1 absent » : débranchez, rebranchez la carte, relancez le test. Si Windows montre une
+  nouvelle ligne « Cypress FX3 ... » ou « Périphérique inconnu » dans le Gestionnaire de périphériques, le pilote
+  Cypress n'est pas associé à 04B4:00F1 : notez le nom exact et envoyez-le moi avec le rapport.
+- Étape 7 « A VÉRIFIER » : le débit est faible (port USB 2, hub, câble) ou il n'y a pas de signal.
+  Essayez un autre port USB 3 directement sur la carte mère et relancez.
+
+POUR RELANCER UN TEST
+Débranchez la RX888 pendant 5 secondes, rebranchez-la, relancez RX888Test.exe. Chaque test fait un rapport
+séparé (la date et l'heure sont dans le nom du fichier).
+
+OPTIONS AVANCÉES (inutiles normalement)
+  RX888Test.exe --nopause           ne demande pas Entrée à la fin
+  RX888Test.exe --selftest          teste seulement le programme (sans carte)
+  RX888Test.exe --ioctl-ep0 0x...   force le code IOCTL (si je vous le demande)
+
+Retour à l'état initial : fermez la fenêtre, débranchez la carte. Supprimez simplement le dossier pour tout enlever.
+Merci de votre aide — F5PBG
