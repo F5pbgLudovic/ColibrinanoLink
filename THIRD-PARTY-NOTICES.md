@@ -43,3 +43,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
+
+## RX888 (source en essai, 1.13) / RX888 (trial source, 1.13)
+Le protocole de la carte (commandes USB du firmware SDDC) a été relevé dans le projet **ExtIO_sddc** d'ik1xpv (licence MIT, https://github.com/ik1xpv/ExtIO_sddc). Le firmware `SDDC_FX3.img` de ce projet n'est **pas redistribué** avec ColibrinanoLink : il est placé par l'utilisateur ou téléchargé, avec son accord, depuis le dépôt de son auteur, puis vérifié (somme de contrôle et empreinte SHA-256) et chargé en mémoire de la carte. Le pilote Windows CYUSB3 est celui de Cypress / Infineon, installé par le logiciel de l'utilisateur (SDR Console, HDSDR).
+The board protocol (SDDC firmware USB commands) was taken from ik1xpv's **ExtIO_sddc** project (MIT license). Its `SDDC_FX3.img` firmware is **not redistributed** with ColibrinanoLink: it is placed by the user or downloaded, with their consent, from its author's repository, then verified (checksum and SHA-256 fingerprint) and loaded into the board memory only.
