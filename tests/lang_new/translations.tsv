@@ -9,7 +9,7 @@ bg	8	RX888: тактова честота на преобразувателя
 bg	9	61,44 MHz (по подразбиране: 0 до 30 MHz, същите IQ скорости)
 bg	10	122,88 MHz (покрива и 50 MHz, по-голямо натоварване на процесора)
 bg	11	RX888: директна дискретизация на късите вълни (без режим IF); настройката следва Sync. Фърмуерът SDDC_FX3.img (проект ExtIO_sddc, MIT) се зарежда в паметта на платката при всяко стартиране; ако липсва, програмата предлага да го изтегли.
-bg	12	RTL-SDR: 24 до 1766 MHz (VHF, UHF), директна настройка без режим IF; изисква rtlsdr.dll 32-битова + libusb-1.0.dll до програмата (не са включени) и WinUSB драйвера на ключа (Zadig). Gain: плъзгачът Gain на програмата (28 dB + стойност).
+bg	12	RTL-SDR: 24 до 1766 MHz (VHF, UHF), директна настройка без режим IF; изисква rtlsdr.dll 32-битова + libusb-1.0.dll до програмата (не са включени) и WinUSB драйвера на ключа (Zadig). Gain: плъзгачът Gain на програмата (36 dB + стойност).
 bg	13	Смяната на източника рестартира приемането.
 bg	14	Платката RX888 чака своя фърмуер (файл SDDC_FX3.img), който не е включен в ColibrinanoLink.\n\nДа се изтегли ли сега от публичното хранилище на автора му (github.com/ik1xpv/ExtIO_sddc, лиценз MIT)?\nЩе бъде записан в папката Documents\\ColibrinanoLink, проверен и зареден само в паметта на платката (в нея не се записва нищо).\n\nВ противен случай копирайте сами SDDC_FX3.img до програмата.
 bg	15	Източникът RTL-SDR се нуждае от библиотеката rtlsdr.dll (32-битова версия, с libusb-1.0.dll), която не е включена в ColibrinanoLink.\n\nКопирайте тези два файла до ColibrinanoLink.exe (двоичните файлове на osmocom « rtl-sdr », папка x32). Ключът трябва да има драйвера WinUSB (Zadig), както за SDR#.\n\nДа се отвори ли страницата с двоичните файлове на osmocom в браузъра?
@@ -47,7 +47,7 @@ cs	8	RX888: hodiny převodníku
 cs	9	61,44 MHz (výchozí: 0 až 30 MHz, stejné rychlosti IQ)
 cs	10	122,88 MHz (pokrývá i 50 MHz, vyšší zatížení procesoru)
 cs	11	RX888: přímé vzorkování krátkých vln (bez režimu IF); ladění sleduje Sync. Firmware SDDC_FX3.img (projekt ExtIO_sddc, MIT) se při každém spuštění nahraje do paměti desky; pokud chybí, program nabídne jeho stažení.
-cs	12	RTL-SDR: 24 až 1766 MHz (VHF, UHF), přímé ladění bez režimu IF; vyžaduje rtlsdr.dll 32bitovou + libusb-1.0.dll vedle programu (nejsou součástí) a ovladač WinUSB klíče (Zadig). Gain: posuvník Gain programu (28 dB + hodnota).
+cs	12	RTL-SDR: 24 až 1766 MHz (VHF, UHF), přímé ladění bez režimu IF; vyžaduje rtlsdr.dll 32bitovou + libusb-1.0.dll vedle programu (nejsou součástí) a ovladač WinUSB klíče (Zadig). Gain: posuvník Gain programu (36 dB + hodnota).
 cs	13	Změna zdroje restartuje příjem.
 cs	14	Deska RX888 čeká na svůj firmware (soubor SDDC_FX3.img), který není součástí ColibrinanoLink.\n\nStáhnout jej nyní z veřejného úložiště autora (github.com/ik1xpv/ExtIO_sddc, licence MIT)?\nBude uložen do složky Documents\\ColibrinanoLink, zkontrolován a nahrán pouze do paměti desky (nic se do ní nezapisuje).\n\nJinak zkopírujte SDDC_FX3.img sami vedle programu.
 cs	15	Zdroj RTL-SDR potřebuje knihovnu rtlsdr.dll (32bitová verze, s libusb-1.0.dll), která není součástí ColibrinanoLink.\n\nZkopírujte tyto dva soubory vedle ColibrinanoLink.exe (binárky osmocom « rtl-sdr », složka x32). Klíč musí mít ovladač WinUSB (Zadig), stejně jako pro SDR#.\n\nOtevřít stránku s binárkami osmocom v prohlížeči?
@@ -85,7 +85,7 @@ da	8	RX888: konverterens clock
 da	9	61,44 MHz (standard: 0 til 30 MHz, samme IQ-hastigheder)
 da	10	122,88 MHz (dækker også 50 MHz, mere belastet processor)
 da	11	RX888: direkte sampling af kortbølge (ingen ZF-tilstand); indstillingen følger Sync. Firmwaren SDDC_FX3.img (projektet ExtIO_sddc, MIT) indlæses i kortets hukommelse ved hver opstart; hvis den mangler, tilbyder programmet at hente den.
-da	12	RTL-SDR: 24 til 1766 MHz (VHF, UHF), direkte indstilling uden ZF-tilstand; kræver rtlsdr.dll 32 bit + libusb-1.0.dll ved siden af programmet (medfølger ikke) og WinUSB-driveren til donglen (Zadig). Gain: programmets Gain-skyder (28 dB + værdi).
+da	12	RTL-SDR: 24 til 1766 MHz (VHF, UHF), direkte indstilling uden ZF-tilstand; kræver rtlsdr.dll 32 bit + libusb-1.0.dll ved siden af programmet (medfølger ikke) og WinUSB-driveren til donglen (Zadig). Gain: programmets Gain-skyder (36 dB + værdi).
 da	13	Skift af kilde genstarter modtagelsen.
 da	14	RX888-kortet venter på sin firmware (filen SDDC_FX3.img), som ikke medfølger ColibrinanoLink.\n\nHente den nu fra forfatterens offentlige arkiv (github.com/ik1xpv/ExtIO_sddc, MIT-licens)?\nDen gemmes i mappen Documents\\ColibrinanoLink, kontrolleres og indlæses kun i kortets hukommelse (der skrives intet på det).\n\nEllers kopier SDDC_FX3.img selv ind ved siden af programmet.
 da	15	Kilden RTL-SDR kræver biblioteket rtlsdr.dll (32 bit-version, med libusb-1.0.dll), som ikke medfølger ColibrinanoLink.\n\nKopier disse to filer ind ved siden af ColibrinanoLink.exe (osmocom-binærfiler « rtl-sdr », mappen x32). Donglen skal have WinUSB-driveren (Zadig), som for SDR#.\n\nÅbne siden med osmocom-binærfilerne i browseren?
@@ -123,7 +123,7 @@ de	8	RX888: Takt des Wandlers
 de	9	61,44 MHz (Standard: 0 bis 30 MHz, gleiche IQ-Raten)
 de	10	122,88 MHz (deckt auch 50 MHz ab, höhere Prozessorlast)
 de	11	RX888: Direktabtastung der Kurzwelle (kein ZF-Modus); die Abstimmung folgt der Sync. Die Firmware SDDC_FX3.img (Projekt ExtIO_sddc, MIT) wird bei jedem Start in den Speicher der Platine geladen; fehlt sie, bietet die Software den Download an.
-de	12	RTL-SDR: 24 bis 1766 MHz (VHF, UHF), direkte Abstimmung ohne ZF-Modus; benötigt rtlsdr.dll 32 Bit + libusb-1.0.dll neben dem Programm (nicht enthalten) und den WinUSB-Treiber des Sticks (Zadig). Gain: Gain-Regler der Software (28 dB + Wert).
+de	12	RTL-SDR: 24 bis 1766 MHz (VHF, UHF), direkte Abstimmung ohne ZF-Modus; benötigt rtlsdr.dll 32 Bit + libusb-1.0.dll neben dem Programm (nicht enthalten) und den WinUSB-Treiber des Sticks (Zadig). Gain: Gain-Regler der Software (36 dB + Wert).
 de	13	Ein Wechsel der Quelle startet den Empfang neu.
 de	14	Der RX888-Platine fehlt ihre Firmware (Datei SDDC_FX3.img), die nicht mit ColibrinanoLink geliefert wird.\n\nJetzt aus dem öffentlichen Repository des Autors herunterladen (github.com/ik1xpv/ExtIO_sddc, MIT-Lizenz)?\nSie wird im Ordner Documents\\ColibrinanoLink gespeichert, geprüft und nur in den Speicher der Platine geladen (es wird nichts darauf geschrieben).\n\nAndernfalls kopieren Sie SDDC_FX3.img selbst neben das Programm.
 de	15	Die Quelle RTL-SDR benötigt die Bibliothek rtlsdr.dll (32-Bit-Version, mit libusb-1.0.dll), die nicht mit ColibrinanoLink geliefert wird.\n\nKopieren Sie diese beiden Dateien neben ColibrinanoLink.exe (osmocom-Binärdateien « rtl-sdr », Ordner x32). Der Stick muss den WinUSB-Treiber haben (Zadig), wie bei SDR#.\n\nDie Seite der osmocom-Binärdateien im Browser öffnen?
@@ -161,7 +161,7 @@ el	8	RX888: ρολόι του μετατροπέα
 el	9	61,44 MHz (προεπιλογή: 0 έως 30 MHz, ίδιοι ρυθμοί IQ)
 el	10	122,88 MHz (καλύπτει και τα 50 MHz, μεγαλύτερο φορτίο επεξεργαστή)
 el	11	RX888: άμεση δειγματοληψία των βραχέων κυμάτων (χωρίς λειτουργία IF)· ο συντονισμός ακολουθεί το Sync. Το υλικολογισμικό SDDC_FX3.img (έργο ExtIO_sddc, MIT) φορτώνεται στη μνήμη της κάρτας σε κάθε εκκίνηση· αν λείπει, το πρόγραμμα προτείνει τη λήψη του.
-el	12	RTL-SDR: 24 έως 1766 MHz (VHF, UHF), άμεσος συντονισμός χωρίς λειτουργία IF· απαιτεί rtlsdr.dll 32 bit + libusb-1.0.dll δίπλα στο πρόγραμμα (δεν παρέχονται) και τον οδηγό WinUSB του κλειδιού (Zadig). Gain: ρυθμιστής Gain του προγράμματος (28 dB + τιμή).
+el	12	RTL-SDR: 24 έως 1766 MHz (VHF, UHF), άμεσος συντονισμός χωρίς λειτουργία IF· απαιτεί rtlsdr.dll 32 bit + libusb-1.0.dll δίπλα στο πρόγραμμα (δεν παρέχονται) και τον οδηγό WinUSB του κλειδιού (Zadig). Gain: ρυθμιστής Gain του προγράμματος (36 dB + τιμή).
 el	13	Η αλλαγή πηγής επανεκκινεί τη λήψη.
 el	14	Η κάρτα RX888 περιμένει το υλικολογισμικό της (αρχείο SDDC_FX3.img), το οποίο δεν παρέχεται με το ColibrinanoLink.\n\nΛήψη τώρα από το δημόσιο αποθετήριο του δημιουργού του (github.com/ik1xpv/ExtIO_sddc, άδεια MIT);\nΘα αποθηκευτεί στον φάκελο Documents\\ColibrinanoLink, θα επαληθευτεί και θα φορτωθεί μόνο στη μνήμη της κάρτας (δεν γράφεται τίποτα σε αυτήν).\n\nΔιαφορετικά, αντιγράψτε μόνοι σας το SDDC_FX3.img δίπλα στο πρόγραμμα.
 el	15	Η πηγή RTL-SDR χρειάζεται τη βιβλιοθήκη rtlsdr.dll (έκδοση 32 bit, με libusb-1.0.dll), η οποία δεν παρέχεται με το ColibrinanoLink.\n\nΑντιγράψτε αυτά τα δύο αρχεία δίπλα στο ColibrinanoLink.exe (δυαδικά αρχεία osmocom « rtl-sdr », φάκελος x32). Το κλειδί πρέπει να έχει τον οδηγό WinUSB (Zadig), όπως για το SDR#.\n\nΆνοιγμα της σελίδας των δυαδικών αρχείων osmocom στον περιηγητή;
@@ -199,7 +199,7 @@ en	8	RX888: converter clock
 en	9	61.44 MHz (default: 0 to 30 MHz, same IQ rates)
 en	10	122.88 MHz (also covers 50 MHz, heavier CPU load)
 en	11	RX888: direct HF sampling (no IF mode); tuning follows Sync. The SDDC_FX3.img firmware (ExtIO_sddc project, MIT) is loaded into the board's memory at each startup; if it is missing, the software offers to download it.
-en	12	RTL-SDR: 24 to 1766 MHz (VHF, UHF), direct tuning without IF mode; requires 32-bit rtlsdr.dll + libusb-1.0.dll next to the program (not supplied) and the WinUSB driver for the dongle (Zadig). Gain: the software's Gain slider (28 dB + value).
+en	12	RTL-SDR: 24 to 1766 MHz (VHF, UHF), direct tuning without IF mode; requires 32-bit rtlsdr.dll + libusb-1.0.dll next to the program (not supplied) and the WinUSB driver for the dongle (Zadig). Gain: the software's Gain slider (36 dB + value).
 en	13	Changing the source restarts reception.
 en	14	The RX888 board is waiting for its firmware (file SDDC_FX3.img), which is not supplied with ColibrinanoLink.\n\nDownload it now from its author's public repository (github.com/ik1xpv/ExtIO_sddc, MIT licence)?\nIt will be saved in the Documents\\ColibrinanoLink folder, verified, then loaded only into the board's memory (nothing is written to it).\n\nOtherwise, copy SDDC_FX3.img next to the program yourself.
 en	15	The RTL-SDR source needs the rtlsdr.dll library (32-bit version, with libusb-1.0.dll), which is not supplied with ColibrinanoLink.\n\nCopy these two files next to ColibrinanoLink.exe (osmocom « rtl-sdr » binaries, x32 folder). The dongle must have the WinUSB driver (Zadig), as for SDR#.\n\nOpen the osmocom binaries page in the browser?
@@ -237,7 +237,7 @@ es	8	RX888: reloj del convertidor
 es	9	61,44 MHz (por defecto: 0 a 30 MHz, mismas tasas IQ)
 es	10	122,88 MHz (cubre también los 50 MHz, procesador más cargado)
 es	11	RX888: muestreo directo de las ondas cortas (sin modo FI); la sintonía sigue a Sync. El firmware SDDC_FX3.img (proyecto ExtIO_sddc, MIT) se carga en la memoria de la placa en cada arranque; si falta, el programa propone descargarlo.
-es	12	RTL-SDR: 24 a 1766 MHz (VHF, UHF), sintonía directa sin modo FI; requiere rtlsdr.dll de 32 bits + libusb-1.0.dll junto al programa (no incluidos) y el controlador WinUSB del dongle (Zadig). Gain: control Gain del programa (28 dB + valor).
+es	12	RTL-SDR: 24 a 1766 MHz (VHF, UHF), sintonía directa sin modo FI; requiere rtlsdr.dll de 32 bits + libusb-1.0.dll junto al programa (no incluidos) y el controlador WinUSB del dongle (Zadig). Gain: control Gain del programa (36 dB + valor).
 es	13	El cambio de fuente reinicia la recepción.
 es	14	La placa RX888 espera su firmware (archivo SDDC_FX3.img), que no se entrega con ColibrinanoLink.\n\n¿Descargarlo ahora desde el repositorio público de su autor (github.com/ik1xpv/ExtIO_sddc, licencia MIT)?\nSe guardará en la carpeta Documents\\ColibrinanoLink, se verificará y se cargará solo en la memoria de la placa (no se escribe nada en ella).\n\nSi no, copie usted mismo SDDC_FX3.img junto al programa.
 es	15	La fuente RTL-SDR necesita la biblioteca rtlsdr.dll (versión de 32 bits, con libusb-1.0.dll), que no se entrega con ColibrinanoLink.\n\nCopie estos dos archivos junto a ColibrinanoLink.exe (binarios osmocom « rtl-sdr », carpeta x32). El dongle debe tener el controlador WinUSB (Zadig), como para SDR#.\n\n¿Abrir la página de binarios de osmocom en el navegador?
@@ -275,7 +275,7 @@ et	8	RX888: muunduri taktsagedus
 et	9	61,44 MHz (vaikimisi: 0 kuni 30 MHz, samad IQ-kiirused)
 et	10	122,88 MHz (katab ka 50 MHz, protsessori koormus suurem)
 et	11	RX888: lühilainete otsediskreetimine (IF-režiimi pole); häälestus järgib Synci. Püsivara SDDC_FX3.img (projekt ExtIO_sddc, MIT) laaditakse plaadi mällu igal käivitamisel; kui see puudub, pakub tarkvara selle allalaadimist.
-et	12	RTL-SDR: 24 kuni 1766 MHz (VHF, UHF), otsene häälestus ilma IF-režiimita; vajab rtlsdr.dll (32-bitine) + libusb-1.0.dll programmi kõrval (ei kuulu komplekti) ja USB-võtme WinUSB-draiverit (Zadig). Gain: tarkvara Gain-liugur (28 dB + väärtus).
+et	12	RTL-SDR: 24 kuni 1766 MHz (VHF, UHF), otsene häälestus ilma IF-režiimita; vajab rtlsdr.dll (32-bitine) + libusb-1.0.dll programmi kõrval (ei kuulu komplekti) ja USB-võtme WinUSB-draiverit (Zadig). Gain: tarkvara Gain-liugur (36 dB + väärtus).
 et	13	Allika vahetamine taaskäivitab vastuvõtu.
 et	14	RX888 plaat ootab oma püsivara (fail SDDC_FX3.img), mis ei kuulu ColibrinanoLinki komplekti.\n\nKas laadida see nüüd alla autori avalikust hoidlast (github.com/ik1xpv/ExtIO_sddc, MIT-litsents)?\nSee salvestatakse kausta Documents\\ColibrinanoLink, kontrollitakse ja laaditakse ainult plaadi mällu (sinna ei kirjutata midagi).\n\nMuidu kopeerige SDDC_FX3.img ise programmi kõrvale.
 et	15	RTL-SDR allikas vajab teeki rtlsdr.dll (32-bitine versioon koos libusb-1.0.dll-iga), mis ei kuulu ColibrinanoLinki komplekti.\n\nKopeerige need kaks faili ColibrinanoLink.exe kõrvale (osmocomi « rtl-sdr » binaarfailid, kaust x32). USB-võtmel peab olema WinUSB-draiver (Zadig), nagu SDR#-il.\n\nKas avada osmocomi binaarfailide leht brauseris?
@@ -313,7 +313,7 @@ fi	8	RX888: muuntimen kello
 fi	9	61,44 MHz (oletus: 0–30 MHz, samat IQ-nopeudet)
 fi	10	122,88 MHz (kattaa myös 50 MHz, suorittimen kuormitus suurempi)
 fi	11	RX888: lyhytaaltojen suora näytteistys (ei IF-tilaa); viritys seuraa Synciä. Laiteohjelmisto SDDC_FX3.img (ExtIO_sddc-projekti, MIT) ladataan kortin muistiin jokaisessa käynnistyksessä; jos se puuttuu, ohjelma tarjoaa sen lataamista.
-fi	12	RTL-SDR: 24–1766 MHz (VHF, UHF), suora viritys ilman IF-tilaa; vaatii rtlsdr.dll (32-bittinen) + libusb-1.0.dll ohjelman viereen (ei mukana) sekä tikun WinUSB-ohjaimen (Zadig). Gain: ohjelman Gain-liukusäädin (28 dB + arvo).
+fi	12	RTL-SDR: 24–1766 MHz (VHF, UHF), suora viritys ilman IF-tilaa; vaatii rtlsdr.dll (32-bittinen) + libusb-1.0.dll ohjelman viereen (ei mukana) sekä tikun WinUSB-ohjaimen (Zadig). Gain: ohjelman Gain-liukusäädin (36 dB + arvo).
 fi	13	Lähteen vaihto käynnistää vastaanoton uudelleen.
 fi	14	RX888-kortti odottaa laiteohjelmistoaan (tiedosto SDDC_FX3.img), jota ei toimiteta ColibrinanoLinkin mukana.\n\nLadataanko se nyt tekijän julkisesta arkistosta (github.com/ik1xpv/ExtIO_sddc, MIT-lisenssi)?\nSe tallennetaan kansioon Documents\\ColibrinanoLink, tarkistetaan ja ladataan vain kortin muistiin (siihen ei kirjoiteta mitään).\n\nMuussa tapauksessa kopioi SDDC_FX3.img itse ohjelman viereen.
 fi	15	RTL-SDR-lähde tarvitsee rtlsdr.dll-kirjaston (32-bittinen versio, libusb-1.0.dll:n kanssa), jota ei toimiteta ColibrinanoLinkin mukana.\n\nKopioi nämä kaksi tiedostoa ColibrinanoLink.exe:n viereen (osmocomin « rtl-sdr »-binäärit, kansio x32). Tikulla on oltava WinUSB-ohjain (Zadig), kuten SDR#:lla.\n\nAvataanko osmocom-binäärien sivu selaimessa?
@@ -351,7 +351,7 @@ hr	8	RX888: takt pretvarača
 hr	9	61,44 MHz (zadano: 0 do 30 MHz, iste IQ brzine)
 hr	10	122,88 MHz (pokriva i 50 MHz, veće opterećenje procesora)
 hr	11	RX888: izravno uzorkovanje kratkih valova (bez IF načina); ugađanje prati Sync. Firmver SDDC_FX3.img (projekt ExtIO_sddc, MIT) učitava se u memoriju ploče pri svakom pokretanju; ako nedostaje, program nudi njegovo preuzimanje.
-hr	12	RTL-SDR: 24 do 1766 MHz (VHF, UHF), izravno ugađanje bez IF načina; zahtijeva rtlsdr.dll 32-bitnu + libusb-1.0.dll pokraj programa (nisu priloženi) i WinUSB upravljački program ključića (Zadig). Gain: klizač Gain programa (28 dB + vrijednost).
+hr	12	RTL-SDR: 24 do 1766 MHz (VHF, UHF), izravno ugađanje bez IF načina; zahtijeva rtlsdr.dll 32-bitnu + libusb-1.0.dll pokraj programa (nisu priloženi) i WinUSB upravljački program ključića (Zadig). Gain: klizač Gain programa (36 dB + vrijednost).
 hr	13	Promjena izvora ponovno pokreće prijam.
 hr	14	Ploča RX888 čeka svoj firmver (datoteka SDDC_FX3.img), koji nije priložen uz ColibrinanoLink.\n\nPreuzeti ga sada iz autorova javnog repozitorija (github.com/ik1xpv/ExtIO_sddc, MIT licenca)?\nBit će spremljen u mapu Documents\\ColibrinanoLink, provjeren i učitan samo u memoriju ploče (na nju se ništa ne zapisuje).\n\nU suprotnom sami kopirajte SDDC_FX3.img pokraj programa.
 hr	15	Izvor RTL-SDR treba biblioteku rtlsdr.dll (32-bitna verzija, s libusb-1.0.dll), koja nije priložena uz ColibrinanoLink.\n\nKopirajte te dvije datoteke pokraj ColibrinanoLink.exe (osmocom binarne datoteke « rtl-sdr », mapa x32). Ključić mora imati WinUSB upravljački program (Zadig), kao za SDR#.\n\nOtvoriti stranicu s osmocom binarnim datotekama u pregledniku?
@@ -389,7 +389,7 @@ hu	8	RX888: az átalakító órajele
 hu	9	61,44 MHz (alapértelmezett: 0–30 MHz, azonos IQ-sebességek)
 hu	10	122,88 MHz (az 50 MHz-et is lefedi, nagyobb processzorterhelés)
 hu	11	RX888: a rövidhullámok közvetlen mintavételezése (nincs ZF mód); a hangolás követi a Sync-et. Az SDDC_FX3.img firmware-t (ExtIO_sddc projekt, MIT) a program minden indításkor a kártya memóriájába tölti; ha hiányzik, felajánlja a letöltését.
-hu	12	RTL-SDR: 24–1766 MHz (VHF, UHF), közvetlen hangolás ZF mód nélkül; 32 bites rtlsdr.dll + libusb-1.0.dll szükséges a program mellett (nem tartozék) és a stick WinUSB illesztőprogramja (Zadig). Gain: a program Gain csúszkája (28 dB + érték).
+hu	12	RTL-SDR: 24–1766 MHz (VHF, UHF), közvetlen hangolás ZF mód nélkül; 32 bites rtlsdr.dll + libusb-1.0.dll szükséges a program mellett (nem tartozék) és a stick WinUSB illesztőprogramja (Zadig). Gain: a program Gain csúszkája (36 dB + érték).
 hu	13	A forrás váltása újraindítja a vételt.
 hu	14	Az RX888 kártya a firmware-ére vár (SDDC_FX3.img fájl), amely nem tartozik a ColibrinanoLinkhez.\n\nLetöltsem most a szerző nyilvános tárolójából (github.com/ik1xpv/ExtIO_sddc, MIT licenc)?\nA Documents\\ColibrinanoLink mappába kerül, ellenőrzés után csak a kártya memóriájába töltődik (semmi sem íródik rá).\n\nEllenkező esetben másolja be Ön a SDDC_FX3.img fájlt a program mellé.
 hu	15	Az RTL-SDR forrásnak szüksége van az rtlsdr.dll könyvtárra (32 bites verzió, a libusb-1.0.dll-lel), amely nem tartozik a ColibrinanoLinkhez.\n\nMásolja ezt a két fájlt a ColibrinanoLink.exe mellé (osmocom « rtl-sdr » binárisok, x32 mappa). A sticken legyen WinUSB illesztőprogram (Zadig), mint az SDR#-nál.\n\nMegnyissam az osmocom binárisok oldalát a böngészőben?
@@ -427,7 +427,7 @@ it	8	RX888: clock del convertitore
 it	9	61,44 MHz (predefinito: da 0 a 30 MHz, stesse velocità IQ)
 it	10	122,88 MHz (copre anche i 50 MHz, processore più carico)
 it	11	RX888: campionamento diretto delle onde corte (nessun modo FI); la sintonia segue Sync. Il firmware SDDC_FX3.img (progetto ExtIO_sddc, MIT) viene caricato nella memoria della scheda a ogni avvio; se manca, il programma propone di scaricarlo.
-it	12	RTL-SDR: da 24 a 1766 MHz (VHF, UHF), sintonia diretta senza modo FI; richiede rtlsdr.dll a 32 bit + libusb-1.0.dll accanto al programma (non forniti) e il driver WinUSB della chiavetta (Zadig). Gain: cursore Gain del programma (28 dB + valore).
+it	12	RTL-SDR: da 24 a 1766 MHz (VHF, UHF), sintonia diretta senza modo FI; richiede rtlsdr.dll a 32 bit + libusb-1.0.dll accanto al programma (non forniti) e il driver WinUSB della chiavetta (Zadig). Gain: cursore Gain del programma (36 dB + valore).
 it	13	Il cambio di sorgente riavvia la ricezione.
 it	14	La scheda RX888 attende il suo firmware (file SDDC_FX3.img), che non è fornito con ColibrinanoLink.\n\nScaricarlo ora dal repository pubblico del suo autore (github.com/ik1xpv/ExtIO_sddc, licenza MIT)?\nVerrà salvato nella cartella Documents\\ColibrinanoLink, verificato e poi caricato solo nella memoria della scheda (non vi viene scritto nulla).\n\nAltrimenti, copiate voi stessi SDDC_FX3.img accanto al programma.
 it	15	La sorgente RTL-SDR richiede la libreria rtlsdr.dll (versione a 32 bit, con libusb-1.0.dll), che non è fornita con ColibrinanoLink.\n\nCopiate questi due file accanto a ColibrinanoLink.exe (binari osmocom « rtl-sdr », cartella x32). La chiavetta deve avere il driver WinUSB (Zadig), come per SDR#.\n\nAprire la pagina dei binari osmocom nel browser?
@@ -465,7 +465,7 @@ lt	8	RX888: keitiklio taktinis dažnis
 lt	9	61,44 MHz (numatytasis: nuo 0 iki 30 MHz, tie patys IQ sparta)
 lt	10	122,88 MHz (apima ir 50 MHz, didesnė procesoriaus apkrova)
 lt	11	RX888: tiesioginis trumpųjų bangų diskretizavimas (be IF režimo); derinimas seka Sync. Programinė įranga SDDC_FX3.img (projektas ExtIO_sddc, MIT) kiekvieną kartą paleidus įkeliama į plokštės atmintį; jei jos nėra, programa siūlo ją atsisiųsti.
-lt	12	RTL-SDR: nuo 24 iki 1766 MHz (VHF, UHF), tiesioginis derinimas be IF režimo; reikia rtlsdr.dll 32 bitų + libusb-1.0.dll šalia programos (nepateikiami) ir raktelio WinUSB tvarkyklės (Zadig). Gain: programos Gain šliaužiklis (28 dB + reikšmė).
+lt	12	RTL-SDR: nuo 24 iki 1766 MHz (VHF, UHF), tiesioginis derinimas be IF režimo; reikia rtlsdr.dll 32 bitų + libusb-1.0.dll šalia programos (nepateikiami) ir raktelio WinUSB tvarkyklės (Zadig). Gain: programos Gain šliaužiklis (36 dB + reikšmė).
 lt	13	Pakeitus šaltinį, priėmimas paleidžiamas iš naujo.
 lt	14	RX888 plokštė laukia savo programinės įrangos (failas SDDC_FX3.img), kuri nepateikiama kartu su ColibrinanoLink.\n\nAtsisiųsti ją dabar iš autoriaus viešos saugyklos (github.com/ik1xpv/ExtIO_sddc, MIT licencija)?\nJi bus įrašyta į aplanką Documents\\ColibrinanoLink, patikrinta ir įkelta tik į plokštės atmintį (į ją nieko neįrašoma).\n\nJei ne, patys nukopijuokite SDDC_FX3.img šalia programos.
 lt	15	RTL-SDR šaltiniui reikia bibliotekos rtlsdr.dll (32 bitų versija, kartu su libusb-1.0.dll), kuri nepateikiama kartu su ColibrinanoLink.\n\nNukopijuokite šiuos du failus šalia ColibrinanoLink.exe (osmocom dvejetainiai failai « rtl-sdr », aplankas x32). Raktelis turi turėti WinUSB tvarkyklę (Zadig), kaip ir SDR#.\n\nAtidaryti osmocom dvejetainių failų puslapį naršyklėje?
@@ -503,7 +503,7 @@ lv	8	RX888: pārveidotāja takts
 lv	9	61,44 MHz (noklusējums: no 0 līdz 30 MHz, tie paši IQ ātrumi)
 lv	10	122,88 MHz (aptver arī 50 MHz, lielāka procesora slodze)
 lv	11	RX888: tiešā īsviļņu diskretizācija (bez IF režīma); noskaņošana seko Sync. Programmaparatūra SDDC_FX3.img (projekts ExtIO_sddc, MIT) katrā startā tiek ielādēta plates atmiņā; ja tās nav, programma piedāvā to lejupielādēt.
-lv	12	RTL-SDR: no 24 līdz 1766 MHz (VHF, UHF), tiešā noskaņošana bez IF režīma; nepieciešami rtlsdr.dll 32 bitu + libusb-1.0.dll blakus programmai (nav komplektā) un atslēgas WinUSB draiveris (Zadig). Gain: programmas Gain slīdnis (28 dB + vērtība).
+lv	12	RTL-SDR: no 24 līdz 1766 MHz (VHF, UHF), tiešā noskaņošana bez IF režīma; nepieciešami rtlsdr.dll 32 bitu + libusb-1.0.dll blakus programmai (nav komplektā) un atslēgas WinUSB draiveris (Zadig). Gain: programmas Gain slīdnis (36 dB + vērtība).
 lv	13	Avota maiņa restartē uztveršanu.
 lv	14	RX888 plate gaida savu programmaparatūru (fails SDDC_FX3.img), kas nav komplektā ar ColibrinanoLink.\n\nVai lejupielādēt to tagad no autora publiskās krātuves (github.com/ik1xpv/ExtIO_sddc, MIT licence)?\nTā tiks saglabāta mapē Documents\\ColibrinanoLink, pārbaudīta un ielādēta tikai plates atmiņā (uz to nekas netiek rakstīts).\n\nCitādi paši nokopējiet SDDC_FX3.img blakus programmai.
 lv	15	RTL-SDR avotam nepieciešama bibliotēka rtlsdr.dll (32 bitu versija, kopā ar libusb-1.0.dll), kas nav komplektā ar ColibrinanoLink.\n\nNokopējiet šos divus failus blakus ColibrinanoLink.exe (osmocom binārie faili « rtl-sdr », mape x32). Atslēgai jābūt ar WinUSB draiveri (Zadig), tāpat kā SDR#.\n\nVai atvērt osmocom bināro failu lapu pārlūkā?
@@ -541,7 +541,7 @@ nb	8	RX888: klokke for omformeren
 nb	9	61,44 MHz (standard: 0 til 30 MHz, samme IQ-hastigheter)
 nb	10	122,88 MHz (dekker også 50 MHz, mer belastet prosessor)
 nb	11	RX888: direkte sampling av kortbølge (ingen MF-modus); innstillingen følger Sync. Firmwaren SDDC_FX3.img (prosjektet ExtIO_sddc, MIT) lastes inn i kortets minne ved hver oppstart; mangler den, tilbyr programmet å laste den ned.
-nb	12	RTL-SDR: 24 til 1766 MHz (VHF, UHF), direkte innstilling uten MF-modus; krever rtlsdr.dll 32 bit + libusb-1.0.dll ved siden av programmet (følger ikke med) og WinUSB-driveren til donglen (Zadig). Gain: programmets Gain-glider (28 dB + verdi).
+nb	12	RTL-SDR: 24 til 1766 MHz (VHF, UHF), direkte innstilling uten MF-modus; krever rtlsdr.dll 32 bit + libusb-1.0.dll ved siden av programmet (følger ikke med) og WinUSB-driveren til donglen (Zadig). Gain: programmets Gain-glider (36 dB + verdi).
 nb	13	Bytte av kilde starter mottaket på nytt.
 nb	14	RX888-kortet venter på firmwaren sin (filen SDDC_FX3.img), som ikke følger med ColibrinanoLink.\n\nLaste den ned nå fra forfatterens offentlige arkiv (github.com/ik1xpv/ExtIO_sddc, MIT-lisens)?\nDen lagres i mappen Documents\\ColibrinanoLink, kontrolleres og lastes bare inn i kortets minne (det skrives ingenting på det).\n\nEllers kopierer du SDDC_FX3.img selv ved siden av programmet.
 nb	15	Kilden RTL-SDR trenger biblioteket rtlsdr.dll (32 bit-versjon, med libusb-1.0.dll), som ikke følger med ColibrinanoLink.\n\nKopier disse to filene ved siden av ColibrinanoLink.exe (osmocom-binærfiler « rtl-sdr », mappen x32). Donglen må ha WinUSB-driveren (Zadig), som for SDR#.\n\nÅpne siden med osmocom-binærfilene i nettleseren?
@@ -579,7 +579,7 @@ nl	8	RX888: klok van de omzetter
 nl	9	61,44 MHz (standaard: 0 tot 30 MHz, dezelfde IQ-snelheden)
 nl	10	122,88 MHz (dekt ook 50 MHz, zwaardere processorbelasting)
 nl	11	RX888: directe bemonstering van de kortegolf (geen IF-modus); de afstemming volgt Sync. De firmware SDDC_FX3.img (project ExtIO_sddc, MIT) wordt bij elke start in het geheugen van de kaart geladen; ontbreekt die, dan stelt het programma voor hem te downloaden.
-nl	12	RTL-SDR: 24 tot 1766 MHz (VHF, UHF), directe afstemming zonder IF-modus; vereist rtlsdr.dll 32-bits + libusb-1.0.dll naast het programma (niet meegeleverd) en het WinUSB-stuurprogramma van de dongle (Zadig). Gain: Gain-schuif van het programma (28 dB + waarde).
+nl	12	RTL-SDR: 24 tot 1766 MHz (VHF, UHF), directe afstemming zonder IF-modus; vereist rtlsdr.dll 32-bits + libusb-1.0.dll naast het programma (niet meegeleverd) en het WinUSB-stuurprogramma van de dongle (Zadig). Gain: Gain-schuif van het programma (36 dB + waarde).
 nl	13	Het wijzigen van de bron start de ontvangst opnieuw.
 nl	14	De RX888-kaart wacht op zijn firmware (bestand SDDC_FX3.img), die niet met ColibrinanoLink wordt meegeleverd.\n\nNu downloaden uit de openbare repository van de auteur (github.com/ik1xpv/ExtIO_sddc, MIT-licentie)?\nHet wordt opgeslagen in de map Documents\\ColibrinanoLink, gecontroleerd en alleen in het geheugen van de kaart geladen (er wordt niets op weggeschreven).\n\nAnders kopieert u SDDC_FX3.img zelf naast het programma.
 nl	15	De bron RTL-SDR heeft de bibliotheek rtlsdr.dll nodig (32-bitsversie, met libusb-1.0.dll), die niet met ColibrinanoLink wordt meegeleverd.\n\nKopieer deze twee bestanden naast ColibrinanoLink.exe (osmocom-binaries « rtl-sdr », map x32). De dongle moet het WinUSB-stuurprogramma hebben (Zadig), zoals voor SDR#.\n\nDe pagina met osmocom-binaries in de browser openen?
@@ -617,7 +617,7 @@ pl	8	RX888: zegar przetwornika
 pl	9	61,44 MHz (domyślnie: 0 do 30 MHz, te same szybkości IQ)
 pl	10	122,88 MHz (obejmuje także 50 MHz, większe obciążenie procesora)
 pl	11	RX888: bezpośrednie próbkowanie fal krótkich (bez trybu IF); strojenie podąża za Sync. Oprogramowanie sprzętowe SDDC_FX3.img (projekt ExtIO_sddc, MIT) jest wczytywane do pamięci karty przy każdym uruchomieniu; jeśli go brakuje, program proponuje jego pobranie.
-pl	12	RTL-SDR: 24 do 1766 MHz (VHF, UHF), strojenie bezpośrednie bez trybu IF; wymaga rtlsdr.dll 32-bitowej + libusb-1.0.dll obok programu (nie są dołączone) oraz sterownika WinUSB klucza (Zadig). Gain: suwak Gain programu (28 dB + wartość).
+pl	12	RTL-SDR: 24 do 1766 MHz (VHF, UHF), strojenie bezpośrednie bez trybu IF; wymaga rtlsdr.dll 32-bitowej + libusb-1.0.dll obok programu (nie są dołączone) oraz sterownika WinUSB klucza (Zadig). Gain: suwak Gain programu (36 dB + wartość).
 pl	13	Zmiana źródła uruchamia odbiór ponownie.
 pl	14	Karta RX888 czeka na swoje oprogramowanie sprzętowe (plik SDDC_FX3.img), które nie jest dołączone do ColibrinanoLink.\n\nPobrać je teraz z publicznego repozytorium autora (github.com/ik1xpv/ExtIO_sddc, licencja MIT)?\nZostanie zapisane w folderze Documents\\ColibrinanoLink, sprawdzone, a następnie wczytane tylko do pamięci karty (nic się na niej nie zapisuje).\n\nW przeciwnym razie skopiuj SDDC_FX3.img samodzielnie obok programu.
 pl	15	Źródło RTL-SDR wymaga biblioteki rtlsdr.dll (wersja 32-bitowa, z libusb-1.0.dll), która nie jest dołączona do ColibrinanoLink.\n\nSkopiuj te dwa pliki obok ColibrinanoLink.exe (pliki binarne osmocom « rtl-sdr », folder x32). Klucz musi mieć sterownik WinUSB (Zadig), tak jak dla SDR#.\n\nOtworzyć stronę z plikami binarnymi osmocom w przeglądarce?
@@ -655,7 +655,7 @@ pt	8	RX888: relógio do conversor
 pt	9	61,44 MHz (predefinição: 0 a 30 MHz, mesmas taxas IQ)
 pt	10	122,88 MHz (cobre também os 50 MHz, processador mais carregado)
 pt	11	RX888: amostragem direta das ondas curtas (sem modo FI); a sintonia segue o Sync. O firmware SDDC_FX3.img (projeto ExtIO_sddc, MIT) é carregado na memória da placa em cada arranque; se faltar, o programa propõe descarregá-lo.
-pt	12	RTL-SDR: 24 a 1766 MHz (VHF, UHF), sintonia direta sem modo FI; requer rtlsdr.dll de 32 bits + libusb-1.0.dll junto ao programa (não fornecidos) e o controlador WinUSB do dongle (Zadig). Gain: cursor Gain do programa (28 dB + valor).
+pt	12	RTL-SDR: 24 a 1766 MHz (VHF, UHF), sintonia direta sem modo FI; requer rtlsdr.dll de 32 bits + libusb-1.0.dll junto ao programa (não fornecidos) e o controlador WinUSB do dongle (Zadig). Gain: cursor Gain do programa (36 dB + valor).
 pt	13	A mudança de fonte reinicia a receção.
 pt	14	A placa RX888 aguarda o seu firmware (ficheiro SDDC_FX3.img), que não é fornecido com o ColibrinanoLink.\n\nDescarregá-lo agora a partir do repositório público do seu autor (github.com/ik1xpv/ExtIO_sddc, licença MIT)?\nSerá guardado na pasta Documents\\ColibrinanoLink, verificado e depois carregado apenas na memória da placa (nada é escrito nela).\n\nCaso contrário, copie você mesmo o SDDC_FX3.img para junto do programa.
 pt	15	A fonte RTL-SDR precisa da biblioteca rtlsdr.dll (versão de 32 bits, com libusb-1.0.dll), que não é fornecida com o ColibrinanoLink.\n\nCopie estes dois ficheiros para junto de ColibrinanoLink.exe (binários osmocom « rtl-sdr », pasta x32). O dongle deve ter o controlador WinUSB (Zadig), como para o SDR#.\n\nAbrir a página dos binários osmocom no navegador?
@@ -693,7 +693,7 @@ ro	8	RX888: ceasul convertorului
 ro	9	61,44 MHz (implicit: 0 la 30 MHz, aceleași viteze IQ)
 ro	10	122,88 MHz (acoperă și 50 MHz, procesor mai încărcat)
 ro	11	RX888: eșantionare directă a undelor scurte (fără mod FI); acordul urmărește Sync. Firmware-ul SDDC_FX3.img (proiectul ExtIO_sddc, MIT) este încărcat în memoria plăcii la fiecare pornire; dacă lipsește, programul propune descărcarea lui.
-ro	12	RTL-SDR: 24 la 1766 MHz (VHF, UHF), acord direct fără mod FI; necesită rtlsdr.dll pe 32 de biți + libusb-1.0.dll lângă program (nefurnizate) și driverul WinUSB al stick-ului (Zadig). Gain: cursorul Gain al programului (28 dB + valoare).
+ro	12	RTL-SDR: 24 la 1766 MHz (VHF, UHF), acord direct fără mod FI; necesită rtlsdr.dll pe 32 de biți + libusb-1.0.dll lângă program (nefurnizate) și driverul WinUSB al stick-ului (Zadig). Gain: cursorul Gain al programului (36 dB + valoare).
 ro	13	Schimbarea sursei repornește recepția.
 ro	14	Placa RX888 așteaptă firmware-ul ei (fișierul SDDC_FX3.img), care nu este furnizat cu ColibrinanoLink.\n\nÎl descărcați acum din depozitul public al autorului (github.com/ik1xpv/ExtIO_sddc, licență MIT)?\nVa fi salvat în folderul Documents\\ColibrinanoLink, verificat, apoi încărcat doar în memoria plăcii (nu se scrie nimic pe ea).\n\nAltfel, copiați singur SDDC_FX3.img lângă program.
 ro	15	Sursa RTL-SDR are nevoie de biblioteca rtlsdr.dll (versiunea pe 32 de biți, cu libusb-1.0.dll), care nu este furnizată cu ColibrinanoLink.\n\nCopiați aceste două fișiere lângă ColibrinanoLink.exe (binarele osmocom « rtl-sdr », folderul x32). Stick-ul trebuie să aibă driverul WinUSB (Zadig), ca pentru SDR#.\n\nDeschideți pagina cu binarele osmocom în browser?
@@ -731,7 +731,7 @@ sk	8	RX888: hodiny prevodníka
 sk	9	61,44 MHz (predvolené: 0 až 30 MHz, rovnaké rýchlosti IQ)
 sk	10	122,88 MHz (pokrýva aj 50 MHz, vyššie zaťaženie procesora)
 sk	11	RX888: priame vzorkovanie krátkych vĺn (bez režimu IF); ladenie sleduje Sync. Firmvér SDDC_FX3.img (projekt ExtIO_sddc, MIT) sa pri každom spustení nahrá do pamäte dosky; ak chýba, program ponúkne jeho stiahnutie.
-sk	12	RTL-SDR: 24 až 1766 MHz (VHF, UHF), priame ladenie bez režimu IF; vyžaduje rtlsdr.dll 32-bitovú + libusb-1.0.dll vedľa programu (nie sú súčasťou) a ovládač WinUSB kľúča (Zadig). Gain: posuvník Gain programu (28 dB + hodnota).
+sk	12	RTL-SDR: 24 až 1766 MHz (VHF, UHF), priame ladenie bez režimu IF; vyžaduje rtlsdr.dll 32-bitovú + libusb-1.0.dll vedľa programu (nie sú súčasťou) a ovládač WinUSB kľúča (Zadig). Gain: posuvník Gain programu (36 dB + hodnota).
 sk	13	Zmena zdroja reštartuje príjem.
 sk	14	Doska RX888 čaká na svoj firmvér (súbor SDDC_FX3.img), ktorý nie je súčasťou ColibrinanoLink.\n\nStiahnuť ho teraz z verejného úložiska autora (github.com/ik1xpv/ExtIO_sddc, licencia MIT)?\nUloží sa do priečinka Documents\\ColibrinanoLink, skontroluje sa a nahrá iba do pamäte dosky (nič sa do nej nezapisuje).\n\nInak skopírujte SDDC_FX3.img sami vedľa programu.
 sk	15	Zdroj RTL-SDR potrebuje knižnicu rtlsdr.dll (32-bitová verzia, s libusb-1.0.dll), ktorá nie je súčasťou ColibrinanoLink.\n\nSkopírujte tieto dva súbory vedľa ColibrinanoLink.exe (binárky osmocom « rtl-sdr », priečinok x32). Kľúč musí mať ovládač WinUSB (Zadig), rovnako ako pre SDR#.\n\nOtvoriť stránku s binárkami osmocom v prehliadači?
@@ -769,7 +769,7 @@ sl	8	RX888: ura pretvornika
 sl	9	61,44 MHz (privzeto: 0 do 30 MHz, enake hitrosti IQ)
 sl	10	122,88 MHz (pokrije tudi 50 MHz, večja obremenitev procesorja)
 sl	11	RX888: neposredno vzorčenje kratkih valov (brez načina IF); uglaševanje sledi Sync. Strojna programska oprema SDDC_FX3.img (projekt ExtIO_sddc, MIT) se ob vsakem zagonu naloži v pomnilnik plošče; če manjka, program ponudi njen prenos.
-sl	12	RTL-SDR: 24 do 1766 MHz (VHF, UHF), neposredno uglaševanje brez načina IF; zahteva rtlsdr.dll 32-bitno + libusb-1.0.dll poleg programa (nista priložena) in gonilnik WinUSB ključka (Zadig). Gain: drsnik Gain programa (28 dB + vrednost).
+sl	12	RTL-SDR: 24 do 1766 MHz (VHF, UHF), neposredno uglaševanje brez načina IF; zahteva rtlsdr.dll 32-bitno + libusb-1.0.dll poleg programa (nista priložena) in gonilnik WinUSB ključka (Zadig). Gain: drsnik Gain programa (36 dB + vrednost).
 sl	13	Sprememba vira znova zažene sprejem.
 sl	14	Plošča RX888 čaka na svojo strojno programsko opremo (datoteka SDDC_FX3.img), ki ni priložena programu ColibrinanoLink.\n\nJo prenesem zdaj iz javnega repozitorija avtorja (github.com/ik1xpv/ExtIO_sddc, licenca MIT)?\nShranjena bo v mapo Documents\\ColibrinanoLink, preverjena in naložena le v pomnilnik plošče (nanjo se ne zapiše nič).\n\nSicer datoteko SDDC_FX3.img sami kopirajte poleg programa.
 sl	15	Vir RTL-SDR potrebuje knjižnico rtlsdr.dll (32-bitna različica, z libusb-1.0.dll), ki ni priložena programu ColibrinanoLink.\n\nKopirajte ti dve datoteki poleg ColibrinanoLink.exe (binarne datoteke osmocom « rtl-sdr », mapa x32). Ključek mora imeti gonilnik WinUSB (Zadig), kot pri SDR#.\n\nOdprem stran z binarnimi datotekami osmocom v brskalniku?
@@ -807,7 +807,7 @@ sv	8	RX888: omvandlarens klocka
 sv	9	61,44 MHz (standard: 0 till 30 MHz, samma IQ-hastigheter)
 sv	10	122,88 MHz (täcker även 50 MHz, högre processorbelastning)
 sv	11	RX888: direktsampling av kortvåg (inget MF-läge); inställningen följer Sync. Firmwaren SDDC_FX3.img (projektet ExtIO_sddc, MIT) laddas i kortets minne vid varje start; saknas den erbjuder programmet att hämta den.
-sv	12	RTL-SDR: 24 till 1766 MHz (VHF, UHF), direktinställning utan MF-läge; kräver rtlsdr.dll 32 bitar + libusb-1.0.dll bredvid programmet (medföljer inte) och WinUSB-drivrutinen för donglen (Zadig). Gain: programmets Gain-reglage (28 dB + värde).
+sv	12	RTL-SDR: 24 till 1766 MHz (VHF, UHF), direktinställning utan MF-läge; kräver rtlsdr.dll 32 bitar + libusb-1.0.dll bredvid programmet (medföljer inte) och WinUSB-drivrutinen för donglen (Zadig). Gain: programmets Gain-reglage (36 dB + värde).
 sv	13	Byte av källa startar om mottagningen.
 sv	14	RX888-kortet väntar på sin firmware (filen SDDC_FX3.img), som inte medföljer ColibrinanoLink.\n\nHämta den nu från upphovsmannens offentliga arkiv (github.com/ik1xpv/ExtIO_sddc, MIT-licens)?\nDen sparas i mappen Documents\\ColibrinanoLink, kontrolleras och laddas bara i kortets minne (inget skrivs på det).\n\nAnnars kopierar du själv SDDC_FX3.img bredvid programmet.
 sv	15	Källan RTL-SDR behöver biblioteket rtlsdr.dll (32 bitars version, med libusb-1.0.dll), som inte medföljer ColibrinanoLink.\n\nKopiera dessa två filer bredvid ColibrinanoLink.exe (osmocom-binärer « rtl-sdr », mappen x32). Donglen måste ha WinUSB-drivrutinen (Zadig), som för SDR#.\n\nÖppna sidan med osmocom-binärerna i webbläsaren?
@@ -834,3 +834,267 @@ sv	35	8 bitar, 2,4 MS/s, USB 0BDA:2832 eller 0BDA:2838 (NooElec NESDR SMArt, RTL
 sv	36	24 till 1766 MHz (R820T). Använder rtlsdr.dll 32 bitar + libusb-1.0.dll (osmocom), laddade vid körning, medföljer inte (GPL).
 sv	37	WinUSB-drivrutin för donglen (Zadig) krävs, som för SDR#.
 sv	38	Testad offline med en falsk DLL; ska valideras med en riktig dongle.
+bg	39	Sync: какво следва приемането?
+bg	40	Нормално: честота и режим на трансивъра, винаги
+bg	41	Игнориране на предаването: запазване на приемната честота (ретранслатор, split)
+bg	42	Дуплекс (ретранслатор, спътник): игнориране на предаването И запазване на звука
+bg	43	Следване само на честотата (не и на режима на трансивъра)
+bg	44	предаването се игнорира (звукът се заглушава при предаване)
+bg	45	предаването се игнорира, звукът на приемника се запазва
+bg	46	честотата на трансивъра се следва винаги
+bg	47	режимът на трансивъра не се следва
+bg	48	Създадена е персонална ширина: настройте я, като плъзнете жълтите линии на спектъра
+bg	49	Широка FM (WFM): лента 180 kHz, звук 15 kHz, деакцентуация 50 µs (препоръчват се 192 kHz или повече); щракване върху FM връща тясната FM
+bg	50	Тясна FM
+cs	39	Sync: co sleduje příjem?
+cs	40	Normální: kmitočet a druh provozu transceiveru, vždy
+cs	41	Ignorovat vysílání: ponechat přijímací kmitočet (převaděč, split)
+cs	42	Duplex (převaděč, satelit): ignorovat vysílání A ponechat zvuk
+cs	43	Sledovat jen kmitočet (ne druh provozu transceiveru)
+cs	44	vysílání ignorováno (zvuk se při vysílání ztlumí)
+cs	45	vysílání ignorováno, zvuk přijímače zachován
+cs	46	kmitočet transceiveru je sledován vždy
+cs	47	druh provozu transceiveru není sledován
+cs	48	Vlastní šířka vytvořena: upravte ji tažením žlutých čar ve spektru
+cs	49	Široká FM (WFM): pásmo 180 kHz, zvuk 15 kHz, deemfáze 50 µs (doporučeno 192 kHz nebo více); kliknutí na FM vrátí úzkou FM
+cs	50	Úzká FM
+da	39	Sync: hvad følger modtagelsen?
+da	40	Normal: transceiverens frekvens og mode, hele tiden
+da	41	Ignorer sendning: behold modtagefrekvensen (repeater, split)
+da	42	Duplex (repeater, satellit): ignorer sendning OG behold lyden
+da	43	Følg kun frekvensen (ikke transceiverens mode)
+da	44	sendning ignoreres (lyden slås fra under sendning)
+da	45	sendning ignoreres, modtagerlyden beholdes
+da	46	transceiverens frekvens følges hele tiden
+da	47	transceiverens mode følges ikke
+da	48	Egen båndbredde oprettet: juster den ved at trække i de gule linjer i spektret
+da	49	Bred FM (WFM): 180 kHz bånd, 15 kHz lyd, 50 µs de-emfase (192 kHz eller mere anbefales); klik på FM for at vende tilbage til smal FM
+da	50	Smal FM
+de	39	Sync: Was folgt der Empfang?
+de	40	Normal: Frequenz und Betriebsart des Transceivers, jederzeit
+de	41	Senden ignorieren: Empfangsfrequenz beibehalten (Relais, Split)
+de	42	Duplex (Relais, Satellit): Senden ignorieren UND Ton beibehalten
+de	43	Nur der Frequenz folgen (nicht der Betriebsart des Transceivers)
+de	44	Senden ignoriert (Ton wird beim Senden stummgeschaltet)
+de	45	Senden ignoriert, Empfängerton bleibt
+de	46	Frequenz des Transceivers wird jederzeit verfolgt
+de	47	Betriebsart des Transceivers wird nicht verfolgt
+de	48	Eigene Bandbreite erstellt: durch Ziehen der gelben Linien im Spektrum anpassen
+de	49	Breitband-FM (WFM): 180 kHz Band, 15 kHz Audio, 50 µs Deemphasis (192 kHz oder mehr empfohlen); Klick auf FM wechselt zurück zur Schmalband-FM
+de	50	Schmalband-FM
+el	39	Sync: τι ακολουθεί η λήψη;
+el	40	Κανονικά: συχνότητα και λειτουργία του πομποδέκτη, πάντα
+el	41	Αγνόηση εκπομπής: διατήρηση της συχνότητας λήψης (αναμεταδότης, split)
+el	42	Duplex (αναμεταδότης, δορυφόρος): αγνόηση εκπομπής ΚΑΙ διατήρηση του ήχου
+el	43	Ακολούθηση μόνο της συχνότητας (όχι της λειτουργίας του πομποδέκτη)
+el	44	η εκπομπή αγνοείται (ο ήχος σιγάζει κατά την εκπομπή)
+el	45	η εκπομπή αγνοείται, ο ήχος του δέκτη διατηρείται
+el	46	η συχνότητα του πομποδέκτη ακολουθείται πάντα
+el	47	η λειτουργία του πομποδέκτη δεν ακολουθείται
+el	48	Δημιουργήθηκε προσαρμοσμένο εύρος: ρυθμίστε το σύροντας τις κίτρινες γραμμές του φάσματος
+el	49	Ευρεία FM (WFM): ζώνη 180 kHz, ήχος 15 kHz, αποέμφαση 50 µs (συνιστώνται 192 kHz ή περισσότερα)· κλικ στο FM επαναφέρει τη στενή FM
+el	50	Στενή FM
+en	39	Sync: what does the receiver follow?
+en	40	Normal: transceiver frequency and mode, at all times
+en	41	Ignore transmit: keep the receive frequency (repeater, split)
+en	42	Duplex (repeater, satellite): ignore transmit AND keep the sound
+en	43	Follow the frequency only (not the transceiver mode)
+en	44	transmit ignored (sound is muted during transmit)
+en	45	transmit ignored, receiver sound kept
+en	46	transceiver frequency followed at all times
+en	47	transceiver mode not followed
+en	48	Custom width created: adjust it by dragging the yellow lines of the spectrum
+en	49	Wide FM (WFM): 180 kHz band, 15 kHz audio, 50 µs de-emphasis (192 kHz or more recommended); click FM to return to narrow FM
+en	50	Narrow FM
+es	39	Sync: ¿qué sigue la recepción?
+es	40	Normal: frecuencia y modo del equipo, en todo momento
+es	41	Ignorar la emisión: mantener la frecuencia de recepción (repetidor, split)
+es	42	Dúplex (repetidor, satélite): ignorar la emisión Y mantener el sonido
+es	43	Seguir solo la frecuencia (no el modo del equipo)
+es	44	emisión ignorada (el sonido se silencia durante la emisión)
+es	45	emisión ignorada, sonido del receptor mantenido
+es	46	frecuencia del equipo seguida en todo momento
+es	47	modo del equipo no seguido
+es	48	Ancho personalizado creado: ajústelo arrastrando las líneas amarillas del espectro
+es	49	FM ancha (WFM): banda de 180 kHz, audio de 15 kHz, desénfasis de 50 µs (se recomiendan 192 kHz o más); un clic en FM vuelve a la FM estrecha
+es	50	FM estrecha
+et	39	Sync: mida vastuvõtt jälgib?
+et	40	Tavaline: saatja-vastuvõtja sagedus ja režiim, alati
+et	41	Eira saatmist: säilita vastuvõtusagedus (repiiter, split)
+et	42	Dupleks (repiiter, satelliit): eira saatmist JA säilita heli
+et	43	Jälgi ainult sagedust (mitte saatja-vastuvõtja režiimi)
+et	44	saatmist eiratakse (heli summutatakse saatmise ajal)
+et	45	saatmist eiratakse, vastuvõtja heli säilib
+et	46	saatja-vastuvõtja sagedust jälgitakse alati
+et	47	saatja-vastuvõtja režiimi ei jälgita
+et	48	Oma ribalaius loodud: kohanda seda spektri kollaseid jooni lohistades
+et	49	Lai FM (WFM): 180 kHz riba, 15 kHz heli, 50 µs deemfaas (soovitatav 192 kHz või rohkem); FM-i klõpsamine toob tagasi kitsa FM-i
+et	50	Kitsas FM
+fi	39	Sync: mitä vastaanotto seuraa?
+fi	40	Normaali: lähetinvastaanottimen taajuus ja moodi, aina
+fi	41	Ohita lähetys: säilytä vastaanottotaajuus (toistin, split)
+fi	42	Duplex (toistin, satelliitti): ohita lähetys JA säilytä ääni
+fi	43	Seuraa vain taajuutta (ei lähetinvastaanottimen moodia)
+fi	44	lähetys ohitetaan (ääni mykistetään lähetyksen ajaksi)
+fi	45	lähetys ohitetaan, vastaanottimen ääni säilyy
+fi	46	lähetinvastaanottimen taajuutta seurataan aina
+fi	47	lähetinvastaanottimen moodia ei seurata
+fi	48	Oma kaistanleveys luotu: säädä vetämällä spektrin keltaisia viivoja
+fi	49	Leveä FM (WFM): 180 kHz kaista, 15 kHz ääni, 50 µs de-emfaasi (suositus 192 kHz tai enemmän); FM-painikkeen napsautus palauttaa kapean FM:n
+fi	50	Kapea FM
+hr	39	Sync: što prati prijam?
+hr	40	Normalno: frekvencija i vrsta rada uređaja, uvijek
+hr	41	Zanemari odašiljanje: zadrži prijamnu frekvenciju (repetitor, split)
+hr	42	Dupleks (repetitor, satelit): zanemari odašiljanje I zadrži zvuk
+hr	43	Prati samo frekvenciju (ne vrstu rada uređaja)
+hr	44	odašiljanje zanemareno (zvuk se tijekom odašiljanja isključuje)
+hr	45	odašiljanje zanemareno, zvuk prijamnika zadržan
+hr	46	frekvencija uređaja prati se uvijek
+hr	47	vrsta rada uređaja ne prati se
+hr	48	Prilagođena širina stvorena: podesite je povlačenjem žutih linija spektra
+hr	49	Široki FM (WFM): pojas 180 kHz, zvuk 15 kHz, deakcentuacija 50 µs (preporučeno 192 kHz ili više); klik na FM vraća uski FM
+hr	50	Uski FM
+hu	39	Sync: mit követ a vétel?
+hu	40	Normál: az adóvevő frekvenciája és üzemmódja, mindig
+hu	41	Adás figyelmen kívül hagyása: a vételi frekvencia megtartása (átjátszó, split)
+hu	42	Duplex (átjátszó, műhold): az adás figyelmen kívül hagyása ÉS a hang megtartása
+hu	43	Csak a frekvencia követése (az adóvevő üzemmódját nem)
+hu	44	adás figyelmen kívül hagyva (adás közben a hang némítva)
+hu	45	adás figyelmen kívül hagyva, a vevő hangja megmarad
+hu	46	az adóvevő frekvenciáját mindig követi
+hu	47	az adóvevő üzemmódját nem követi
+hu	48	Egyéni sávszélesség létrehozva: állítsa a színkép sárga vonalainak húzásával
+hu	49	Széles FM (WFM): 180 kHz sáv, 15 kHz hang, 50 µs deemfázis (192 kHz vagy több ajánlott); az FM gombra kattintva visszatér a keskeny FM
+hu	50	Keskeny FM
+it	39	Sync: cosa segue la ricezione?
+it	40	Normale: frequenza e modo del ricetrasmettitore, sempre
+it	41	Ignora la trasmissione: mantieni la frequenza di ricezione (ripetitore, split)
+it	42	Duplex (ripetitore, satellite): ignora la trasmissione E mantieni l'audio
+it	43	Segui solo la frequenza (non il modo del ricetrasmettitore)
+it	44	trasmissione ignorata (l'audio è silenziato durante la trasmissione)
+it	45	trasmissione ignorata, audio del ricevitore mantenuto
+it	46	frequenza del ricetrasmettitore seguita sempre
+it	47	modo del ricetrasmettitore non seguito
+it	48	Larghezza personalizzata creata: regolala trascinando le linee gialle dello spettro
+it	49	FM larga (WFM): banda 180 kHz, audio 15 kHz, de-enfasi 50 µs (consigliati 192 kHz o più); un clic su FM torna alla FM stretta
+it	50	FM stretta
+lt	39	Sync: ką seka priėmimas?
+lt	40	Įprastai: siųstuvo-imtuvo dažnis ir režimas, visada
+lt	41	Ignoruoti siuntimą: išlaikyti priėmimo dažnį (retransliatorius, split)
+lt	42	Dupleksas (retransliatorius, palydovas): ignoruoti siuntimą IR išlaikyti garsą
+lt	43	Sekti tik dažnį (ne siųstuvo-imtuvo režimą)
+lt	44	siuntimas ignoruojamas (siunčiant garsas nutildomas)
+lt	45	siuntimas ignoruojamas, imtuvo garsas paliekamas
+lt	46	siųstuvo-imtuvo dažnis visada seka
+lt	47	siųstuvo-imtuvo režimas nesekamas
+lt	48	Sukurtas pasirinktinis plotis: sureguliuokite jį vilkdami geltonas spektro linijas
+lt	49	Plati FM (WFM): 180 kHz juosta, 15 kHz garsas, 50 µs deakcentavimas (rekomenduojama 192 kHz ar daugiau); spustelėjus FM grįžtama prie siauros FM
+lt	50	Siaura FM
+lv	39	Sync: ko seko uztveršana?
+lv	40	Normāli: raiduztvērēja frekvence un režīms, vienmēr
+lv	41	Ignorēt raidīšanu: saglabāt uztveršanas frekvenci (retranslators, split)
+lv	42	Dupleksa (retranslators, satelīts): ignorēt raidīšanu UN saglabāt skaņu
+lv	43	Sekot tikai frekvencei (nevis raiduztvērēja režīmam)
+lv	44	raidīšana tiek ignorēta (raidot skaņa tiek izslēgta)
+lv	45	raidīšana tiek ignorēta, uztvērēja skaņa saglabāta
+lv	46	raiduztvērēja frekvencei vienmēr seko
+lv	47	raiduztvērēja režīmam nesekos
+lv	48	Izveidots pielāgots platums: pielāgojiet to, velkot spektra dzeltenās līnijas
+lv	49	Platā FM (WFM): 180 kHz josla, 15 kHz skaņa, 50 µs deakcentēšana (ieteicams 192 kHz vai vairāk); klikšķis uz FM atgriež šauro FM
+lv	50	Šaurā FM
+nb	39	Sync: hva følger mottaket?
+nb	40	Normal: transceiverens frekvens og modus, hele tiden
+nb	41	Ignorer sending: behold mottaksfrekvensen (repeater, split)
+nb	42	Dupleks (repeater, satellitt): ignorer sending OG behold lyden
+nb	43	Følg bare frekvensen (ikke transceiverens modus)
+nb	44	sending ignoreres (lyden dempes under sending)
+nb	45	sending ignoreres, mottakerlyden beholdes
+nb	46	transceiverens frekvens følges hele tiden
+nb	47	transceiverens modus følges ikke
+nb	48	Egen båndbredde opprettet: juster den ved å dra de gule linjene i spekteret
+nb	49	Bred FM (WFM): 180 kHz bånd, 15 kHz lyd, 50 µs de-emfase (192 kHz eller mer anbefales); klikk på FM for å gå tilbake til smal FM
+nb	50	Smal FM
+nl	39	Sync: wat volgt de ontvangst?
+nl	40	Normaal: frequentie en modus van de zendontvanger, altijd
+nl	41	Zenden negeren: ontvangstfrequentie behouden (repeater, split)
+nl	42	Duplex (repeater, satelliet): zenden negeren EN geluid behouden
+nl	43	Alleen de frequentie volgen (niet de modus van de zendontvanger)
+nl	44	zenden genegeerd (geluid wordt gedempt tijdens het zenden)
+nl	45	zenden genegeerd, geluid van de ontvanger behouden
+nl	46	frequentie van de zendontvanger altijd gevolgd
+nl	47	modus van de zendontvanger niet gevolgd
+nl	48	Eigen bandbreedte gemaakt: pas aan door de gele lijnen in het spectrum te slepen
+nl	49	Brede FM (WFM): 180 kHz band, 15 kHz audio, 50 µs de-emphasis (192 kHz of meer aanbevolen); klik op FM om terug te keren naar smalle FM
+nl	50	Smalle FM
+pl	39	Sync: co śledzi odbiór?
+pl	40	Normalnie: częstotliwość i emisja transceivera, zawsze
+pl	41	Ignoruj nadawanie: zachowaj częstotliwość odbioru (przemiennik, split)
+pl	42	Duplex (przemiennik, satelita): ignoruj nadawanie I zachowaj dźwięk
+pl	43	Śledź tylko częstotliwość (nie emisję transceivera)
+pl	44	nadawanie ignorowane (dźwięk jest wyciszany podczas nadawania)
+pl	45	nadawanie ignorowane, dźwięk odbiornika zachowany
+pl	46	częstotliwość transceivera śledzona zawsze
+pl	47	emisja transceivera nie jest śledzona
+pl	48	Utworzono własną szerokość: dostosuj ją, przeciągając żółte linie widma
+pl	49	Szeroka FM (WFM): pasmo 180 kHz, audio 15 kHz, deemfaza 50 µs (zalecane 192 kHz lub więcej); kliknięcie FM wraca do wąskiej FM
+pl	50	Wąska FM
+pt	39	Sync: o que a receção acompanha?
+pt	40	Normal: frequência e modo do rádio, sempre
+pt	41	Ignorar a emissão: manter a frequência de receção (repetidor, split)
+pt	42	Duplex (repetidor, satélite): ignorar a emissão E manter o som
+pt	43	Acompanhar só a frequência (não o modo do rádio)
+pt	44	emissão ignorada (o som é silenciado durante a emissão)
+pt	45	emissão ignorada, som do recetor mantido
+pt	46	frequência do rádio acompanhada sempre
+pt	47	modo do rádio não acompanhado
+pt	48	Largura personalizada criada: ajuste-a arrastando as linhas amarelas do espetro
+pt	49	FM larga (WFM): banda de 180 kHz, áudio de 15 kHz, de-ênfase de 50 µs (recomendados 192 kHz ou mais); um clique em FM volta à FM estreita
+pt	50	FM estreita
+ro	39	Sync: ce urmărește recepția?
+ro	40	Normal: frecvența și modul stației, mereu
+ro	41	Ignoră emisia: păstrează frecvența de recepție (repetor, split)
+ro	42	Duplex (repetor, satelit): ignoră emisia ȘI păstrează sunetul
+ro	43	Urmărește doar frecvența (nu modul stației)
+ro	44	emisie ignorată (sunetul este oprit în timpul emisiei)
+ro	45	emisie ignorată, sunetul receptorului păstrat
+ro	46	frecvența stației este urmărită mereu
+ro	47	modul stației nu este urmărit
+ro	48	Lățime personalizată creată: reglați-o trăgând liniile galbene din spectru
+ro	49	FM larg (WFM): bandă 180 kHz, audio 15 kHz, deaccentuare 50 µs (se recomandă 192 kHz sau mai mult); un clic pe FM revine la FM îngust
+ro	50	FM îngust
+sk	39	Sync: čo sleduje príjem?
+sk	40	Normálne: frekvencia a druh prevádzky transceivera, vždy
+sk	41	Ignorovať vysielanie: ponechať prijímaciu frekvenciu (prevádzač, split)
+sk	42	Duplex (prevádzač, satelit): ignorovať vysielanie A ponechať zvuk
+sk	43	Sledovať len frekvenciu (nie druh prevádzky transceivera)
+sk	44	vysielanie ignorované (zvuk sa pri vysielaní stlmí)
+sk	45	vysielanie ignorované, zvuk prijímača zachovaný
+sk	46	frekvencia transceivera sa sleduje vždy
+sk	47	druh prevádzky transceivera sa nesleduje
+sk	48	Vlastná šírka vytvorená: upravte ju ťahaním žltých čiar v spektre
+sk	49	Široká FM (WFM): pásmo 180 kHz, zvuk 15 kHz, deemfáza 50 µs (odporúčané 192 kHz alebo viac); kliknutie na FM vráti úzku FM
+sk	50	Úzka FM
+sl	39	Sync: kaj spremlja sprejem?
+sl	40	Običajno: frekvenca in vrsta dela radia, vedno
+sl	41	Prezri oddajanje: ohrani sprejemno frekvenco (repetitor, split)
+sl	42	Dupleks (repetitor, satelit): prezri oddajanje IN ohrani zvok
+sl	43	Spremljaj samo frekvenco (ne vrste dela radia)
+sl	44	oddajanje prezrto (zvok je med oddajanjem utišan)
+sl	45	oddajanje prezrto, zvok sprejemnika ohranjen
+sl	46	frekvenca radia se spremlja vedno
+sl	47	vrsta dela radia se ne spremlja
+sl	48	Širina po meri ustvarjena: prilagodite jo z vlečenjem rumenih črt v spektru
+sl	49	Široki FM (WFM): pas 180 kHz, zvok 15 kHz, deakcentuacija 50 µs (priporočeno 192 kHz ali več); klik na FM vrne ozki FM
+sl	50	Ozki FM
+sv	39	Sync: vad följer mottagningen?
+sv	40	Normal: transceiverns frekvens och mod, hela tiden
+sv	41	Ignorera sändning: behåll mottagningsfrekvensen (repeater, split)
+sv	42	Duplex (repeater, satellit): ignorera sändning OCH behåll ljudet
+sv	43	Följ bara frekvensen (inte transceiverns mod)
+sv	44	sändning ignoreras (ljudet stängs av under sändning)
+sv	45	sändning ignoreras, mottagarljudet behålls
+sv	46	transceiverns frekvens följs hela tiden
+sv	47	transceiverns mod följs inte
+sv	48	Egen bandbredd skapad: justera den genom att dra de gula linjerna i spektrumet
+sv	49	Bred FM (WFM): 180 kHz band, 15 kHz ljud, 50 µs de-emfas (192 kHz eller mer rekommenderas); klicka på FM för att gå tillbaka till smal FM
+sv	50	Smal FM

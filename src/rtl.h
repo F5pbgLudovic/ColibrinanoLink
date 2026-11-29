@@ -33,7 +33,7 @@ public:
     void stop();
     bool running() const { return running_; }
     bool setFrequency(double hz);                                        // 24 a 1766 MHz (R820T)
-    bool setAttenuation(double dB);                                      // curseur Gain du logiciel -> gain du tuner : 28 dB + valeur (0 a 49,6 dB selon la table du tuner)
+    bool setAttenuation(double dB);                                      // curseur Gain du logiciel -> gain du tuner : 36 dB + valeur (0 a 49,6 dB selon la table du tuner)
     uint64_t overruns() const { return lost_; }
     float takeAdcPeak() { return adcPeak_.exchange(0.f); }               // crete recente des octets I/Q (0..1) : sert a l'ATT automatique
     std::string info;                                                    // dongle, tuner, journal

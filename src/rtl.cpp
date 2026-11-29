@@ -90,7 +90,7 @@ void RtlDevice::close() { stop(); if (dev_) { g_api.close(dev_); dev_ = nullptr;
 
 void RtlDevice::applyGain() {
     if (!dev_ || gains_.empty()) return;
-    int want = (int)floor((28.0 + att_) * 10.0 + 0.5); int best = gains_[0]; for (int g : gains_) if (abs(g - want) < abs(best - want)) best = g;
+    int want = (int)floor((36.0 + att_) * 10.0 + 0.5); int best = gains_[0]; for (int g : gains_) if (abs(g - want) < abs(best - want)) best = g;
     g_api.set_tuner_gain_mode(dev_, 1); g_api.set_tuner_gain(dev_, best);
 }
 bool RtlDevice::setAttenuation(double dB) { att_ = dB; if (dev_ && !removed) applyGain(); return true; }
@@ -120,7 +120,7 @@ void RtlDevice::stop() {
 }
 DWORD WINAPI RtlDevice::threadProc(LPVOID p) {
     RtlDevice* d = (RtlDevice*)p;
-    int r = g_api.read_async(d->dev_, &RtlDevice::cbRead, d, 0, 8192);   // rend la main a l'arret (cancel_async) ou sur erreur (dongle debranche)
+    int r = g_api.read_async(d->dev_, &RtlDevice::cbRead, d, 0, 65536);   // rend la main a l'arret (cancel_async) ou sur erreur (dongle debranche)
     if (d->running_) { d->running_ = false; d->removed = true; d->lost_++; (void)r; }
     return 0;
 }

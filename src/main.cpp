@@ -35,8 +35,8 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #ifndef APP_VER
-#define APP_VER   L"1.15"
-#define APP_VER_A "1.15"
+#define APP_VER   L"1.16"
+#define APP_VER_A "1.16"
 #endif
 #define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
@@ -167,6 +167,12 @@ static std::vector<KeypadMem> g_memHist; static int g_autoMin = 0; static double
 static double g_attDb = 0.0; static bool g_attAuto = false; static std::atomic<float> g_adcPk{0.f};   // ATT / preampli de la cle ; crete recente du signal IQ (0..1)
 static bool g_tuneLock = false;   // Maj+T : verrouille TOUTES les commandes d'accord
 static bool g_sync = true;   // Sync : reception = emetteur (frequence, mode) ; coupe = libre, rien n'est envoye au poste
+static bool g_syncNoTx = false, g_syncNoMode = false;   // clic droit sur Sync : ignorer l'emission (relais, split, satellite) ; ne pas suivre le mode du poste
+static bool g_wfm = false;      // FM large (radiodiffusion) : second clic sur FM ; les largeurs de FM sont echangees avec celles du WFM (en memoire seulement)
+static float g_wfmBakL[2] = { 0, 90000 }, g_wfmBakP[4][2] = { { 0, 115000 }, { 0, 90000 }, { 0, 75000 }, { 0, 60000 } };
+static void wfmSwap() { for (int k = 0; k < 2; k++) std::swap(g_lohi[M_FM][k], g_wfmBakL[k]); for (int i = 0; i < 4; i++) for (int k = 0; k < 2; k++) std::swap(g_fpre[M_FM][i][k], g_wfmBakP[i][k]); }
+static void wfmSet(bool on) { if (on == g_wfm) return; wfmSwap(); g_wfm = on; g_rx.wfm = on; if (g_rx.mode.load() == M_FM) { g_rx.bwLo = g_lohi[M_FM][0]; g_rx.bwHi = g_lohi[M_FM][1]; } }
+static float bwMax() { return g_wfm && g_rx.mode.load() == M_FM ? 120000.f : 15000.f; }
 static double g_sHold = 0.3, g_sDecay = 1.0;   // S-metre : temps de retenue du maximum (s) et constante de retombee (s)
 static int g_winType = 1;   // fenetre FFT du spectre (0..10)
 static bool g_specFixed = false;   // spectre fixe : la frequence se deplace dans le spectre sans commander le poste (sinon : frequence fixe au centre, le poste suit)
@@ -317,6 +323,7 @@ static void ifRecenter() {
 }
 static void updateMirror() { g_rx.invert = g_mirror || (g_mirrorHigh && g_rxHz >= g_mirrorKHz * 1000.0); }
 static void applyMode(int m) {
+    if (g_wfm && m != M_FM) wfmSet(false);
     g_rx.mode = m; g_rx.bwLo = g_lohi[m][0]; g_rx.bwHi = g_lohi[m][1];
     ifRecenter();
 }
@@ -383,15 +390,17 @@ static void saveSettings() {
     wd(L"rxHz", g_rxHz); wd(L"loHz", g_lo); wi(L"mode", g_rx.mode.load()); wi(L"rate", g_rateCode); wi(L"step", g_step); wd(L"zoom", g_zoom); wi(L"sync", g_sync ? 1 : 0); wi(L"autoUpd", g_autoUpd ? 1 : 0); wi(L"rigIf", g_rigIf); ws(L"rigBrand", widen(g_rigBrand)); ws(L"rigModel", widen(g_rigModel)); ws(L"rigPort", g_rigPort); wd(L"rigBaud", g_rigBaud); wd(L"rigStop", g_rigStop); wi(L"rigRts", g_rigRts ? 1 : 0); wi(L"rigDtr", g_rigDtr ? 1 : 0); ws(L"rigCiv", widen(g_rigCiv)); wi(L"rigAuto", g_rigAuto ? 1 : 0); ws(L"tciHost", widen(g_tciHost)); wd(L"tciPort", g_tciPort); ws(L"hrdHost", widen(g_hrdHost)); wd(L"hrdPort", g_hrdPort); wi(L"hrdTx", g_hrdTx); ws(L"hamHost", widen(g_hamHost)); wd(L"hamPort", g_hamPort); wi(L"hamLaunch", g_hamLaunch ? 1 : 0); ws(L"rigctldPath", widen(g_rigctldPath)); wd(L"omniNum", g_omniNum); wd(L"rfSplit", g_rfSplit); wd(L"afSplit", g_afSplit); wi(L"swap", g_swap); wi(L"keepProp", g_keepProp); wd(L"sHold", g_sHold); wd(L"sDecay", g_sDecay); wi(L"specFixed", g_specFixed ? 1 : 0); wi(L"fftWin", g_winType); wi(L"wfUp", g_wfUp ? 1 : 0); wi(L"utc", g_utc ? 1 : 0);
     wi(L"agc", g_agcSel); wd(L"vol", g_rx.volume.load()); wd(L"agcThr", g_rx.agcThreshDb.load()); wi(L"agcAuto", g_rx.agcAuto.load() ? 1 : 0); wd(L"agcSnr", g_rx.agcSnrDb.load()); wd(L"squelch", g_rx.squelchDb.load()); wd(L"sqSaved", g_sqSaved); for (int i = 0; i < UCOL_N; i++) wi(W(L"col%d", i).c_str(), (long long)g_ucol[i].cur); wd(L"ifShift", g_rx.ifShift.load());
     wd(L"wfLo", g_wfLo); wd(L"wfHi", g_wfHi); wd(L"afLo", g_afLo); wd(L"afHi", g_afHi); wi(L"meterDb", g_meterDb); wi(L"fftN", g_fftN); wi(L"afN", g_afN); wd(L"afAvg", g_afAvgPct); wd(L"afRate", g_afRate); wd(L"afSpan", 10000.0 / g_afZoom); wd(L"afWfLo", g_afWfLo); wd(L"afWfHi", g_afWfHi); wd(L"ref", g_refDb); wd(L"range", g_rangeDb); wd(L"avg", g_avgPct); wd(L"wfRate", g_wfRate); wd(L"s9", g_s9Db); wi(L"loLock", g_loLock); wi(L"peak", g_peakHold);
-    wi(L"muteOnTx", g_muteOnTx); wd(L"attDb", g_attDb); wd(L"pttTimeout", g_pttTimeout); wi(L"attAuto", g_attAuto ? 1 : 0); wi(L"source", g_source); wi(L"rx888Hi", Rx888Device::adcClk > 100e6 ? 1 : 0);
+    wi(L"muteOnTx", g_muteOnTx); wi(L"syncNoTx", g_syncNoTx); wi(L"syncNoMode", g_syncNoMode); wd(L"attDb", g_attDb); wd(L"pttTimeout", g_pttTimeout); wi(L"attAuto", g_attAuto ? 1 : 0); wi(L"source", g_source); wi(L"rx888Hi", Rx888Device::adcClk > 100e6 ? 1 : 0);
     wi(L"hrlOn", g_hrlOn); wi(L"hrlCtl", g_hrlCtl); ws(L"hrlHost", widen(g_hrlHost)); wd(L"hrlPort", g_hrlPort);
     wi(L"audioExcl", g_audioExcl); ws(L"audioDev", g_audioDev);
     wd(L"nbLevel", g_nbLevel); wd(L"nrAmount", g_nrAmount); wd(L"notchHz", g_notchHz); wd(L"order", g_filterOrder);
     wi(L"nbRf", g_rx.nbRfOn.load()); wi(L"nbIf", g_rx.nbIfOn.load()); wi(L"nr", g_rx.nrOn.load()); wi(L"anotch", g_rx.anotchOn.load()); wi(L"afc", g_rx.afcOn.load()); wi(L"notch", g_rx.notchOn.load());
     wi(L"eqOn", g_eqOn); for (int k = 0; k < 10; k++) wd(W(L"eq%d", k).c_str(), g_eq[k]);
+    if (g_wfm) wfmSwap();
     for (int m = 0; m < M_COUNT; m++) { wd(W(L"lo%d", m).c_str(), g_lohi[m][0]); wd(W(L"hi%d", m).c_str(), g_lohi[m][1]); }
     for (int m = 0; m < M_COUNT; m++) { for (int l = 0; l < 3; l++) for (int k = 0; k < 3; k++) wd(W(L"agcT%d_%d_%d", m, l, k).c_str(), g_agcT[m][l][k]); for (int i = 0; i < 4; i++) { wd(W(L"fp%d_%d_lo", m, i).c_str(), g_fpre[m][i][0]); wd(W(L"fp%d_%d_hi", m, i).c_str(), g_fpre[m][i][1]); } }
     for (int i = 0; i < 12; i++) wd(W(L"bgain%d", i).c_str(), g_bandGain[i]);
+    if (g_wfm) wfmSwap();   // les largeurs ecrites sont celles de FM, pas celles du WFM
     for (int m = 0; m < M_COUNT; m++) { wd(W(L"ubw%d_lo", m).c_str(), g_userBw[m][0]); wd(W(L"ubw%d_hi", m).c_str(), g_userBw[m][1]); }
     wi(L"nrType", g_nrType); wi(L"nrLevel", g_nrLevel); wi(L"dnfType", g_dnfType); wi(L"dnfLevel", g_dnfLevel); wi(L"palette", g_palSel); wi(L"specStyle", g_specStyle); wd(L"gainTarget", g_gainTarget);
     RECT r; GetWindowRect(g_hwnd, &r); if (!IsIconic(g_hwnd) && !IsZoomed(g_hwnd)) { wi(L"winX", r.left); wi(L"winY", r.top); wi(L"winW", r.right - r.left); wi(L"winH", r.bottom - r.top); }
@@ -413,7 +422,7 @@ static void loadSettings() {
     g_rxHz = rd(L"rxHz", g_rxHz); g_lo = rd(L"loHz", g_lo); g_rateCode = (int)ri(L"rate", 4); g_step = (int)ri(L"step", 1000); g_sync = ri(L"sync", 1) != 0; g_autoUpd = ri(L"autoUpd", 0) != 0; g_zoom = rd(L"zoom", 1); if (g_zoom < 1 || g_zoom > 512) g_zoom = 1; g_rfSplit = rd(L"rfSplit", 0.79); g_afSplit = rd(L"afSplit", 0.26); g_swap = ri(L"swap", 0) != 0; g_keepProp = ri(L"keepProp", 1) != 0; g_sHold = clampf(rd(L"sHold", 0.3), 0, 5); g_sDecay = clampf(rd(L"sDecay", 1.0), 0.05, 10); g_specFixed = ri(L"specFixed", 0) != 0; g_winType = (int)ri(L"fftWin", 1); if (g_winType < 0 || g_winType > 10) g_winType = 1; g_wfUp = ri(L"wfUp", 0) != 0; g_utc = ri(L"utc", 1) != 0; if (g_rfSplit < 0.1 || g_rfSplit > 0.9) g_rfSplit = 0.79; if (g_afSplit < 0.1 || g_afSplit > 0.9) g_afSplit = 0.26;
     g_agcSel = (int)ri(L"agc", 2); g_rx.agcMode = g_agcSel; g_rx.volume = (float)rd(L"vol", 0.7); g_rx.agcThreshDb = (float)rd(L"agcThr", -105); g_rx.agcAuto = ri(L"agcAuto", 0) != 0; g_rx.agcSnrDb = (float)rd(L"agcSnr", 28); g_rx.squelchDb = (float)rd(L"squelch", -200); g_sqSaved = (float)clampf(rd(L"sqSaved", -95), -140, -20); for (int i = 0; i < UCOL_N; i++) { long long v = ri(W(L"col%d", i).c_str(), -1); g_ucol[i].cur = (v >= 0 && v <= 0xFFFFFF) ? (COLORREF)v : g_ucol[i].def; } ucolUpdate(); g_rx.ifShift = 0.f;   // le decalage de FI ne se conserve plus d un lancement a l autre (il decalait la reception par rapport au poste)
     g_wfLo = (float)rd(L"wfLo", -130); g_wfHi = (float)rd(L"wfHi", -40); g_afLo = (float)rd(L"afLo", -110); g_afHi = (float)rd(L"afHi", -30); g_meterDb = ri(L"meterDb", 0) != 0; g_fftN = (int)ri(L"fftN", 32768); g_afN = (int)ri(L"afN", 4096); g_afAvgPct = rd(L"afAvg", 60); g_afRate = rd(L"afRate", 16); { double sp = rd(L"afSpan", 6000.0); g_afZoom = (sp >= 750.0 && sp <= 10000.0) ? 10000.0 / sp : 10000.0 / 6000.0; } g_afWfLo = (float)rd(L"afWfLo", -110); g_afWfHi = (float)rd(L"afWfHi", -30); if (g_fftN < 1024 || g_fftN > 65536) g_fftN = 32768; if (g_afN < 512 || g_afN > 16384) g_afN = 4096; g_refDb = (float)rd(L"ref", -45); g_rangeDb = (float)rd(L"range", 90); g_avgPct = rd(L"avg", 45); g_wfRate = rd(L"wfRate", 15); g_s9Db = rd(L"s9", -60); g_loLock = ri(L"loLock", 0) != 0; g_peakHold = false;   /* maintien des cretes retire : le S-metre se regle par RMS / PEP */
-    g_muteOnTx = ri(L"muteOnTx", 1) != 0; g_pttTimeout = rd(L"pttTimeout", 180); if (g_pttTimeout < 0 || g_pttTimeout > 3600) g_pttTimeout = 180; g_attDb = rd(L"attDb", 0.0); if (g_attDb < -31.5 || g_attDb > 6.0) g_attDb = 0.0; g_attAuto = ri(L"attAuto", 0) != 0; { long long sv = ri(L"source", 0); g_source = (sv == 2 || sv == 3) ? (int)sv : 0; } Rx888Device::adcClk = ri(L"rx888Hi", 0) ? 122880000.0 : 61440000.0;
+    g_syncNoTx = ri(L"syncNoTx", 0) != 0; g_syncNoMode = ri(L"syncNoMode", 0) != 0; g_muteOnTx = ri(L"muteOnTx", 1) != 0; g_pttTimeout = rd(L"pttTimeout", 180); if (g_pttTimeout < 0 || g_pttTimeout > 3600) g_pttTimeout = 180; g_attDb = rd(L"attDb", 0.0); if (g_attDb < -31.5 || g_attDb > 6.0) g_attDb = 0.0; g_attAuto = ri(L"attAuto", 0) != 0; { long long sv = ri(L"source", 0); g_source = (sv == 2 || sv == 3) ? (int)sv : 0; } Rx888Device::adcClk = ri(L"rx888Hi", 0) ? 122880000.0 : 61440000.0;
     g_hrlOn = ri(L"hrlOn", 1) != 0; g_hrlCtl = ri(L"hrlCtl", 1) != 0; g_hrlHost = narrow(rs(L"hrlHost", L"127.0.0.1")); g_hrlPort = rd(L"hrlPort", 7809);
     g_rigIf = (int)clampf((double)ri(L"rigIf", 0), 0, 5); g_rigBrand = narrow(rs(L"rigBrand", L"Yaesu")); g_rigModel = narrow(rs(L"rigModel", L"FT-2000")); g_rigPort = rs(L"rigPort", L"COM1"); g_rigBaud = rd(L"rigBaud", 4800); g_rigStop = rd(L"rigStop", 2); g_rigRts = ri(L"rigRts", 1) != 0; g_rigDtr = ri(L"rigDtr", 0) != 0; g_rigCiv = narrow(rs(L"rigCiv", L"70")); g_rigAuto = ri(L"rigAuto", 0) != 0;
     g_tciHost = narrow(rs(L"tciHost", L"127.0.0.1")); g_tciPort = rd(L"tciPort", 40001); g_hrdHost = narrow(rs(L"hrdHost", L"127.0.0.1")); g_hrdPort = rd(L"hrdPort", 7809); g_hrdTx = (int)ri(L"hrdTx", 0); g_hamHost = narrow(rs(L"hamHost", L"127.0.0.1")); g_hamPort = rd(L"hamPort", 4532); g_hamLaunch = ri(L"hamLaunch", 0) != 0; g_rigctldPath = narrow(rs(L"rigctldPath", L"")); g_omniNum = rd(L"omniNum", 1);
@@ -593,6 +602,7 @@ static void ctsC(HWND hw, POINT* pp) { pp->x = (LONG)(pp->x * g_ui + 0.5); pp->y
 static void applyRadioState() {
     g_rx.txMute = g_muteOnTx && g_hrlConn && g_txOn;
     if (!g_hrlConn || g_drag == 1) return;
+    if (g_syncNoTx) { static DWORD tEnd = 0; static bool was = false; if (g_txOn.load()) { was = true; tEnd = GetTickCount(); return; } if (was && GetTickCount() - tEnd < 1500) return; was = false; }   // relais / split / satellite : ni frequence ni mode du poste pendant l'emission (+ 1,5 s)
     long long fa = g_radioHz, fb = g_radioHzB; if (fb < 10000) fb = fa;
     if (fa > 0 && (fa != g_lastRadio || fb != g_lastRadioB)) {
         g_lastRadio = fa; g_lastRadioB = fb;
@@ -604,7 +614,7 @@ static void applyRadioState() {
         else { setLo(want); setRx(want); }
     }
     std::string md; { std::lock_guard<std::mutex> l(g_hrlMu); md = g_radioMode; if (g_vfoB && !g_radioModeB.empty()) md = g_radioModeB; }   // VFO B : mode du VFO B si HamRadioLink le fournit
-    if (md != g_lastRadioMode) { g_lastRadioMode = md; if (!g_sync) return; bool lower; int k = mapMode(md, lower); if (k >= 0) { g_radioLower = lower; { std::string u = md; for (auto& ch : u) ch = (char)toupper((unsigned char)ch); g_modeAlt[g_vfoB ? 1 : 0] = u.find("-R") != std::string::npos || u.find("-L") != std::string::npos || u.find("FM-N") != std::string::npos || u.find("AM-N") != std::string::npos || (k == M_DIG && u.find("LSB") != std::string::npos); } if (k != g_rx.mode.load()) { applyMode(k); layoutAll(); } else ifRecenter(); } }
+    if (md != g_lastRadioMode) { g_lastRadioMode = md; if (!g_sync || g_syncNoMode) return; bool lower; int k = mapMode(md, lower); if (k >= 0) { g_radioLower = lower; { std::string u = md; for (auto& ch : u) ch = (char)toupper((unsigned char)ch); g_modeAlt[g_vfoB ? 1 : 0] = u.find("-R") != std::string::npos || u.find("-L") != std::string::npos || u.find("FM-N") != std::string::npos || u.find("AM-N") != std::string::npos || (k == M_DIG && u.find("LSB") != std::string::npos); } if (k != g_rx.mode.load()) { applyMode(k); layoutAll(); } else ifRecenter(); } }
 }
 static void radioSetMode(int m, bool alt = false);
 static std::string radioModeName(int m, bool alt = false) {   // nom de mode accepte par le poste (FT-2000 : CW, CW-R, PKT-U, PKT-L ; FTdx10 : CW-U, CW-L, DATA-U, DATA-L)
@@ -1175,6 +1185,7 @@ static void drawBtn(HDC dc, const Btn& b, bool hot) {
     if ((b.id == B_MUTE) && on) { bg = RGB(176, 32, 32); fg = RGB(255, 255, 255); }
     if (b.id == B_PTT) { bg = on ? RGB(235, 20, 20) : RGB(150, 28, 28); bd = on ? RGB(255, 120, 120) : RGB(205, 70, 70); fg = RGB(255, 255, 255); if (hot && !on) bg = RGB(180, 36, 36);
         if (on) { t = L"● TX"; if (g_pttByBtn && g_pttTimeout > 0) { int rest = (int)g_pttTimeout - (int)((GetTickCount() - g_pttT0) / 1000); if (rest < 0) rest = 0; t += W(L" %d:%02d", rest / 60, rest % 60); } } }
+    if (b.id == B_MODE + M_FM && g_wfm && on) t = L"WFM";
     t = trw(t);
     if (G) gRoundBox(b.r, 0.5f, shade(UM(bg), 5), shade(UM(bg), -4), bd); else { fillR(dc, b.r, bg); frameR(dc, b.r, bd); }
     HFONT use = (b.id == B_PTT) ? fMed : (st == 1 || st == 3 || st == 2 || st == 6) ? fSmall : fTiny; SIZE sz; SelectObject(dc, use); GetTextExtentPoint32W(dc, t.c_str(), (int)t.size(), &sz);
@@ -1663,7 +1674,8 @@ static bool pickColor(HWND parent, COLORREF& col, COLORREF def, const std::wstri
     if (parent) EnableWindow(parent, TRUE); DestroyWindow(h); if (parent) SetForegroundWindow(parent); g_cp = nullptr;
     if (cp.ok) { col = cp.cur; return true; } return false;
 }
-static void openSettings() {      // fenetre de reglages a onglets : Affichage, Reception, Audio, Poste, Cle, Gain par bande, Memoires
+static void openSettings() {      // (le WFM est quitte : les largeurs de FM sont celles de la FM etroite)
+    wfmSet(false);      // fenetre de reglages a onglets : Affichage, Reception, Audio, Poste, Cle, Gain par bande, Memoires
     g_devs = AudioOut::listDevices();
     std::vector<std::wstring> devNames = { L"Sortie par défaut de Windows" }; int devSel = 0;
     for (size_t i = 0; i < g_devs.size(); i++) { devNames.push_back(g_devs[i].second); if (g_devs[i].first == g_audioDev) devSel = (int)i + 1; }
@@ -1900,7 +1912,7 @@ static void openFilters() {
     int agc = g_agcSel; std::vector<FormField> F; F.push_back(FormField::Section(W(L"Bande passante — mode %s", MODE_W[md])));
     if (md == M_CW) { F.push_back(FormField::Num(L"Hauteur du son CW", &pitch, 200, 2000, L"Hz")); F.push_back(FormField::Num(L"Largeur du filtre", &wid, 50, 4000, L"Hz")); }
     else if (isSsb(md)) { F.push_back(FormField::Num(L"Bord bas (distance à la porteuse)", &lo, 0, 6000, L"Hz")); F.push_back(FormField::Num(L"Bord haut", &hi, 100, 12000, L"Hz")); }
-    else F.push_back(FormField::Num(L"Largeur totale du filtre", &widAm, 200, 30000, L"Hz"));
+    else F.push_back(FormField::Num(L"Largeur totale du filtre", &widAm, 200, g_wfm && md == M_FM ? 240000 : 30000, L"Hz"));
     F.push_back(FormField::Num(L"Ordre du filtre (4 à 16)", &order, 4, 16));
     F.push_back(FormField::Section(L"AGC, squelch, notch"));
     F.push_back(FormField::Combo(L"AGC", &agc, { L"Désactivé (gain fixe = seuil)", L"Rapide", L"Moyen", L"Lent" }));
@@ -1951,7 +1963,7 @@ static void openSource() {      // source de reception : ColibriNANO (defaut) ou
     std::vector<std::wstring> clks = { L"61,44 MHz (par défaut : 0 à 30 MHz, mêmes cadences IQ)", L"122,88 MHz (couvre aussi les 50 MHz, processeur plus chargé)" };
     std::vector<FormField> F = { FormField::Section(L"Source de réception"), FormField::Combo(L"Récepteur", &src, items), FormField::Combo(L"RX888 : horloge du convertisseur", &hi, clks),
         FormField::Label(L"RX888 : réception directe des ondes courtes (pas de mode FI) ; l'accord suit la Sync. Le firmware SDDC_FX3.img (projet ExtIO_sddc, MIT) est chargé en mémoire de la carte à chaque démarrage ; s'il manque, le logiciel propose de le télécharger."),
-        FormField::Label(L"RTL-SDR : 24 à 1766 MHz (VHF, UHF), accord direct sans mode FI ; nécessite rtlsdr.dll 32 bits + libusb-1.0.dll à côté du programme (non fournis) et le pilote WinUSB du dongle (Zadig). Gain : curseur Gain du logiciel (28 dB + valeur)."), FormField::Label(L"Le changement de source redémarre la réception.") };
+        FormField::Label(L"RTL-SDR : 24 à 1766 MHz (VHF, UHF), accord direct sans mode FI ; nécessite rtlsdr.dll 32 bits + libusb-1.0.dll à côté du programme (non fournis) et le pilote WinUSB du dongle (Zadig). Gain : curseur Gain du logiciel (36 dB + valeur)."), FormField::Label(L"Le changement de source redémarre la réception.") };
     if (!runForm(formTop(g_hwnd), L"Source de réception", F)) return;
     int ns = src == 2 ? 3 : src == 1 ? 2 : 0; double nc = hi ? 122880000.0 : 61440000.0; bool restart = ns != g_source || (ns == 2 && nc != Rx888Device::adcClk);
     g_source = ns; Rx888Device::adcClk = nc; saveSettings(); if (g_running && restart) startAll();
@@ -2101,16 +2113,29 @@ static void pttMenu(int px, int py) {
     for (int i = 0; i < 16; i++) AppendMenuW(mn, MF_STRING | (fabs(g_pttTimeout - V[i]) < 0.5 ? MF_CHECKED : 0), 2000 + i, pttDelayText(V[i]).c_str());
     int c = popupAt(mn, px, py); if (c >= 2000) { g_pttTimeout = V[c - 2000]; saveSettings(); g_status = trw(L"Délai de sécurité TX : ") + pttDelayText(g_pttTimeout); }
 }
+static void syncMenu(int px, int py) {      // clic droit sur Sync : ce que la reception suit
+    HMENU mn = CreatePopupMenu(); AppendMenuW(mn, MF_STRING | MF_GRAYED, 0, trw(L"Sync : que suit la réception ?").c_str()); AppendMenuW(mn, MF_SEPARATOR, 0, nullptr);
+    AppendMenuW(mn, MF_STRING | (!g_syncNoTx && !g_syncNoMode ? MF_CHECKED : 0), 2301, trw(L"Normal : fréquence et mode du poste, en tout temps").c_str());
+    AppendMenuW(mn, MF_STRING | (g_syncNoTx ? MF_CHECKED : 0), 2302, trw(L"Ignorer l'émission : garder la fréquence de réception (relais, split)").c_str());
+    AppendMenuW(mn, MF_STRING, 2303, trw(L"Duplex (relais, satellite) : ignorer l'émission ET garder le son").c_str());
+    AppendMenuW(mn, MF_STRING | (g_syncNoMode ? MF_CHECKED : 0), 2304, trw(L"Suivre la fréquence seulement (pas le mode du poste)").c_str());
+    int c = popupAt(mn, px, py); if (c < 2301 || c > 2304) return;
+    if (c == 2301) { g_syncNoTx = false; g_syncNoMode = false; } else if (c == 2302) g_syncNoTx = !g_syncNoTx; else if (c == 2303) { g_syncNoTx = true; g_muteOnTx = false; } else g_syncNoMode = !g_syncNoMode;
+    saveSettings(); g_status = trw(L"Sync") + L" : " + (g_syncNoTx ? trw(g_muteOnTx ? L"émission ignorée (le son est coupé pendant l'émission)" : L"émission ignorée, son du récepteur gardé") : trw(L"fréquence du poste suivie en tout temps")) + (g_syncNoMode ? L" ; " + trw(L"mode du poste non suivi") : L"");
+}
 static void doButton(int id) {
     if (id == B_PTT) { pttToggle(); return; }
     if (id >= B_FPRE && id < B_FPRE + 5) {
         int i = id - B_FPRE, m = g_rx.mode.load(); bool userOn = btnOn(B_FPRE + 4);
         if (i >= 4) {      // USER : retrouve la derniere largeur personnalisee (memorisee quand on choisit un filtre rapide)
             if (userOn) { g_status = L"Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception"; return; }
-            if (g_userBw[m][1] > g_userBw[m][0] + 10) { g_lohi[m][0] = g_userBw[m][0]; g_lohi[m][1] = g_userBw[m][1]; g_rx.bwLo = g_lohi[m][0]; g_rx.bwHi = g_lohi[m][1]; g_status = L"Largeur personnalisée retrouvée"; saveSettings(); }
-            else g_status = L"Aucune largeur personnalisée mémorisée : glisser les traits jaunes du spectre";
+            if (!g_wfm && g_userBw[m][1] > g_userBw[m][0] + 10) { g_lohi[m][0] = g_userBw[m][0]; g_lohi[m][1] = g_userBw[m][1]; g_rx.bwLo = g_lohi[m][0]; g_rx.bwHi = g_lohi[m][1]; g_status = L"Largeur personnalisée retrouvée"; saveSettings(); }
+            else {      // rien de memorise : on cree la largeur personnalisee a partir de la largeur actuelle (un peu plus large), a ajuster en glissant les traits jaunes
+                float lo = g_rx.bwLo.load(), hi0 = g_rx.bwHi.load(), mx = bwMax(); float nh = (float)(floor(hi0 * 1.1f / 10.0f + 0.5f) * 10.0f); if (nh > mx) nh = (float)(floor(hi0 * 0.9f / 10.0f + 0.5f) * 10.0f); if (nh < lo + 50) nh = lo + 50;
+                for (int j = 0; j < 4; j++) if (fabsf(lo - g_fpre[m][j][0]) < 0.5f && fabsf(nh - g_fpre[m][j][1]) < 0.5f) { nh += 30; break; }
+                g_lohi[m][0] = lo; g_lohi[m][1] = nh; g_rx.bwLo = lo; g_rx.bwHi = nh; g_status = L"Largeur personnalisée créée : ajustez-la en glissant les traits jaunes du spectre"; saveSettings(); }
             return; }
-        if (userOn) { g_userBw[m][0] = g_rx.bwLo.load(); g_userBw[m][1] = g_rx.bwHi.load(); saveSettings(); }      // on quitte la largeur personnalisee : on la garde
+        if (userOn && !g_wfm) { g_userBw[m][0] = g_rx.bwLo.load(); g_userBw[m][1] = g_rx.bwHi.load(); saveSettings(); }      // on quitte la largeur personnalisee : on la garde
         g_lohi[m][0] = g_fpre[m][i][0]; g_lohi[m][1] = g_fpre[m][i][1]; g_rx.bwLo = g_lohi[m][0]; g_rx.bwHi = g_lohi[m][1]; g_status = trw(L"Filtre ") + fpLabel(i) + L" Hz"; return; }
     if (id == B_LATMIN) { g_audioExcl = !g_audioExcl; saveSettings(); if (g_running) startAll(); g_status = g_audioExcl ? L"Latence mini : mode exclusif activé (bloque les autres sons)" : L"Latence mini désactivée : mode partagé"; return; }
     if (id == B_SPL || id == B_SPR) { int n = g_fftN; if (id == B_SPR) n = std::min(262144, n * 2); else n = std::max(256, n / 2); if (n != g_fftN) { g_fftN = n; applyFft(); } return; }   // comme HDSDR : > = RBW plus fin, < = plus large
@@ -2120,8 +2145,10 @@ static void doButton(int id) {
     if (id == B_AGCCYC) { g_agcSel = (g_agcSel + 1) & 3; g_rx.agcMode = g_agcSel; return; }   // comme HDSDR : Slow > Off > Fast > Med > Slow
     if (id == B_START) { if (g_running) stopAll(); else startAll(); }
     else if (id >= B_MODE && id < B_MODE + M_COUNT) { { int nm = id - B_MODE, v = g_vfoB ? 1 : 0; bool same = g_rx.mode.load() == nm; bool canAlt = nm == M_CW || nm == M_DIG || nm == M_FM || nm == M_AM || nm == M_SAM;
+          if (nm == M_FM && same) { wfmSet(!g_wfm); g_modeAlt[v] = false; layoutAll(); g_status = g_wfm ? L"FM large (WFM) : bande 180 kHz, audio 15 kHz, désaccentuation 50 µs (réception à 192 kHz ou plus conseillée) ; un clic sur FM revient à la FM étroite" : L"FM étroite"; }   // second clic sur FM : FM large (rien n'est envoye au poste)
+          else {
           if (same && canAlt) g_modeAlt[v] = !g_modeAlt[v]; else g_modeAlt[v] = false;      // second clic sur le meme mode : variante (CW <-> CW-R...)
-          applyMode(nm); layoutAll(); radioSetMode(nm, g_modeAlt[v]); } }
+          applyMode(nm); layoutAll(); radioSetMode(nm, g_modeAlt[v]); } } }
     else if (id >= B_AGC && id < B_AGC + 4) { g_agcSel = id - B_AGC; g_rx.agcMode = g_agcSel; }
     else if (id == B_NOTCH) g_rx.notchOn = !g_rx.notchOn.load();
     else if (id == B_NB) { g_rx.nbRfOn = !g_rx.nbRfOn.load(); dspSelUpdate(2, g_rx.nbRfOn.load()); } else if (id == B_NBIF) { g_rx.nbIfOn = !g_rx.nbIfOn.load(); dspSelUpdate(3, g_rx.nbIfOn.load()); }
@@ -2223,8 +2250,8 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         }
         else if (g_drag == 2 || g_drag == 3) {
             int md = g_rx.mode.load(); double f = xToFreq(x) - g_rxHz - g_rx.ifShift.load(); double d = (md == M_LSB) ? -f : f;
-            if (isSsb(md)) { float lo = g_rx.bwLo.load(), hi = g_rx.bwHi.load(); if (g_drag == 2) lo = (float)clampf(d, 0, hi - 50); else hi = (float)clampf(d, lo + 50, 15000); g_lohi[md][0] = lo; g_lohi[md][1] = hi; g_rx.bwLo = lo; g_rx.bwHi = hi; }
-            else { g_lohi[md][1] = (float)clampf(fabs(f), 50, 15000); g_rx.bwHi = g_lohi[md][1]; }
+            if (isSsb(md)) { float lo = g_rx.bwLo.load(), hi = g_rx.bwHi.load(); if (g_drag == 2) lo = (float)clampf(d, 0, hi - 50); else hi = (float)clampf(d, lo + 50, bwMax()); g_lohi[md][0] = lo; g_lohi[md][1] = hi; g_rx.bwLo = lo; g_rx.bwHi = hi; }
+            else { g_lohi[md][1] = (float)clampf(fabs(f), 50, bwMax()); g_rx.bwHi = g_lohi[md][1]; }
         }
         else if (g_drag == 5 && g_dragSld >= 0) sliderSetFromX(g_dragSld, x, y);
         else if (g_drag == 8) setSquelchFromDial(x, y);
@@ -2274,6 +2301,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
             std::vector<FormField> F = { FormField::Section(L"AGC"), FormField::Check(L"Auto gain (le seuil suit le bruit de fond)", &au), FormField::Num(L"Signal/Noise", &snr, 6, 60, L"dB") };
             if (runForm(g_hwnd, L"AGC", F)) { g_rx.agcSnrDb = (float)snr; g_rx.agcAuto = au; saveSettings(); } return 0; }
         for (auto& b : g_btns) if (b.id == B_PTT && PtInRect(&b.r, pt)) { POINT p = { b.r.left, b.r.bottom }; ctsC(h, &p); pttMenu(p.x, p.y); return 0; }
+        for (auto& b : g_btns) if (b.id == B_SYNC && PtInRect(&b.r, pt)) { POINT p = { b.r.left, b.r.bottom }; ctsC(h, &p); syncMenu(p.x, p.y); return 0; }
         for (auto& b : g_btns) if (b.id == B_RECDIR && PtInRect(&b.r, pt)) {
             BROWSEINFOW bi = {}; bi.hwndOwner = h; bi.lpszTitle = L"Dossier des enregistrements"; bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE; PIDLIST_ABSOLUTE pid = SHBrowseForFolderW(&bi);
             if (pid) { wchar_t pth[MAX_PATH] = {}; if (SHGetPathFromIDListW(pid, pth)) { g_recDir = pth; saveSettings(); g_status = trw(L"Dossier des enregistrements : ") + g_recDir; } CoTaskMemFree(pid); } return 0; }

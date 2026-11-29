@@ -193,6 +193,7 @@ public:
     std::atomic<bool> nrOn{false}; std::atomic<float> nrAmount{0.5f};     // reduction de bruit (ALE)
     std::atomic<bool> anotchOn{false};                                   // notch automatique
     std::atomic<bool> afcOn{false};
+    std::atomic<bool> wfm{false};              // FM large (radiodiffusion) : actif seulement avec le mode FM ; chaine a ~192 kHz, passe-bas 15 kHz et desaccentuation 50 us
     std::atomic<float> squelchDb{-200};
     std::atomic<bool> mute{false};
     std::atomic<bool> txMute{false};           // coupure automatique pendant l'emission du poste
@@ -214,6 +215,8 @@ public:
 
 private:
     void rebuild();
+    void setupDecim(bool wide);                 // decimateur : etroit (48 kHz) ou large (~192 kHz, WFM)
+    bool wide_ = false; Biquad wl_[2]; BiquadState wls_[2]; double wde_ = 0, wdeA_ = 0;
     void demodSample(std::complex<double> y);   // y : echantillon a Fi
     int fs_ = 192000, D_ = 4; double Fi_ = 48000;
     // melangeur

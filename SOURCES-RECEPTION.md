@@ -13,7 +13,7 @@ Choix de la source / Choosing the source : **Options > Réglages > Clé > « Sou
 | Couverture / Coverage | mode FI du poste (69,45 MHz) ou direct | 0 – 30 MHz (horloge 61,44 MHz) ; jusqu'à ~60 MHz avec 122,88 MHz | 24 – 1766 MHz (R820T) |
 | Mode FI / IF mode | oui / yes | non (accord direct) / no (direct tuning) | non (accord direct) / no (direct tuning) |
 | Cadences IQ / IQ rates | 96 k à 2,56 M | identiques / same | identiques / same |
-| Gain | ATT / préampli de la clé / key ATT / preamp | atténuateur de la carte 0 à −31,5 dB (+ VGA) / board attenuator | gain du tuner = 28 dB + curseur / tuner gain = 28 dB + slider |
+| Gain | ATT / préampli de la clé / key ATT / preamp | atténuateur de la carte 0 à −31,5 dB (+ VGA) / board attenuator | gain du tuner = 36 dB + curseur / tuner gain = 36 dB + slider |
 | Pilote Windows / Windows driver | FTDI D2XX (`ftd2xx.dll`) | Cypress **CYUSB3** | **WinUSB** (Zadig) |
 | Fichier externe / External file | `ftd2xx.dll` (fournie / supplied) | `SDDC_FX3.img` (non fourni / not supplied) | `rtlsdr.dll` + `libusb-1.0.dll` 32 bits (non fournis / not supplied) |
 | Résolution / Resolution | 16 bits | 16 bits | 8 bits |
@@ -82,7 +82,7 @@ Pour toutes les sources non-ColibriNANO : pas de mode FI ; l'accord suit la **Sy
 **Fonctionnement**
 - Accord **direct** (pas de mode FI) : la fréquence centrale suit la **Sync** (HamRadioLink ou interface du poste) ou le clic dans la cascade. La limite de fréquence passe à 1766 MHz pour cette source seulement.
 - Le dongle tourne à 1,536 MS/s (cadences 96 k à 1,536 M), 1,92 MS/s ou 2,56 MS/s selon la cadence choisie ; un filtre numérique ramène à la cadence demandée. Le courant continu (raie au centre) est retiré en logiciel.
-- **Gain** : le curseur Gain règle le gain manuel du tuner : 28 dB + valeur du curseur (de −31,5 à +6 → de 0 à 34 dB environ, valeur la plus proche de la table du tuner). **Auto** suit la crête des octets I/Q.
+- **Gain** : le curseur Gain règle le gain manuel du tuner : 36 dB + valeur du curseur (de −31,5 à +6 → de 4,5 à 42 dB environ, valeur la plus proche de la table du tuner). **Auto** suit la crête des octets I/Q.
 - 8 bits : dynamique limitée (environ 45 dB utiles). Un fort signal voisin peut produire des produits d'intermodulation ; réduisez le gain.
 
 **Dépannage**
@@ -103,7 +103,7 @@ Pour toutes les sources non-ColibriNANO : pas de mode FI ; l'accord suit la **Sy
 **How it works**
 - **Direct** tuning (no IF mode): the centre frequency follows **Sync** (HamRadioLink or radio interface) or a click in the waterfall. The frequency limit is raised to 1766 MHz for this source only.
 - The dongle runs at 1.536 MS/s (rates 96 k to 1.536 M), 1.92 MS/s or 2.56 MS/s depending on the chosen rate; a digital filter brings it down to the requested rate. The DC spike at the centre is removed in software.
-- **Gain**: the Gain slider sets the tuner's manual gain: 28 dB + slider value (−31.5 to +6 → about 0 to 34 dB, nearest value of the tuner table). **Auto** follows the I/Q byte peak.
+- **Gain**: the Gain slider sets the tuner's manual gain: 36 dB + slider value (−31.5 to +6 → about 4.5 to 42 dB, nearest value of the tuner table). **Auto** follows the I/Q byte peak.
 - 8 bits: limited dynamic range (about 45 dB usable). A strong neighbouring signal can cause intermodulation; lower the gain.
 
 **Troubleshooting**

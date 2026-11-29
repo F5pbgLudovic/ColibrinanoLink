@@ -14,10 +14,15 @@ Receiver::Receiver() {
 
 void Receiver::setInputRate(int fs) {
     fs_ = fs;
-    D_ = std::max(1, (int)std::lround(fs / 48000.0));
+    setupDecim(wfm.load() && mode.load() == M_FM);
+}
+
+void Receiver::setupDecim(bool wide) {
+    const int fs = fs_; wide_ = wide;
+    D_ = std::max(1, (int)std::lround(fs / (wide ? 200000.0 : 48000.0)));
     Fi_ = (double)fs / D_; an2_.setRate(Fi_); nfDn_ = 1.0 - exp(-1.0 / (0.05 * Fi_)); nfUp_ = 1.0 - exp(-1.0 / (10.0 * Fi_));
-    // filtre de decimation : passe-bas 16 kHz, Blackman
-    double cut = 16000.0, trans = std::max(4000.0, Fi_ - 2 * cut);
+    // filtre de decimation : passe-bas 16 kHz, Blackman (WFM : 0,42 x Fi, soit ~80 kHz)
+    double cut = wide ? 0.42 * Fi_ : 16000.0, trans = std::max(4000.0, Fi_ - 2 * cut);
     int T = (int)(5.5 * fs / trans) | 1; if (T < 15) T = 15;
     taps_.assign(T, 0.0);
     double sum = 0;
@@ -30,6 +35,8 @@ void Receiver::setInputRate(int fs) {
     for (auto& t : taps_) t /= sum;
     dI_.assign(2 * T, 0.0); dQ_.assign(2 * T, 0.0); dPos_ = 0; dPhase_ = 0;
     lastMode_ = -1; lastOffset_ = 1e99; rsPos_ = 0;
+    if (wide) { wl_[0].lowpass(Fi_, 15000.0, 0.5412); wl_[1].lowpass(Fi_, 15000.0, 1.3066); wls_[0] = BiquadState(); wls_[1] = BiquadState(); wdeA_ = 1.0 - exp(-1.0 / (50e-6 * Fi_)); wde_ = 0; }
+    for (int i = 0; i < 10; i++) { lastEq_[i] = -999; lastNF_[i] = -1.f; } lastNBw_ = -1.f;   // coefficients des filtres audio a refaire au nouveau debit
     rebuild();
 }
 
@@ -70,6 +77,7 @@ void Receiver::afSnapshot(float* dst, int n) {
 
 void Receiver::process(const float* iq, int n) {
     int m = mode.load(); double off = offsetHz.load();
+    { const bool wd = wfm.load() && m == M_FM; if (wd != wide_) setupDecim(wd); }
     if (m != lastMode_ || bwLo.load() != lastLo_ || bwHi.load() != lastHi_ || ifShift.load() != lastShift_ || filterOrder.load() != lastOrder_ || agcMode.load() != lastAgc_ || agcVer.load() != lastAgcVer_) rebuild();
     if (off != lastOffset_) { lastOffset_ = off; double w = 2 * PI * off / fs_; rotInc_ = cd(cos(w), sin(w)); }
     if (Recorder* r = recIq.load()) r->push(iq, n * 2);
@@ -172,13 +180,15 @@ void Receiver::demodSample(cd y) {
         if (afcOn.load()) { double tr = 2e-5 * samInt_; afcW_ += tr; samInt_ -= tr; double lim = 2 * PI * 150.0 / Fi_; if (afcW_ > lim) afcW_ = lim; if (afcW_ < -lim) afcW_ = -lim; }
         double e = s.real() * gain; dc_ += 0.0005 * (e - dc_); out = e - dc_;
     } else { // FM
-        cd d = zc * std::conj(prev_); prev_ = zc; out = atan2(d.imag(), d.real()) * Fi_ / (2 * PI * 5000.0) * 0.5;
+        cd d = zc * std::conj(prev_); prev_ = zc;
+        if (wide_) { out = atan2(d.imag(), d.real()) * Fi_ / (2 * PI * 50000.0) * 0.5; out = bq(wl_[0], wls_[0], out); out = bq(wl_[1], wls_[1], out); wde_ += wdeA_ * (out - wde_); out = wde_; }   // WFM : audio 15 kHz puis desaccentuation 50 us
+        else out = atan2(d.imag(), d.real()) * Fi_ / (2 * PI * 5000.0) * 0.5;
     }
     // squelch
     float sq = squelchDb.load(); double target = (sShownDb.load() >= sq) ? 1.0 : 0.0;   /* meme niveau que l aiguille (avec retenue) : sinon le squelch se declenche alors que l aiguille de squelch est sous le S-metre */ sqGate_ += 0.002 * (target - sqGate_); out *= sqGate_;
     // notch automatique puis reduction de bruit (ALE)
-    if (anotchOn.load() && md != M_CW) { int t = dnfType.load(); if (t == 0) out = an2_.run(out); else out = fxRun(dnfFx_, dnfFxType_, dnfFxLevel_, dnfFxReset_, false, t, dnfLevel.load(), out); } else dnfFxReset_ = true;
-    if (nrOn.load()) { int t = nrType.load(); if (t == 0) { double e; double y2 = nr_.run(out, 0.006, e); double am = nrAmount.load(); out = am * y2 + (1.0 - am) * out; } else out = fxRun(nrFx_, nrFxType_, nrFxLevel_, nrFxReset_, true, t, nrLevel.load(), out); } else nrFxReset_ = true;
+    if (anotchOn.load() && md != M_CW && !wide_) { int t = dnfType.load(); if (t == 0) out = an2_.run(out); else out = fxRun(dnfFx_, dnfFxType_, dnfFxLevel_, dnfFxReset_, false, t, dnfLevel.load(), out); } else dnfFxReset_ = true;
+    if (nrOn.load() && !wide_) { int t = nrType.load(); if (t == 0) { double e; double y2 = nr_.run(out, 0.006, e); double am = nrAmount.load(); out = am * y2 + (1.0 - am) * out; } else out = fxRun(nrFx_, nrFxType_, nrFxLevel_, nrFxReset_, true, t, nrLevel.load(), out); } else nrFxReset_ = true;
     // notch manuel
     if (notchOn.load()) { int nn = notchN.load(); float bw = notchBw.load(); for (int i = 0; i < nn && i < 10; i++) { float f = notchF[i].load(); if (f < 20.f) continue; if (f != lastNF_[i] || bw != lastNBw_) { lastNF_[i] = f; nt10_[i].notch(Fi_, f, std::max(1.0, (double)f / std::max(5.0f, bw))); } out = bq(nt10_[i], nts10_[i], out); } lastNBw_ = bw; }
     // egaliseur 10 bandes
