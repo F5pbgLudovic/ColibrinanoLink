@@ -35,8 +35,8 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #ifndef APP_VER
-#define APP_VER   L"1.14"
-#define APP_VER_A "1.14"
+#define APP_VER   L"1.15"
+#define APP_VER_A "1.15"
 #endif
 #define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
