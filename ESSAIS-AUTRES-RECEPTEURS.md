@@ -10,7 +10,7 @@
 
 ## FR — Marche à suivre pour l'essayeur
 
-ColibrinanoLink ne reçoit aujourd'hui qu'avec la **ColibriNANO** (Sunsdr). Les autres récepteurs (RX888 mk2/mk3, clé 12 bits « MSI.SDR » clone du RSP1, SDRplay, Airspy, HackRF, RTL-SDR) sont **documentés mais pas encore pris en charge**. Cet essai sert à vérifier comment Windows voit votre matériel, afin de préparer un pilote. **Rien n'est ouvert, démarré ni modifié sur votre récepteur.**
+ColibrinanoLink reçoit avec la **ColibriNANO** (Sunsdr) et, **en essai**, avec la **RX888 mk2/mk3** (1.13) et les dongles **RTL-SDR** (1.14) : voir [SOURCES-RECEPTION.md](SOURCES-RECEPTION.md). Les autres récepteurs (clé 12 bits « MSI.SDR » clone du RSP1, SDRplay, Airspy, HackRF) sont **documentés mais pas encore pris en charge**. Cet essai sert à vérifier comment Windows voit votre matériel, afin de préparer un pilote. **Rien n'est ouvert, démarré ni modifié sur votre récepteur.**
 
 ### Avant de commencer
 - Fermer les autres logiciels SDR (SDR#, HDSDR, ExpertSDR, SDR Console…) pour qu'ils ne gardent pas le récepteur ouvert.
@@ -50,7 +50,7 @@ D'après votre rapport, un pilote séparé du récepteur sera préparé (sans to
 
 ## EN — Procedure for the tester
 
-ColibrinanoLink currently receives only with the **ColibriNANO** (Sunsdr). Other receivers (RX888 mk2/mk3, the 12-bit "MSI.SDR" RSP1 clone, SDRplay, Airspy, HackRF, RTL-SDR) are **documented but not supported yet**. This test checks how Windows sees your hardware so a driver can be prepared. **Nothing is opened, started or changed on your receiver.**
+ColibrinanoLink receives with the **ColibriNANO** (Sunsdr) and, **as a trial**, with the **RX888 mk2/mk3** (1.13) and **RTL-SDR** dongles (1.14): see [SOURCES-RECEPTION.md](SOURCES-RECEPTION.md). Other receivers (the 12-bit "MSI.SDR" RSP1 clone, SDRplay, Airspy, HackRF) are **documented but not supported yet**. This test checks how Windows sees your hardware so a driver can be prepared. **Nothing is opened, started or changed on your receiver.**
 
 ### Before you start
 - Close other SDR programs (SDR#, HDSDR, ExpertSDR, SDR Console…) so they do not hold the receiver open.

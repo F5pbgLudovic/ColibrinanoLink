@@ -43,7 +43,7 @@ static const SdrRef SDR_REFS[] = {
     { L"SDRplay RSP1A / RSPdx (officiels)", L"possible, non prévu", { L"12 à 14 bits, 1 kHz à 2 GHz, bande jusqu'à 10 MHz.", L"Nécessite l'API propriétaire SDRplay (DLL et licence du fabricant).", L"", L"" }, { { 0x1DF7, 0xFFFF }, { 0, 0 }, { 0, 0 } } },
     { L"Airspy R2 / Mini", L"possible, non prévu", { L"12 bits, 24 à 1800 MHz, bande de 10 MHz (R2) ou 6 MHz (Mini), USB 1D50:60A1.", L"Bibliothèque libairspy sous licence libre (BSD).", L"", L"" }, { { 0x1D50, 0x60A1 }, { 0, 0 }, { 0, 0 } } },
     { L"HackRF One", L"possible, non prévu", { L"8 bits, 1 MHz à 6 GHz, bande jusqu'à 20 MHz, USB 1D50:6089.", L"Bibliothèque libhackrf sous licence libre (BSD).", L"", L"" }, { { 0x1D50, 0x6089 }, { 0, 0 }, { 0, 0 } } },
-    { L"RTL-SDR (RTL2832U)", L"possible, non prévu", { L"8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.", L"librtlsdr sous licence GPL : à examiner avant toute diffusion.", L"", L"" }, { { 0x0BDA, 0x2832 }, { 0x0BDA, 0x2838 }, { 0, 0 } } } };
+    { L"RTL-SDR (RTL2832U)", L"disponible en essai (Options > SDR-Device > Source de réception)", { L"8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).", L"24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).", L"Pilote WinUSB du dongle (Zadig) requis, comme pour SDR#.", L"Testé hors ligne avec une fausse DLL ; à valider avec un vrai dongle." }, { { 0x0BDA, 0x2832 }, { 0x0BDA, 0x2838 }, { 0, 0 } } } };
 
 static void openSdrCatalog() {
     std::vector<UsbDev> usb = usbEnum(); std::vector<FormField> F;
@@ -85,11 +85,14 @@ static void aiLog(const InTest& t, const std::wstring& name) {
     logEv(W(L"Input test spectrum (I+jQ): tone %d at %+.0f Hz %.1f dBFS, noise median %.1f dBFS, image %+.0f Hz %.1f dBFS, rejection %.0f dB, clipped %d", t.tone ? 1 : 0, t.peakHz, t.peakDbfs, t.noiseDb, t.imageHz, t.imageDbfs, t.rejectDb, t.clipped ? 1 : 0));
 }
 static void runInputTest(const std::wstring& id, const std::wstring& name) {
-    InTest* t = new InTest; std::atomic<bool> done{ false }; g_status = L"Essai d'entrée I/Q en cours…";
-    std::thread th([&] { aiRun(id, 4.0, *t); done = true; });
-    MSG m; while (!done) { while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) { TranslateMessage(&m); DispatchMessageW(&m); } Sleep(15); }
+    // etat partage et fil detachable : si le peripherique audio (cable virtuel, USB) ne repond pas, on abandonne apres 15 s au lieu de bloquer la fenetre de reglages
+    auto t = std::make_shared<InTest>(); auto done = std::make_shared<std::atomic<bool>>(false); g_status = L"Essai d'entrée I/Q en cours…";
+    std::thread th([t, done, id] { aiRun(id, 4.0, *t); *done = true; });
+    DWORD t0 = GetTickCount(); MSG m; while (!*done && GetTickCount() - t0 < 15000) { while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) { TranslateMessage(&m); DispatchMessageW(&m); } Sleep(15); }
+    if (!*done) { th.detach(); g_status = L"Essai d'entrée I/Q abandonné : pas de réponse du périphérique";
+        MessageBoxW(formTop(g_hwnd), W(L"L'entrée audio « %s » n'a pas répondu en 15 secondes (périphérique ou câble audio virtuel bloqué). L'essai est abandonné.", name.c_str()).c_str(), L"Essai d'entrée I/Q", MB_OK | MB_ICONWARNING); return; }
     th.join(); aiLog(*t, name); g_status = L"Essai d'entrée I/Q terminé";
-    MessageBoxW(formTop(g_hwnd), aiReport(*t, name).c_str(), L"Essai d'entrée I/Q", MB_OK | MB_ICONINFORMATION); delete t;
+    MessageBoxW(formTop(g_hwnd), aiReport(*t, name).c_str(), L"Essai d'entrée I/Q", MB_OK | MB_ICONINFORMATION);
 }
 static std::wstring winVersion() {
     typedef LONG(WINAPI* RtlGV)(OSVERSIONINFOW*); OSVERSIONINFOW v = {}; v.dwOSVersionInfoSize = sizeof v; HMODULE nt = GetModuleHandleW(L"ntdll.dll"); RtlGV f = nt ? (RtlGV)GetProcAddress(nt, "RtlGetVersion") : nullptr;
@@ -101,7 +104,7 @@ static void exportDiag() {      // ecrit un fichier texte a envoyer avec un comp
     o += W(L"Local time %04d-%02d-%02d %02d:%02d:%02d   UTC %02d:%02d\r\n", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond, su.wHour, su.wMinute);
     SYSTEM_INFO si; GetNativeSystemInfo(&si); MEMORYSTATUSEX ms = { sizeof ms }; GlobalMemoryStatusEx(&ms);
     o += winVersion() + W(L"   CPUs %lu   RAM %.1f GB   UI language %ls\r\n", si.dwNumberOfProcessors, ms.ullTotalPhys / 1073741824.0, g_langCode.c_str());
-    o += std::wstring(L"\r\n--- Receiver (active: ") + (g_source == 2 ? L"RX888, experimental" : L"ColibriNANO") + L") ---\r\n"; if (g_source == 2) o += L"RX888: " + widen(g_rx8.info) + L"\r\n";
+    o += std::wstring(L"\r\n--- Receiver (active: ") + (g_source == 3 ? L"RTL-SDR, experimental" : g_source == 2 ? L"RX888, experimental" : L"ColibriNANO") + L") ---\r\n"; if (g_source == 2) o += L"RX888: " + widen(g_rx8.info) + L"\r\n"; if (g_source == 3) o += L"RTL-SDR: " + widen(g_rtl.info) + L"\r\n";
     o += W(L"Running %d   IF mode %d   IQ rate code %d (%.0f Hz)   LO %.1f Hz   RX %.1f Hz\r\n", g_running ? 1 : 0, g_ifMode ? 1 : 0, g_rateCode, (double)ColibriDevice::rateHz(g_rateCode), g_lo, g_rxHz);
     o += W(L"ATT %.1f dB (auto %d)   exclusive audio %d   overruns %d   lost base %d\r\n", g_attDb, g_attAuto ? 1 : 0, g_audioExcl ? 1 : 0, (int)devOverruns(), (int)g_lostBase);
     o += W(L"HamRadioLink: enabled %d connected %d control %d   host %hs port %.0f\r\n", g_hrlOn ? 1 : 0, g_hrlConn.load() ? 1 : 0, g_hrlCtl ? 1 : 0, g_hrlHost.c_str(), g_hrlPort);

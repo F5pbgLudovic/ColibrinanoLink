@@ -37,3 +37,7 @@ _ Hors github/
 tools/rx888test/*.img
 tools/rx888test/RX888-rapport-*.txt
 tools/rx888test/*.zip
+tests/fake_rtl/*.dll
+tests/fake_rtl/*.lib
+tests/fake_rtl/*.exp
+tests/fake_rtl/obj/

@@ -6,7 +6,7 @@
 Auteur / author : F5PBG — licence MIT. Contact : f5pbg29@gmail.com
 
 ## Télécharger / Download
-Dernière version : onglet **Releases** (`ColibrinanoLink-1.06.zip` = `ColibrinanoLink.exe` + `ftd2xx.dll` + dossier `lang` + `LISEZMOI.txt`). Aucun installateur : décompresser (en gardant le dossier `lang` à côté de l'exe) et lancer. / Latest build: **Releases** tab; unzip (keep the `lang` folder next to the exe) and run.
+Dernière version : onglet **Releases** (`ColibrinanoLink-X.YY.zip` = `ColibrinanoLink.exe` + `ftd2xx.dll` + dossier `lang` + `LISEZMOI.txt`). Aucun installateur : décompresser (en gardant le dossier `lang` à côté de l'exe) et lancer. / Latest build: **Releases** tab; unzip (keep the `lang` folder next to the exe) and run.
 
 ## Fonctions / Features
 | FR | EN |
@@ -23,13 +23,14 @@ Dernière version : onglet **Releases** (`ColibrinanoLink-1.06.zip` = `Colibrina
 | Mode FI radio : VFO A/B, mode par VFO, Sync, PTT rouge avec délai de sécurité, Mute PTT, « Latence mini » | Radio-IF mode: VFO A/B, per-VFO mode, Sync, red PTT with safety timeout, Mute PTT, "Latence mini" |
 | **Options > Calibration** : FI, décalages, miroir, horloge, S9 ; **réalignement automatique** sur les porteuses de radiodiffusion (grille 5 kHz) | **Options > Calibration**: IF, offsets, mirror, clock, S9; **automatic realignment** on broadcast carriers (5 kHz grid) |
 | **23 langues** comme SDRLink (Options > Langue) | **23 languages** like SDRLink (Options > Langue) |
+| **Sources en essai** : RX888 mk2/mk3 (1.13) et RTL-SDR (1.14), voir SOURCES-RECEPTION.md | **Trial sources**: RX888 mk2/mk3 (1.13) and RTL-SDR (1.14), see SOURCES-RECEPTION.md |
 | **Diagnostic** : export d'un journal (USB, réglages, événements), liste des récepteurs SDR connus | **Diagnostic**: log export (USB, settings, events), list of known SDR receivers |
 
 **Spectre** : clic gauche maintenu + glisser = déplace la vue (zoom requis), clic simple = accord ; bouton USER = retrouve la largeur personnalisée. / **Spectrum**: hold + drag moves the view (zoom needed), simple click tunes; USER button recalls the custom passband.
 
-## Autres récepteurs (RX888, MSI.SDR…) / Other receivers
-La ColibriNANO est la source par défaut. Le **RX888 mk2/mk3** est pris en charge **en essai** depuis la 1.13 (Options > Réglages > Clé > Source de réception ; firmware SDDC_FX3.img du projet ExtIO_sddc, MIT, non fourni : à placer à côté du programme ou téléchargé avec votre accord). La clé 12 bits **« MSI.SDR »** (clone RSP1, AliExpress) est documentée et détectée (liste USB, sans rien ouvrir) pour préparer un pilote ; les **SDRplay** (RSP1B…) sont aussi détectés. **Vous avez l'un de ces matériels et voulez aider ? Suivez [ESSAIS-AUTRES-RECEPTEURS.md](ESSAIS-AUTRES-RECEPTEURS.md) et envoyez le rapport à f5pbg29@gmail.com.**
-The ColibriNANO is the default source. The **RX888 mk2/mk3** is supported **as a trial** since 1.13 (Options > Settings > Key > Reception source; SDDC_FX3.img firmware from the ExtIO_sddc project, MIT, not supplied: put it next to the program or let it be downloaded with your consent). The 12-bit **"MSI.SDR"** key (RSP1 clone) is documented and detected (USB list, nothing is opened) to prepare a driver. **Own one and want to help? Follow [ESSAIS-AUTRES-RECEPTEURS.md](ESSAIS-AUTRES-RECEPTEURS.md) and send the report to f5pbg29@gmail.com.**
+## Sources de réception / Reception sources
+**FR** — Source par défaut : la **ColibriNANO**. **En essai** : la **RX888 mk2/mk3** (depuis la 1.13) et les dongles **RTL-SDR** (NooElec NESDR SMArt, RTL-SDR Blog… ; depuis la 1.14), au choix dans **Options > Réglages > Clé > Source de réception**. Ni le firmware de la RX888 (`SDDC_FX3.img`, projet MIT ExtIO_sddc) ni `rtlsdr.dll` / `libusb-1.0.dll` (RTL-SDR, 32 bits) ne sont fournis : voir **[SOURCES-RECEPTION.md](SOURCES-RECEPTION.md)** (installation, fonctionnement, dépannage, état des essais). La clé 12 bits **« MSI.SDR »** (clone RSP1) et les **SDRplay** sont documentés et détectés (liste USB, sans rien ouvrir) pour préparer un pilote. **Vous avez l'un de ces matériels et voulez aider ? Suivez [ESSAIS-AUTRES-RECEPTEURS.md](ESSAIS-AUTRES-RECEPTEURS.md) et envoyez le rapport à f5pbg29@gmail.com.**
+**EN** — Default source: the **ColibriNANO**. **As a trial**: the **RX888 mk2/mk3** (since 1.13) and **RTL-SDR** dongles (NooElec NESDR SMArt, RTL-SDR Blog…; since 1.14), selectable in **Options > Settings > Key > Reception source**. Neither the RX888 firmware (`SDDC_FX3.img`, MIT ExtIO_sddc project) nor `rtlsdr.dll` / `libusb-1.0.dll` (RTL-SDR, 32-bit) are supplied: see **[SOURCES-RECEPTION.md](SOURCES-RECEPTION.md)** (setup, operation, troubleshooting, test status). The 12-bit **"MSI.SDR"** key (RSP1 clone) and **SDRplay** receivers are documented and detected (USB list, nothing is opened) to prepare a driver. **Own one of these and want to help? Follow [ESSAIS-AUTRES-RECEPTEURS.md](ESSAIS-AUTRES-RECEPTEURS.md) and send the report to f5pbg29@gmail.com.**
 
 **Xiegu G90** (sortie « I/Q » sur l'entrée ligne du PC) : l'onglet Diagnostic propose un **essai d'entrée I/Q** en lecture seule (niveaux, ordre I/Q, réjection d'image) → [ESSAI-XIEGU-G90.md](ESSAI-XIEGU-G90.md). / **Xiegu G90** ("I/Q" output into the PC line input): the Diagnostic tab offers a read-only **I/Q input test** (levels, I/Q order, image rejection) → [ESSAI-XIEGU-G90.md](ESSAI-XIEGU-G90.md).
 
@@ -42,7 +43,7 @@ Aucun raccourci clavier : tout se commande à la souris. / No keyboard shortcuts
 3. Sécurité : seul un FTDI nommé « ColibriNANO » est ouvert (les autres adaptateurs, ex. CAT d'un poste, ne sont jamais touchés). / Only a FTDI named "ColibriNANO" is opened.
 
 ## Compiler / Build
-Visual Studio 2022 Build Tools (x86) : `build.bat` → `bin\ColibrinanoLink.exe` (copier aussi le `ftd2xx.dll` 32 bits de FTDI et le dossier `lang` à côté). Sources : `src\` (`main.cpp` interface et logique, `diag.inc` diagnostic, `dsp.*` traitement, `colibri.*` pilote USB, `audio.*` WASAPI, `forms.*` fenêtres et traduction, `fmgr.inc`, `fkeypad.inc`). Reprise rapide : `REPRISE.md`.
+Visual Studio 2022 Build Tools (x86) : `build.bat` → `bin\ColibrinanoLink.exe` (copier aussi le `ftd2xx.dll` 32 bits de FTDI et le dossier `lang` à côté). Sources : `src\` (`main.cpp` interface et logique, `diag.inc` diagnostic, `dsp.*` traitement, `colibri.*` pilote USB ColibriNANO, `rx888.*` source RX888 (CYUSB3 + convertisseur numérique), `rtl.*` source RTL-SDR (rtlsdr.dll chargée à l'exécution), `audio.*` WASAPI, `forms.*` fenêtres et traduction, `fmgr.inc`, `fkeypad.inc`). Reprise rapide : `REPRISE.md`.
 
 ## Protocole de la clé / Key protocol (résumé)
 Trames de 11 octets `55 55 55 55 55 01 cmd d0 d1 d2 d3` : `01` fréquence (f·2³²/122,88 MHz), `02` contrôle (cadence, marche), `03` registres ADC (préampli `03 C0 25`), `04` atténuation (= 2×\|dB\|). Flux : paquets de 512 octets (I24/Q24, ou I16/Q16 pour les cadences ≥ 1,5 M). Détails : `REPRISE.md`, `REPRENDRE.txt`.
