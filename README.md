@@ -24,6 +24,7 @@ Dernière version : onglet **Releases** (`ColibrinanoLink-X.YY.zip` = `Colibrina
 | **Options > Calibration** : FI, décalages, miroir, horloge, S9 ; **réalignement automatique** sur les porteuses de radiodiffusion (grille 5 kHz) | **Options > Calibration**: IF, offsets, mirror, clock, S9; **automatic realignment** on broadcast carriers (5 kHz grid) |
 | **23 langues** comme SDRLink (Options > Langue) | **23 languages** like SDRLink (Options > Langue) |
 | **Sources en essai** : RX888 mk2/mk3 (1.13) et RTL-SDR (1.14), voir SOURCES-RECEPTION.md | **Trial sources**: RX888 mk2/mk3 (1.13) and RTL-SDR (1.14), see SOURCES-RECEPTION.md |
+| **1.16-1.17** : clic droit sur **Sync** (ignorer l'émission, duplex), **FM large (WFM)** par second clic sur FM, bouton USER réparé, **Oversampling ColibriNANO** (essai, jusqu'à 500 MHz, décoché par défaut), RX888 / RTL-SDR sans inversion | **1.16-1.17**: right-click on **Sync** (ignore transmit, duplex), **wide FM (WFM)** by clicking FM twice, USER button fixed, **ColibriNANO oversampling** (trial, up to 500 MHz, unchecked by default), RX888 / RTL-SDR no longer inverted |
 | **Diagnostic** : export d'un journal (USB, réglages, événements), liste des récepteurs SDR connus | **Diagnostic**: log export (USB, settings, events), list of known SDR receivers |
 
 **Spectre** : clic gauche maintenu + glisser = déplace la vue (zoom requis), clic simple = accord ; bouton USER = retrouve la largeur personnalisée. / **Spectrum**: hold + drag moves the view (zoom needed), simple click tunes; USER button recalls the custom passband.

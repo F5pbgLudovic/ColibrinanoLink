@@ -1098,3 +1098,47 @@ sv	47	transceiverns mod följs inte
 sv	48	Egen bandbredd skapad: justera den genom att dra de gula linjerna i spektrumet
 sv	49	Bred FM (WFM): 180 kHz band, 15 kHz ljud, 50 µs de-emfas (192 kHz eller mer rekommenderas); klicka på FM för att gå tillbaka till smal FM
 sv	50	Smal FM
+bg	51	Оувърсемплиране ColibriNANO (опит): настройка на ключа до 500 MHz
+bg	52	Оувърсемплиране: директна настройка (режимът IF е изключен по време на сесията), зони на Найкуист над 61,44 MHz: намалена чувствителност, алиасинг ако антената не е филтрирана (препоръчва се външен лентов филтър). Изключете Sync, за да слушате извън обхвата на трансивъра. Без отметка = ключът работи както преди.
+cs	51	Oversampling ColibriNANO (zkouška): ladění klíče až do 500 MHz
+cs	52	Oversampling: přímé ladění (režim IF během relace vypnut), Nyquistovy zóny nad 61,44 MHz: nižší citlivost, aliasing při nefiltrované anténě (doporučen externí pásmový filtr). Vypněte Sync pro poslech mimo rozsah transceiveru. Nezaškrtnuto = klíč funguje jako dříve.
+da	51	ColibriNANO-oversampling (test): indstil nøglen op til 500 MHz
+da	52	Oversampling: direkte indstilling (IF-tilstand slået fra under sessionen), Nyquist-zoner over 61,44 MHz: lavere følsomhed, aliasing hvis antennen ikke er filtreret (eksternt båndpasfilter anbefales). Slå Sync fra for at lytte uden for transceiverens område. Ikke afkrydset = nøglen fungerer som før.
+de	51	ColibriNANO-Oversampling (Test): Stick bis 500 MHz abstimmen
+de	52	Oversampling: direkte Abstimmung (ZF-Modus während der Sitzung aus), Nyquist-Zonen oberhalb von 61,44 MHz: geringere Empfindlichkeit, Aliasing bei ungefilterter Antenne (externer Bandpassfilter empfohlen). Sync ausschalten, um außerhalb des Bereichs des Transceivers zu hören. Nicht angehakt = der Stick arbeitet wie bisher.
+el	51	Oversampling ColibriNANO (δοκιμή): συντονισμός του κλειδιού έως 500 MHz
+el	52	Oversampling: άμεσος συντονισμός (λειτουργία IF απενεργοποιημένη κατά τη διάρκεια της συνεδρίας), ζώνες Nyquist πάνω από 61,44 MHz: μειωμένη ευαισθησία, aliasing αν η κεραία δεν φιλτράρεται (συνιστάται εξωτερικό φίλτρο ζώνης). Απενεργοποιήστε το Sync για ακρόαση εκτός της περιοχής του πομποδέκτη. Χωρίς επιλογή = το κλειδί λειτουργεί όπως πριν.
+en	51	ColibriNANO oversampling (trial): tune the key up to 500 MHz
+en	52	Oversampling: direct tuning (IF mode off during the session), Nyquist zones above 61.44 MHz: reduced sensitivity, aliasing if the antenna is not filtered (external band-pass filter recommended). Turn Sync off to listen outside the radio's range. Unchecked = the key works as before.
+es	51	Oversampling ColibriNANO (prueba): sintonizar la llave hasta 500 MHz
+es	52	Oversampling: sintonía directa (modo FI desactivado durante la sesión), zonas de Nyquist por encima de 61,44 MHz: sensibilidad reducida, solapamiento si la antena no está filtrada (se recomienda un filtro paso banda externo). Desactive Sync para escuchar fuera del rango del equipo. Sin marcar = la llave funciona como antes.
+et	51	ColibriNANO ülediskreetimine (katse): võtme häälestamine kuni 500 MHz-ni
+et	52	Ülediskreetimine: otsene häälestus (IF-režiim sessiooni ajal väljas), Nyquisti tsoonid üle 61,44 MHz: väiksem tundlikkus, aliasing filtreerimata antenni korral (soovitatav väline ribapääsfilter). Lülita Sync välja, et kuulata saatja-vastuvõtja vahemikust väljas. Märkimata = võti töötab nagu varem.
+fi	51	ColibriNANO-ylinäytteistys (kokeilu): virittää avain jopa 500 MHz:iin
+fi	52	Ylinäytteistys: suora viritys (IF-tila pois päältä istunnon ajan), Nyquist-vyöhykkeet yli 61,44 MHz: heikompi herkkyys, laskostuminen jos antennia ei ole suodatettu (ulkoinen kaistanpäästösuodatin suositeltava). Kytke Sync pois kuunnellaksesi radion alueen ulkopuolella. Ei valittu = avain toimii kuten ennen.
+hr	51	Oversampling ColibriNANO (pokus): ugađanje ključića do 500 MHz
+hr	52	Oversampling: izravno ugađanje (IF način isključen tijekom sesije), Nyquistove zone iznad 61,44 MHz: smanjena osjetljivost, aliasing ako antena nije filtrirana (preporučen vanjski pojasni filtar). Isključite Sync za slušanje izvan raspona uređaja. Neoznačeno = ključić radi kao prije.
+hu	51	ColibriNANO oversampling (kísérlet): a kulcs hangolása 500 MHz-ig
+hu	52	Oversampling: közvetlen hangolás (az IF mód a munkamenet alatt ki van kapcsolva), Nyquist-zónák 61,44 MHz felett: csökkent érzékenység, aliasing szűretlen antenna esetén (külső sávszűrő ajánlott). Kapcsolja ki a Sync-et, ha az adóvevő tartományán kívül hallgat. Nincs bejelölve = a kulcs a korábbi módon működik.
+it	51	Oversampling ColibriNANO (prova): sintonizzare la chiave fino a 500 MHz
+it	52	Oversampling: sintonia diretta (modo IF disattivato durante la sessione), zone di Nyquist oltre 61,44 MHz: sensibilità ridotta, aliasing se l'antenna non è filtrata (consigliato un filtro passa-banda esterno). Disattivare Sync per ascoltare fuori dalla gamma del ricetrasmettitore. Non selezionato = la chiave funziona come prima.
+lt	51	ColibriNANO oversampling (bandymas): raktelio derinimas iki 500 MHz
+lt	52	Oversampling: tiesioginis derinimas (IF režimas sesijos metu išjungtas), Naikvisto zonos virš 61,44 MHz: sumažintas jautrumas, aliasing, jei antena nefiltruojama (rekomenduojamas išorinis juostos filtras). Išjunkite Sync, kad klausytumėte už siųstuvo-imtuvo ribų. Nepažymėta = raktelis veikia kaip anksčiau.
+lv	51	ColibriNANO oversampling (tests): atslēgas noskaņošana līdz 500 MHz
+lv	52	Oversampling: tieša noskaņošana (IF režīms sesijas laikā izslēgts), Naikvista zonas virs 61,44 MHz: samazināta jutība, aliasing, ja antena nav filtrēta (ieteicams ārējs joslas filtrs). Izslēdziet Sync, lai klausītos ārpus raiduztvērēja diapazona. Neatzīmēts = atslēga darbojas kā iepriekš.
+nb	51	ColibriNANO-oversampling (test): still inn nøkkelen opp til 500 MHz
+nb	52	Oversampling: direkte innstilling (IF-modus av under økten), Nyquist-soner over 61,44 MHz: lavere følsomhet, aliasing hvis antennen ikke er filtrert (eksternt båndpassfilter anbefales). Slå av Sync for å lytte utenfor transceiverens område. Ikke avkrysset = nøkkelen fungerer som før.
+nl	51	ColibriNANO-oversampling (test): de stick afstemmen tot 500 MHz
+nl	52	Oversampling: directe afstemming (IF-modus uit tijdens de sessie), Nyquist-zones boven 61,44 MHz: lagere gevoeligheid, aliasing als de antenne niet gefilterd is (extern banddoorlaatfilter aanbevolen). Zet Sync uit om buiten het bereik van de zendontvanger te luisteren. Uitgevinkt = de stick werkt zoals voorheen.
+pl	51	Oversampling ColibriNANO (test): strojenie klucza do 500 MHz
+pl	52	Oversampling: strojenie bezpośrednie (tryb IF wyłączony podczas sesji), strefy Nyquista powyżej 61,44 MHz: mniejsza czułość, aliasing przy niefiltrowanej antenie (zalecany zewnętrzny filtr pasmowy). Wyłącz Sync, aby słuchać poza zakresem transceivera. Niezaznaczone = klucz działa jak dotąd.
+pt	51	Oversampling ColibriNANO (teste): sintonizar a chave até 500 MHz
+pt	52	Oversampling: sintonia direta (modo FI desligado durante a sessão), zonas de Nyquist acima de 61,44 MHz: sensibilidade reduzida, aliasing se a antena não for filtrada (recomendado filtro passa-banda externo). Desligue o Sync para ouvir fora da gama do rádio. Desmarcado = a chave funciona como antes.
+ro	51	Oversampling ColibriNANO (test): acordarea cheii până la 500 MHz
+ro	52	Oversampling: acord direct (modul FI oprit în timpul sesiunii), zone Nyquist peste 61,44 MHz: sensibilitate redusă, aliasing dacă antena nu este filtrată (se recomandă un filtru trece-bandă extern). Opriți Sync pentru a asculta în afara gamei stației. Debifat = cheia funcționează ca înainte.
+sk	51	Oversampling ColibriNANO (skúška): ladenie kľúča až do 500 MHz
+sk	52	Oversampling: priame ladenie (režim IF počas relácie vypnutý), Nyquistove zóny nad 61,44 MHz: nižšia citlivosť, aliasing pri nefiltrovanej anténe (odporúčaný externý pásmový filter). Vypnite Sync na počúvanie mimo rozsahu transceivera. Nezaškrtnuté = kľúč funguje ako predtým.
+sl	51	Oversampling ColibriNANO (preizkus): uglaševanje ključa do 500 MHz
+sl	52	Oversampling: neposredno uglaševanje (način IF med sejo izklopljen), Nyquistove cone nad 61,44 MHz: manjša občutljivost, aliasing, če antena ni filtrirana (priporočen zunanji pasovni filter). Izklopite Sync za poslušanje zunaj območja radia. Neoznačeno = ključ deluje kot prej.
+sv	51	ColibriNANO-översampling (test): ställ in nyckeln upp till 500 MHz
+sv	52	Översampling: direkt inställning (FI-läget av under sessionen), Nyquist-zoner över 61,44 MHz: lägre känslighet, aliasing om antennen inte är filtrerad (externt bandpassfilter rekommenderas). Stäng av Sync för att lyssna utanför transceiverns område. Avmarkerad = nyckeln fungerar som förut.
