@@ -98,13 +98,13 @@ static std::wstring winVersion() {
     typedef LONG(WINAPI* RtlGV)(OSVERSIONINFOW*); OSVERSIONINFOW v = {}; v.dwOSVersionInfoSize = sizeof v; HMODULE nt = GetModuleHandleW(L"ntdll.dll"); RtlGV f = nt ? (RtlGV)GetProcAddress(nt, "RtlGetVersion") : nullptr;
     if (f) f(&v); return W(L"Windows %lu.%lu build %lu", v.dwMajorVersion, v.dwMinorVersion, v.dwBuildNumber);
 }
-static void exportDiag() {      // ecrit un fichier texte a envoyer avec un compte rendu d'essai (en anglais : lisible par tout developpeur)
+static std::wstring exportDiag(bool quiet = false) {      // ecrit un fichier texte a envoyer avec un compte rendu d'essai (en anglais : lisible par tout developpeur)
     std::wstring o; SYSTEMTIME st; GetLocalTime(&st); SYSTEMTIME su; GetSystemTime(&su);
     o += std::wstring(L"=== ") + APP_TITLE + L" - diagnostic report ===\r\n";
     o += W(L"Local time %04d-%02d-%02d %02d:%02d:%02d   UTC %02d:%02d\r\n", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond, su.wHour, su.wMinute);
     SYSTEM_INFO si; GetNativeSystemInfo(&si); MEMORYSTATUSEX ms = { sizeof ms }; GlobalMemoryStatusEx(&ms);
     o += winVersion() + W(L"   CPUs %lu   RAM %.1f GB   UI language %ls\r\n", si.dwNumberOfProcessors, ms.ullTotalPhys / 1073741824.0, g_langCode.c_str());
-    o += std::wstring(L"\r\n--- Receiver (active: ") + (g_source == 3 ? L"RTL-SDR, experimental" : g_source == 2 ? L"RX888, experimental" : L"ColibriNANO") + L") ---\r\n"; if (g_source == 2) o += L"RX888: " + widen(g_rx8.info) + L"\r\n"; if (g_source == 3) o += L"RTL-SDR: " + widen(g_rtl.info) + L"\r\n";
+    o += std::wstring(L"\r\n--- Receiver (active: ") + (g_source == 3 ? L"RTL-SDR, experimental" : g_source == 2 ? L"RX888, experimental" : L"ColibriNANO") + L") ---\r\n"; if (g_source == 2) { o += L"RX888: " + widen(g_rx8.info) + L"\r\n"; o += W(L"RX888 VHF/UHF (tuner R828D): capable %d, in VHF mode now %d, tuner gain index RF %d VGA %d, IF 4570000 Hz\r\n", g_rx8.vhfCapable() ? 1 : 0, g_rx8.inVhf() ? 1 : 0, g_rx8.vhfRfIdx(), g_rx8.vhfVgaIdx()); if (!g_rx8.vhfLog.empty()) { std::string v = g_rx8.vhfLog; for (size_t p = 0; (p = v.find('\n', p)) != std::string::npos; p += 2) v.insert(p, "\r"); o += widen(v); } } if (g_source == 3) o += L"RTL-SDR: " + widen(g_rtl.info) + L"\r\n";
     o += W(L"Running %d   IF mode %d   IQ rate code %d (%.0f Hz)   LO %.1f Hz   RX %.1f Hz\r\n", g_running ? 1 : 0, g_ifMode ? 1 : 0, g_rateCode, (double)ColibriDevice::rateHz(g_rateCode), g_lo, g_rxHz);
     o += W(L"ATT %.1f dB (auto %d)   exclusive audio %d   overruns %d   lost base %d\r\n", g_attDb, g_attAuto ? 1 : 0, g_audioExcl ? 1 : 0, (int)devOverruns(), (int)g_lostBase);
     o += W(L"HamRadioLink: enabled %d connected %d control %d   host %hs port %.0f\r\n", g_hrlOn ? 1 : 0, g_hrlConn.load() ? 1 : 0, g_hrlCtl ? 1 : 0, g_hrlHost.c_str(), g_hrlPort);
@@ -118,9 +118,11 @@ static void exportDiag() {      // ecrit un fichier texte a envoyer avec un comp
     o += L"\r\n--- Events (latest) ---\r\n"; { std::lock_guard<std::mutex> l(g_evMu); for (auto& e : g_ev) o += e + L"\r\n"; }
     std::wstring name = g_docDir + W(L"\\diagnostic-%04d%02d%02d-%02d%02d%02d.txt", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
     FILE* f = _wfopen(name.c_str(), L"wb");
-    if (!f) { MessageBoxW(formTop(g_hwnd), L"Impossible d'écrire le fichier de diagnostic.", L"Diagnostic", MB_OK | MB_ICONWARNING); return; }
+    if (!f) { if (!quiet) MessageBoxW(formTop(g_hwnd), L"Impossible d'écrire le fichier de diagnostic.", L"Diagnostic", MB_OK | MB_ICONWARNING); return L""; }
     const unsigned char bom[3] = { 0xEF, 0xBB, 0xBF }; fwrite(bom, 1, 3, f); int n = WideCharToMultiByte(CP_UTF8, 0, o.c_str(), (int)o.size(), nullptr, 0, nullptr, nullptr); std::string u8(n, 0); WideCharToMultiByte(CP_UTF8, 0, o.c_str(), (int)o.size(), &u8[0], n, nullptr, nullptr); fwrite(u8.data(), 1, u8.size(), f); fclose(f);
     logEv(L"Diagnostic exporté : " + name);
+    if (quiet) return name;
     MessageBoxW(formTop(g_hwnd), (trw(L"Journal de diagnostic enregistré :\n\n") + name + trw(L"\n\nEnvoyez ce fichier avec votre compte rendu d'essai.") + L"\n\nf5pbg29@gmail.com").c_str(), L"Diagnostic", MB_OK | MB_ICONINFORMATION);
     wchar_t tst[4] = {}; if (!GetEnvironmentVariableW(L"COLIBRI_DIAG", tst, 4)) ShellExecuteW(nullptr, L"open", L"explorer.exe", (L"/select,\"" + name + L"\"").c_str(), nullptr, SW_SHOWNORMAL);
+    return name;
 }

@@ -1,5 +1,6 @@
 // ColibrinanoLink - source de reception RX888 mk2 / mk3 : voir rx888.h. Code isole, jamais appele si la source choisie est la ColibriNANO.
 #define NOMINMAX
+#include <stdarg.h>
 #include "rx888.h"
 #include <setupapi.h>
 #include <winhttp.h>
@@ -13,6 +14,7 @@
 #pragma comment(lib, "advapi32.lib")
 
 double Rx888Device::adcClk = 61440000.0;
+bool Rx888Device::vhfAllowed = true;
 std::vector<std::wstring> Rx888Device::fwDirs;
 
 // ---------------------------------------------------------------- DDC
@@ -200,27 +202,62 @@ void Rx888Device::close() { stop(); if (h_ != INVALID_HANDLE_VALUE) { CloseHandl
 
 static int rateOf(int code) { static const int R[7] = { 96000, 192000, 384000, 768000, 1536000, 1920000, 2560000 }; return code >= 1 && code <= 7 ? R[code - 1] : 0; }
 
+void Rx888Device::logV(const char* fmt, ...) {
+    char b[200]; va_list ap; va_start(ap, fmt); vsnprintf(b, sizeof b, fmt, ap); va_end(ap);
+    if (vhfLog.size() < 6000) { vhfLog += b; vhfLog += '\n'; }
+}
 void Rx888Device::applyGain() {
+    UCHAR z = 0;
+    if (vhf_) {   // VHF : attenuateur HF au maximum, VGA AD8340 fixe, gains du tuner R828D (indice 0..28 pour LNA/melangeur, 0..15 pour le VGA de FI)
+        vhfRf_ = std::max(0, std::min(28, (int)floor(24.0 + att_ / 1.7 + 0.5))); vhfVga_ = att_ > 0.25 ? 12 : 8;
+        DWORD e1 = 0, e2 = 0; bool a = ctl(0x40, 0xB6, (USHORT)vhfRf_, 1, &z, 1, 2000, nullptr, &e1), b = ctl(0x40, 0xB6, (USHORT)vhfVga_, 2, &z, 1, 2000, nullptr, &e2);
+        if (!a || !b) logV("gain VHF refuse (rf %d : %s err %lu ; vga %d : %s err %lu)", vhfRf_, a ? "ok" : "ECHEC", e1, vhfVga_, b ? "ok" : "ECHEC", e2);
+        return;
+    }
     // attenuateur DAT-31 (reglage 10) : 0 a 63 = 0 a 31,5 dB ; VGA AD8340 (reglage 11) : octet 0x00|(i+1) (bas) ou 0x80|(i-15) (haut) pour l'indice i ; 18 = point de depart d'ExtIO_sddc
     int a = att_ > 0.25 ? 0 : std::max(0, std::min(63, (int)floor(-att_ * 2.0 + 0.5)));
     auto vdb = [](int gi) { return gi > 18 ? 20.0 * log10(0.409 * (gi - 15)) : 20.0 * log10(0.059 * (gi + 1)); };
     int gi = 18; if (att_ > 0.25) { double want = vdb(18) + std::min(att_, 6.0), best = 1e9; for (int i = 18; i <= 30; i++) { double e = fabs(vdb(i) - want); if (e < best) { best = e; gi = i; } } }
-    UCHAR dat = (UCHAR)(gi > 18 ? (0x80 | (gi - 15)) : (gi + 1)); UCHAR z = 0;
+    UCHAR dat = (UCHAR)(gi > 18 ? (0x80 | (gi - 15)) : (gi + 1));
     ctl(0x40, 0xB6, (USHORT)a, 10, &z, 1, 2000);
     ctl(0x40, 0xB6, (USHORT)dat, 11, &z, 1, 2000);
 }
 bool Rx888Device::setAttenuation(double dB) { att_ = dB; if (!isOpen() || removed) return true; applyGain(); return true; }
-bool Rx888Device::setFrequency(double hz) { ddc_.setFrequency(hz); return true; }
+bool Rx888Device::enterVhf() {   // meme sequence qu'ExtIO_sddc (RX888R2Radio::UpdatemodeRF) : HF coupee, antenne VHF, VGA, init du tuner avec sa reference 16 MHz
+    UCHAR z = 0; DWORD e = 0; UINT32 gpio = 0x800 | 0x8000;
+    ctl(0x40, 0xB6, 63, 10, &z, 1, 2000);
+    if (!ctl(0x40, 0xAD, 0, 0, &gpio, 4, 2000, nullptr, &e)) { logV("entree VHF : GPIO VHF_EN refuse (erreur %lu)", e); return false; }
+    ctl(0x40, 0xB6, 0x83, 11, &z, 1, 2000);
+    UINT32 ref = 16000000; DWORD t0 = GetTickCount();
+    if (!ctl(0x40, 0xB4, 0, 0, &ref, 4, 6000, nullptr, &e)) { logV("entree VHF : TUNERINIT refuse (erreur %lu)", e); UINT32 g0 = 0x800; ctl(0x40, 0xAD, 0, 0, &g0, 4, 2000); return false; }
+    vhf_ = true; logV("entree VHF : tuner initialise en %lu ms", GetTickCount() - t0); applyGain(); return true;
+}
+void Rx888Device::leaveVhf() {
+    UCHAR z = 0; UINT32 g0 = 0x800; vhf_ = false;
+    ctl(0x40, 0xB8, 0, 0, &z, 1, 3000);
+    ctl(0x40, 0xAD, 0, 0, &g0, 4, 2000); applyGain(); logV("retour HF : tuner en veille");
+}
+bool Rx888Device::setFrequency(double hz) {
+    bool want = vhfCapable() && hz >= adcClk / 2.0 && hz <= 1750e6;
+    if (isOpen() && !removed) { if (want && !vhf_) { if (!enterVhf()) { ddc_.setFrequency(std::min(hz, adcClk / 2.0 - 1000.0)); return false; } } else if (!want && vhf_) leaveVhf(); }
+    if (vhf_) {
+        UINT64 f = (UINT64)(hz + 0.5); DWORD e = 0; static int nerr = 0;
+        if (!ctl(0x40, 0xB5, 0, 0, &f, 8, 3000, nullptr, &e) && nerr++ < 5) logV("TUNERTUNE %.0f Hz refuse (erreur %lu)", hz, e);
+        ddc_.setFrequency(vhfIfHz);
+    } else ddc_.setFrequency(hz);
+    return true;
+}
 
 bool Rx888Device::start(int rateCode, double freqHz, IQCallback cb, std::string& err) {
     if (!isOpen()) { err = "RX888 non ouverte"; return false; }
     stop(); rateHz_ = rateOf(rateCode); if (!ddc_.init(adcClk, rateHz_)) { err = "cadence non realisable avec cette horloge"; return false; }
-    ddc_.setFrequency(freqHz); cb_ = cb; DWORD e = 0;
+    cb_ = cb; DWORD e = 0; vhf_ = false; vhfLog.clear(); ddc_.setFrequency(freqHz < adcClk / 2.0 ? freqHz : adcClk / 2.0 - 1000.0);
     ctl(0x40, 0xAB, 0, 0, nullptr, 0, 1500);                                   // arret d'un flux eventuel d'une session precedente
     UINT32 gpio = 0x800, clk = (UINT32)adcClk;                                 // LED seule (pas de polarisation d'antenne)
     if (!ctl(0x40, 0xAD, 0, 0, &gpio, 4, 2000, nullptr, &e)) { err = "RX888 : commande GPIO refusee"; return false; }
     if (!ctl(0x40, 0xB2, 0, 0, &clk, 4, 2000, nullptr, &e)) { err = "RX888 : reglage de l'horloge du convertisseur refuse"; return false; }
     applyGain();
+    if (freqHz >= adcClk / 2.0) setFrequency(freqHz);   // demarrage direct en VHF
     resyncs_ = 0; adcPeak_ = 0.f; running_ = true; removed = false;
     if (!ctl(0x40, 0xAA, 0, 0, nullptr, 0, 2000, nullptr, &e)) { running_ = false; err = "RX888 : demarrage du flux refuse"; return false; }
     thr_ = CreateThread(nullptr, 0, threadProc, this, 0, nullptr); if (!thr_) { running_ = false; err = "RX888 : fil de lecture impossible"; return false; }
@@ -230,7 +267,7 @@ bool Rx888Device::start(int rateCode, double freqHz, IQCallback cb, std::string&
 void Rx888Device::stop() {
     bool was = running_.exchange(false);
     if (thr_) { WaitForSingleObject(thr_, 8000); CloseHandle(thr_); thr_ = nullptr; }
-    if (was && isOpen() && !removed) ctl(0x40, 0xAB, 0, 0, nullptr, 0, 1500);
+    if (was && isOpen() && !removed) { ctl(0x40, 0xAB, 0, 0, nullptr, 0, 1500); if (vhf_) leaveVhf(); }
 }
 DWORD WINAPI Rx888Device::threadProc(LPVOID p) { ((Rx888Device*)p)->readLoop(); return 0; }
 

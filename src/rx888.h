@@ -50,6 +50,14 @@ public:
     float takeAdcPeak() { return adcPeak_.exchange(0.f); }               // crete recente de l'ADC (0..1) : sert a l'ATT automatique
     std::string info;                                                    // modele, version du firmware, debit mesure, journal
     std::string model() const { return model_; }
+    // VHF/UHF (ESSAI) : tuner R828D de la RX888 mk2 (entree VHF), pilote par le firmware SDDC comme dans ExtIO_sddc ; le CAN voit la FI a 4,57 MHz (spectre inverse)
+    bool vhfCapable() const { return model_ == "RX888 mk2" && vhfAllowed; }
+    bool inVhf() const { return vhf_; }
+    std::string vhfLog;                                                  // journal des commandes du tuner (rapport automatique)
+    int vhfRfIdx() const { return vhfRf_; }
+    int vhfVgaIdx() const { return vhfVga_; }
+    static constexpr double vhfIfHz = 4570000.0;
+    static bool vhfAllowed;                                              // vrai par defaut ; faux = retour au comportement HF seulement
     // reglages (avant open / start)
     static double adcClk;                                                // 61,44e6 par defaut (122,88e6 possible)
     static std::vector<std::wstring> fwDirs;                             // dossiers (avec antislash final) ou chercher SDDC_FX3.img (le premier sert a l'ecriture apres telechargement)
@@ -61,6 +69,8 @@ private:
     void readLoop();
     bool ctl(UCHAR bmReq, UCHAR req, USHORT val, USHORT idx, void* data, USHORT len, DWORD timeoutMs, DWORD* got = nullptr, DWORD* errOut = nullptr);
     void applyGain();
+    bool enterVhf(); void leaveVhf(); void logV(const char* fmt, ...);
+    bool vhf_ = false; int vhfRf_ = 0, vhfVga_ = 0;
     HANDLE h_ = INVALID_HANDLE_VALUE;
     std::atomic<bool> running_{ false };
     HANDLE thr_ = nullptr;
