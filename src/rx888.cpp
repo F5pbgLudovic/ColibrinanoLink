@@ -200,7 +200,24 @@ bool Rx888Device::open(std::string& err) {
 }
 void Rx888Device::close() { stop(); if (h_ != INVALID_HANDLE_VALUE) { CloseHandle(h_); h_ = INVALID_HANDLE_VALUE; } }
 
-static int rateOf(int code) { static const int R[7] = { 96000, 192000, 384000, 768000, 1536000, 1920000, 2560000 }; return code >= 1 && code <= 7 ? R[code - 1] : 0; }
+static int rateOf(int code) { static const int R[8] = { 96000, 192000, 384000, 768000, 1536000, 1920000, 2560000, 3840000 }; return code >= 1 && code <= 8 ? R[code - 1] : 0; }   // 8 = 3,84 MHz (CIC / 8 puis FIR / 2)
+
+bool Rx888Device::present() { return !findPath(0x00F1).empty() || !findPath(0x00F3).empty(); }
+void Rx888Device::enableWide(bool on) {
+    if (on && ring_.empty()) { ring_.assign((size_t)1 << 21, 0); ringW_ = 0; }   // 2 097 152 echantillons = 4 Mo (34 ms a 61,44 MHz)
+    wide_ = on;
+}
+bool Rx888Device::snapshotAdc(int16_t* dst, int n) {
+    if (!wide_ || ring_.empty() || n <= 0 || n > (1 << 20)) { snapFail_++; return false; }
+    const uint64_t mask = ring_.size() - 1; uint64_t w0 = ringW_.load(std::memory_order_acquire); if (w0 < (uint64_t)n) { snapFail_++; return false; }
+    uint64_t st = w0 - n; size_t i0 = (size_t)(st & mask), first = std::min<size_t>((size_t)n, ring_.size() - i0);
+    memcpy(dst, ring_.data() + i0, first * 2); if (first < (size_t)n) memcpy(dst + first, ring_.data(), ((size_t)n - first) * 2);
+    uint64_t w1 = ringW_.load(std::memory_order_acquire);
+    if (w1 - st > ring_.size() - 65536) { snapFail_++; return false; }   // l'ecriture a rattrape la zone copiee : image abandonnee
+    snapOk_++; return true;
+}
+double Rx888Device::measuredMsps() const { DWORD dt = GetTickCount() - startTick_; return (running_ && dt > 500) ? samples_.load() / (dt / 1000.0) / 1e6 : 0.0; }
+double Rx888Device::ddcLoadPct() const { DWORD dt = GetTickCount() - startTick_; return (running_ && dt > 500) ? 100.0 * procUs_.load() / (dt * 1000.0) : 0.0; }
 
 void Rx888Device::logV(const char* fmt, ...) {
     char b[200]; va_list ap; va_start(ap, fmt); vsnprintf(b, sizeof b, fmt, ap); va_end(ap);
@@ -258,7 +275,7 @@ bool Rx888Device::start(int rateCode, double freqHz, IQCallback cb, std::string&
     if (!ctl(0x40, 0xB2, 0, 0, &clk, 4, 2000, nullptr, &e)) { err = "RX888 : reglage de l'horloge du convertisseur refuse"; return false; }
     applyGain();
     if (freqHz >= adcClk / 2.0) setFrequency(freqHz);   // demarrage direct en VHF
-    resyncs_ = 0; adcPeak_ = 0.f; running_ = true; removed = false;
+    resyncs_ = 0; adcPeak_ = 0.f; blocks_ = samples_ = procUs_ = procMaxUs_ = errCount_ = 0; lastErr_ = 0; startTick_ = GetTickCount(); running_ = true; removed = false;
     if (!ctl(0x40, 0xAA, 0, 0, nullptr, 0, 2000, nullptr, &e)) { running_ = false; err = "RX888 : demarrage du flux refuse"; return false; }
     thr_ = CreateThread(nullptr, 0, threadProc, this, 0, nullptr); if (!thr_) { running_ = false; err = "RX888 : fil de lecture impossible"; return false; }
     SetThreadPriority(thr_, THREAD_PRIORITY_HIGHEST);
@@ -285,16 +302,21 @@ void Rx888Device::readLoop() {
         for (auto& x : q) {
             if (!running_) break;
             DWORD w = WaitForSingleObject(x.ev, 3000);
-            if (w != WAIT_OBJECT_0) { resyncs_++; running_ = false; removed = true; break; }
+            if (w != WAIT_OBJECT_0) { resyncs_++; errCount_++; lastErr_ = WAIT_TIMEOUT; running_ = false; removed = true; break; }
             DWORD n = 0; BOOL ok = GetOverlappedResult(h_, &x.ov, &n, FALSE); x.pend = false;
-            if (!ok) { resyncs_++; if (++bad > 4) { running_ = false; removed = true; break; } submit(x); continue; }
+            if (!ok) { resyncs_++; errCount_++; lastErr_ = GetLastError(); if (++bad > 4) { running_ = false; removed = true; break; } submit(x); continue; }
             bad = 0;
             if (n > sizeof(SINGLE_TRANSFER_)) {
                 size_t bytes = n - sizeof(SINGLE_TRANSFER_); const UCHAR* src = x.b.data() + sizeof(SINGLE_TRANSFER_);
                 size_t ns = bytes / 2; samples += ns;
                 const int16_t* s = (const int16_t*)src;
                 if (out.size() < ns / 8 + 256) out.resize(ns / 8 + 256);
+                if (wide_ && !ring_.empty()) {   // tampon circulaire du mode large bande (copie brute, tres rapide)
+                    const uint64_t mask = ring_.size() - 1; uint64_t w = ringW_.load(std::memory_order_relaxed); size_t i0 = (size_t)(w & mask), first = std::min(ns, ring_.size() - i0);
+                    memcpy(ring_.data() + i0, s, first * 2); if (first < ns) memcpy(ring_.data(), s + first, (ns - first) * 2); ringW_.store(w + ns, std::memory_order_release); }
+                LARGE_INTEGER q0, q1, qf; QueryPerformanceCounter(&q0);
                 float pk = 0.f; int no = ddc_.process(s, (int)ns, out.data(), &pk);
+                QueryPerformanceCounter(&q1); QueryPerformanceFrequency(&qf); uint64_t us = (uint64_t)((q1.QuadPart - q0.QuadPart) * 1000000LL / qf.QuadPart); procUs_ += us; blocks_++; samples_ += ns; if (us > procMaxUs_.load()) procMaxUs_ = us;
                 float cur = adcPeak_.load(); if (pk > cur) adcPeak_.store(pk);
                 if (no > 0 && cb_) cb_(out.data(), no);
             }

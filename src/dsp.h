@@ -227,7 +227,7 @@ public:
     std::atomic<float> squelchDb{-200};
     std::atomic<bool> mute{false};
     std::atomic<bool> txMute{false};           // coupure automatique pendant l'emission du poste
-    std::atomic<int> filterOrder{8};
+    std::atomic<int> filterOrder{12};
     std::atomic<bool> eqOn{false};             // egaliseur audio 10 bandes
     std::atomic<float> eqDb[10];
     // ---- mesures ----

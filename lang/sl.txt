@@ -464,3 +464,7 @@ Largeur de rejection (%.0f Hz)…	Širina dušenja (%.0f Hz)…
 Largeur de rejection : %d Hz	Širina dušenja: %d Hz
 Largeur de rejection du notch	Širina dušenja notcha
 Inverser le fonctionnement de la molette de la souris	Obrni delovanje miškinega kolesca
+Mode large bande RX888 (spectre complet de la carte)	Širokopasovni način RX888 (celoten spekter kartice)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: širokopasovni način (celoten spekter pretvornika)
+RX888 : mode large bande coupé	RX888: širokopasovni način izklopljen
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Širokopasovni način: aktiven, ko je vir sprejema RX888 (Možnosti > Nastavitve > Ključ)

@@ -458,3 +458,7 @@ Largeur de rejection (%.0f Hz)…	Sperrebredde (%.0f Hz)…
 Largeur de rejection : %d Hz	Sperrebredde: %d Hz
 Largeur de rejection du notch	Notchens sperrebredde
 Inverser le fonctionnement de la molette de la souris	Snu musehjulets funksjon
+Mode large bande RX888 (spectre complet de la carte)	RX888 bredbåndsmodus (kortets hele spektrum)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: bredbåndsmodus (omformerens hele spektrum)
+RX888 : mode large bande coupé	RX888: bredbåndsmodus av
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Bredbåndsmodus: aktiv så snart mottakskilden er RX888 (Valg > Innstillinger > Nøkkel)

@@ -463,3 +463,7 @@ Largeur de rejection (%.0f Hz)…	Elnyomási szélesség (%.0f Hz)…
 Largeur de rejection : %d Hz	Elnyomási szélesség: %d Hz
 Largeur de rejection du notch	A notch elnyomási szélessége
 Inverser le fonctionnement de la molette de la souris	Az egérgörgő működésének megfordítása
+Mode large bande RX888 (spectre complet de la carte)	RX888 szélessávú mód (a kártya teljes spektruma)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: szélessávú mód (az átalakító teljes spektruma)
+RX888 : mode large bande coupé	RX888: szélessávú mód kikapcsolva
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Szélessávú mód: akkor aktív, ha a vételi forrás az RX888 (Beállítások > Beállítások > Kulcs)

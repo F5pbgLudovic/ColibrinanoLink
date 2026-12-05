@@ -445,3 +445,7 @@ Largeur de rejection (%.0f Hz)…	Rejection width (%.0f Hz)…
 Largeur de rejection : %d Hz	Rejection width: %d Hz
 Largeur de rejection du notch	Notch rejection width
 Inverser le fonctionnement de la molette de la souris	Reverse mouse wheel direction
+Mode large bande RX888 (spectre complet de la carte)	RX888 wide-band mode (full spectrum of the board)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: wide-band mode (full converter spectrum)
+RX888 : mode large bande coupé	RX888: wide-band mode off
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Wide-band mode: active as soon as the reception source is the RX888 (Options > Settings > Key)

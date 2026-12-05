@@ -447,3 +447,7 @@ Largeur de rejection (%.0f Hz)…	Lățime de rejecție (%.0f Hz)…
 Largeur de rejection : %d Hz	Lățime de rejecție: %d Hz
 Largeur de rejection du notch	Lățimea de rejecție a notch-ului
 Inverser le fonctionnement de la molette de la souris	Inversează funcționarea rotiței mouse-ului
+Mode large bande RX888 (spectre complet de la carte)	Mod bandă largă RX888 (spectrul complet al plăcii)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: mod bandă largă (spectrul complet al convertorului)
+RX888 : mode large bande coupé	RX888: mod bandă largă oprit
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Mod bandă largă: activ imediat ce sursa de recepție este RX888 (Opțiuni > Setări > Cheie)

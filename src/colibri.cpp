@@ -24,8 +24,8 @@ ColibriDevice::ColibriDevice() {}
 ColibriDevice::~ColibriDevice() { stop(); close(); if (dll_) FreeLibrary(dll_); }
 
 int ColibriDevice::rateHz(int code) {
-    static const int r[] = {0, 96000, 192000, 384000, 768000, 1536000, 1920000, 2560000};
-    return (code >= 1 && code <= 7) ? r[code] : 0;
+    static const int r[] = {0, 96000, 192000, 384000, 768000, 1536000, 1920000, 2560000, 3840000};
+    return (code >= 1 && code <= 8) ? r[code] : 0;
 }
 
 bool ColibriDevice::open(std::string& err) {

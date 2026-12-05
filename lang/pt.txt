@@ -453,3 +453,7 @@ Largeur de rejection (%.0f Hz)…	Largura de rejeição (%.0f Hz)…
 Largeur de rejection : %d Hz	Largura de rejeição: %d Hz
 Largeur de rejection du notch	Largura de rejeição do notch
 Inverser le fonctionnement de la molette de la souris	Inverter o funcionamento da roda do rato
+Mode large bande RX888 (spectre complet de la carte)	Modo banda larga RX888 (espectro completo da placa)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: modo banda larga (espectro completo do conversor)
+RX888 : mode large bande coupé	RX888: modo banda larga desativado
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Modo banda larga: ativo assim que a fonte de receção é a RX888 (Opções > Definições > Chave)

@@ -98,6 +98,23 @@ static std::wstring winVersion() {
     typedef LONG(WINAPI* RtlGV)(OSVERSIONINFOW*); OSVERSIONINFOW v = {}; v.dwOSVersionInfoSize = sizeof v; HMODULE nt = GetModuleHandleW(L"ntdll.dll"); RtlGV f = nt ? (RtlGV)GetProcAddress(nt, "RtlGetVersion") : nullptr;
     if (f) f(&v); return W(L"Windows %lu.%lu build %lu", v.dwMajorVersion, v.dwMinorVersion, v.dwBuildNumber);
 }
+static std::wstring rx888WideDiag() {      // etat complet du mode large bande RX888 (tout ce qu'il faut pour corriger un defaut sans la carte sous la main)
+    std::wstring o, NL = L"\r\n"; bool here = Rx888Device::present(); double clk = Rx888Device::adcClk, N = (double)g_fftN;
+    o += NL + L"--- RX888 wide-band mode ---" + NL;
+    o += W(L"RX888 detected on USB: %d   receiver source selected: %d   option on: %d   active now: %d   spectrum source in use: %ls", here ? 1 : 0, g_source == 2 ? 1 : 0, g_rx8Wide ? 1 : 0, wideOn() ? 1 : 0, g_specWideSrc ? L"raw ADC (wide FFT)" : L"DDC IQ (detail view)") + NL;
+    o += W(L"ADC clock %.0f Hz   wide view 0 - %.0f Hz   zoom %.2f   view centre %.1f Hz   DDC centre (LO) %.1f Hz   RX %.1f Hz   IQ rate %d Hz (code %d)", clk, clk / 2.0, g_zoom, g_viewC, g_lo, g_rxHz, ColibriDevice::rateHz(g_rateCode), g_rateCode) + NL;
+    o += W(L"FFT %d bins   bin width %.1f Hz   window %d   ENBW %.2f bins   RBW %.1f Hz", g_fftN, clk / 2.0 / N, g_winType, g_wEnbw, clk / 2.0 / N * g_wEnbw) + NL;
+    if (g_source == 2) {
+        o += W(L"ADC stream: measured %.2f Msps (expected %.2f)   USB blocks %llu   samples %llu   resyncs/overruns %llu   reader errors %d   last USB error %lu   removed %d", g_rx8.measuredMsps(), clk / 1e6, (unsigned long long)g_rx8.blocks(), (unsigned long long)g_rx8.totalSamples(), (unsigned long long)g_rx8.overruns(), g_rx8.readerErrors(), (unsigned long)g_rx8.lastUsbError(), g_rx8.removed.load() ? 1 : 0) + NL;
+        o += W(L"DDC load %.1f %% of real time (100 = limit)   worst block %.2f ms (one USB block lasts %.2f ms)   ring enabled %d   snapshots ok %llu failed %llu", g_rx8.ddcLoadPct(), g_rx8.ddcMaxBlockMs(), 65536.0 / clk * 1000.0, g_rx8.wideEnabled() ? 1 : 0, (unsigned long long)g_rx8.snapOk(), (unsigned long long)g_rx8.snapFail()) + NL;
+    }
+    o += W(L"Wide frames %llu   failed %llu   compute last %.2f ms   mean %.2f ms   worst %.2f ms   last frame %lu ms ago", (unsigned long long)g_wst.frames, (unsigned long long)g_wst.fails, g_wst.lastMs, g_wst.frames ? g_wst.sumMs / g_wst.frames : 0.0, g_wst.maxMs, g_wst.lastOk ? (unsigned long)(GetTickCount() - g_wst.lastOk) : 0UL) + NL;
+    o += W(L"Last ADC block: min %d  max %d  mean %.1f  samples beyond +-32000 (clipping) %d   noise floor (median) %.1f dBFS   strongest bin %.1f dBFS at %.1f Hz", g_wst.adcMin, g_wst.adcMax, g_wst.adcMean, g_wst.clip, g_wst.medDb, g_wst.peakDb, g_wst.peakHz) + NL;
+    o += L"Coarse spectrum, strongest dBFS in each 1/64 of the wide view (row = 8 segments, first segment starts at 0 Hz):" + NL;
+    for (int r = 0; r < 8; r++) { o += W(L"  %6.2f MHz:", clk / 2.0 / 1e6 * r * 8 / 64.0); for (int c = 0; c < 8; c++) o += W(L" %6.1f", g_wst.coarse[r * 8 + c]); o += NL; }
+    o += L"Hints: measured Msps should equal the ADC clock; DDC load should stay below 70 %; failed snapshots should stay near 0; mean ADC near 0 and clipping 0; if the spectrum looks mirrored, compare the strongest bin frequency with a known station." + NL;
+    return o;
+}
 static std::wstring exportDiag(bool quiet = false) {      // ecrit un fichier texte a envoyer avec un compte rendu d'essai (en anglais : lisible par tout developpeur)
     std::wstring o; SYSTEMTIME st; GetLocalTime(&st); SYSTEMTIME su; GetSystemTime(&su);
     o += std::wstring(L"=== ") + APP_TITLE + L" - diagnostic report ===\r\n";
@@ -105,6 +122,7 @@ static std::wstring exportDiag(bool quiet = false) {      // ecrit un fichier te
     SYSTEM_INFO si; GetNativeSystemInfo(&si); MEMORYSTATUSEX ms = { sizeof ms }; GlobalMemoryStatusEx(&ms);
     o += winVersion() + W(L"   CPUs %lu   RAM %.1f GB   UI language %ls\r\n", si.dwNumberOfProcessors, ms.ullTotalPhys / 1073741824.0, g_langCode.c_str());
     o += std::wstring(L"\r\n--- Receiver (active: ") + (g_source == 3 ? L"RTL-SDR, experimental" : g_source == 1 ? L"SDRplay, experimental" : g_source == 2 ? L"RX888, experimental" : L"ColibriNANO") + L") ---\r\n"; if (g_source == 2) { o += L"RX888: " + widen(g_rx8.info) + L"\r\n"; o += W(L"RX888 VHF/UHF (tuner R828D): capable %d, in VHF mode now %d, tuner gain index RF %d VGA %d, IF 4570000 Hz\r\n", g_rx8.vhfCapable() ? 1 : 0, g_rx8.inVhf() ? 1 : 0, g_rx8.vhfRfIdx(), g_rx8.vhfVgaIdx()); if (!g_rx8.vhfLog.empty()) { std::string v = g_rx8.vhfLog; for (size_t p = 0; (p = v.find('\n', p)) != std::string::npos; p += 2) v.insert(p, "\r"); o += widen(v); } } if (g_source == 3) o += L"RTL-SDR: " + widen(g_rtl.info) + L"\r\n"; if (g_source == 1) o += L"SDRplay: " + widen(g_sp.lastInfo) + W(L" | AGC %d, LNA state %d, IF gain reduction %d dB, swap USB/LSB %d, stream resets %llu\r\n", g_spAgc ? 1 : 0, g_spLna, g_spGr, g_spSwap ? 1 : 0, (unsigned long long)g_sp.resets());
+    o += rx888WideDiag();
     o += W(L"Running %d   IF mode %d   IQ rate code %d (%.0f Hz)   LO %.1f Hz   RX %.1f Hz\r\n", g_running ? 1 : 0, g_ifMode ? 1 : 0, g_rateCode, (double)ColibriDevice::rateHz(g_rateCode), g_lo, g_rxHz);
     o += W(L"ATT %.1f dB (auto %d)   exclusive audio %d   overruns %d   lost base %d\r\n", g_attDb, g_attAuto ? 1 : 0, g_audioExcl ? 1 : 0, (int)devOverruns(), (int)g_lostBase);
     o += W(L"HamRadioLink: enabled %d connected %d control %d   host %hs port %.0f\r\n", g_hrlOn ? 1 : 0, g_hrlConn.load() ? 1 : 0, g_hrlCtl ? 1 : 0, g_hrlHost.c_str(), g_hrlPort);

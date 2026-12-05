@@ -454,3 +454,7 @@ Largeur de rejection (%.0f Hz)…	Ширина на потискане (%.0f Hz)
 Largeur de rejection : %d Hz	Ширина на потискане: %d Hz
 Largeur de rejection du notch	Ширина на потискане на notch филтъра
 Inverser le fonctionnement de la molette de la souris	Обръщане на действието на колелцето на мишката
+Mode large bande RX888 (spectre complet de la carte)	Широколентов режим RX888 (пълен спектър на картата)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: широколентов режим (пълен спектър на преобразувателя)
+RX888 : mode large bande coupé	RX888: широколентовият режим е изключен
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Широколентов режим: активен щом източникът на приемане е RX888 (Опции > Настройки > Ключ)

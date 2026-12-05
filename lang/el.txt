@@ -454,3 +454,7 @@ Largeur de rejection (%.0f Hz)…	Πλάτος απόρριψης (%.0f Hz)…
 Largeur de rejection : %d Hz	Πλάτος απόρριψης: %d Hz
 Largeur de rejection du notch	Πλάτος απόρριψης του notch
 Inverser le fonctionnement de la molette de la souris	Αντιστροφή λειτουργίας της ροδέλας του ποντικιού
+Mode large bande RX888 (spectre complet de la carte)	Λειτουργία ευρείας ζώνης RX888 (πλήρες φάσμα της κάρτας)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: λειτουργία ευρείας ζώνης (πλήρες φάσμα μετατροπέα)
+RX888 : mode large bande coupé	RX888: λειτουργία ευρείας ζώνης ανενεργή
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Λειτουργία ευρείας ζώνης: ενεργή μόλις η πηγή λήψης είναι το RX888 (Επιλογές > Ρυθμίσεις > Κλειδί)

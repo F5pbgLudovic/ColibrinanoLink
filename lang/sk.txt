@@ -463,3 +463,7 @@ Largeur de rejection (%.0f Hz)…	Šírka potlačenia (%.0f Hz)…
 Largeur de rejection : %d Hz	Šírka potlačenia: %d Hz
 Largeur de rejection du notch	Šírka potlačenia notcha
 Inverser le fonctionnement de la molette de la souris	Obrátiť funkciu kolieska myši
+Mode large bande RX888 (spectre complet de la carte)	Širokopásmový režim RX888 (úplné spektrum karty)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: širokopásmový režim (úplné spektrum prevodníka)
+RX888 : mode large bande coupé	RX888: širokopásmový režim vypnutý
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Širokopásmový režim: aktívny, keď je zdrojom príjmu RX888 (Možnosti > Nastavenia > Kľúč)

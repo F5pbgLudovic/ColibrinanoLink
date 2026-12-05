@@ -64,6 +64,22 @@ public:
     static std::wstring findFirmware();                                  // chemin de SDDC_FX3.img, vide si absent
     static bool downloadFirmware(std::string& err);                      // telecharge (HTTPS, depot public d'ik1xpv) et verifie (somme de controle + empreinte connue) ; ecrit dans fwDirs[0]
     std::atomic<bool> removed{ false };
+    // MODE LARGE BANDE : les echantillons bruts du convertisseur (reels, 16 bits) sont gardes dans un tampon circulaire ; l'affichage (spectre / cascade) en tire un instantane
+    // et calcule lui-meme la FFT, sans toucher au chemin du son (DDC). Aucune charge si le mode est coupe.
+    void enableWide(bool on);                                            // allouer / liberer le tampon (a appeler avant start ou pendant la reception)
+    bool wideEnabled() const { return wide_; }
+    bool snapshotAdc(int16_t* dst, int n);                               // les n derniers echantillons (n <= 1 048 576) ; faux si pas assez ou ecrasement pendant la copie
+    static bool present();                                               // une RX888 est branchee en USB (04B4:00F3 ou 04B4:00F1), sans l'ouvrir
+    // mesures pour le diagnostic
+    double measuredMsps() const;                                         // debit reel du convertisseur depuis le demarrage (Mech/s)
+    double ddcLoadPct() const;                                           // temps de calcul du DDC / temps reel (%), 100 = limite
+    double ddcMaxBlockMs() const { return procMaxUs_.load() / 1000.0; }  // pire bloc (un bloc USB dure 1,07 ms a 61,44 MHz)
+    uint64_t blocks() const { return blocks_.load(); }
+    uint64_t totalSamples() const { return samples_.load(); }
+    uint64_t snapOk() const { return snapOk_.load(); }
+    uint64_t snapFail() const { return snapFail_.load(); }
+    DWORD lastUsbError() const { return lastErr_.load(); }
+    int readerErrors() const { return (int)errCount_.load(); }
 private:
     static DWORD WINAPI threadProc(LPVOID p);
     void readLoop();
@@ -80,4 +96,7 @@ private:
     std::atomic<uint64_t> resyncs_{ 0 };
     std::atomic<float> adcPeak_{ 0.f };
     double att_ = 0.0; int rateHz_ = 0;
+    std::atomic<bool> wide_{ false }; std::vector<int16_t> ring_; std::atomic<uint64_t> ringW_{ 0 };
+    std::atomic<uint64_t> blocks_{ 0 }, samples_{ 0 }, procUs_{ 0 }, procMaxUs_{ 0 }, snapOk_{ 0 }, snapFail_{ 0 }, errCount_{ 0 };
+    std::atomic<DWORD> lastErr_{ 0 }; DWORD startTick_ = 0;
 };

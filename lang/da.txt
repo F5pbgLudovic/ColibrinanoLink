@@ -451,3 +451,7 @@ Largeur de rejection (%.0f Hz)…	Spærrebredde (%.0f Hz)…
 Largeur de rejection : %d Hz	Spærrebredde: %d Hz
 Largeur de rejection du notch	Notchens spærrebredde
 Inverser le fonctionnement de la molette de la souris	Vend musehjulets funktion
+Mode large bande RX888 (spectre complet de la carte)	RX888 bredbåndstilstand (kortets fulde spektrum)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: bredbåndstilstand (konverterens fulde spektrum)
+RX888 : mode large bande coupé	RX888: bredbåndstilstand slået fra
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Bredbåndstilstand: aktiv så snart modtagekilden er RX888 (Indstillinger > Opsætning > Nøgle)

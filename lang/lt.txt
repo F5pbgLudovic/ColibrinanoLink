@@ -462,3 +462,7 @@ Largeur de rejection (%.0f Hz)…	Slopinimo plotis (%.0f Hz)…
 Largeur de rejection : %d Hz	Slopinimo plotis: %d Hz
 Largeur de rejection du notch	Notch filtro slopinimo plotis
 Inverser le fonctionnement de la molette de la souris	Apversti pelės ratuko veikimą
+Mode large bande RX888 (spectre complet de la carte)	RX888 plačiajuostis režimas (visas plokštės spektras)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: plačiajuostis režimas (visas keitiklio spektras)
+RX888 : mode large bande coupé	RX888: plačiajuostis režimas išjungtas
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Plačiajuostis režimas: aktyvus, kai priėmimo šaltinis yra RX888 (Parinktys > Nustatymai > Raktas)

@@ -457,3 +457,7 @@ Largeur de rejection (%.0f Hz)…	Vaimennuskaistan leveys (%.0f Hz)…
 Largeur de rejection : %d Hz	Vaimennuskaistan leveys: %d Hz
 Largeur de rejection du notch	Notchin vaimennuskaistan leveys
 Inverser le fonctionnement de la molette de la souris	Käännä hiiren rullan toiminta
+Mode large bande RX888 (spectre complet de la carte)	RX888-laajakaistatila (kortin koko spektri)
+RX888 : mode large bande (spectre complet du convertisseur)	RX888: laajakaistatila (muuntimen koko spektri)
+RX888 : mode large bande coupé	RX888: laajakaistatila pois
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Laajakaistatila: aktiivinen heti kun vastaanottolähde on RX888 (Asetukset > Säädöt > Avain)
