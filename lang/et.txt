@@ -456,3 +456,7 @@ Le fichier trouvé n'a PAS de signature numérique valide, je ne le lance pas :\
 \n\nRetéléchargez l'installateur depuis la page officielle de SDRplay (sdrplay.com).	\n\nLaadige installer uuesti alla SDRplay ametlikult lehelt (sdrplay.com).
 Installateur trouvé (signature numérique valide) :\n	Installer leitud (kehtiv digiallkiri):\n
 \n\nLe lancer maintenant ? L'installateur officiel de SDRplay s'ouvre (Windows peut demander l'autorisation administrateur) : c'est lui qui affiche la licence à accepter.	\n\nKas käivitada see nüüd? SDRplay ametlik installer avaneb (Windows võib küsida administraatori luba): just see näitab litsentsi, millega tuleb nõustuda.
+Supprimer les notchs manuels	Kustuta käsitsi notchid
+Largeur de rejection (%.0f Hz)…	Summutuse laius (%.0f Hz)…
+Largeur de rejection : %d Hz	Summutuse laius: %d Hz
+Largeur de rejection du notch	Notchi summutuse laius

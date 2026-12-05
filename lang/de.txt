@@ -449,3 +449,7 @@ Le fichier trouvé n'a PAS de signature numérique valide, je ne le lance pas :\
 \n\nRetéléchargez l'installateur depuis la page officielle de SDRplay (sdrplay.com).	\n\nLaden Sie das Installationsprogramm erneut von der offiziellen SDRplay-Seite (sdrplay.com) herunter.
 Installateur trouvé (signature numérique valide) :\n	Installationsprogramm gefunden (gültige digitale Signatur):\n
 \n\nLe lancer maintenant ? L'installateur officiel de SDRplay s'ouvre (Windows peut demander l'autorisation administrateur) : c'est lui qui affiche la licence à accepter.	\n\nJetzt starten? Das offizielle SDRplay-Installationsprogramm öffnet sich (Windows fragt eventuell nach Administratorrechten): Es zeigt die zu akzeptierende Lizenz an.
+Supprimer les notchs manuels	Manuelle Notches löschen
+Largeur de rejection (%.0f Hz)…	Sperrbreite (%.0f Hz)…
+Largeur de rejection : %d Hz	Sperrbreite: %d Hz
+Largeur de rejection du notch	Sperrbreite des Notch

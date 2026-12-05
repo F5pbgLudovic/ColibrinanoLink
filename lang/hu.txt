@@ -458,3 +458,7 @@ Le fichier trouvé n'a PAS de signature numérique valide, je ne le lance pas :\
 \n\nRetéléchargez l'installateur depuis la page officielle de SDRplay (sdrplay.com).	\n\nTöltse le újra a telepítőt az SDRplay hivatalos oldaláról (sdrplay.com).
 Installateur trouvé (signature numérique valide) :\n	Telepítő megtalálva (érvényes digitális aláírás):\n
 \n\nLe lancer maintenant ? L'installateur officiel de SDRplay s'ouvre (Windows peut demander l'autorisation administrateur) : c'est lui qui affiche la licence à accepter.	\n\nElindítja most? Megnyílik az SDRplay hivatalos telepítője (a Windows rendszergazdai engedélyt kérhet): ez jeleníti meg az elfogadandó licencet.
+Supprimer les notchs manuels	Kézi notch-szűrők törlése
+Largeur de rejection (%.0f Hz)…	Elnyomási szélesség (%.0f Hz)…
+Largeur de rejection : %d Hz	Elnyomási szélesség: %d Hz
+Largeur de rejection du notch	A notch elnyomási szélessége

@@ -39,8 +39,8 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #ifndef APP_VER
-#define APP_VER   L"1.24"
-#define APP_VER_A "1.24"
+#define APP_VER   L"1.25"
+#define APP_VER_A "1.25"
 #endif
 #define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
@@ -2289,6 +2289,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         if (g_running && !g_baseSet && GetTickCount() - g_runStart > 2500) { g_lostBase = devOverruns(); g_baseSet = true; }
         { static bool gqInit = false, gqDone = false; static DWORD gqT = 0; static wchar_t gq[8] = {}; if (!gqInit) { gqInit = true; GetEnvironmentVariableW(L"COLIBRI_GAINQ", gq, 8); gqT = GetTickCount(); } if (gq[0] && !gqDone && g_running && GetTickCount() - gqT > 10000) { gqDone = true; gainAutoStart(false); } }   // essai : mesure automatique du gain de la bande en cours
         { static bool dgInit = false, dgDone = false; static DWORD dgT = 0; static wchar_t dg[8] = {}; if (!dgInit) { dgInit = true; GetEnvironmentVariableW(L"COLIBRI_DIAG", dg, 8); dgT = GetTickCount(); } if (dg[0] && !dgDone && GetTickCount() - dgT > 6000) { dgDone = true; wchar_t ai[4] = {}; if (GetEnvironmentVariableW(L"COLIBRI_AITEST", ai, 4)) { auto dv = aiList(); if (!dv.empty()) { InTest tt; aiRun(dv[0].id, 2.0, tt); aiLog(tt, dv[0].name); std::wstring rp = aiReport(tt, dv[0].name); logEv(L"report ok"); } } exportDiag(); } }   // essai : exporte le diagnostic
+        { static bool ndDone = false; static DWORD ndT = 0; static bool ndOn = false; if (!ndT) { ndT = GetTickCount(); wchar_t e[4] = {}; ndOn = GetEnvironmentVariableW(L"COLIBRI_NOTCHDLG", e, 4) > 0; } if (ndOn && !ndDone && GetTickCount() - ndT > 5000) { ndDone = true; notchWidthDlg(); } }   // essai : ouvre la fenetre de largeur du notch (capture d ecran)
         { static bool ntInit = false; if (!ntInit) { ntInit = true; wchar_t nt[400] = {}; if (GetEnvironmentVariableW(L"COLIBRI_NOTCHTEST", nt, 400)) { g_rx.notchOn = true; { wchar_t nb[16] = {}; if (GetEnvironmentVariableW(L"COLIBRI_NOTCHBW", nb, 16)) g_rx.notchBw = (float)clampf(_wtof(nb), 10, 1000); } for (wchar_t* c = nt; *c;) { wchar_t* e; double v = wcstod(c, &e); if (e == c) break; if (g_notches.size() < 20) g_notches.push_back(v); c = e; while (*c == L',') c++; } pushNotches(); } } }   // essai : notchs pre-places (ex. 1000,1300)
         { static bool fxInit = false; if (!fxInit) { fxInit = true; wchar_t fx[8] = {}; if (GetEnvironmentVariableW(L"COLIBRI_FXON", fx, 8)) { g_rx.nrOn = true; g_rx.anotchOn = true; } } }   // essai : active NR et ANotch au demarrage
         { static bool hrShown = false; if (!hrShown && g_hrlOn && !g_rigWant && !g_hrlConn && GetTickCount() - g_appT0 > 12000 && GetForegroundWindow() == g_hwnd && !g_optWnd) {      // HamRadioLink active mais injoignable : alerte (une seule fois par lancement)

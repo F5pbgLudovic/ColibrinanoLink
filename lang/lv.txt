@@ -456,3 +456,7 @@ Le fichier trouvé n'a PAS de signature numérique valide, je ne le lance pas :\
 \n\nRetéléchargez l'installateur depuis la page officielle de SDRplay (sdrplay.com).	\n\nLejupielādējiet instalētāju vēlreiz no SDRplay oficiālās lapas (sdrplay.com).
 Installateur trouvé (signature numérique valide) :\n	Instalētājs atrasts (derīgs digitālais paraksts):\n
 \n\nLe lancer maintenant ? L'installateur officiel de SDRplay s'ouvre (Windows peut demander l'autorisation administrateur) : c'est lui qui affiche la licence à accepter.	\n\nVai palaist to tagad? Tiek atvērts oficiālais SDRplay instalētājs (Windows var pieprasīt administratora atļauju): tieši tas parāda licenci, kurai jāpiekrīt.
+Supprimer les notchs manuels	Dzēst manuālos notch filtrus
+Largeur de rejection (%.0f Hz)…	Slāpēšanas platums (%.0f Hz)…
+Largeur de rejection : %d Hz	Slāpēšanas platums: %d Hz
+Largeur de rejection du notch	Notch filtra slāpēšanas platums

@@ -452,3 +452,7 @@ Le fichier trouvé n'a PAS de signature numérique valide, je ne le lance pas :\
 \n\nRetéléchargez l'installateur depuis la page officielle de SDRplay (sdrplay.com).	\n\nLataa asennusohjelma uudelleen SDRplayn viralliselta sivulta (sdrplay.com).
 Installateur trouvé (signature numérique valide) :\n	Asennusohjelma löytyi (voimassa oleva digitaalinen allekirjoitus):\n
 \n\nLe lancer maintenant ? L'installateur officiel de SDRplay s'ouvre (Windows peut demander l'autorisation administrateur) : c'est lui qui affiche la licence à accepter.	\n\nKäynnistetäänkö se nyt? SDRplayn virallinen asennusohjelma avautuu (Windows voi pyytää järjestelmänvalvojan lupaa): se näyttää hyväksyttävän lisenssin.
+Supprimer les notchs manuels	Poista manuaaliset notchit
+Largeur de rejection (%.0f Hz)…	Vaimennuskaistan leveys (%.0f Hz)…
+Largeur de rejection : %d Hz	Vaimennuskaistan leveys: %d Hz
+Largeur de rejection du notch	Notchin vaimennuskaistan leveys

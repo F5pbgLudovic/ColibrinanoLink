@@ -457,3 +457,7 @@ Le fichier trouvé n'a PAS de signature numérique valide, je ne le lance pas :\
 \n\nRetéléchargez l'installateur depuis la page officielle de SDRplay (sdrplay.com).	\n\nAtsisiųskite diegimo programą iš naujo iš oficialaus SDRplay puslapio (sdrplay.com).
 Installateur trouvé (signature numérique valide) :\n	Diegimo programa rasta (galiojantis skaitmeninis parašas):\n
 \n\nLe lancer maintenant ? L'installateur officiel de SDRplay s'ouvre (Windows peut demander l'autorisation administrateur) : c'est lui qui affiche la licence à accepter.	\n\nPaleisti ją dabar? Atsidaro oficiali SDRplay diegimo programa (Windows gali paprašyti administratoriaus leidimo): ji parodo licenciją, su kuria reikia sutikti.
+Supprimer les notchs manuels	Ištrinti rankinius notch filtrus
+Largeur de rejection (%.0f Hz)…	Slopinimo plotis (%.0f Hz)…
+Largeur de rejection : %d Hz	Slopinimo plotis: %d Hz
+Largeur de rejection du notch	Notch filtro slopinimo plotis

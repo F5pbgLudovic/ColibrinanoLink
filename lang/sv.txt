@@ -449,3 +449,7 @@ Le fichier trouvé n'a PAS de signature numérique valide, je ne le lance pas :\
 \n\nRetéléchargez l'installateur depuis la page officielle de SDRplay (sdrplay.com).	\n\nLadda ner installationsprogrammet igen från SDRplays officiella sida (sdrplay.com).
 Installateur trouvé (signature numérique valide) :\n	Installationsprogram hittat (giltig digital signatur):\n
 \n\nLe lancer maintenant ? L'installateur officiel de SDRplay s'ouvre (Windows peut demander l'autorisation administrateur) : c'est lui qui affiche la licence à accepter.	\n\nStarta det nu? SDRplays officiella installationsprogram öppnas (Windows kan be om administratörsbehörighet): det är det som visar licensen som ska godkännas.
+Supprimer les notchs manuels	Ta bort manuella notchar
+Largeur de rejection (%.0f Hz)…	Spärrbredd (%.0f Hz)…
+Largeur de rejection : %d Hz	Spärrbredd: %d Hz
+Largeur de rejection du notch	Notchens spärrbredd
