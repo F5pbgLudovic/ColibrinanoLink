@@ -1,4 +1,4 @@
-ColibrinanoLink 1.26 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
+ColibrinanoLink 1.27 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
 =============================================================================
 
 === FRANCAIS ===
@@ -66,7 +66,7 @@ AFFICHAGE ET COMMANDES
 - Clic cascade/spectre : accord (poste + SDR). Clic gauche maintenu + glisser : deplace le spectre (la vue) sans changer la frequence du poste (le spectre passe en mode fixe ; zoomer pour pouvoir le deplacer). Molette : accord (Maj x10, Ctrl zoom). Clic droit + glisser : zoom. Traits jaunes : bande passante.
 - Modes LSB USB CW DIG AM SAM FM ; VFO A / B (le mode se change sur le VFO choisi) ; Sync (suivre / commander le poste) ; Mute PTT.
 - Gros bouton rouge PTT (a droite de AFC / ANotch) : un clic = emission, un second clic = reception (par HamRadioLink, « Piloter » actif). Clic droit : delai de securite TX (Off, 30 s, 1 a 55 min ; 3 min par defaut), retour automatique en reception a l expiration ; le temps restant s affiche dans le bouton. Le poste revient en reception si on ferme le logiciel pendant cette emission.
-- AGC (clic = Fast/Med/Slow, clic droit sur « AGC Thresh. » = AGC auto) ; NR / NB RF / NB IF (curseur de niveau) ; AFC ; Notch manuel ; ANotch (auto) ; squelch ; egaliseur 10 bandes.
+- AGC (clic = Fast/Med/Slow, clic droit sur « AGC Thresh. » = AGC auto ; quand l'auto est actif la touche affiche « AGC Auto » et un clic dessus remet le CAG manuel a la vitesse choisie) ; NR / NB RF / NB IF (curseur de niveau) ; AFC ; Notch manuel ; ANotch (auto) ; squelch ; egaliseur 10 bandes.
 - REC : audio -> MP3 dans Documents\ColibrinanoLink (pause, stop, bouton dossier ; clic droit sur le bouton dossier = choisir la destination).
   Fermer la fenetre pendant un REC demande : Oui = enregistrer le QSO (MP3), Non = abandonner, Annuler = rester.
 - FreqMgr (bandes comme HDSDR), clavier de frequence (clic droit sur la frequence) avec liste Mem.
@@ -148,7 +148,7 @@ DISPLAY AND CONTROLS
 - Click waterfall/spectrum: tune (radio + SDR). Left button held + drag: moves the spectrum (the view) without changing the radio frequency (the spectrum switches to fixed mode; zoom in to be able to move it). Wheel: tune (Shift x10, Ctrl zoom). Right-click + drag: zoom. Yellow lines: passband.
 - Modes LSB USB CW DIG AM SAM FM; VFO A / B (mode changes apply to the selected VFO); Sync (follow / command the radio); Mute PTT.
 - Big red PTT button (right of AFC / ANotch): one click = transmit, second click = receive (through HamRadioLink, Control on). Right-click: TX safety timeout (Off, 30 s, 1 to 55 min; 3 min by default), automatic return to receive when it expires; the remaining time is shown in the button. The radio returns to receive if you close the program during this transmission.
-- AGC (click = Fast/Med/Slow, right-click on "AGC Thresh." = auto AGC); NR / NB RF / NB IF (level slider); AFC; manual Notch; ANotch (auto); squelch; 10-band equalizer.
+- AGC (click = Fast/Med/Slow, right-click on "AGC Thresh." = auto AGC; while auto is on the button reads "AGC Auto" and a click on it returns to manual AGC at the chosen speed); NR / NB RF / NB IF (level slider); AFC; manual Notch; ANotch (auto); squelch; 10-band equalizer.
 - REC: audio -> MP3 in Documents\ColibrinanoLink (pause, stop, folder button; right-click the folder button to choose the destination).
   Closing the window during a REC asks: Yes = save the QSO (MP3), No = discard, Cancel = stay.
 - FreqMgr (HDSDR-style bands), frequency keypad (right-click the frequency) with Mem list.
