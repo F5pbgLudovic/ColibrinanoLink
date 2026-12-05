@@ -456,3 +456,4 @@ Supprimer les notchs manuels	Poista manuaaliset notchit
 Largeur de rejection (%.0f Hz)…	Vaimennuskaistan leveys (%.0f Hz)…
 Largeur de rejection : %d Hz	Vaimennuskaistan leveys: %d Hz
 Largeur de rejection du notch	Notchin vaimennuskaistan leveys
+Inverser le fonctionnement de la molette de la souris	Käännä hiiren rullan toiminta

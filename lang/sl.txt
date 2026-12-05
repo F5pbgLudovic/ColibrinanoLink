@@ -463,3 +463,4 @@ Supprimer les notchs manuels	Izbriši ročne notche
 Largeur de rejection (%.0f Hz)…	Širina dušenja (%.0f Hz)…
 Largeur de rejection : %d Hz	Širina dušenja: %d Hz
 Largeur de rejection du notch	Širina dušenja notcha
+Inverser le fonctionnement de la molette de la souris	Obrni delovanje miškinega kolesca

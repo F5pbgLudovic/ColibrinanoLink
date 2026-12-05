@@ -453,3 +453,4 @@ Supprimer les notchs manuels	Elimina i notch manuali
 Largeur de rejection (%.0f Hz)…	Larghezza di reiezione (%.0f Hz)…
 Largeur de rejection : %d Hz	Larghezza di reiezione: %d Hz
 Largeur de rejection du notch	Larghezza di reiezione del notch
+Inverser le fonctionnement de la molette de la souris	Inverti il funzionamento della rotella del mouse

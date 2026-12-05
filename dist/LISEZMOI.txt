@@ -1,4 +1,4 @@
-ColibrinanoLink 1.27 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
+ColibrinanoLink 1.28 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
 =============================================================================
 
 === FRANCAIS ===
@@ -15,7 +15,7 @@ BOUTONS DE GAUCHE : SDR-Device, Soundcard, Options, Start/Stop.
 - SDR-Device : cadence IQ (96 k a 2,56 M) et ATT / Preamp : menu deroulant +6 dB (preampli), 0 dB, puis -0,5 a -31,5 dB (attenuateur). Case Auto :
   l'attenuation suit le niveau du convertisseur (sature = plus d'attenuation, signal faible = on relache puis preampli) ; la valeur reelle s'affiche en direct dans la fenetre.
 - Soundcard : sortie audio, mode exclusif (latence ≈ 9 ms au total, bloque les autres sons de Windows).
-- Menu Options (reste visible quand il ouvre une fenetre) : Inverser la position spectre / cascade, Cascade : defilement vers le haut (ou vers le bas), Spectre fixe (coche : la fenetre du spectre ne bouge pas, la frequence et le poste s y deplacent, la fenetre se recentre quand la frequence en sort ; decoche : frequence fixe au centre, le spectre defile autour), S-metre : lissage des variations (6 niveaux de moyennage dans le temps, de aucun a 2 s) ; Affichage : fenetre du spectre (11 fenetres FFT, de Rectangulaire a Kaiser 14 et Blackman-Harris ; Hann par defaut ; la RBW affichee suit la fenetre), Reglages divers, Calibration, Demarrage automatique, Afficher l'heure en UTC
+- Menu Options (reste visible quand il ouvre une fenetre) : Inverser la position spectre / cascade, Inverser le fonctionnement de la molette de la souris (1.28), Cascade : defilement vers le haut (ou vers le bas), Spectre fixe (coche : la fenetre du spectre ne bouge pas, la frequence et le poste s y deplacent, la fenetre se recentre quand la frequence en sort ; decoche : frequence fixe au centre, le spectre defile autour), S-metre : lissage des variations (6 niveaux de moyennage dans le temps, de aucun a 2 s) ; Affichage : fenetre du spectre (11 fenetres FFT, de Rectangulaire a Kaiser 14 et Blackman-Harris ; Hann par defaut ; la RBW affichee suit la fenetre), Reglages divers, Calibration, Demarrage automatique, Afficher l'heure en UTC
   (Demarrage automatique ; Afficher l'heure en UTC : coche = heure UTC, decoche = heure locale, en bas et dans la cascade), Memoires, Egaliseur, Filtres/AGC/squelch, Niveau automatique du spectre.
 - Reglages divers : HamRadioLink (serveur, port, suivre / piloter le poste, couper le son pendant mon emission), sortie audio, seuil NB, reduction NR.
 
@@ -97,7 +97,7 @@ LEFT BUTTONS: SDR-Device, Soundcard, Options, Start/Stop.
 - SDR-Device: IQ rate (96 k to 2.56 M) and ATT / Preamp drop-down: +6 dB (preamp), 0 dB, then -0.5 to -31.5 dB (attenuator). Auto: attenuation follows the converter level
   (clipping = more attenuation, weak signal = release then preamp); the real value is shown live in the window.
 - Soundcard: audio output, exclusive mode (≈ 9 ms total latency, blocks other Windows sounds).
-- Options menu (stays visible when it opens a window; labels are in French): swap spectrum/waterfall position, waterfall scroll up (or down), fixed spectrum (ticked: the spectrum window stays still and the frequency and the radio move inside it, the window recentres when the frequency leaves it; unticked: frequency fixed in the middle, the spectrum scrolls around it), capacitor-style S-meter (hold + decay) (6 averaging levels, none to 2 s), spectrum window (11 FFT windows from Rectangular to Kaiser 14 and Blackman-Harris; Hann by default; the displayed RBW follows the window), "Réglages divers" (misc settings), Calibration, autostart, show time in UTC
+- Options menu (stays visible when it opens a window; labels are in French): swap spectrum/waterfall position, reverse mouse wheel direction (1.28), waterfall scroll up (or down), fixed spectrum (ticked: the spectrum window stays still and the frequency and the radio move inside it, the window recentres when the frequency leaves it; unticked: frequency fixed in the middle, the spectrum scrolls around it), capacitor-style S-meter (hold + decay) (6 averaging levels, none to 2 s), spectrum window (11 FFT windows from Rectangular to Kaiser 14 and Blackman-Harris; Hann by default; the displayed RBW follows the window), "Réglages divers" (misc settings), Calibration, autostart, show time in UTC
   (Autostart; Show Time in UTC: checked = UTC, unchecked = local time, at the bottom and in the waterfall), Memories, Equalizer, Filters/AGC/squelch, Auto level.
 - "Réglages divers": HamRadioLink (server, port, follow / control the radio, mute while I transmit), audio output, NB threshold, NR amount.
 

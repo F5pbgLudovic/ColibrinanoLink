@@ -453,3 +453,4 @@ Supprimer les notchs manuels	Manuelle Notches löschen
 Largeur de rejection (%.0f Hz)…	Sperrbreite (%.0f Hz)…
 Largeur de rejection : %d Hz	Sperrbreite: %d Hz
 Largeur de rejection du notch	Sperrbreite des Notch
+Inverser le fonctionnement de la molette de la souris	Mausrad-Richtung umkehren

@@ -462,3 +462,4 @@ Supprimer les notchs manuels	Kézi notch-szűrők törlése
 Largeur de rejection (%.0f Hz)…	Elnyomási szélesség (%.0f Hz)…
 Largeur de rejection : %d Hz	Elnyomási szélesség: %d Hz
 Largeur de rejection du notch	A notch elnyomási szélessége
+Inverser le fonctionnement de la molette de la souris	Az egérgörgő működésének megfordítása

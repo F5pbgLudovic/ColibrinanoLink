@@ -453,3 +453,4 @@ Supprimer les notchs manuels	Изтриване на ръчните notch фил
 Largeur de rejection (%.0f Hz)…	Ширина на потискане (%.0f Hz)…
 Largeur de rejection : %d Hz	Ширина на потискане: %d Hz
 Largeur de rejection du notch	Ширина на потискане на notch филтъра
+Inverser le fonctionnement de la molette de la souris	Обръщане на действието на колелцето на мишката

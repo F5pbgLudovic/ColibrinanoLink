@@ -455,3 +455,4 @@ Supprimer les notchs manuels	Usuń ręczne notche
 Largeur de rejection (%.0f Hz)…	Szerokość tłumienia (%.0f Hz)…
 Largeur de rejection : %d Hz	Szerokość tłumienia: %d Hz
 Largeur de rejection du notch	Szerokość tłumienia notcha
+Inverser le fonctionnement de la molette de la souris	Odwróć działanie kółka myszy

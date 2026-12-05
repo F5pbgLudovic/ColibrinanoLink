@@ -461,3 +461,4 @@ Supprimer les notchs manuels	Ištrinti rankinius notch filtrus
 Largeur de rejection (%.0f Hz)…	Slopinimo plotis (%.0f Hz)…
 Largeur de rejection : %d Hz	Slopinimo plotis: %d Hz
 Largeur de rejection du notch	Notch filtro slopinimo plotis
+Inverser le fonctionnement de la molette de la souris	Apversti pelės ratuko veikimą

@@ -444,3 +444,4 @@ Supprimer les notchs manuels	Delete manual notches
 Largeur de rejection (%.0f Hz)…	Rejection width (%.0f Hz)…
 Largeur de rejection : %d Hz	Rejection width: %d Hz
 Largeur de rejection du notch	Notch rejection width
+Inverser le fonctionnement de la molette de la souris	Reverse mouse wheel direction

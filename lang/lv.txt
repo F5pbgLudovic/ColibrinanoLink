@@ -460,3 +460,4 @@ Supprimer les notchs manuels	Dzēst manuālos notch filtrus
 Largeur de rejection (%.0f Hz)…	Slāpēšanas platums (%.0f Hz)…
 Largeur de rejection : %d Hz	Slāpēšanas platums: %d Hz
 Largeur de rejection du notch	Notch filtra slāpēšanas platums
+Inverser le fonctionnement de la molette de la souris	Apgriezt peles ritenīša darbību

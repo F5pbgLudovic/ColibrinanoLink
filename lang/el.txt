@@ -453,3 +453,4 @@ Supprimer les notchs manuels	Διαγραφή χειροκίνητων notch
 Largeur de rejection (%.0f Hz)…	Πλάτος απόρριψης (%.0f Hz)…
 Largeur de rejection : %d Hz	Πλάτος απόρριψης: %d Hz
 Largeur de rejection du notch	Πλάτος απόρριψης του notch
+Inverser le fonctionnement de la molette de la souris	Αντιστροφή λειτουργίας της ροδέλας του ποντικιού

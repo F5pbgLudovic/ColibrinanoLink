@@ -456,3 +456,4 @@ Supprimer les notchs manuels	Smazat ruční notche
 Largeur de rejection (%.0f Hz)…	Šířka potlačení (%.0f Hz)…
 Largeur de rejection : %d Hz	Šířka potlačení: %d Hz
 Largeur de rejection du notch	Šířka potlačení notche
+Inverser le fonctionnement de la molette de la souris	Obrátit funkci kolečka myši

@@ -446,3 +446,4 @@ Supprimer les notchs manuels	Șterge notch-urile manuale
 Largeur de rejection (%.0f Hz)…	Lățime de rejecție (%.0f Hz)…
 Largeur de rejection : %d Hz	Lățime de rejecție: %d Hz
 Largeur de rejection du notch	Lățimea de rejecție a notch-ului
+Inverser le fonctionnement de la molette de la souris	Inversează funcționarea rotiței mouse-ului

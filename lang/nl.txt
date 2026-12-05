@@ -452,3 +452,4 @@ Supprimer les notchs manuels	Handmatige notches verwijderen
 Largeur de rejection (%.0f Hz)…	Onderdrukkingsbreedte (%.0f Hz)…
 Largeur de rejection : %d Hz	Onderdrukkingsbreedte: %d Hz
 Largeur de rejection du notch	Onderdrukkingsbreedte van de notch
+Inverser le fonctionnement de la molette de la souris	Werking van het muiswiel omkeren

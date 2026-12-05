@@ -460,3 +460,4 @@ Supprimer les notchs manuels	Kustuta käsitsi notchid
 Largeur de rejection (%.0f Hz)…	Summutuse laius (%.0f Hz)…
 Largeur de rejection : %d Hz	Summutuse laius: %d Hz
 Largeur de rejection du notch	Notchi summutuse laius
+Inverser le fonctionnement de la molette de la souris	Pööra hiirerulli toimimine ümber

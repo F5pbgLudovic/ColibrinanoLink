@@ -453,3 +453,4 @@ Supprimer les notchs manuels	Eliminar los notchs manuales
 Largeur de rejection (%.0f Hz)…	Ancho de rechazo (%.0f Hz)…
 Largeur de rejection : %d Hz	Ancho de rechazo: %d Hz
 Largeur de rejection du notch	Ancho de rechazo del notch
+Inverser le fonctionnement de la molette de la souris	Invertir el funcionamiento de la rueda del ratón

@@ -457,3 +457,4 @@ Supprimer les notchs manuels	Slett manuelle notcher
 Largeur de rejection (%.0f Hz)…	Sperrebredde (%.0f Hz)…
 Largeur de rejection : %d Hz	Sperrebredde: %d Hz
 Largeur de rejection du notch	Notchens sperrebredde
+Inverser le fonctionnement de la molette de la souris	Snu musehjulets funksjon
