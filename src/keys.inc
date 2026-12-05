@@ -5,6 +5,33 @@ static bool promptNum(const wchar_t* title, const wchar_t* label, double& v, con
     double t = v; std::vector<FormField> F = { FormField::Num(label, &t, -1e12, 1e12, unit) };
     if (!runForm(g_hwnd, title, F)) return false; v = t; return true;
 }
+// Largeur de rejection des notchs manuels : reglette 5 a 500 Hz, appliquee en direct (le spectre et le son changent pendant le reglage)
+#include <commctrl.h>
+static HWND g_nwSld = nullptr, g_nwTxt = nullptr; static bool g_nwOpen = false;
+static void nwUpdate() { int v = (int)SendMessageW(g_nwSld, TBM_GETPOS, 0, 0); g_rx.notchBw = (float)v; SetWindowTextW(g_nwTxt, W(L"Largeur de rejection : %d Hz", v).c_str()); }
+static LRESULT CALLBACK NwProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
+    if (m == WM_HSCROLL && (HWND)lp == g_nwSld) { nwUpdate(); return 0; }
+    if (m == WM_COMMAND && LOWORD(wp) == IDOK) { DestroyWindow(h); return 0; }
+    if (m == WM_CLOSE) { DestroyWindow(h); return 0; }
+    if (m == WM_DESTROY) { g_nwOpen = false; return 0; }
+    return DefWindowProcW(h, m, wp, lp);
+}
+static void notchWidthDlg() {
+    static bool reg = false; if (!reg) { WNDCLASSW wc = {}; wc.lpfnWndProc = NwProc; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"CLNotchW"; wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1); wc.hCursor = LoadCursor(nullptr, IDC_ARROW); RegisterClassW(&wc); INITCOMMONCONTROLSEX ic = { sizeof ic, ICC_BAR_CLASSES }; InitCommonControlsEx(&ic); reg = true; }
+    RECT wr; GetWindowRect(g_hwnd, &wr); int w = 420, hh = 150;
+    HWND d = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_TOPMOST, L"CLNotchW", trw(L"Largeur de rejection du notch").c_str(), WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_VISIBLE, wr.left + 40, wr.bottom - hh - 60, w, hh, g_hwnd, nullptr, GetModuleHandleW(nullptr), nullptr);
+    if (!d) return;
+    HFONT f = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
+    g_nwTxt = CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE, 14, 10, w - 40, 20, d, nullptr, nullptr, nullptr);
+    g_nwSld = CreateWindowW(TRACKBAR_CLASSW, L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | TBS_HORZ | TBS_AUTOTICKS, 10, 34, w - 36, 36, d, nullptr, nullptr, nullptr);
+    HWND ok = CreateWindowW(L"BUTTON", trw(L"OK").c_str(), WS_CHILD | WS_VISIBLE | BS_DEFPUSHBUTTON, w / 2 - 45, 76, 90, 28, d, (HMENU)IDOK, nullptr, nullptr);
+    SendMessageW(g_nwTxt, WM_SETFONT, (WPARAM)f, TRUE); SendMessageW(ok, WM_SETFONT, (WPARAM)f, TRUE);
+    SendMessageW(g_nwSld, TBM_SETRANGE, TRUE, MAKELONG(5, 500)); SendMessageW(g_nwSld, TBM_SETTICFREQ, 50, 0); SendMessageW(g_nwSld, TBM_SETPAGESIZE, 0, 10); SendMessageW(g_nwSld, TBM_SETLINESIZE, 0, 5);
+    SendMessageW(g_nwSld, TBM_SETPOS, TRUE, (LPARAM)clampf(g_rx.notchBw.load(), 5, 500)); nwUpdate(); SetFocus(g_nwSld);
+    g_nwOpen = true; MSG ms;
+    while (g_nwOpen && GetMessageW(&ms, nullptr, 0, 0) > 0) { if (!IsDialogMessageW(d, &ms)) { TranslateMessage(&ms); DispatchMessageW(&ms); } }
+    saveSettings();
+}
 static double freqFromEntry(double e) { return e < 1000.0 ? e * 1e6 : e * 1e3; }   // < 1000 : MHz, sinon kHz
 static void keyQuickTune(double init) {
     double v = init > 0 ? init : g_rxHz / 1e3; if (!promptNum(L"Quick Tune (auto LO)", L"Fréquence (kHz, ou MHz si < 1000)", v, L"")) return;

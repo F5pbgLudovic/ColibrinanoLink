@@ -190,7 +190,7 @@ void Receiver::demodSample(cd y) {
     if (anotchOn.load() && md != M_CW && !wide_) { int t = dnfType.load(); if (t == 0) out = an2_.run(out); else out = fxRun(dnfFx_, dnfFxType_, dnfFxLevel_, dnfFxReset_, false, t, dnfLevel.load(), out); } else dnfFxReset_ = true;
     if (nrOn.load() && !wide_) { int t = nrType.load(); if (t == 0) { double e; double y2 = nr_.run(out, 0.006, e); double am = nrAmount.load(); out = am * y2 + (1.0 - am) * out; } else out = fxRun(nrFx_, nrFxType_, nrFxLevel_, nrFxReset_, true, t, nrLevel.load(), out); } else nrFxReset_ = true;
     // notch manuel
-    if (notchOn.load()) { int nn = notchN.load(); float bw = notchBw.load(); for (int i = 0; i < nn && i < 10; i++) { float f = notchF[i].load(); if (f < 20.f) continue; if (f != lastNF_[i] || bw != lastNBw_) { lastNF_[i] = f; nt10_[i].notch(Fi_, f, std::max(1.0, (double)f / std::max(5.0f, bw))); } out = bq(nt10_[i], nts10_[i], out); } lastNBw_ = bw; }
+    if (notchOn.load()) { int nn = notchN.load(); float bw = notchBw.load(); for (int i = 0; i < nn && i < 10; i++) { float f = notchF[i].load(); if (f < 20.f) continue; int ns = bw >= 60.f ? 3 : 1; double sp = ns == 3 ? bw / 3.0 : 0.0, wk = ns == 3 ? bw / 3.0 : std::max(5.0f, bw); if (f != lastNF_[i] || bw != lastNBw_) { lastNF_[i] = f; for (int k = 0; k < ns; k++) { double fk = std::max(20.0, f + (k - (ns - 1) / 2.0) * sp); nt10_[i * 3 + k].notch(Fi_, fk, std::max(0.3, fk / wk)); } } for (int k = 0; k < ns; k++) out = bq(nt10_[i * 3 + k], nts10_[i * 3 + k], out); } lastNBw_ = bw; }
     // egaliseur 10 bandes
     if (eqOn.load()) {
         static const double fc[10] = { 31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 };

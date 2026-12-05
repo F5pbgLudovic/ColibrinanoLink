@@ -239,7 +239,7 @@ private:
     double afcW_ = 0, afcPh_ = 0;
     // notch audio, egaliseur
     Biquad nt_; BiquadState nts_; float lastNotch_ = -1;
-    Biquad nt10_[10]; BiquadState nts10_[10]; float lastNF_[10]; float lastNBw_ = -1; AutoNotch an2_;
+    Biquad nt10_[30]; BiquadState nts10_[30]; float lastNF_[10]; float lastNBw_ = -1; AutoNotch an2_;
     Biquad eq_[10]; BiquadState eqs_[10]; float lastEq_[10];
     AdaptiveLine nr_{96, 32}, an_{64, 20};
     // reechantillonneur Fi -> audioRate (Hermite)
