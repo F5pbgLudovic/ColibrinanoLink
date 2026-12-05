@@ -39,8 +39,8 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #ifndef APP_VER
-#define APP_VER   L"1.25"
-#define APP_VER_A "1.25"
+#define APP_VER   L"1.26"
+#define APP_VER_A "1.26"
 #endif
 #define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
@@ -424,7 +424,7 @@ static void saveSettings() {
     if (g_wfm) wfmSwap();   // les largeurs ecrites sont celles de FM, pas celles du WFM
     for (int m = 0; m < M_COUNT; m++) { wd(W(L"ubw%d_lo", m).c_str(), g_userBw[m][0]); wd(W(L"ubw%d_hi", m).c_str(), g_userBw[m][1]); }
     wi(L"nrType", g_nrType); wi(L"nrLevel", g_nrLevel); wi(L"dnfType", g_dnfType); wi(L"dnfLevel", g_dnfLevel); wi(L"palette", g_palSel); wi(L"specStyle", g_specStyle); wd(L"gainTarget", g_gainTarget);
-    RECT r; GetWindowRect(g_hwnd, &r); if (!IsIconic(g_hwnd) && !IsZoomed(g_hwnd)) { wi(L"winX", r.left); wi(L"winY", r.top); wi(L"winW", r.right - r.left); wi(L"winH", r.bottom - r.top); }
+    RECT r = {}; if (GetWindowRect(g_hwnd, &r) && !IsIconic(g_hwnd) && !IsZoomed(g_hwnd) && r.left > -30000 && r.right - r.left >= 1000 && r.bottom - r.top >= 640) { wi(L"winX", r.left); wi(L"winY", r.top); wi(L"winW", r.right - r.left); wi(L"winH", r.bottom - r.top); }
     wi(L"zoomed", IsZoomed(g_hwnd) ? 1 : 0);
     WritePrivateProfileStringW(L"General", L"recDir", g_recDir.c_str(), g_ini.c_str()); WritePrivateProfileStringW(L"General", L"lang", g_langCode.c_str(), g_ini.c_str());
     WritePrivateProfileStringW(L"MemHist", nullptr, nullptr, g_ini.c_str());
@@ -2469,6 +2469,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, PWSTR, int nShow) {
     RegisterClassW(&wc);
     auto gi = [&](const wchar_t* k, int d) { return (int)GetPrivateProfileIntW(L"General", k, d, g_ini.c_str()); };
     int wx = gi(L"winX", CW_USEDEFAULT), wy = gi(L"winY", CW_USEDEFAULT), ww = gi(L"winW", 1400), wh = gi(L"winH", 900); if (ww < 1000) ww = 1400; if (wh < 640) wh = 900;
+    if (wx != CW_USEDEFAULT) { POINT tp = { wx + 100, wy + 12 }, tq = { wx + ww - 100, wy + 12 }; if (!MonitorFromPoint(tp, MONITOR_DEFAULTTONULL) && !MonitorFromPoint(tq, MONITOR_DEFAULTTONULL)) { wx = wy = CW_USEDEFAULT; ww = 1400; wh = 900; } }   // position enregistree hors de tout ecran (ecran retire, valeurs corrompues) : fenetre recentree
     g_hwnd = CreateWindowW(wc.lpszClassName, APP_TITLE, WS_OVERLAPPEDWINDOW | WS_VISIBLE, wx, wy, ww, wh, nullptr, nullptr, hi, nullptr);
     ShowWindow(g_hwnd, gi(L"zoomed", 0) ? SW_SHOWMAXIMIZED : nShow);
     g_hrlThr = CreateThread(nullptr, 0, hrlProc, nullptr, 0, nullptr);
