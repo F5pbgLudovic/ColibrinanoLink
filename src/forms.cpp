@@ -26,12 +26,66 @@ bool langLoad(const std::wstring& dir, const std::wstring& code) {
 }
 
 static HFONT uiFont() { static HFONT f = nullptr; if (!f) { LOGFONTW l = {}; l.lfHeight = -15; l.lfWeight = FW_NORMAL; wcscpy_s(l.lfFaceName, L"Segoe UI"); l.lfQuality = CLEARTYPE_QUALITY; f = CreateFontIndirectW(&l); } return f; }
+static int textNeedH(const std::wstring& txt, int w) {   // hauteur d'un texte a la largeur w (retour a la ligne), meme police que les champs
+    HDC dc = GetDC(nullptr); HGDIOBJ o = SelectObject(dc, uiFont()); RECT r = { 0, 0, w, 0 }; DrawTextW(dc, txt.c_str(), -1, &r, DT_WORDBREAK | DT_CALCRECT | DT_LEFT); SelectObject(dc, o); ReleaseDC(nullptr, dc); return r.bottom;
+}
+static int rowsFor(const std::wstring& txt, int w, int rowH) { int hh = textNeedH(trw(txt), w); return std::max(1, (hh + 8 + rowH - 1) / rowH); }
+static bool comboStacked(const FormField& f) {   // un des textes de la liste est plus large que la liste a cote du libelle (270 px) : elle passe sur sa propre ligne
+    HDC dc = GetDC(nullptr); HGDIOBJ o = SelectObject(dc, uiFont()); bool big = false;
+    for (auto& it : f.items) { std::wstring t = trw(it); RECT r = { 0, 0, 0, 0 }; DrawTextW(dc, t.c_str(), -1, &r, DT_SINGLELINE | DT_CALCRECT | DT_NOPREFIX); if (r.right > 236) { big = true; break; } }
+    SelectObject(dc, o); ReleaseDC(nullptr, dc); return big;
+}
+static int fieldRows(const FormField& f, int colW, int labW, int rowH) {   // lignes occupees par un champ : explications, cases, boutons et libelles longs passent a la ligne au lieu d'etre coupes
+    switch (f.type) {
+    case FormField::LABEL: return rowsFor(f.live ? f.live() : f.label, colW - 24, rowH);
+    case FormField::CHECK: return rowsFor(f.label, colW - 16 - 26, rowH);
+    case FormField::BUTTON: return f.red ? 1 : rowsFor(f.label, colW - 16 - 20, rowH);
+    case FormField::COMBO: return comboStacked(f) ? 2 : rowsFor(f.label, labW - 6, rowH);   // liste au texte long : le libelle au-dessus, la liste sur toute la largeur
+    case FormField::NUM: case FormField::TEXT: return rowsFor(f.label, labW - 6, rowH);
+    default: return 1; }
+}
 static void setFont(HWND h) { SendMessageW(h, WM_SETFONT, (WPARAM)uiFont(), TRUE); }
 
 struct FormState { std::vector<FormField>* f; std::vector<HWND> ctl, lab; std::vector<std::vector<HWND>> parts; bool ok = false, done = false; HWND wnd = nullptr; std::vector<std::vector<HWND>> pages; HWND tabc = nullptr; };
 static std::vector<HWND> g_formStack;
 HWND formTop(HWND def) { return g_formStack.empty() ? def : g_formStack.back(); }
 enum { ID_OK = 1, ID_CANCEL = 2, ID_BASE = 100, ID_TABC = 5000 };
+std::wstring g_formAuditDir;   // essai : si defini (COLIBRI_FORMAUDIT), chaque fenetre de reglages est photographiee (une image par onglet), controlee (texte coupe ?) puis fermee
+static void auditShot(HWND h, const std::wstring& file) {
+    RECT r; GetWindowRect(h, &r); int w = r.right - r.left, hh = r.bottom - r.top; HDC sd = GetDC(nullptr); HDC md = CreateCompatibleDC(sd);
+    BITMAPINFO bi = {}; bi.bmiHeader.biSize = sizeof bi.bmiHeader; bi.bmiHeader.biWidth = w; bi.bmiHeader.biHeight = -hh; bi.bmiHeader.biPlanes = 1; bi.bmiHeader.biBitCount = 32; void* bits = nullptr;
+    HBITMAP bm = CreateDIBSection(sd, &bi, DIB_RGB_COLORS, &bits, nullptr, 0); HGDIOBJ old = SelectObject(md, bm); RedrawWindow(h, nullptr, nullptr, RDW_INVALIDATE | RDW_UPDATENOW | RDW_ALLCHILDREN); PrintWindow(h, md, 2);
+    BITMAPFILEHEADER bf = {}; bf.bfType = 0x4D42; bf.bfOffBits = sizeof bf + sizeof bi.bmiHeader; bf.bfSize = bf.bfOffBits + w * hh * 4; bi.bmiHeader.biHeight = -hh;
+    FILE* f = _wfopen(file.c_str(), L"wb"); if (f) { fwrite(&bf, sizeof bf, 1, f); fwrite(&bi.bmiHeader, sizeof bi.bmiHeader, 1, f); fwrite(bits, 4, (size_t)w * hh, f); fclose(f); }
+    SelectObject(md, old); DeleteObject(bm); DeleteDC(md); ReleaseDC(nullptr, sd);
+}
+static void auditForm(FormState& st, const std::wstring& title, bool tabs, int npg) {
+    static int n = 0; n++; std::wstring log = g_formAuditDir + L"\\audit.txt"; FILE* lf = _wfopen(log.c_str(), L"ab, ccs=UTF-8");
+    for (int p = 0; p < (tabs ? npg : 1); p++) {
+        if (tabs) { TabCtrl_SetCurSel(st.tabc, p); for (size_t q = 0; q < st.pages.size(); q++) for (HWND x : st.pages[q]) ShowWindow(x, (int)q == p ? SW_SHOW : SW_HIDE); }
+        for (size_t k = 0; k < st.parts.size(); k++) { if (tabs && (int)p != -1) { bool inPage = false; for (HWND z : st.pages[p]) for (HWND y : st.parts[k]) if (y && y == z) inPage = true; if (!inPage) continue; }
+            for (HWND y : st.parts[k]) { if (!y) continue; wchar_t cls[16] = {}, tx[1024] = {}; GetClassNameW(y, cls, 16); GetWindowTextW(y, tx, 1024); if (!tx[0]) continue; bool btn = !_wcsicmp(cls, L"Button"), sta = !_wcsicmp(cls, L"Static"); if (!btn && !sta) continue;
+                RECT cr; GetClientRect(y, &cr); LONG sty = GetWindowLongW(y, GWL_STYLE); int w = cr.right - (btn ? ((sty & BS_TYPEMASK) == BS_AUTOCHECKBOX ? 22 : 12) : 0), need = textNeedH(tx, w), have = cr.bottom - (btn ? 4 : 0);
+                if (need > have && lf) fwprintf(lf, L"COUPE: [%s] onglet %d : besoin %d px, dispo %d px : %.70s\r\n", title.c_str(), p, need, have, tx); } }
+        wchar_t nm[MAX_PATH]; swprintf(nm, MAX_PATH, L"%s\\form%02d_tab%d.bmp", g_formAuditDir.c_str(), n, p); auditShot(st.wnd, nm);
+        if (lf) fwprintf(lf, L"IMAGE: %s = %s (onglet %d)\r\n", nm, title.c_str(), p);
+    }
+    if (lf) fclose(lf);
+}
+static BOOL CALLBACK auditChildProc(HWND y, LPARAM lp) {   // controle d'un enfant : texte plus haut que son cadre = coupe
+    FILE* lf = (FILE*)lp; wchar_t cls[16] = {}, tx[1024] = {}; GetClassNameW(y, cls, 16); GetWindowTextW(y, tx, 1024); if (!tx[0]) return TRUE;
+    bool btn = !_wcsicmp(cls, L"Button"), sta = !_wcsicmp(cls, L"Static"); if (!btn && !sta) return TRUE; LONG sty = GetWindowLongW(y, GWL_STYLE); if (btn && (sty & BS_TYPEMASK) == BS_OWNERDRAW) return TRUE;
+    RECT cr; GetClientRect(y, &cr); int w = cr.right - (btn ? ((sty & BS_TYPEMASK) == BS_AUTOCHECKBOX ? 22 : 12) : 0), need = textNeedH(tx, w), have = cr.bottom - (btn ? 4 : 0); HWND ph = GetParent(y); wchar_t pt[128] = {}; GetWindowTextW(ph, pt, 128);
+    if (btn && !(sty & BS_MULTILINE)) { RECT sr = { 0, 0, 0, 0 }; HDC dc = GetDC(nullptr); HGDIOBJ o = SelectObject(dc, uiFont()); DrawTextW(dc, tx, -1, &sr, DT_SINGLELINE | DT_CALCRECT | DT_NOPREFIX); SelectObject(dc, o); ReleaseDC(nullptr, dc); if (sr.right > cr.right - 10 && lf) fwprintf(lf, L"COUPE: [%s] bouton trop etroit (%d px pour %d px) : %.70s\r\n", pt, (int)cr.right, (int)sr.right, tx); }
+    if (need > have && lf) fwprintf(lf, L"COUPE: [%s] besoin %d px, dispo %d px : %.70s\r\n", pt, need, have, tx);
+    return TRUE;
+}
+void auditWindow(HWND h, const std::wstring& title) {   // fenetres annexes (egaliseur, memoires, bandes, clavier, couleurs) : controle + photo
+    static int n = 50; n++; std::wstring log = g_formAuditDir + L"\\audit.txt"; FILE* lf = _wfopen(log.c_str(), L"ab, ccs=UTF-8");
+    EnumChildWindows(h, auditChildProc, (LPARAM)lf);
+    wchar_t nm[MAX_PATH]; swprintf(nm, MAX_PATH, L"%s\\form%02d_%s.bmp", g_formAuditDir.c_str(), n, title.c_str()); auditShot(h, nm);
+    if (lf) { fwprintf(lf, L"IMAGE: %s = %s\r\n", nm, title.c_str()); fclose(lf); }
+}
 
 static std::wstring fmtNum(double v) { wchar_t b[64]; if (v == floor(v) && fabs(v) < 1e15) swprintf(b, 64, L"%.0f", v); else swprintf(b, 64, L"%.6g", v); std::wstring s = b; for (auto& c : s) if (c == L'.') c = L','; return s; }
 static double parseNum(const wchar_t* t) { std::wstring s = t; for (auto& c : s) if (c == L',') c = L'.'; return wcstod(s.c_str(), nullptr); }
@@ -128,6 +182,7 @@ static LRESULT CALLBACK FormProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
 
 bool g_formAtOn = false; int g_formAtX = 0, g_formAtY = 0;
 bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) {
+    if (!g_formAuditDir.empty()) { FILE* d = _wfopen((g_formAuditDir + L"\\dbg.txt").c_str(), L"ab"); if (d) { fwprintf(d, L"runForm %s\n", title.c_str()); fclose(d); } }
     static bool reg = false;
     if (!reg) { WNDCLASSW wc = {}; wc.lpfnWndProc = FormProc; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"CLForm"; wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1); wc.hCursor = LoadCursor(nullptr, IDC_ARROW); RegisterClassW(&wc); reg = true; }
     INITCOMMONCONTROLSEX ic = { sizeof ic, ICC_STANDARD_CLASSES | ICC_TAB_CLASSES }; InitCommonControlsEx(&ic);
@@ -140,7 +195,8 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
     std::vector<int> colOf(F.size(), 0), rowOf(F.size(), 0), pageOf(F.size(), 0), span(F.size(), 1); int col = 0, row = 0, pg = 0, npg = 0, maxCol = 0; std::vector<std::wstring> pageNames;
     for (size_t k = 0; k < F.size(); k++) {
         if (F[k].type == FormField::TAB) { maxCol = std::max(maxCol, col); col = 0; row = 0; if (npg > 0 || k > 0) pg++; npg = pg + 1; pageNames.resize(npg); pageNames[pg] = F[k].label; pageOf[k] = pg; continue; }
-        if (row >= rowsPerCol || (F[k].type == FormField::SECTION && row > rowsPerCol - 4 && row > 0)) { col++; row = 0; } colOf[k] = col; rowOf[k] = row; pageOf[k] = pg; span[k] = (F[k].type == FormField::LABEL && !F[k].live && trw(F[k].label).size() > 66) ? 2 : 1; row += span[k]; }
+        span[k] = fieldRows(F[k], colW, labW, rowH);   // nombre de lignes reellement necessaires : le texte n'est plus coupe
+        if (row + span[k] > rowsPerCol || (F[k].type == FormField::SECTION && row > rowsPerCol - 4 && row > 0)) { col++; row = 0; } colOf[k] = col; rowOf[k] = row; pageOf[k] = pg; row += span[k]; }
     maxCol = std::max(maxCol, col); ncol = maxCol + 1; int usedRows = 0; for (size_t k = 0; k < F.size(); k++) if (F[k].type != FormField::TAB) usedRows = std::max(usedRows, rowOf[k] + span[k]);
     int cw = ncol * colW + 16, ch = top + usedRows * rowH + 70;
     RECT pr = { 0, 0, 800, 600 }; if (parent) GetWindowRect(parent, &pr);
@@ -161,19 +217,19 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
         if (F[k].type == FormField::TAB) continue; int x = 8 + colOf[k] * colW, y = top + rowOf[k] * rowH; HWND c = nullptr, l = nullptr, ex = nullptr;
         switch (F[k].type) {
         case FormField::SECTION: l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, colW - 16, 22, h, nullptr, nullptr, nullptr); { LOGFONTW lf = {}; lf.lfHeight = -16; lf.lfWeight = FW_BOLD; wcscpy_s(lf.lfFaceName, L"Segoe UI"); SendMessageW(l, WM_SETFONT, (WPARAM)CreateFontIndirectW(&lf), TRUE); } ex = l; l = nullptr; break;
-        case FormField::LABEL: l = CreateWindowW(L"STATIC", F[k].live ? F[k].live().c_str() : F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, colW - 16, 22 * span[k] - 2, h, nullptr, nullptr, nullptr); st.lab[k] = l; break;
+        case FormField::LABEL: l = CreateWindowW(L"STATIC", F[k].live ? F[k].live().c_str() : F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, colW - 16, rowH * span[k] - 6, h, nullptr, nullptr, nullptr); st.lab[k] = l; break;
         case FormField::NUM: case FormField::TEXT: {
-            l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, labW, 22, h, nullptr, nullptr, nullptr);
+            l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, labW, rowH * span[k] - 6, h, nullptr, nullptr, nullptr);
             std::wstring v = F[k].type == FormField::NUM ? (F[k].d ? fmtNum(*F[k].d) : L"") : L"";
             if (F[k].type == FormField::TEXT && F[k].sa) { int n = MultiByteToWideChar(CP_UTF8, 0, F[k].sa->c_str(), -1, nullptr, 0); v.assign(n ? n - 1 : 0, 0); MultiByteToWideChar(CP_UTF8, 0, F[k].sa->c_str(), -1, &v[0], n); }
             c = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", v.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, x + labW, y + 1, ctlW, 24, h, nullptr, nullptr, nullptr);
             if (!F[k].hint.empty()) { HWND hh = CreateWindowW(L"STATIC", F[k].hint.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x + labW + ctlW + 6, y + 4, 90, 22, h, nullptr, nullptr, nullptr); setFont(hh); ex = hh; }
             break; }
-        case FormField::BUTTON: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | (F[k].red ? BS_OWNERDRAW : BS_PUSHBUTTON), x, y, colW - 16, 25, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); break;
-        case FormField::CHECK: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTOCHECKBOX, x, y + 2, colW - 16, 24, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); SendMessageW(c, BM_SETCHECK, (F[k].b && *F[k].b) ? BST_CHECKED : BST_UNCHECKED, 0); break;
+        case FormField::BUTTON: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_MULTILINE | (F[k].red ? BS_OWNERDRAW : BS_PUSHBUTTON), x, y, colW - 16, rowH * span[k] - 3, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); break;
+        case FormField::CHECK: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTOCHECKBOX | BS_MULTILINE, x, y + 2, colW - 16, rowH * span[k] - 4, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); SendMessageW(c, BM_SETCHECK, (F[k].b && *F[k].b) ? BST_CHECKED : BST_UNCHECKED, 0); break;
         case FormField::COMBO: {
-            l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, labW, 22, h, nullptr, nullptr, nullptr);
-            c = CreateWindowW(L"COMBOBOX", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | CBS_DROPDOWNLIST | WS_VSCROLL, x + labW, y, ctlW + 80, 300, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr);
+            l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, labW, rowH * span[k] - 6, h, nullptr, nullptr, nullptr);
+            c = CreateWindowW(L"COMBOBOX", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | CBS_DROPDOWNLIST | WS_VSCROLL, comboStacked(F[k]) ? x : x + labW, comboStacked(F[k]) ? y + 26 : y, comboStacked(F[k]) ? colW - 16 : ctlW + 80, 300, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr);
             for (auto& it : F[k].items) { std::wstring ti = trw(it); SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)ti.c_str()); }
             SendMessageW(c, CB_SETCURSEL, F[k].i ? *F[k].i : 0, 0); break; }
         }
@@ -187,6 +243,7 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
     HWND bc = CreateWindowW(L"BUTTON", L"Annuler", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, cw - 100, by, 90, 30, h, (HMENU)ID_CANCEL, nullptr, nullptr); setFont(bc);
     if (parent) EnableWindow(parent, FALSE);
     formApplyEnabled(&st); ShowWindow(h, SW_SHOW); UpdateWindow(h); SetTimer(h, 77, 300, nullptr);
+    if (!g_formAuditDir.empty()) { auditForm(st, title, tabs, npg); st.done = true; }
     MSG msg;
     while (!st.done && GetMessageW(&msg, nullptr, 0, 0)) { if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
     if (parent) EnableWindow(parent, TRUE);
@@ -223,13 +280,14 @@ void runMemDialog(HWND parent, std::vector<MemItem>& mems, const std::function<M
     HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLMem", L"Mémoires de fréquences", WS_POPUP | WS_CAPTION | WS_SYSMENU, pr.left + 60, pr.top + 60, wr.right - wr.left, wr.bottom - wr.top, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
     SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st);
     st.list = CreateWindowExW(WS_EX_CLIENTEDGE, L"LISTBOX", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | LBS_NOTIFY | WS_TABSTOP, 8, 8, 504, 340, h, (HMENU)M_LIST, nullptr, nullptr); setFont(st.list);
-    HWND l = CreateWindowW(L"STATIC", L"Nom de la nouvelle mémoire :", WS_CHILD | WS_VISIBLE, 8, 358, 200, 22, h, nullptr, nullptr, nullptr); setFont(l);
+    HWND l = CreateWindowW(L"STATIC", L"Nom de la nouvelle mémoire :", WS_CHILD | WS_VISIBLE, 8, 349, 200, 40, h, nullptr, nullptr, nullptr); setFont(l);
     st.name = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, 212, 355, 300, 24, h, (HMENU)M_NAME, nullptr, nullptr); setFont(st.name);
-    auto btn = [&](const wchar_t* t, int id, int x) { HWND b = CreateWindowW(L"BUTTON", t, WS_CHILD | WS_VISIBLE | WS_TABSTOP, x, 395, 118, 32, h, (HMENU)(INT_PTR)id, nullptr, nullptr); setFont(b); };
+    auto btn = [&](const wchar_t* t, int id, int x) { HWND b = CreateWindowW(L"BUTTON", t, WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_MULTILINE, x, 393, 118, 40, h, (HMENU)(INT_PTR)id, nullptr, nullptr); setFont(b); };
     btn(L"Rappeler", M_RECALL, 8); btn(L"Ajouter l'actuelle", M_ADD, 132); btn(L"Supprimer", M_DEL, 256); btn(L"Fermer", M_CLOSE, 394);
     fillList(&st);
     if (parent) EnableWindow(parent, FALSE);
     ShowWindow(h, SW_SHOW);
+    if (!g_formAuditDir.empty()) { auditWindow(h, L"Memoires"); PostMessageW(h, WM_CLOSE, 0, 0); }
     MSG msg; while (!st.done && GetMessageW(&msg, nullptr, 0, 0)) { if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
     if (parent) EnableWindow(parent, TRUE);
     DestroyWindow(h); if (parent) SetForegroundWindow(parent);
@@ -284,6 +342,7 @@ bool runEqDialog(HWND parent, bool& on, double gains[10], const wchar_t* const n
     HWND bc = CreateWindowW(L"BUTTON", L"Annuler", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, cw - 100, by, 90, 30, h, (HMENU)EQ_CANCEL, nullptr, nullptr); setFont(bc);
     if (parent) EnableWindow(parent, FALSE);
     ShowWindow(h, SW_SHOW); UpdateWindow(h);
+    if (!g_formAuditDir.empty()) { auditWindow(h, L"Egaliseur"); PostMessageW(h, WM_CLOSE, 0, 0); }
     MSG msg;
     while (!st.done && GetMessageW(&msg, nullptr, 0, 0)) { if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
     if (parent) EnableWindow(parent, TRUE);
@@ -295,3 +354,8 @@ bool runEqDialog(HWND parent, bool& on, double gains[10], const wchar_t* const n
 #include "fmgr.inc"
 
 #include "fkeypad.inc"
+
+void auditKeypadList() {   // essai (COLIBRI_FORMAUDIT) : liste des frequences recentes avec quelques lignes
+    std::vector<KeypadMem> hist(3); for (int i = 0; i < 3; i++) { hist[i].hz = 7074000.0 + i * 1000; hist[i].mode = 1; hist[i].t = 1780000000LL + i * 60; }
+    static int am = 0; KeypadHost kh; kh.mem = &hist; kh.autoMin = &am; kh.text = [](const KeypadMem& e) { wchar_t b[64]; swprintf(b, 64, L"%.0f kHz  USB", e.hz / 1000); return std::wstring(b); }; kh.storeNow = [] {}; KeypadMem rc; runMemList(nullptr, kh, rc, 100, 100);
+}

@@ -127,7 +127,7 @@ double Receiver::fxRun(std::unique_ptr<FxCore>& core, int& cur, int& curLvl, boo
 
 void Receiver::demodSample(cd y) {
     const int md = mode.load();
-    if (conj_) y = std::conj(y);
+    if (conj_ != sbSwap.load()) y = std::conj(y);
     // AFC : correction lente de frequence (alimentee par la PLL du SAM)
     if (afcOn.load() && md == M_SAM) { y *= cd(cos(-afcPh_), sin(-afcPh_)); afcPh_ += afcW_; if (afcPh_ > PI) afcPh_ -= 2 * PI; else if (afcPh_ < -PI) afcPh_ += 2 * PI; }
     // decalage vers le centre de la bande passante

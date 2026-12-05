@@ -65,7 +65,7 @@ void runFreqMgr(HWND parent, std::vector<MgrBand>& bands, const std::vector<std:
     SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st);
     st.list = CreateWindowExW(WS_EX_CLIENTEDGE, WC_LISTVIEWW, L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS, 8, 8, cw - 16, ch - 120, h, (HMENU)FM_LIST, nullptr, nullptr);
     ListView_SetExtendedListViewStyle(st.list, LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
-    const wchar_t* cn[6] = { L"Nom", L"Début", L"Fin", L"Accord", L"Mode", L"Pas" }; int cwid[6] = { 90, 110, 110, 110, 70, 80 };
+    const wchar_t* cn[6] = { L"Nom", L"Début", L"Fin", L"Accord", L"Mode", L"Pas" }; int cwid[6] = { 90, 110, 110, 110, 110, 80 };
     for (int i = 0; i < 6; i++) { LVCOLUMNW c = {}; c.mask = LVCF_TEXT | LVCF_WIDTH; std::wstring cnt = trw(cn[i]); c.pszText = (LPWSTR)cnt.c_str(); c.cx = cwid[i]; SendMessageW(st.list, LVM_INSERTCOLUMNW, i, (LPARAM)&c); }
     SendMessageW(st.list, WM_SETFONT, (WPARAM)uiFont(), TRUE);
     int y = ch - 104; int xs[6] = { 8, 100, 214, 328, 442, 520 }, ws[6] = { 88, 110, 110, 110, 74, 100 };
@@ -74,11 +74,12 @@ void runFreqMgr(HWND parent, std::vector<MgrBand>& bands, const std::vector<std:
         int k = i < 4 ? i : 4; HWND e = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, xs[i], y, ws[i], 24, h, (HMENU)(INT_PTR)(FM_ED0 + k), nullptr, nullptr); setFont(e); st.ed[k] = e;
     }
     const wchar_t* bt[7] = { L"Ajouter", L"Insérer", L"Remplacer", L"Monter", L"Descendre", L"Supprimer", L"Tout supprimer" }; int bid[7] = { FM_ADD, FM_INS, FM_REP, FM_UP, FM_DOWN, FM_DEL, FM_DELALL };
-    for (int i = 0; i < 7; i++) { HWND b = CreateWindowW(L"BUTTON", bt[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 8 + i * 88, y + 40, 82, 28, h, (HMENU)(INT_PTR)bid[i], nullptr, nullptr); setFont(b); }
+    for (int i = 0; i < 7; i++) { HWND b = CreateWindowW(L"BUTTON", bt[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON | BS_MULTILINE, 8 + i * 88, y + 38, 82, 36, h, (HMENU)(INT_PTR)bid[i], nullptr, nullptr); setFont(b); }
     HWND bc = CreateWindowW(L"BUTTON", L"Close", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON, cw - 90, y + 40, 82, 28, h, (HMENU)FM_CLOSE, nullptr, nullptr); setFont(bc);
     for (int i = 0; i < 5; i++) if (st.ed[i]) setFont(st.ed[i]);
     fmFill(&st); if (!bands.empty()) { ListView_SetItemState(st.list, 0, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED); } else if (current) fmToFields(&st, current());
     ShowWindow(h, SW_SHOW); UpdateWindow(h);
+    if (!g_formAuditDir.empty()) { auditWindow(h, L"Bandes"); PostMessageW(h, WM_CLOSE, 0, 0); }
     MSG msg; while (!st.done && GetMessageW(&msg, nullptr, 0, 0)) { if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
     DestroyWindow(h); if (parent) SetForegroundWindow(parent);
 }

@@ -64,6 +64,7 @@ static bool runMemList(HWND parent, KeypadHost& host, KeypadMem& chosen, int px,
     for (int i = 0; i < 4; i++) { HWND b = CreateWindowW(L"BUTTON", bt[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 10 + i * 104, ch - 50, 98, 32, h, (HMENU)(INT_PTR)bid[i], nullptr, nullptr); setFont(b); }
     mlFill(&st); if (!host.mem->empty()) SendMessageW(st.list, LB_SETCURSEL, 0, 0);
     if (parent) EnableWindow(parent, FALSE); ShowWindow(h, SW_SHOW); UpdateWindow(h);
+    if (!g_formAuditDir.empty()) { auditWindow(h, L"ListeMemoires"); PostMessageW(h, WM_CLOSE, 0, 0); }
     MSG msg; while (!st.done && GetMessageW(&msg, nullptr, 0, 0)) { if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
     if (parent) EnableWindow(parent, TRUE); DestroyWindow(h);
     if (st.result == 1) { chosen = st.chosen; return true; } return false;
@@ -115,6 +116,7 @@ int runFreqKeypad(HWND parent, double startHz, KeypadHost& host, double& outHz, 
     HWND ok = CreateWindowW(L"BUTTON", L"OK", WS_CHILD | WS_VISIBLE | BS_DEFPUSHBUTTON, pad + 2 * (kw + gap), y, kw, 42, h, (HMENU)KP_OK, nullptr, nullptr); setFont(ok);
     kpRefresh(&st);
     if (parent) EnableWindow(parent, FALSE); ShowWindow(h, SW_SHOW); UpdateWindow(h); SetFocus(ok);
+    if (!g_formAuditDir.empty()) { auditWindow(h, L"Clavier"); PostMessageW(h, WM_CLOSE, 0, 0); }
     MSG msg;
     while (!st.done && GetMessageW(&msg, nullptr, 0, 0)) {
         if (msg.message == WM_CHAR && (msg.hwnd == h || GetParent(msg.hwnd) == h)) {            // clavier du PC : chiffres, point, virgule, retour arriere

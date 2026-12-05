@@ -174,7 +174,8 @@ public:
     // ---- parametres (modifiables depuis l'interface) ----
     std::atomic<double> offsetHz{0};           // frequence d'ecoute - centre affiche
     std::atomic<int> mode{M_USB};
-    std::atomic<bool> invert{false};           // inversion de spectre (miroir, echange I/Q)
+    std::atomic<bool> sbSwap{false};           // echange USB/LSB a la demodulation (SDRplay : I/Q de sens oppose)
+    std::atomic<bool> invert{false};          // inversion de spectre (miroir, echange I/Q)
     std::atomic<float> bwLo{300}, bwHi{2700};  // bande passante (distance a la porteuse) ; AM/SAM/FM : demi-largeur = bwHi
     std::atomic<float> ifShift{0};             // decalage de la bande passante (Hz)
     std::atomic<int> agcMode{2};               // 0 off, 1 rapide, 2 moyen, 3 lent

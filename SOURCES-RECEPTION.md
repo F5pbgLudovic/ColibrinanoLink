@@ -116,5 +116,33 @@ Pour toutes les sources non-ColibriNANO : pas de mode FI ; l'accord suit la **Sy
 
 ---
 
+
+## SDRplay RSP (essai / trial, 1.22)
+
+### FR
+**Ce qu'il faut**
+- Un SDRplay **RSP1, RSP1A, RSP1B, RSP2, RSPduo ou RSPdx**, branché en USB (câble direct, sans hub).
+- Le pilote officiel **« SDRplay API »** (version **3.14 ou 3.15**) de SDRplay, qui installe aussi le **service** `sdrplay_api` et fait **accepter la licence de SDRplay** : https://sdrplay.com/download/hardware-api-windows/ . ColibrinanoLink **ne fournit ni l'API ni le service** : SDRplay l'exige (un seul service, installé par leur installateur).
+- Choisir **Options > Réglages > Clé > Source de réception > SDRplay**, puis **Start**.
+
+**Aide intégrée** : si l'API manque, est trop ancienne, si le service ne répond pas ou si aucun RSP n'est libre, le logiciel l'explique et propose d'ouvrir la page officielle. Après le clic sur « Download », il surveille le dossier **Téléchargements** (10 minutes), retrouve l'installateur SDRplay, **vérifie sa signature numérique**, puis propose de le lancer : c'est l'installateur de SDRplay qui affiche la licence.
+
+**Fonctionnement** : pas de mode FI ; l'accord suit la **Sync** ; gain par la **CAG de l'API** (5 Hz) ou LNA + réduction de gain FI (Réglages) ; case « échanger USB et LSB » si le sens est inversé ; compteur « trous audio » dans le titre (les RSP livrent leurs paquets par rafales).
+
+**État** : essai, non validé sur tous les modèles. Retours bienvenus : **f5pbg29@gmail.com** (Options > Réglages > Diagnostic > Exporter le journal).
+
+### EN
+**What you need**
+- An SDRplay **RSP1, RSP1A, RSP1B, RSP2, RSPduo or RSPdx** on USB (direct cable, no hub).
+- The official **"SDRplay API"** driver (version **3.14 or 3.15**) from SDRplay, which also installs the `sdrplay_api` **service** and makes you **accept SDRplay's licence**: https://sdrplay.com/download/hardware-api-windows/ . ColibrinanoLink **supplies neither the API nor the service**: SDRplay requires it (a single service, installed by their installer).
+- Select **Options > Settings > Key > Reception source > SDRplay**, then **Start**.
+
+**Built-in help**: if the API is missing, too old, if the service does not answer or no RSP is free, the program explains it and offers to open the official page. After you click "Download", it watches your **Downloads** folder (10 minutes), finds the SDRplay installer, **checks its digital signature**, then offers to launch it: SDRplay's own installer shows the licence.
+
+**Operation**: no IF mode; tuning follows **Sync**; gain from the **API AGC** (5 Hz) or LNA + IF gain reduction (Settings); "swap USB and LSB" box if the sideband is reversed; "audio holes" counter in the title (RSPs deliver packets in bursts).
+
+**Status**: trial, not validated on every model. Reports welcome: **f5pbg29@gmail.com** (Options > Settings > Diagnostic > Export the log).
+---
+
 ## Rapport d'essai / Test report
 Options > Réglages > Diagnostic > **Exporter le journal** → fichier dans `Documents\ColibrinanoLink`, à envoyer à **f5pbg29@gmail.com** avec : la source choisie, la station écoutée (fréquence, mode), ce qui est normal ou non (son, niveau, spectre à l'endroit ou inversé, effet du gain). / Export the log, send it with the chosen source, the station listened to, and what is normal or not.
