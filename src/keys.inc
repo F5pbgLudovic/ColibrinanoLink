@@ -5,7 +5,7 @@ static bool promptNum(const wchar_t* title, const wchar_t* label, double& v, con
     double t = v; std::vector<FormField> F = { FormField::Num(label, &t, -1e12, 1e12, unit) };
     if (!runForm(g_hwnd, title, F)) return false; v = t; return true;
 }
-// Largeur de rejection des notchs manuels : reglette 5 a 500 Hz, appliquee en direct (le spectre et le son changent pendant le reglage)
+// Largeur de rejection des notchs manuels : reglette 10 a 1000 Hz, appliquee en direct (le spectre et le son changent pendant le reglage)
 #include <commctrl.h>
 static HWND g_nwSld = nullptr, g_nwTxt = nullptr; static bool g_nwOpen = false;
 static void nwUpdate() { int v = (int)SendMessageW(g_nwSld, TBM_GETPOS, 0, 0); g_rx.notchBw = (float)v; SetWindowTextW(g_nwTxt, W(L"Largeur de rejection : %d Hz", v).c_str()); }
@@ -26,8 +26,8 @@ static void notchWidthDlg() {
     g_nwSld = CreateWindowW(TRACKBAR_CLASSW, L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | TBS_HORZ | TBS_AUTOTICKS, 10, 34, w - 36, 36, d, nullptr, nullptr, nullptr);
     HWND ok = CreateWindowW(L"BUTTON", trw(L"OK").c_str(), WS_CHILD | WS_VISIBLE | BS_DEFPUSHBUTTON, w / 2 - 45, 76, 90, 28, d, (HMENU)IDOK, nullptr, nullptr);
     SendMessageW(g_nwTxt, WM_SETFONT, (WPARAM)f, TRUE); SendMessageW(ok, WM_SETFONT, (WPARAM)f, TRUE);
-    SendMessageW(g_nwSld, TBM_SETRANGE, TRUE, MAKELONG(5, 500)); SendMessageW(g_nwSld, TBM_SETTICFREQ, 50, 0); SendMessageW(g_nwSld, TBM_SETPAGESIZE, 0, 10); SendMessageW(g_nwSld, TBM_SETLINESIZE, 0, 5);
-    SendMessageW(g_nwSld, TBM_SETPOS, TRUE, (LPARAM)clampf(g_rx.notchBw.load(), 5, 500)); nwUpdate(); SetFocus(g_nwSld);
+    SendMessageW(g_nwSld, TBM_SETRANGE, TRUE, MAKELONG(10, 1000)); SendMessageW(g_nwSld, TBM_SETTICFREQ, 100, 0); SendMessageW(g_nwSld, TBM_SETPAGESIZE, 0, 50); SendMessageW(g_nwSld, TBM_SETLINESIZE, 0, 10);
+    SendMessageW(g_nwSld, TBM_SETPOS, TRUE, (LPARAM)clampf(g_rx.notchBw.load(), 10, 1000)); nwUpdate(); SetFocus(g_nwSld);
     g_nwOpen = true; MSG ms;
     while (g_nwOpen && GetMessageW(&ms, nullptr, 0, 0) > 0) { if (!IsDialogMessageW(d, &ms)) { TranslateMessage(&ms); DispatchMessageW(&ms); } }
     saveSettings();

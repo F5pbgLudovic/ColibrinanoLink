@@ -81,6 +81,35 @@ struct Biquad {
 struct BiquadState { double z1 = 0, z2 = 0; };
 static inline double bq(const Biquad& c, BiquadState& s, double x) { double y = c.b0 * x + s.z1; s.z1 = c.b1 * x - c.a1 * y + s.z2; s.z2 = c.b2 * x - c.a2 * y; return y; }
 
+// ---------- notch manuel : coupe-bande Tchebychev II (inverse) a bords raides, 70 dB de rejection sur [f-bw/2 ; f+bw/2], passe-tout ailleurs ----------
+// Prototype analogique passe-bas (bord de rejection 1) transpose en coupe-bande puis transformation bilineaire. Pas de FFT : aucun retard de bloc,
+// seul le retard de groupe du filtre (quelques ms au bord de la bande coupee, nul loin du notch). Renvoie le nombre de cellules biquad (n/2 * 2).
+static inline int notchDesign(double fs, double f, double bw, Biquad* out) {
+    typedef std::complex<double> C;
+    int n = bw < 30 ? 4 : bw < 250 ? 6 : 8;
+    double f1 = std::max(4.0, f - bw / 2), f2 = std::min(0.47 * fs, f + bw / 2); if (f2 < f1 + 1) f2 = f1 + 1;
+    const double K = 2 * fs, w1 = K * tan(PI * f1 / fs), w2 = K * tan(PI * f2 / fs), B = w2 - w1, w02 = w1 * w2;
+    const double v = asinh(sqrt(1e7 - 1.0)) / n; int cnt = 0;
+    for (int k = 1; k <= n / 2; k++) {
+        double th = (2 * k - 1) * PI / (2 * n), zk = 1.0 / cos(th);
+        C p = 1.0 / C(-sinh(v) * sin(th), cosh(v) * cos(th));
+        C r = std::sqrt(B * B - 4.0 * p * p * w02); C S[2] = { (B + r) / (2.0 * p), (B - r) / (2.0 * p) };
+        if (fabs(S[1].imag()) > fabs(S[0].imag())) std::swap(S[0], S[1]);
+        double R = sqrt(B * B + 4 * zk * zk * w02), wz[2] = { (B + R) / (2 * zk), fabs(B - R) / (2 * zk) };   // zeros a +-j wz
+        for (int j = 0; j < 2; j++) {
+            C zp = (K + S[j]) / (K - S[j]); double cphi = (K * K - wz[j] * wz[j]) / (K * K + wz[j] * wz[j]);
+            Biquad& q = out[cnt++]; double g = (1 + (-2 * zp.real()) + std::norm(zp)) / (2 - 2 * cphi);
+            q.a1 = -2 * zp.real(); q.a2 = std::norm(zp); q.b0 = g; q.b1 = -2 * cphi * g; q.b2 = g;
+        }
+    }
+    return cnt;
+}
+static inline double notchMag(const Biquad* q, int n, double fs, double f) {
+    double w = 2 * PI * f / fs; std::complex<double> e1(cos(-w), sin(-w)), e2 = e1 * e1; double m = 1;
+    for (int i = 0; i < n; i++) { std::complex<double> nu = q[i].b0 + q[i].b1 * e1 + q[i].b2 * e2, de = 1.0 + q[i].a1 * e1 + q[i].a2 * e2; m *= std::abs(nu) / std::max(1e-30, std::abs(de)); }
+    return m;
+}
+
 
 // ---------- notch automatique (annulation de battements) ----------
 // Analyse FFT 8192 points (6 Hz) toutes les 21 ms. Une raie est retenue si elle est (1) etroite, (2) nettement au-dessus du fond voisin et
@@ -186,7 +215,7 @@ public:
     std::atomic<bool> agcAuto{false}; std::atomic<float> agcSnrDb{28}, agcAutoDb{-100};   // CAG auto : seuil = fond de bruit + S/N (comme ExpertSDR3)       // seuil (dBFS) : gain maximal limite
     std::atomic<float> volume{0.7f};
     std::atomic<bool> notchOn{false}; std::atomic<float> notchHz{1000};
-    std::atomic<float> notchF[10]; std::atomic<int> notchN{0}; std::atomic<float> notchBw{50};   // jusqu'a 10 notchs manuels
+    std::atomic<float> notchF[20]; std::atomic<int> notchN{0}; std::atomic<float> notchBw{50};   // jusqu'a 20 notchs manuels
     std::atomic<bool> nbRfOn{false}, nbIfOn{false}; std::atomic<float> nbLevel{6}, nbIfLevel{6};
     std::atomic<int> nrType{0}, nrLevel{5}, dnfType{0}, dnfLevel{5};     // type de DNR (0 = ALE d'origine, 1 IA, 2 Wiener, 3 MMSE-LSA) et de DNF (0 = AutoNotch d'origine, 1 d'origine SDRLink, 2 adaptatif, 3 spectral) ; niveaux 1 a 10
     std::atomic<float> nrDelayMs{0}, dnfDelayMs{0};                     // retard theorique des types actifs (ms)
@@ -239,7 +268,7 @@ private:
     double afcW_ = 0, afcPh_ = 0;
     // notch audio, egaliseur
     Biquad nt_; BiquadState nts_; float lastNotch_ = -1;
-    Biquad nt10_[30]; BiquadState nts10_[30]; float lastNF_[10]; float lastNBw_ = -1; AutoNotch an2_;
+    Biquad nt10_[160]; BiquadState nts10_[160]; int ntN_[20] = {}; float lastNF_[20]; float lastNBw_ = -1; double lastNFi_ = 0; AutoNotch an2_;
     Biquad eq_[10]; BiquadState eqs_[10]; float lastEq_[10];
     AdaptiveLine nr_{96, 32}, an_{64, 20};
     // reechantillonneur Fi -> audioRate (Hermite)

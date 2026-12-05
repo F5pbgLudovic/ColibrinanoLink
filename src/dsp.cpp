@@ -8,7 +8,8 @@ typedef std::complex<double> cd;
 Receiver::Receiver() {
     ring_.assign(1 << 19, std::complex<float>(0, 0));
     afRing_.assign(1 << 16, 0.0f);
-    for (int i = 0; i < 10; i++) { eqDb[i] = 0.0f; lastEq_[i] = -999; notchF[i] = 0.f; lastNF_[i] = -1.f; }
+    for (int i = 0; i < 10; i++) { eqDb[i] = 0.0f; lastEq_[i] = -999; notchF[i] = 0.f; }
+    for (int i = 0; i < 20; i++) { notchF[i] = 0.f; lastNF_[i] = -1.f; }
     setInputRate(192000);
 }
 
@@ -190,7 +191,7 @@ void Receiver::demodSample(cd y) {
     if (anotchOn.load() && md != M_CW && !wide_) { int t = dnfType.load(); if (t == 0) out = an2_.run(out); else out = fxRun(dnfFx_, dnfFxType_, dnfFxLevel_, dnfFxReset_, false, t, dnfLevel.load(), out); } else dnfFxReset_ = true;
     if (nrOn.load() && !wide_) { int t = nrType.load(); if (t == 0) { double e; double y2 = nr_.run(out, 0.006, e); double am = nrAmount.load(); out = am * y2 + (1.0 - am) * out; } else out = fxRun(nrFx_, nrFxType_, nrFxLevel_, nrFxReset_, true, t, nrLevel.load(), out); } else nrFxReset_ = true;
     // notch manuel
-    if (notchOn.load()) { int nn = notchN.load(); float bw = notchBw.load(); for (int i = 0; i < nn && i < 10; i++) { float f = notchF[i].load(); if (f < 20.f) continue; int ns = bw >= 60.f ? 3 : 1; double sp = ns == 3 ? bw / 3.0 : 0.0, wk = ns == 3 ? bw / 3.0 : std::max(5.0f, bw); if (f != lastNF_[i] || bw != lastNBw_) { lastNF_[i] = f; for (int k = 0; k < ns; k++) { double fk = std::max(20.0, f + (k - (ns - 1) / 2.0) * sp); nt10_[i * 3 + k].notch(Fi_, fk, std::max(0.3, fk / wk)); } } for (int k = 0; k < ns; k++) out = bq(nt10_[i * 3 + k], nts10_[i * 3 + k], out); } lastNBw_ = bw; }
+    if (notchOn.load() && Fi_ >= 8000) { int nn = notchN.load(); float bw = notchBw.load(); bool redo = (bw != lastNBw_ || Fi_ != lastNFi_); for (int i = 0; i < nn && i < 20; i++) { float f = notchF[i].load(); if (f < 20.f) continue; if (redo || f != lastNF_[i]) { lastNF_[i] = f; ntN_[i] = notchDesign(Fi_, f, bw, &nt10_[i * 8]); } for (int k = 0; k < ntN_[i]; k++) out = bq(nt10_[i * 8 + k], nts10_[i * 8 + k], out); } lastNBw_ = bw; lastNFi_ = Fi_; if (!(fabs(out) < 1e6)) { for (int k = 0; k < 160; k++) nts10_[k] = BiquadState(); lastNBw_ = -1; out = 0; } }   // garde-fou : sortie non finie = filtres remis a zero et recalcules
     // egaliseur 10 bandes
     if (eqOn.load()) {
         static const double fc[10] = { 31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 };
