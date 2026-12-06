@@ -39,8 +39,8 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #ifndef APP_VER
-#define APP_VER   L"1.34"
-#define APP_VER_A "1.34"
+#define APP_VER   L"1.35"
+#define APP_VER_A "1.35"
 #endif
 #define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
@@ -2369,6 +2369,28 @@ static int afEdgeAt(int x) {
 }
 
 #include "keys.inc"
+// 1.35 : bande passante envoyee par SDRLink (WM_COPYDATA, dwData 'SDBW', texte "cle largeurHz", cle = ssb cw digi am fm).
+// Seuls les bords du filtre changent (memes atomiques que les traits jaunes tires a la souris) : aucun calcul ni tampon
+// ajoute sur le chemin du son, l'ordre du filtre ne change pas. Applique au(x) mode(s) du groupe, meme s'il n'est pas
+// le mode en cours (le changement de mode du poste peut arriver apres). Retour 1 = applique.
+static LRESULT extBandwidth(const COPYDATASTRUCT* cd) {
+    if (!cd || cd->dwData != 0x53444257 || !cd->lpData || cd->cbData < 4 || cd->cbData > 64 || g_inSet) return 0;
+    std::string s((const char*)cd->lpData, cd->cbData); size_t sp = s.find(' '); if (sp == std::string::npos) return 0;
+    std::string k = s.substr(0, sp); double hz = atof(s.c_str() + sp + 1); if (hz < 50 || hz > 15000) return 0;
+    int ms[2] = { -1, -1 };
+    if (k == "ssb") { ms[0] = M_LSB; ms[1] = M_USB; } else if (k == "cw") ms[0] = M_CW; else if (k == "digi") ms[0] = M_DIG;
+    else if (k == "am") { ms[0] = M_AM; ms[1] = M_SAM; } else if (k == "fm") { if (g_wfm) return 0; ms[0] = M_FM; } else return 0;
+    int cur = g_rx.mode.load(); bool hit = false;
+    for (int md : ms) {
+        if (md < 0) continue; double lo = g_lohi[md][0], hi = g_lohi[md][1];
+        if (md == M_CW) { double p = (lo + hi) / 2; lo = std::max(0.0, p - hz / 2); hi = p + hz / 2; }
+        else if (isSsb(md)) { hi = lo + hz; }
+        else { lo = 0; hi = hz / 2; }
+        g_lohi[md][0] = (float)lo; g_lohi[md][1] = (float)hi; if (md == cur) { g_rx.bwLo = (float)lo; g_rx.bwHi = (float)hi; } hit = true;
+    }
+    if (hit) saveSettings();
+    return hit ? 1 : 0;
+}
 static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     if ((m == WM_LBUTTONDOWN || m == WM_RBUTTONDOWN || m == WM_MBUTTONDOWN || m == WM_LBUTTONDBLCLK) && g_optClosed && GetTickCount() - g_optClosed < 400) { g_optClosed = 0; return 0; }   // clic qui vient de fermer la fenetre Options : aucune commande
     if (g_ui < 1.0 && (m == WM_MOUSEMOVE || m == WM_LBUTTONDOWN || m == WM_LBUTTONUP || m == WM_LBUTTONDBLCLK || m == WM_RBUTTONDOWN || m == WM_RBUTTONUP || m == WM_MBUTTONDOWN || m == WM_MBUTTONUP))
@@ -2379,6 +2401,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     case WM_SIZE: { g_blitFull = true; int W_ = LOWORD(lp), H_ = HIWORD(lp); if (W_ > 0 && H_ > 0) { MONITORINFO mi_ = { sizeof(mi_) }; GetMonitorInfoW(MonitorFromWindow(h, MONITOR_DEFAULTTONEAREST), &mi_); double bw = std::max(1100L, mi_.rcMonitor.right - mi_.rcMonitor.left), bh = std::max(690L, mi_.rcMonitor.bottom - mi_.rcMonitor.top); double sc = g_keepProp ? std::min(1.0, std::min(W_ / bw, H_ / bh)) : 1.0; g_ui = sc; layout((int)ceil(W_ / sc), (int)ceil(H_ / sc)); } return 0; }
     case WM_APP + 41: { std::string* t = (std::string*)lp; if (t) { if (IsWindowEnabled(h) && !g_txOn.load() && !g_recAfOn && !g_updPending) { std::string tg = *t; if (updInstall(tg, h)) { g_updPending = true; DestroyWindow(h); } } delete t; } return 0; }
     case WM_APP + 7: { std::wstring* m = (std::wstring*)lp; if (m) { g_status = *m; delete m; } return 0; }
+    case WM_COPYDATA: return extBandwidth((const COPYDATASTRUCT*)lp);
     case WM_TIMER: {
         if (g_running && !g_baseSet && GetTickCount() - g_runStart > 2500) { g_lostBase = devOverruns(); g_baseSet = true; }
         { static bool gqInit = false, gqDone = false; static DWORD gqT = 0; static wchar_t gq[8] = {}; if (!gqInit) { gqInit = true; GetEnvironmentVariableW(L"COLIBRI_GAINQ", gq, 8); gqT = GetTickCount(); } if (gq[0] && !gqDone && g_running && GetTickCount() - gqT > 10000) { gqDone = true; gainAutoStart(false); } }   // essai : mesure automatique du gain de la bande en cours
@@ -2571,6 +2594,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, PWSTR cmdLine, int nShow) {
     if (wx != CW_USEDEFAULT) { POINT tp = { wx + 100, wy + 12 }, tq = { wx + ww - 100, wy + 12 }; if (!MonitorFromPoint(tp, MONITOR_DEFAULTTONULL) && !MonitorFromPoint(tq, MONITOR_DEFAULTTONULL)) { wx = wy = CW_USEDEFAULT; ww = 1400; wh = 900; } }   // position enregistree hors de tout ecran (ecran retire, valeurs corrompues) : fenetre recentree
     g_hwnd = CreateWindowW(wc.lpszClassName, APP_TITLE, WS_OVERLAPPEDWINDOW | WS_VISIBLE, wx, wy, ww, wh, nullptr, nullptr, hi, nullptr);
     ShowWindow(g_hwnd, gi(L"zoomed", 0) ? SW_SHOWMAXIMIZED : nShow);
+    ChangeWindowMessageFilterEx(g_hwnd, WM_COPYDATA, MSGFLT_ALLOW, nullptr);   // 1.35 : bande passante de SDRLink, meme si l'un des deux tourne en administrateur
     g_hrlThr = CreateThread(nullptr, 0, hrlProc, nullptr, 0, nullptr);
     CreateThread(nullptr, 0, rigProc, nullptr, 0, nullptr); if (g_rigAuto && g_rigIf > 0) rigConnect();   // connexion automatique au demarrage (autre interface que HamRadioLink)
     startAll();
