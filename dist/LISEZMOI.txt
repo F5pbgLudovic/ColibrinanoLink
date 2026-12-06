@@ -1,4 +1,4 @@
-ColibrinanoLink 1.33 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
+ColibrinanoLink 1.34 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
 =============================================================================
 
 === FRANCAIS ===
@@ -15,6 +15,7 @@ BOUTONS DE GAUCHE : SDR-Device, Soundcard, Options, Start/Stop.
 - SDR-Device : cadence IQ (96 k a 2,56 M) et ATT / Preamp : menu deroulant +6 dB (preampli), 0 dB, puis -0,5 a -31,5 dB (attenuateur). Case Auto :
   l'attenuation suit le niveau du convertisseur (sature = plus d'attenuation, signal faible = on relache puis preampli) ; la valeur reelle s'affiche en direct dans la fenetre.
 - Soundcard : sortie audio, mode exclusif (latence ≈ 9 ms au total, bloque les autres sons de Windows).
+- LISTE MEM (1.34) : Rappel : le bouton « Store » alimente la liste des 20 dernieres frequences ; « Copier vers Memoires » copie une ligne de cette liste vers Options > Memoires de frequences (pas vers le bouton FreqMgr, qui est le gestionnaire de bandes).
 - FM LARGE (WFM, 1.33) : le WFM n'est plus quitte en ouvrant Options > Reglages, il est memorise avec chaque memoire de frequence (liste affichee "WFM") et retabli au redemarrage (cle wfm de reglages.ini).
 - FM LARGE (WFM, 1.32) : ouvrir Options > Reglages ne ramene plus de la FM large a la FM etroite (le mode est retabli a la fermeture).
 - RX888 CHARGE DU PROCESSEUR (1.31) : Options > « Charge du processeur RX888… » (ligne visible seulement si une RX888 est branchee). Pleine charge = comme avant (horloge choisie dans Reglages > Cle) ; Economique = horloge 61,44 MHz sous 28 MHz et en VHF/UHF ; Adaptative = vous donnez une charge visee (30 a 95 %, defaut 70) : au-dessus, le logiciel passe l'horloge a 61,44 MHz puis rafraichit la cascade large bande moins souvent, et revient a la performance maximale quand la charge le permet. Le coeur de reception est deja ~35 % plus rapide. Le spectre suit la frequence (HF directe : bande complete ; VHF/UHF : bande du recepteur). Large bande : la molette sur le spectre zoome (Ctrl + molette = accord). Lancer ColibrinanoLink.exe avec /demo affiche les options RX888 meme sans la carte (tutoriels).
@@ -102,6 +103,7 @@ LEFT BUTTONS: SDR-Device, Soundcard, Options, Start/Stop.
 - SDR-Device: IQ rate (96 k to 2.56 M) and ATT / Preamp drop-down: +6 dB (preamp), 0 dB, then -0.5 to -31.5 dB (attenuator). Auto: attenuation follows the converter level
   (clipping = more attenuation, weak signal = release then preamp); the real value is shown live in the window.
 - Soundcard: audio output, exclusive mode (≈ 9 ms total latency, blocks other Windows sounds).
+- MEM LIST (1.34): Reminder: the "Store" button feeds the list of the 20 last frequencies; "Copy to Memories" copies a line of that list to Options > Frequency memories (not to the FreqMgr button, which is the band manager).
 - WIDE FM (WFM, 1.33): WFM is no longer left when opening Options > Settings, it is stored with each frequency memory (listed as "WFM") and restored at restart (wfm key in reglages.ini).
 - WIDE FM (WFM, 1.32): opening Options > Settings no longer switches wide FM back to narrow FM (the mode is restored when closing).
 - RX888 CPU LOAD (1.31): Options > "RX888 CPU load..." (line shown only when an RX888 is plugged in). Full load = as before (clock chosen in Settings > Key); Economy = 61.44 MHz clock below 28 MHz and on VHF/UHF; Adaptive = you give a target load (30 to 95 %, default 70): above it the program drops the clock to 61.44 MHz then refreshes the wide-band waterfall less often, and returns to full performance when the load allows. The receiving core is already ~35 % faster. The spectrum follows the frequency (direct HF: full band; VHF/UHF: receiver band). Wide-band: the wheel over the spectrum zooms (Ctrl + wheel = tune). Start ColibriNanoLink.exe with /demo to show the RX888 options even without the board (tutorials).

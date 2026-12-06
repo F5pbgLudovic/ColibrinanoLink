@@ -43,7 +43,7 @@ static LRESULT CALLBACK MlProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     if (s && m == WM_COMMAND) {
         int id = LOWORD(wp), code = HIWORD(wp); int sel = (int)SendMessageW(s->list, LB_GETCURSEL, 0, 0); auto& M = *s->host->mem;
         if ((id == ML_RECALL) || (id == ML_LIST && code == LBN_DBLCLK)) { if (sel >= 0 && sel < (int)M.size()) { s->chosen = M[sel]; s->result = 1; s->done = true; } return 0; }
-        if (id == ML_COPY) { if (sel >= 0 && sel < (int)M.size()) { s->host->toMemories(M[sel]); MessageBoxW(h, L"Mémorisée dans les mémoires de fréquences.", L"Mem", MB_OK | MB_ICONINFORMATION); } return 0; }
+        if (id == ML_COPY) { if (sel >= 0 && sel < (int)M.size()) { s->host->toMemories(M[sel]); MessageBoxW(h, L"Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).", L"Mem", MB_OK | MB_ICONINFORMATION); } return 0; }
         if (id == ML_DEL) { if (sel >= 0 && sel < (int)M.size()) { M.erase(M.begin() + sel); s->host->changed(); mlFill(s); if (!M.empty()) SendMessageW(s->list, LB_SETCURSEL, std::min(sel, (int)M.size() - 1), 0); } return 0; }
         if (id == ML_CLOSE) { s->done = true; return 0; }
     }
@@ -60,8 +60,8 @@ static bool runMemList(HWND parent, KeypadHost& host, KeypadMem& chosen, int px,
     SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st);
     st.list = CreateWindowExW(WS_EX_CLIENTEDGE, L"LISTBOX", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT, 10, 10, cw - 20, ch - 100, h, (HMENU)ML_LIST, nullptr, nullptr); setFont(st.list);
     HWND hint = CreateWindowW(L"STATIC", host.mem->empty() ? L"Liste vide : « Store » ou l'enregistrement automatique l'alimentent." : L"Double-clic : rappeler la fréquence et le mode.", WS_CHILD | WS_VISIBLE | SS_LEFT, 12, ch - 84, cw - 24, 20, h, nullptr, nullptr, nullptr); setFont(hint);
-    const wchar_t* bt[4] = { L"Rappeler", L"Mémoriser", L"Supprimer", L"Fermer" }; int bid[4] = { ML_RECALL, ML_COPY, ML_DEL, ML_CLOSE };
-    for (int i = 0; i < 4; i++) { HWND b = CreateWindowW(L"BUTTON", bt[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 10 + i * 104, ch - 50, 98, 32, h, (HMENU)(INT_PTR)bid[i], nullptr, nullptr); setFont(b); }
+    const wchar_t* bt[4] = { L"Rappeler", L"Copier vers Mémoires", L"Supprimer", L"Fermer" }; int bid[4] = { ML_RECALL, ML_COPY, ML_DEL, ML_CLOSE };
+    for (int i = 0; i < 4; i++) { HWND b = CreateWindowW(L"BUTTON", bt[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON | BS_MULTILINE, 10 + i * 104, ch - 50, 98, 32, h, (HMENU)(INT_PTR)bid[i], nullptr, nullptr); setFont(b); }
     mlFill(&st); if (!host.mem->empty()) SendMessageW(st.list, LB_SETCURSEL, 0, 0);
     if (parent) EnableWindow(parent, FALSE); ShowWindow(h, SW_SHOW); UpdateWindow(h);
     if (!g_formAuditDir.empty()) { auditWindow(h, L"ListeMemoires"); PostMessageW(h, WM_CLOSE, 0, 0); }
