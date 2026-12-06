@@ -9,6 +9,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <algorithm>
+#include <memory>
 #pragma comment(lib, "setupapi.lib")
 #pragma comment(lib, "winhttp.lib")
 #pragma comment(lib, "advapi32.lib")
@@ -26,42 +27,50 @@ static float dotf(const float* h, const float* x, int L) {
 }
 static double bessel0(double x) { double s = 1, t = 1; for (int k = 1; k < 40; k++) { t *= (x / (2 * k)) * (x / (2 * k)); s += t; } return s; }
 
+Rx888Ddc::Rx888Ddc() {}
+Rx888Ddc::~Rx888Ddc() {}
+
+bool Rx888Ddc::reconf(int) {   // remet les etats a zero
+    nb_ = 0; pos_ = 0; std::fill(bi_.begin(), bi_.end(), 0.f); std::fill(bq_.begin(), bq_.end(), 0.f);
+    phase_ = 0; cnt_ = 0; for (int c = 0; c < 2; c++) { i1_[c] = i2_[c] = i3_[c] = i4_[c] = 0; for (int s = 0; s < 4; s++) z_[c][s] = 0; }
+    double G = pow((double)R1_, 4.0); scale_ = (float)(2.0 / (G * 32768.0)); return true;
+}
 bool Rx888Ddc::init(double adcClk, int rateHz) {
-    clk_ = adcClk; rate_ = rateHz; R1_ = (int)floor(adcClk / 7.68e6 + 0.5); if (R1_ != 8 && R1_ != 16) return false;
+    clk_ = adcClk; rate_ = rateHz;
+    R1_ = (int)floor(adcClk / 7.68e6 + 0.5); if (R1_ != 8 && R1_ != 16) return false;
     double fs1 = adcClk / R1_; double d = fs1 / rateHz; D2_ = (int)floor(d + 0.5); if (D2_ < 2 || fabs(d - D2_) > 1e-6) return false;
-    double G = pow((double)R1_, 4.0); scale_ = (float)(2.0 / (G * 32768.0));
     // FIR passe-bas Kaiser (beta 7, environ 70 dB) : bande passante 0,4 x cadence de sortie, bande coupee des 0,6 x cadence de sortie
     double df = 0.2 / D2_; L_ = (int)ceil(4.32 / df); if (!(L_ & 1)) L_++; if (L_ < 15) L_ = 15;
     h_.assign(L_, 0.f); double wc = 0.5 / D2_, M = (L_ - 1) / 2.0, sum = 0, ib = bessel0(7.0); std::vector<double> t(L_);
     for (int k = 0; k < L_; k++) { double x = k - M; double s = (x == 0) ? 2 * wc : sin(2 * PI_ * wc * x) / (PI_ * x); double r = x / M; double w = bessel0(7.0 * sqrt(std::max(0.0, 1 - r * r))) / ib; t[k] = s * w; sum += t[k]; }
     for (int k = 0; k < L_; k++) h_[k] = (float)(t[k] / sum);
-    nb_ = 0; pos_ = 0; bi_.assign((size_t)L_ + 8192, 0.f); bq_.assign((size_t)L_ + 8192, 0.f);
-    cos_.resize(16384); sin_.resize(16384); for (int i = 0; i < 16384; i++) { cos_[i] = (int16_t)floor(32767.0 * cos(2 * PI_ * i / 16384.0) + 0.5); sin_[i] = (int16_t)floor(32767.0 * sin(2 * PI_ * i / 16384.0) + 0.5); }
-    phase_ = 0; cnt_ = 0; for (int c = 0; c < 2; c++) { i1_[c] = i2_[c] = i3_[c] = i4_[c] = 0; for (int s = 0; s < 4; s++) z_[c][s] = 0; } dc_ = 0; dcAcc_ = 0;
-    return true;
+    bi_.assign((size_t)L_ + 8192, 0.f); bq_.assign((size_t)L_ + 8192, 0.f);
+    cos_.assign(16384 * 4, 0); for (int i = 0; i < 16384; i++) { cos_[4 * i] = (int16_t)floor(32767.0 * cos(2 * PI_ * i / 16384.0) + 0.5); cos_[4 * i + 2] = (int16_t)(-floor(32767.0 * sin(2 * PI_ * i / 16384.0) + 0.5)); }   // table [cos, 0, -sin, 0] : un seul chargement de 64 bits, produit double avec pmaddwd
+    dc_ = 0; dcAcc_ = 0; fHz_.store(0.0); return reconf(1);
 }
 void Rx888Ddc::setFrequency(double hz) {
-    if (hz < 0) hz = 0; double f = fmod(hz, clk_); inc_.store((uint32_t)(uint64_t)floor(f / clk_ * 4294967296.0 + 0.5));
+    if (hz < 0) hz = 0; double f = fmod(hz, clk_); fHz_.store(f); inc_.store((uint32_t)(uint64_t)floor(f / clk_ * 4294967296.0 + 0.5));
 }
-int Rx888Ddc::process(const int16_t* x, int n, float* out, float* peak) {
-    int outN = 0; int pk = 0; const int R = R1_; const uint32_t inc = inc_.load(); uint32_t ph = phase_; int dc = dc_; int64_t sumAll = 0; int total = n;
-    uint32_t a1 = i1_[0], a2 = i2_[0], a3 = i3_[0], a4 = i4_[0], b1 = i1_[1], b2 = i2_[1], b3 = i3_[1], b4 = i4_[1];
-    const int16_t* C = cos_.data(); const int16_t* S = sin_.data();
-    while (n > 0) {
-        int m = std::min(n, 16384);
+int Rx888Ddc::cic(const int16_t* y, int ny, uint32_t inc, float* out) {   // melange NCO + CIC + FIR sur un bloc deja pre-decime ; les integrateurs restent dans les registres SSE
+    int outN = 0;
+    uint32_t ph = phase_; const int R = R1_; const __m128i dcv = _mm_set1_epi16((short)std::max(-32768, std::min(32767, dc_)));
+    __m128i v1 = _mm_loadl_epi64((const __m128i*)i1_), v2 = _mm_loadl_epi64((const __m128i*)i2_), v3 = _mm_loadl_epi64((const __m128i*)i3_), v4 = _mm_loadl_epi64((const __m128i*)i4_);   // integrateurs (I, Q) dans les registres SSE
+    const char* T = (const char*)cos_.data(); const int16_t* xx = y; int nn = ny;
+    while (nn > 0) {
+        int m = std::min(nn, 16384);
         while (m > 0) {
-            int g = std::min(m, R - cnt_); int32_t gs = 0;
+            int g = std::min(m, R - cnt_);
             for (int j = 0; j < g; j++) {
-                int raw = x[j]; gs += raw; int s = raw - dc; int a = s < 0 ? -s : s; if (a > pk) pk = a;
-                int idx = (int)(ph >> 18); ph += inc;
-                int mi = (s * (int)C[idx]) >> 15, mq = -((s * (int)S[idx]) >> 15);
-                a1 += (uint32_t)mi; a2 += a1; a3 += a2; a4 += a3; b1 += (uint32_t)mq; b2 += b1; b3 += b2; b4 += b3;
+                __m128i sv = _mm_subs_epi16(_mm_set1_epi16(xx[j]), dcv); __m128i t = _mm_loadl_epi64((const __m128i*)(T + ((ph >> 18) << 3))); ph += inc;
+                __m128i mq = _mm_srai_epi32(_mm_madd_epi16(t, sv), 15);
+                v1 = _mm_add_epi32(v1, mq); v2 = _mm_add_epi32(v2, v1); v3 = _mm_add_epi32(v3, v2); v4 = _mm_add_epi32(v4, v3);
             }
-            sumAll += gs; x += g; m -= g; n -= g; cnt_ += g;
+            xx += g; m -= g; nn -= g; cnt_ += g;
             if (cnt_ == R) {
-                cnt_ = 0; uint32_t yi = a4, yq = b4, d;
+                cnt_ = 0; uint32_t yi = (uint32_t)_mm_cvtsi128_si32(v4), yq = (uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(v4, 4)), d;
                 d = yi - z_[0][0]; z_[0][0] = yi; yi = d; d = yi - z_[0][1]; z_[0][1] = yi; yi = d; d = yi - z_[0][2]; z_[0][2] = yi; yi = d; d = yi - z_[0][3]; z_[0][3] = yi; yi = d;
                 d = yq - z_[1][0]; z_[1][0] = yq; yq = d; d = yq - z_[1][1]; z_[1][1] = yq; yq = d; d = yq - z_[1][2]; z_[1][2] = yq; yq = d; d = yq - z_[1][3]; z_[1][3] = yq; yq = d;
+                if (nb_ >= (int)bi_.size()) { bi_.resize(nb_ + 8192); bq_.resize(nb_ + 8192); }
                 bi_[nb_] = (float)(int32_t)yi * scale_; bq_[nb_] = (float)(int32_t)yq * scale_; nb_++;
             }
         }
@@ -69,9 +78,20 @@ int Rx888Ddc::process(const int16_t* x, int n, float* out, float* peak) {
         while (pos_ + L_ <= nb_) { out[2 * outN] = dotf(h_.data(), bi_.data() + pos_, L_); out[2 * outN + 1] = dotf(h_.data(), bq_.data() + pos_, L_); outN++; pos_ += D2_; }
         if (pos_ > 0) { int keep = nb_ - pos_; if (keep > 0) { memmove(bi_.data(), bi_.data() + pos_, keep * sizeof(float)); memmove(bq_.data(), bq_.data() + pos_, keep * sizeof(float)); } nb_ = std::max(0, keep); pos_ = 0; }
     }
-    phase_ = ph; i1_[0] = a1; i2_[0] = a2; i3_[0] = a3; i4_[0] = a4; i1_[1] = b1; i2_[1] = b2; i3_[1] = b3; i4_[1] = b4;
-    if (total > 0) { double mean = (double)sumAll / total; dcAcc_ = dcAcc_ == 0 ? mean : dcAcc_ * 0.97 + mean * 0.03; dc_ = (int)floor(dcAcc_ + 0.5); }
-    if (peak) *peak = pk / 32768.0f; return outN;
+    phase_ = ph; _mm_storel_epi64((__m128i*)i1_, v1); _mm_storel_epi64((__m128i*)i2_, v2); _mm_storel_epi64((__m128i*)i3_, v3); _mm_storel_epi64((__m128i*)i4_, v4);
+    return outN;
+}
+int Rx888Ddc::process(const int16_t* x, int n, float* out, float* peak) {
+    // statistiques du bloc brut (SSE2) : minimum, maximum, somme (pour la composante continue et la crete)
+    int mn = 32767, mx = -32768; int64_t sumAll = 0; {
+        __m128i vmn = _mm_set1_epi16(32767), vmx = _mm_set1_epi16(-32768), one = _mm_set1_epi16(1), acc = _mm_setzero_si128(); int i = 0;
+        for (; i + 8 <= n; i += 8) { __m128i v = _mm_loadu_si128((const __m128i*)(x + i)); vmn = _mm_min_epi16(vmn, v); vmx = _mm_max_epi16(vmx, v); acc = _mm_add_epi32(acc, _mm_madd_epi16(v, one)); if ((i & 0x3FF8) == 0x3FF8) { int32_t t[4]; _mm_storeu_si128((__m128i*)t, acc); sumAll += (int64_t)t[0] + t[1] + t[2] + t[3]; acc = _mm_setzero_si128(); } }
+        int32_t t[4]; _mm_storeu_si128((__m128i*)t, acc); sumAll += (int64_t)t[0] + t[1] + t[2] + t[3]; int16_t a[8], b[8]; _mm_storeu_si128((__m128i*)a, vmn); _mm_storeu_si128((__m128i*)b, vmx);
+        for (int k = 0; k < 8; k++) { if (a[k] < mn) mn = a[k]; if (b[k] > mx) mx = b[k]; }
+        for (; i < n; i++) { int v = x[i]; sumAll += v; if (v < mn) mn = v; if (v > mx) mx = v; } }
+    int outN = cic(x, n, inc_.load(), out);
+    if (n > 0) { double mean = (double)sumAll / n; dcAcc_ = dcAcc_ == 0 ? mean : dcAcc_ * 0.97 + mean * 0.03; dc_ = (int)floor(dcAcc_ + 0.5); }
+    if (peak) { int a = std::max(abs(mn - dc_), abs(mx - dc_)); *peak = a / 32768.0f; } return outN;
 }
 
 // ---------------------------------------------------------------- pilote CYUSB3 (cyioctl.h de Cypress)
@@ -217,6 +237,7 @@ bool Rx888Device::snapshotAdc(int16_t* dst, int n) {
     snapOk_++; return true;
 }
 double Rx888Device::measuredMsps() const { DWORD dt = GetTickCount() - startTick_; return (running_ && dt > 500) ? samples_.load() / (dt / 1000.0) / 1e6 : 0.0; }
+double Rx888Device::takeLoadPct() { DWORD t = GetTickCount(); uint64_t u = procUs_.load(); DWORD dt = t - lastTick_; double r = (running_ && lastTick_ && dt > 400) ? 100.0 * (double)(u - lastUs_) / (dt * 1000.0) : 0.0; if (!lastTick_ || dt > 400) { lastTick_ = t ? t : 1; lastUs_ = u; } return r; }
 double Rx888Device::ddcLoadPct() const { DWORD dt = GetTickCount() - startTick_; return (running_ && dt > 500) ? 100.0 * procUs_.load() / (dt * 1000.0) : 0.0; }
 
 void Rx888Device::logV(const char* fmt, ...) {
@@ -275,7 +296,7 @@ bool Rx888Device::start(int rateCode, double freqHz, IQCallback cb, std::string&
     if (!ctl(0x40, 0xB2, 0, 0, &clk, 4, 2000, nullptr, &e)) { err = "RX888 : reglage de l'horloge du convertisseur refuse"; return false; }
     applyGain();
     if (freqHz >= adcClk / 2.0) setFrequency(freqHz);   // demarrage direct en VHF
-    resyncs_ = 0; adcPeak_ = 0.f; blocks_ = samples_ = procUs_ = procMaxUs_ = errCount_ = 0; lastErr_ = 0; startTick_ = GetTickCount(); running_ = true; removed = false;
+    resyncs_ = 0; adcPeak_ = 0.f; blocks_ = samples_ = procUs_ = procMaxUs_ = errCount_ = 0; lastErr_ = 0; startTick_ = GetTickCount(); lastTick_ = 0; lastUs_ = 0; running_ = true; removed = false;
     if (!ctl(0x40, 0xAA, 0, 0, nullptr, 0, 2000, nullptr, &e)) { running_ = false; err = "RX888 : demarrage du flux refuse"; return false; }
     thr_ = CreateThread(nullptr, 0, threadProc, this, 0, nullptr); if (!thr_) { running_ = false; err = "RX888 : fil de lecture impossible"; return false; }
     SetThreadPriority(thr_, THREAD_PRIORITY_HIGHEST);

@@ -467,3 +467,12 @@ Mode large bande RX888 (spectre complet de la carte)	Širokopásmový režim RX8
 RX888 : mode large bande (spectre complet du convertisseur)	RX888: širokopásmový režim (úplné spektrum prevodníka)
 RX888 : mode large bande coupé	RX888: širokopásmový režim vypnutý
 Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Širokopásmový režim: aktívny, keď je zdrojom príjmu RX888 (Možnosti > Nastavenia > Kľúč)
+Charge du processeur RX888…	RX888 CPU load…
+Charge du processeur (RX888)	CPU load (RX888)
+Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Key)
+Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economy (61.44 MHz clock below 28 MHz and on VHF/UHF)
+Adaptative (selon la charge visée)	Adaptive (according to the target load)
+Charge visée du cœur de réception (%)	Target load of the receiving core (%)
+Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptive: when the load exceeds this value, the clock drops to 61.44 MHz, then the wide-band waterfall is refreshed less often; 100 % = real-time limit
+Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Current load: %.0f %%   converter clock: %.2f MHz   wide-band waterfall: 1 frame out of %d
+Charge RX888	RX888 load

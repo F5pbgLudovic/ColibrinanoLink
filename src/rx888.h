@@ -12,10 +12,12 @@
 #include <vector>
 #include <functional>
 #include <atomic>
+#include <memory>
 
 // Convertisseur numerique de frequence : entier 16 bits reels -> IQ flottants (-1..+1, pleine echelle d'un signal = 1)
 class Rx888Ddc {
 public:
+    Rx888Ddc(); ~Rx888Ddc();
     bool init(double adcClk, int rateHz);          // adcClk = 61,44e6 ou 122,88e6 ; rateHz = cadence IQ de sortie (adcClk / 8 / entier ou adcClk / 16 / entier)
     void setFrequency(double hz);                  // frequence centrale (Hz, 0 a adcClk/2)
     // traite n echantillons (n quelconque) ; rend le nombre de paires IQ ecrites dans out (taille >= n / 16 + 64 paires) ; peak = crete des echantillons (0..1)
@@ -31,6 +33,9 @@ private:
     std::vector<float> h_;                                            // FIR passe-bas (coefficients)
     std::vector<float> bi_, bq_; int nb_ = 0, pos_ = 0;               // tampons d'entree du FIR
     std::vector<int16_t> cos_, sin_;
+    std::atomic<double> fHz_{ 0.0 };
+    bool reconf(int P);
+    int cic(const int16_t* y, int ny, uint32_t inc, float* out);
 };
 
 class Rx888Device {
@@ -72,6 +77,7 @@ public:
     static bool present();                                               // une RX888 est branchee en USB (04B4:00F3 ou 04B4:00F1), sans l'ouvrir
     // mesures pour le diagnostic
     double measuredMsps() const;                                         // debit reel du convertisseur depuis le demarrage (Mech/s)
+    double takeLoadPct();                                                // charge du DDC sur la periode ecoulee depuis le dernier appel (%) ; 0 si trop tot
     double ddcLoadPct() const;                                           // temps de calcul du DDC / temps reel (%), 100 = limite
     double ddcMaxBlockMs() const { return procMaxUs_.load() / 1000.0; }  // pire bloc (un bloc USB dure 1,07 ms a 61,44 MHz)
     uint64_t blocks() const { return blocks_.load(); }
@@ -98,5 +104,5 @@ private:
     double att_ = 0.0; int rateHz_ = 0;
     std::atomic<bool> wide_{ false }; std::vector<int16_t> ring_; std::atomic<uint64_t> ringW_{ 0 };
     std::atomic<uint64_t> blocks_{ 0 }, samples_{ 0 }, procUs_{ 0 }, procMaxUs_{ 0 }, snapOk_{ 0 }, snapFail_{ 0 }, errCount_{ 0 };
-    std::atomic<DWORD> lastErr_{ 0 }; DWORD startTick_ = 0;
+    std::atomic<DWORD> lastErr_{ 0 }; DWORD startTick_ = 0; uint64_t lastUs_ = 0; DWORD lastTick_ = 0;
 };
