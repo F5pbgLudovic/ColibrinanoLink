@@ -39,8 +39,8 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #ifndef APP_VER
-#define APP_VER   L"1.32"
-#define APP_VER_A "1.32"
+#define APP_VER   L"1.33"
+#define APP_VER_A "1.33"
 #endif
 #define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
@@ -192,6 +192,7 @@ static double g_attDb = 0.0; static bool g_attAuto = false; static std::atomic<f
 static bool g_tuneLock = false;   // Maj+T : verrouille TOUTES les commandes d'accord
 static bool g_sync = true;   // Sync : reception = emetteur (frequence, mode) ; coupe = libre, rien n'est envoye au poste
 static bool g_syncNoTx = false, g_syncNoMode = false;   // clic droit sur Sync : ignorer l'emission (relais, split, satellite) ; ne pas suivre le mode du poste
+static bool g_inSet = false;   // reglages ouverts en WFM : les largeurs de FM etroite sont deja echangees en memoire
 static bool g_wfm = false;      // FM large (radiodiffusion) : second clic sur FM ; les largeurs de FM sont echangees avec celles du WFM (en memoire seulement)
 static float g_wfmBakL[2] = { 0, 90000 }, g_wfmBakP[4][2] = { { 0, 115000 }, { 0, 90000 }, { 0, 75000 }, { 0, 60000 } };
 static void wfmSwap() { for (int k = 0; k < 2; k++) std::swap(g_lohi[M_FM][k], g_wfmBakL[k]); for (int i = 0; i < 4; i++) for (int k = 0; k < 2; k++) std::swap(g_fpre[M_FM][i][k], g_wfmBakP[i][k]); }
@@ -426,7 +427,7 @@ static void saveSettings() {
     auto wi = [&](const wchar_t* k, long long v) { WritePrivateProfileStringW(S, k, W(L"%lld", v).c_str(), g_ini.c_str()); };
     auto wd = [&](const wchar_t* k, double v) { WritePrivateProfileStringW(S, k, W(L"%.4f", v).c_str(), g_ini.c_str()); };
     auto ws = [&](const wchar_t* k, const std::wstring& v) { WritePrivateProfileStringW(S, k, v.c_str(), g_ini.c_str()); };
-    wd(L"rxHz", g_rxHz); wd(L"loHz", g_lo); wi(L"mode", g_rx.mode.load()); wi(L"rate", g_rateCode); wi(L"step", g_step); wd(L"zoom", g_zoom); wi(L"sync", g_sync ? 1 : 0); wi(L"autoUpd", g_autoUpd ? 1 : 0); wi(L"rigIf", g_rigIf); ws(L"rigBrand", widen(g_rigBrand)); ws(L"rigModel", widen(g_rigModel)); ws(L"rigPort", g_rigPort); wd(L"rigBaud", g_rigBaud); wd(L"rigStop", g_rigStop); wi(L"rigRts", g_rigRts ? 1 : 0); wi(L"rigDtr", g_rigDtr ? 1 : 0); ws(L"rigCiv", widen(g_rigCiv)); wi(L"rigAuto", g_rigAuto ? 1 : 0); ws(L"tciHost", widen(g_tciHost)); wd(L"tciPort", g_tciPort); ws(L"hrdHost", widen(g_hrdHost)); wd(L"hrdPort", g_hrdPort); wi(L"hrdTx", g_hrdTx); ws(L"hamHost", widen(g_hamHost)); wd(L"hamPort", g_hamPort); wi(L"hamLaunch", g_hamLaunch ? 1 : 0); ws(L"rigctldPath", widen(g_rigctldPath)); wd(L"omniNum", g_omniNum); wd(L"rfSplit", g_rfSplit); wd(L"afSplit", g_afSplit); wi(L"swap", g_swap); wi(L"keepProp", g_keepProp); wd(L"sHold", g_sHold); wd(L"sDecay", g_sDecay); wi(L"specFixed", g_specFixed ? 1 : 0); wi(L"fftWin", g_winType); wi(L"wfUp", g_wfUp ? 1 : 0); wi(L"rx8wide", g_rx8Wide ? 1 : 0); wi(L"rx8load", g_rx8Load); wd(L"rx8target", g_rx8Target); wi(L"wheelRev", g_wheelRev ? 1 : 0); wi(L"utc", g_utc ? 1 : 0);
+    wd(L"rxHz", g_rxHz); wd(L"loHz", g_lo); wi(L"mode", g_rx.mode.load()); wi(L"wfm", g_wfm ? 1 : 0); wi(L"rate", g_rateCode); wi(L"step", g_step); wd(L"zoom", g_zoom); wi(L"sync", g_sync ? 1 : 0); wi(L"autoUpd", g_autoUpd ? 1 : 0); wi(L"rigIf", g_rigIf); ws(L"rigBrand", widen(g_rigBrand)); ws(L"rigModel", widen(g_rigModel)); ws(L"rigPort", g_rigPort); wd(L"rigBaud", g_rigBaud); wd(L"rigStop", g_rigStop); wi(L"rigRts", g_rigRts ? 1 : 0); wi(L"rigDtr", g_rigDtr ? 1 : 0); ws(L"rigCiv", widen(g_rigCiv)); wi(L"rigAuto", g_rigAuto ? 1 : 0); ws(L"tciHost", widen(g_tciHost)); wd(L"tciPort", g_tciPort); ws(L"hrdHost", widen(g_hrdHost)); wd(L"hrdPort", g_hrdPort); wi(L"hrdTx", g_hrdTx); ws(L"hamHost", widen(g_hamHost)); wd(L"hamPort", g_hamPort); wi(L"hamLaunch", g_hamLaunch ? 1 : 0); ws(L"rigctldPath", widen(g_rigctldPath)); wd(L"omniNum", g_omniNum); wd(L"rfSplit", g_rfSplit); wd(L"afSplit", g_afSplit); wi(L"swap", g_swap); wi(L"keepProp", g_keepProp); wd(L"sHold", g_sHold); wd(L"sDecay", g_sDecay); wi(L"specFixed", g_specFixed ? 1 : 0); wi(L"fftWin", g_winType); wi(L"wfUp", g_wfUp ? 1 : 0); wi(L"rx8wide", g_rx8Wide ? 1 : 0); wi(L"rx8load", g_rx8Load); wd(L"rx8target", g_rx8Target); wi(L"wheelRev", g_wheelRev ? 1 : 0); wi(L"utc", g_utc ? 1 : 0);
     wi(L"agc", g_agcSel); wd(L"vol", g_rx.volume.load()); wd(L"agcThr", g_rx.agcThreshDb.load()); wi(L"agcAuto", g_rx.agcAuto.load() ? 1 : 0); wd(L"agcSnr", g_rx.agcSnrDb.load()); wd(L"squelch", g_rx.squelchDb.load()); wd(L"sqSaved", g_sqSaved); for (int i = 0; i < UCOL_N; i++) wi(W(L"col%d", i).c_str(), (long long)g_ucol[i].cur); wd(L"ifShift", g_rx.ifShift.load());
     wd(L"wfLo", g_wfLo); wd(L"wfHi", g_wfHi); wd(L"afLo", g_afLo); wd(L"afHi", g_afHi); wi(L"meterDb", g_meterDb); wi(L"fftN", g_fftN); wi(L"afN", g_afN); wd(L"afAvg", g_afAvgPct); wd(L"afRate", g_afRate); wd(L"afSpan", 10000.0 / g_afZoom); wd(L"afWfLo", g_afWfLo); wd(L"afWfHi", g_afWfHi); wd(L"ref", g_refDb); wd(L"range", g_rangeDb); wd(L"avg", g_avgPct); wd(L"wfRate", g_wfRate); wd(L"s9", g_s9Db); wi(L"loLock", g_loLock); wi(L"peak", g_peakHold);
     wi(L"muteOnTx", g_muteOnTx); wi(L"oversamp", g_overs ? 1 : 0); wd(L"cwPitch", g_cwPitch); wi(L"syncNoTx", g_syncNoTx); wi(L"syncNoMode", g_syncNoMode); wd(L"attDb", g_attDb); wd(L"pttTimeout", g_pttTimeout); wi(L"attAuto", g_attAuto ? 1 : 0); wi(L"source", g_source); wi(L"spAgc", g_spAgc ? 1 : 0); wi(L"spLna", g_spLna); wi(L"spGr", g_spGr); wi(L"spSwap", g_spSwap ? 1 : 0); wi(L"rx888Hi", g_rx8Pref > 100e6 ? 1 : 0);
@@ -435,11 +436,11 @@ static void saveSettings() {
     wd(L"nbLevel", g_nbLevel); wd(L"nrAmount", g_nrAmount); wd(L"notchHz", g_notchHz); wd(L"notchBw", (double)g_rx.notchBw.load()); wd(L"order", g_filterOrder);
     wi(L"nbRf", g_rx.nbRfOn.load()); wi(L"nbIf", g_rx.nbIfOn.load()); wi(L"nr", g_rx.nrOn.load()); wi(L"anotch", g_rx.anotchOn.load()); wi(L"afc", g_rx.afcOn.load()); wi(L"notch", g_rx.notchOn.load());
     wi(L"eqOn", g_eqOn); for (int k = 0; k < 10; k++) wd(W(L"eq%d", k).c_str(), g_eq[k]);
-    if (g_wfm) wfmSwap();
+    if (g_wfm && !g_inSet) wfmSwap();
     for (int m = 0; m < M_COUNT; m++) { wd(W(L"lo%d", m).c_str(), g_lohi[m][0]); wd(W(L"hi%d", m).c_str(), g_lohi[m][1]); }
     for (int m = 0; m < M_COUNT; m++) { for (int l = 0; l < 3; l++) for (int k = 0; k < 3; k++) wd(W(L"agcT%d_%d_%d", m, l, k).c_str(), g_agcT[m][l][k]); for (int i = 0; i < 4; i++) { wd(W(L"fp%d_%d_lo", m, i).c_str(), g_fpre[m][i][0]); wd(W(L"fp%d_%d_hi", m, i).c_str(), g_fpre[m][i][1]); } }
     for (int i = 0; i < 12; i++) wd(W(L"bgain%d", i).c_str(), g_bandGain[i]);
-    if (g_wfm) wfmSwap();   // les largeurs ecrites sont celles de FM, pas celles du WFM
+    if (g_wfm && !g_inSet) wfmSwap();   // les largeurs ecrites sont celles de FM, pas celles du WFM
     for (int m = 0; m < M_COUNT; m++) { wd(W(L"ubw%d_lo", m).c_str(), g_userBw[m][0]); wd(W(L"ubw%d_hi", m).c_str(), g_userBw[m][1]); }
     wi(L"nrType", g_nrType); wi(L"nrLevel", g_nrLevel); wi(L"dnfType", g_dnfType); wi(L"dnfLevel", g_dnfLevel); wi(L"palette", g_palSel); wi(L"specStyle", g_specStyle); wd(L"gainTarget", g_gainTarget);
     RECT r = {}; if (GetWindowRect(g_hwnd, &r) && !IsIconic(g_hwnd) && !IsZoomed(g_hwnd) && r.left > -30000 && r.right - r.left >= 1000 && r.bottom - r.top >= 640) { wi(L"winX", r.left); wi(L"winY", r.top); wi(L"winW", r.right - r.left); wi(L"winH", r.bottom - r.top); }
@@ -451,7 +452,7 @@ static void saveSettings() {
     WritePrivateProfileStringW(L"Bandes", nullptr, nullptr, g_ini.c_str());
     for (size_t i = 0; i < g_bands.size(); i++) WritePrivateProfileStringW(L"Bandes", W(L"b%zu", i).c_str(), W(L"%s|%.0f|%.0f|%.0f|%d|%d", g_bands[i].name.c_str(), g_bands[i].tune, g_bands[i].start, g_bands[i].stop, g_bands[i].mode, g_bands[i].step).c_str(), g_ini.c_str());
     WritePrivateProfileStringW(L"Memoires", nullptr, nullptr, g_ini.c_str());
-    for (size_t i = 0; i < g_mems.size(); i++) WritePrivateProfileStringW(L"Memoires", W(L"m%zu", i).c_str(), W(L"%.0f|%d|%s", g_mems[i].f, g_mems[i].mode, g_mems[i].name.c_str()).c_str(), g_ini.c_str());
+    for (size_t i = 0; i < g_mems.size(); i++) WritePrivateProfileStringW(L"Memoires", W(L"m%zu", i).c_str(), W(L"%.0f|%d|%s", g_mems[i].f, g_mems[i].mode + (g_mems[i].wfm ? 100 : 0), g_mems[i].name.c_str()).c_str(), g_ini.c_str());
 }
 static void loadSettings() {
     const wchar_t* S = L"General";
@@ -486,9 +487,10 @@ static void loadSettings() {
     if (g_bands.empty()) defaultBands();
     g_mems.clear();
     for (int i = 0; i < 500; i++) { wchar_t b[256]; GetPrivateProfileStringW(L"Memoires", W(L"m%d", i).c_str(), L"", b, 256, g_ini.c_str()); if (!b[0]) break;
-        MemItem it; wchar_t* e1 = nullptr; it.f = wcstod(b, &e1); if (e1 && *e1 == L'|') { it.mode = (int)wcstol(e1 + 1, &e1, 10); if (e1 && *e1 == L'|') it.name = e1 + 1; } g_mems.push_back(it); }
+        MemItem it; wchar_t* e1 = nullptr; it.f = wcstod(b, &e1); if (e1 && *e1 == L'|') { it.mode = (int)wcstol(e1 + 1, &e1, 10); if (it.mode >= 100) { it.mode -= 100; it.wfm = true; } if (it.mode < 0 || it.mode >= M_COUNT) it.mode = 1; if (e1 && *e1 == L'|') it.name = e1 + 1; } g_mems.push_back(it); }
     int md = (int)ri(L"mode", M_USB); if (md < 0 || md >= M_COUNT) md = M_USB;
     g_rx.mode = md; g_rx.bwLo = g_lohi[md][0]; g_rx.bwHi = g_lohi[md][1];
+    if (md == M_FM && ri(L"wfm", 0) == 1) wfmSet(true);   // FM large memorisee
     if (g_rateCode < 1 || g_rateCode > (g_source == 2 ? 8 : 7)) g_rateCode = 2;
     g_rx.nbLevel = (float)g_nbLevel; g_rx.nrAmount = (float)g_nrAmount; g_rx.notchHz = (float)g_notchHz; g_rx.filterOrder = (int)g_filterOrder;
     g_rx.eqOn = g_eqOn; for (int k = 0; k < 10; k++) g_rx.eqDb[k] = (float)g_eq[k];
@@ -1819,7 +1821,7 @@ static bool pickColor(HWND parent, COLORREF& col, COLORREF def, const std::wstri
     if (cp.ok) { col = cp.cur; return true; } return false;
 }
 static void openSettingsImpl() {      // (le WFM est quitte : les largeurs de FM sont celles de la FM etroite)
-    wfmSet(false);      // fenetre de reglages a onglets : Affichage, Reception, Audio, Poste, Cle, Gain par bande, Memoires
+    if (g_wfm) { wfmSwap(); g_inSet = true; }      // WFM garde (mode, audio) mais les largeurs de FM etroite sont editables pendant les reglages ; fenetre de reglages a onglets : Affichage, Reception, Audio, Poste, Cle, Gain par bande, Memoires
     g_devs = AudioOut::listDevices();
     std::vector<std::wstring> devNames = { L"Sortie par défaut de Windows" }; int devSel = 0;
     for (size_t i = 0; i < g_devs.size(); i++) { devNames.push_back(g_devs[i].second); if (g_devs[i].first == g_audioDev) devSel = (int)i + 1; }
@@ -2012,7 +2014,7 @@ static void openSettingsImpl() {      // (le WFM est quitte : les largeurs de FM
     if (g_updPending) DestroyWindow(g_hwnd);   // mise a jour installee : le logiciel se ferme, le script le relance
 }
 static void openSettings() {   // le WFM est quitte pendant les reglages (largeurs de FM etroite editables), puis retabli
-    bool w = g_wfm; openSettingsImpl(); if (w && g_rx.mode.load() == M_FM) wfmSet(true);
+    bool w = g_wfm; openSettingsImpl(); g_inSet = false; if (w && g_wfm) { wfmSwap(); if (g_rx.mode.load() == M_FM) { g_rx.bwLo = g_lohi[M_FM][0]; g_rx.bwHi = g_lohi[M_FM][1]; } }
 }
 static void openCalibration() {   // SEUL endroit ou la calibration de la cle se modifie
     bool ifm = g_ifMode, mir = g_mirror, mirh = g_mirrorHigh, offInv = g_offInvert; double ifHz = g_ifHz, ifG = g_ifGlobal, clk = g_clock, mirk = g_mirrorKHz, s9 = g_s9Db, off[OFF_COUNT]; for (int k = 0; k < OFF_COUNT; k++) off[k] = g_off[k];
@@ -2094,9 +2096,9 @@ static void openFreqMgr() {
 }
 static void openMems() {
     runMemDialog(formTop(g_hwnd), g_mems,
-        [] { MemItem m; m.f = g_rxHz; m.mode = g_rx.mode.load(); return m; },
-        [](const MemItem& m) { applyMode(m.mode); layoutAll(); userTune(m.f); radioSetMode(m.mode); },
-        [](const MemItem& m) { return fmtFreq(m.f) + L"   " + MODE_W[m.mode] + L"   " + m.name; });
+        [] { MemItem m; m.f = g_rxHz; m.mode = g_rx.mode.load(); m.wfm = g_wfm && m.mode == M_FM; return m; },
+        [](const MemItem& m) { applyMode(m.mode); if (m.mode == M_FM) wfmSet(m.wfm); layoutAll(); userTune(m.f); radioSetMode(m.mode); },
+        [](const MemItem& m) { return fmtFreq(m.f) + L"   " + (m.wfm ? std::wstring(L"WFM") : std::wstring(MODE_W[m.mode])) + L"   " + m.name; });
     saveSettings();
 }
 static void showHelp() {

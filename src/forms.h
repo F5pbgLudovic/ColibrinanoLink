@@ -56,7 +56,7 @@ HWND formTop(HWND def);   // fenetre de reglages ouverte en dernier (parent a do
 bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& fields);
 
 // Liste de memoires : rappel, ajout de l'etat courant, suppression.
-struct MemItem { double f = 0; int mode = 1; std::wstring name; };
+struct MemItem { double f = 0; int mode = 1; std::wstring name; bool wfm = false; };
 void runMemDialog(HWND parent, std::vector<MemItem>& mems, const std::function<MemItem()>& current, const std::function<void(const MemItem&)>& recall, const std::function<std::wstring(const MemItem&)>& describe);
 
 // Egaliseur a curseurs verticaux (10 bandes, -20..+20 dB). live() est appele a chaque deplacement (ecoute en direct).
