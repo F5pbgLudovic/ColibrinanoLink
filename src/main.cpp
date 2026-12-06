@@ -39,8 +39,8 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #ifndef APP_VER
-#define APP_VER   L"1.31"
-#define APP_VER_A "1.31"
+#define APP_VER   L"1.32"
+#define APP_VER_A "1.32"
 #endif
 #define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
@@ -1818,7 +1818,7 @@ static bool pickColor(HWND parent, COLORREF& col, COLORREF def, const std::wstri
     if (parent) EnableWindow(parent, TRUE); DestroyWindow(h); if (parent) SetForegroundWindow(parent); g_cp = nullptr;
     if (cp.ok) { col = cp.cur; return true; } return false;
 }
-static void openSettings() {      // (le WFM est quitte : les largeurs de FM sont celles de la FM etroite)
+static void openSettingsImpl() {      // (le WFM est quitte : les largeurs de FM sont celles de la FM etroite)
     wfmSet(false);      // fenetre de reglages a onglets : Affichage, Reception, Audio, Poste, Cle, Gain par bande, Memoires
     g_devs = AudioOut::listDevices();
     std::vector<std::wstring> devNames = { L"Sortie par défaut de Windows" }; int devSel = 0;
@@ -2010,6 +2010,9 @@ static void openSettings() {      // (le WFM est quitte : les largeurs de FM son
     if (calAfter) { formAtOptions(); openCalibration(); }
     if (gainAuto) gainAutoStart(gainAuto == 2);
     if (g_updPending) DestroyWindow(g_hwnd);   // mise a jour installee : le logiciel se ferme, le script le relance
+}
+static void openSettings() {   // le WFM est quitte pendant les reglages (largeurs de FM etroite editables), puis retabli
+    bool w = g_wfm; openSettingsImpl(); if (w && g_rx.mode.load() == M_FM) wfmSet(true);
 }
 static void openCalibration() {   // SEUL endroit ou la calibration de la cle se modifie
     bool ifm = g_ifMode, mir = g_mirror, mirh = g_mirrorHigh, offInv = g_offInvert; double ifHz = g_ifHz, ifG = g_ifGlobal, clk = g_clock, mirk = g_mirrorKHz, s9 = g_s9Db, off[OFF_COUNT]; for (int k = 0; k < OFF_COUNT; k++) off[k] = g_off[k];
