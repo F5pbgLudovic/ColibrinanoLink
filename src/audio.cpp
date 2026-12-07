@@ -102,6 +102,7 @@ bool AudioOut::start(AudioRing* ring, std::string& err, bool exclusive) {
     }
     CoTaskMemFree(wf);
     cl->SetEventHandle(ev_);
+    { ISimpleAudioVolume* sv = nullptr; if (SUCCEEDED(cl->GetService(__uuidof(ISimpleAudioVolume), (void**)&sv)) && sv) { BOOL m = FALSE; if (SUCCEEDED(sv->GetMute(&m)) && m) sv->SetMute(FALSE, nullptr); sv->Release(); } }   // la session du melangeur Windows est memorisee par chemin d exe : si elle a ete coupee (sourdine), on la remet en marche pour ne pas perdre le son
     UINT32 bf = 0; cl->GetBufferSize(&bf); bufferFrames = (int)bf;
     IAudioRenderClient* rc = nullptr;
     hr = cl->GetService(__uuidof(IAudioRenderClient), (void**)&rc);
@@ -112,6 +113,7 @@ bool AudioOut::start(AudioRing* ring, std::string& err, bool exclusive) {
     return true;
 }
 
+void AudioOut::keepAudible() { IAudioClient* cl = (IAudioClient*)client_; if (!cl || !run_) return; ISimpleAudioVolume* sv = nullptr; if (SUCCEEDED(cl->GetService(__uuidof(ISimpleAudioVolume), (void**)&sv)) && sv) { BOOL m = FALSE; if (SUCCEEDED(sv->GetMute(&m)) && m) sv->SetMute(FALSE, nullptr); sv->Release(); } }
 void AudioOut::stop() {
     if (run_) { run_ = false; if (ev_) SetEvent(ev_); if (thr_) { WaitForSingleObject(thr_, 2000); CloseHandle(thr_); thr_ = nullptr; } }
     if (client_) { ((IAudioClient*)client_)->Stop(); }

@@ -58,10 +58,10 @@ static bool runMemList(HWND parent, KeypadHost& host, KeypadMem& chosen, int px,
     RECT MW = monWork(parent); int sx = MW.right, sy = MW.bottom; int wx = std::max((int)MW.left, std::min(sx - ww, px)), wy = std::max((int)MW.top, std::min(sy - wh, py));
     HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLMemList", L"Mem — 20 dernières fréquences", WS_POPUP | WS_CAPTION | WS_SYSMENU, wx, wy, ww, wh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
     SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st);
-    st.list = CreateWindowExW(WS_EX_CLIENTEDGE, L"LISTBOX", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT, 10, 10, cw - 20, ch - 100, h, (HMENU)ML_LIST, nullptr, nullptr); setFont(st.list);
-    HWND hint = CreateWindowW(L"STATIC", host.mem->empty() ? L"Liste vide : « Store » ou l'enregistrement automatique l'alimentent." : L"Double-clic : rappeler la fréquence et le mode.", WS_CHILD | WS_VISIBLE | SS_LEFT, 12, ch - 84, cw - 24, 20, h, nullptr, nullptr, nullptr); setFont(hint);
+    st.list = CreateWindowExW(WS_EX_CLIENTEDGE, L"LISTBOX", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT, 10, 10, cw - 20, ch - 108, h, (HMENU)ML_LIST, nullptr, nullptr); setFont(st.list);
+    HWND hint = CreateWindowW(L"STATIC", host.mem->empty() ? L"Liste vide : « Store » ou l'enregistrement automatique l'alimentent." : L"Double-clic : rappeler la fréquence et le mode.", WS_CHILD | WS_VISIBLE | SS_LEFT, 12, ch - 90, cw - 24, 20, h, nullptr, nullptr, nullptr); setFont(hint);
     const wchar_t* bt[4] = { L"Rappeler", L"Copier vers Mémoires", L"Supprimer", L"Fermer" }; int bid[4] = { ML_RECALL, ML_COPY, ML_DEL, ML_CLOSE };
-    for (int i = 0; i < 4; i++) { HWND b = CreateWindowW(L"BUTTON", bt[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON | BS_MULTILINE, 10 + i * 104, ch - 50, 98, 32, h, (HMENU)(INT_PTR)bid[i], nullptr, nullptr); setFont(b); }
+    for (int i = 0; i < 4; i++) { HWND b = CreateWindowW(L"BUTTON", bt[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON | BS_MULTILINE, 10 + i * 104, ch - 56, 98, 44, h, (HMENU)(INT_PTR)bid[i], nullptr, nullptr); setFont(b); }
     mlFill(&st); if (!host.mem->empty()) SendMessageW(st.list, LB_SETCURSEL, 0, 0);
     if (parent) EnableWindow(parent, FALSE); ShowWindow(h, SW_SHOW); UpdateWindow(h);
     if (!g_formAuditDir.empty()) { auditWindow(h, L"ListeMemoires"); PostMessageW(h, WM_CLOSE, 0, 0); }
@@ -93,7 +93,7 @@ int runFreqKeypad(HWND parent, double startHz, KeypadHost& host, double& outHz, 
     if (!reg) { WNDCLASSW wc = {}; wc.lpfnWndProc = KpProc; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"CLKeypad"; wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1); wc.hCursor = LoadCursor(nullptr, IDC_ARROW); RegisterClassW(&wc); reg = true; }
     KpState st; st.host = &host;
     if (startHz > 0) { wchar_t b[48]; swprintf(b, 48, L"%.3f", startHz / 1000.0); std::wstring t = b; while (!t.empty() && t.back() == L'0') t.pop_back(); if (!t.empty() && t.back() == L'.') t.pop_back(); st.txt = t; }
-    const int kw = 82, kh = 56, gap = 8, pad = 14, width = 3 * kw + 2 * gap;
+    const int kw = 106, kh = 56, gap = 8, pad = 14, width = 3 * kw + 2 * gap;
     int cw = width + 2 * pad, ch = pad + 58 + 24 + gap + 4 * (kh + gap) + 42 + gap + 8 + 42 + pad;
     RECT pr = { 0, 0, 800, 600 }; if (parent) GetWindowRect(parent, &pr);
     RECT wr = { 0, 0, cw, ch }; AdjustWindowRect(&wr, WS_POPUP | WS_CAPTION | WS_SYSMENU, FALSE); int ww = wr.right - wr.left, wh = wr.bottom - wr.top;

@@ -296,7 +296,7 @@ void runMemDialog(HWND parent, std::vector<MemItem>& mems, const std::function<M
     st.list = CreateWindowExW(WS_EX_CLIENTEDGE, L"LISTBOX", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | LBS_NOTIFY | WS_TABSTOP, 8, 8, 504, 340, h, (HMENU)M_LIST, nullptr, nullptr); setFont(st.list);
     HWND l = CreateWindowW(L"STATIC", L"Nom de la nouvelle mémoire :", WS_CHILD | WS_VISIBLE, 8, 349, 200, 40, h, nullptr, nullptr, nullptr); setFont(l);
     st.name = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, 212, 355, 300, 24, h, (HMENU)M_NAME, nullptr, nullptr); setFont(st.name);
-    auto btn = [&](const wchar_t* t, int id, int x) { HWND b = CreateWindowW(L"BUTTON", t, WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_MULTILINE, x, 393, 118, 40, h, (HMENU)(INT_PTR)id, nullptr, nullptr); setFont(b); };
+    auto btn = [&](const wchar_t* t, int id, int x) { HWND b = CreateWindowW(L"BUTTON", t, WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_MULTILINE, x, 393, 118, 48, h, (HMENU)(INT_PTR)id, nullptr, nullptr); setFont(b); };
     btn(L"Rappeler", M_RECALL, 8); btn(L"Ajouter l'actuelle", M_ADD, 132); btn(L"Supprimer", M_DEL, 256); btn(L"Fermer", M_CLOSE, 394);
     fillList(&st);
     if (parent) EnableWindow(parent, FALSE);
@@ -341,7 +341,7 @@ bool runEqDialog(HWND parent, bool& on, double gains[10], const wchar_t* const n
     SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st);
     st.chk = CreateWindowW(L"BUTTON", L"Égaliseur actif", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTOCHECKBOX, 16, 12, 200, 24, h, (HMENU)EQ_ON, nullptr, nullptr); setFont(st.chk);
     SendMessageW(st.chk, BM_SETCHECK, on ? BST_CHECKED : BST_UNCHECKED, 0);
-    HWND z = CreateWindowW(L"BUTTON", L"Tout à 0 dB", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, cw - 140, 10, 124, 26, h, (HMENU)EQ_ZERO, nullptr, nullptr); setFont(z);
+    HWND z = CreateWindowW(L"BUTTON", L"Tout à 0 dB", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, cw - 160, 10, 144, 26, h, (HMENU)EQ_ZERO, nullptr, nullptr); setFont(z);
     for (int k = 0; k < 10; k++) {
         int x = 20 + k * colW;
         st.val[k] = CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_CENTER, x, 44, colW, 20, h, nullptr, nullptr, nullptr); setFont(st.val[k]);

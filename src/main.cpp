@@ -39,8 +39,8 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #ifndef APP_VER
-#define APP_VER   L"1.36"
-#define APP_VER_A "1.36"
+#define APP_VER   L"1.37"
+#define APP_VER_A "1.37"
 #endif
 #define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
@@ -1157,12 +1157,12 @@ static void layout(int W_, int H_) {
     sld(cx, y0 + 124, sw, 16, L"AGC Thresh.", 0, -130, -20, [] { return (double)(g_rx.agcAuto.load() ? g_rx.agcAutoDb.load() : g_rx.agcThreshDb.load()); }, [](double v) { g_rx.agcThreshDb = (float)v; g_rx.agcAuto = false; }, [](double) { return std::wstring(); });
     // enregistreurs
     { static const int ids[4] = { B_RECAF, B_PAUSE, B_STOPREC, B_RECDIR }; for (int i = 0; i < 4; i++) add(cx - 2 + i * 35, y0 + 158, 35, 24, L"", ids[i], 10); }
-    add(cx, y0 + 222, 56, 20, L"Sync", B_SYNC, 3); add(cx + 62, y0 + 222, 74, 20, L"Mute PTT", B_MUTEPTT, 3); add(cx + 142, y0 + 222, 102, 20, L"Latence mini", B_LATMIN, 3);
+    add(cx, y0 + 222, 52, 20, L"Sync", B_SYNC, 3); add(cx + 55, y0 + 222, 88, 20, L"Mute PTT", B_MUTEPTT, 3); add(cx + 146, y0 + 222, 114, 20, L"Latence mini", B_LATMIN, 3);
     // DSP : deux rangees comme HDSDR
     static const wchar_t* d1[] = { L"NR", L"NB RF", L"NB IF", L"AFC" }; static const int d1i[] = { B_NR, B_NB, B_NBIF, B_AFC };
     static const wchar_t* d2[] = { L"Mute", L"AGC", L"Notch", L"ANotch" }; static const int d2i[] = { B_MUTE, B_AGCCYC, B_NOTCH, B_ANOTCH };
-    x = cx; for (int i = 0; i < 4; i++) { add(x, y0 + 252, 58, 20, d1[i], d1i[i], 3); x += 62; }
-    x = cx; for (int i = 0; i < 4; i++) { add(x, y0 + 276, 58, 20, d2[i], d2i[i], 3); x += 62; }
+    x = cx; for (int i = 0; i < 4; i++) { add(x, y0 + 252, 64, 20, d1[i], d1i[i], 3); x += 67; }
+    x = cx; for (int i = 0; i < 4; i++) { add(x, y0 + 276, 64, 20, d2[i], d2i[i], 3); x += 67; }
     add(cx + 142, y0 + 158, 24, 24, L"EQ", B_EQ, 3);
     // ATT / preampli de la cle (+6 a -31,5 dB, pas de 0,5 dB) : curseur ou molette, et bouton Auto
     sld(cx + 191, y0 + 162, 135, 16, L"Gain", 4, -31.5, 6.0, [] { return g_attDb; },
@@ -1174,7 +1174,7 @@ static void layout(int W_, int H_) {
     add(cx + 290, y0 + 196, 55, 20, L"IMD3", B_IMD3, 3);   // mesure d IMD3 sur le spectre, apres USER
     add(8, y0 + 254, 116, 97, L"PTT", B_PTT, 3);   // sous Start (meme ecart de 3 px que les autres boutons), meme largeur, s arrete a la base de la ligne CPU
     for (int k = 1; k <= 4; k++) {   // une reglette horizontale par filtre actif (NR, NB-RF, NB-IF, ANotch), empilees a la place de l ancien PTT
-      Sld d; SetRect(&d.r, cx + 250, y0 + 252 + 11 * (k - 1), cx + 370, y0 + 252 + 11 * (k - 1) + 10); d.style = 9; d.mn = 0; d.mx = 1;
+      Sld d; SetRect(&d.r, cx + 272, y0 + 252 + 11 * (k - 1), cx + 370, y0 + 252 + 11 * (k - 1) + 10); d.style = 9; d.mn = 0; d.mx = 1;
       d.get = [k] { return k == 1 ? (g_nrType ? (g_nrLevel - 1) / 9.0 : (double)g_rx.nrAmount.load()) : k == 2 ? nbToS(g_rx.nbLevel.load()) : k == 4 ? (g_dnfLevel - 1) / 9.0 : nbToS(g_rx.nbIfLevel.load()); };
       d.set = [k](double v) { if (k == 4) { g_dnfLevel = 1 + (int)floor(v * 9 + 0.5); applyFx(); } else if (k == 1 && g_nrType) { g_nrLevel = 1 + (int)floor(v * 9 + 0.5); applyFx(); } else if (k == 1) { g_rx.nrAmount = (float)v; g_nrAmount = v; } else if (k == 2) { g_rx.nbLevel = (float)sToNb(v); g_nbLevel = sToNb(v); } else if (k == 3) g_rx.nbIfLevel = (float)sToNb(v); };
       d.fmt = [k](double) { static const wchar_t* n[] = { L"", L"NR", L"NB-RF", L"NB-IF", L"ANotch" }; return std::wstring(n[k]); };
@@ -1902,11 +1902,11 @@ static LRESULT CALLBACK ColPickProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     case WM_CREATE: {
         const wchar_t* nm[3] = { L"Rouge", L"Vert", L"Bleu" };
         for (int i = 0; i < 3; i++) {
-            HWND st = CreateWindowExW(0, L"STATIC", nm[i], WS_CHILD | WS_VISIBLE, 262, 102 + i * 30 + 3, 52, 18, h, nullptr, GetModuleHandleW(nullptr), nullptr); SendMessageW(st, WM_SETFONT, (WPARAM)gf, TRUE);
+            HWND st = CreateWindowExW(0, L"STATIC", nm[i], WS_CHILD | WS_VISIBLE, 262, 102 + i * 30 + 2, 52, 22, h, nullptr, GetModuleHandleW(nullptr), nullptr); SendMessageW(st, WM_SETFONT, (WPARAM)gf, TRUE);
             c->ed[i] = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_NUMBER | ES_CENTER, 316, 102 + i * 30, 52, 22, h, (HMENU)(INT_PTR)(101 + i), GetModuleHandleW(nullptr), nullptr);
             SendMessageW(c->ed[i], EM_LIMITTEXT, 3, 0); SendMessageW(c->ed[i], WM_SETFONT, (WPARAM)gf, TRUE); }
-        HWND t = CreateWindowExW(0, L"STATIC", L"Couleur RVB (0 à 255) :", WS_CHILD | WS_VISIBLE, 262, 80, 130, 18, h, nullptr, GetModuleHandleW(nullptr), nullptr); SendMessageW(t, WM_SETFONT, (WPARAM)gf, TRUE);
-        struct B { const wchar_t* t; int id; int x; int w; DWORD st; } bt[3] = { { L"OK", IDOK, 10, 80, BS_DEFPUSHBUTTON }, { L"Annuler", IDCANCEL, 100, 80, BS_PUSHBUTTON }, { L"Par défaut", 110, 190, 100, BS_PUSHBUTTON } };
+        HWND t = CreateWindowExW(0, L"STATIC", L"Couleur RVB (0 à 255) :", WS_CHILD | WS_VISIBLE, 262, 76, 172, 22, h, nullptr, GetModuleHandleW(nullptr), nullptr); SendMessageW(t, WM_SETFONT, (WPARAM)gf, TRUE);
+        struct B { const wchar_t* t; int id; int x; int w; DWORD st; } bt[3] = { { L"OK", IDOK, 10, 80, BS_DEFPUSHBUTTON }, { L"Annuler", IDCANCEL, 100, 96, BS_PUSHBUTTON }, { L"Par défaut", 110, 202, 110, BS_PUSHBUTTON } };
         for (auto& b : bt) { HWND hb = CreateWindowExW(0, L"BUTTON", b.t, WS_CHILD | WS_VISIBLE | WS_TABSTOP | b.st, b.x, 232, b.w, 28, h, (HMENU)(INT_PTR)b.id, GetModuleHandleW(nullptr), nullptr); SendMessageW(hb, WM_SETFONT, (WPARAM)gf, TRUE); }
         cpToEdits(h); return 0; }
     case WM_PAINT: {
@@ -1930,7 +1930,7 @@ static LRESULT CALLBACK ColPickProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
 static bool pickColor(HWND parent, COLORREF& col, COLORREF def, const std::wstring& title) {
     static bool reg = false; if (!reg) { WNDCLASSW wc = {}; wc.lpfnWndProc = ColPickProc; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"CLColPick"; wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1); wc.hCursor = LoadCursor(nullptr, IDC_ARROW); RegisterClassW(&wc); reg = true; }
     ColPick cp; cp.cur = cp.orig = col & 0xFFFFFF; cp.def = def; cpFillPalette(cp.pal); g_cp = &cp;
-    RECT cr = { 0, 0, 380, 272 }; AdjustWindowRectEx(&cr, WS_POPUP | WS_CAPTION | WS_SYSMENU, FALSE, WS_EX_DLGMODALFRAME); int w = cr.right - cr.left, hh = cr.bottom - cr.top;
+    RECT cr = { 0, 0, 440, 272 }; AdjustWindowRectEx(&cr, WS_POPUP | WS_CAPTION | WS_SYSMENU, FALSE, WS_EX_DLGMODALFRAME); int w = cr.right - cr.left, hh = cr.bottom - cr.top;
     RECT pr; GetWindowRect(parent ? parent : g_hwnd, &pr); int x = pr.left + ((pr.right - pr.left) - w) / 2, y = pr.top + ((pr.bottom - pr.top) - hh) / 2; if (x < 0) x = 0; if (y < 0) y = 0;
     HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLColPick", title.c_str(), WS_POPUP | WS_CAPTION | WS_SYSMENU, x, y, w, hh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
     if (!h) { g_cp = nullptr; return false; }
@@ -2588,7 +2588,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
             if (!fn.empty() && MessageBoxW(g_hwnd, trw(L"Essai VHF/UHF de la RX888 : le rapport a été enregistré automatiquement.\n\nOui = ouvrir un mail déjà adressé (il suffit de joindre le fichier, déjà sélectionné dans l'explorateur, puis d'envoyer)\nNon = rien d'autre").c_str(), L"RX888 VHF", MB_YESNO | MB_ICONINFORMATION) == IDYES) {
                 ShellExecuteW(nullptr, L"open", L"explorer.exe", (L"/select,\"" + fn + L"\"").c_str(), nullptr, SW_SHOWNORMAL);
                 ShellExecuteW(nullptr, L"open", (L"mailto:f5pbg29@gmail.com?subject=ColibrinanoLink%20RX888%20VHF%20test&body=" + std::wstring(L"Rapport%20joint%20(essai%20VHF%20RX888).%20Ce%20que%20j'ai%20entendu%20%3A%20")).c_str(), nullptr, nullptr, SW_SHOWNORMAL); } } }
-        applyRadioState(); evTick(); gainAutoTick(); updateBandGain(); memAutoTick(); updateSpectrum(); g_rx.sShownDb = sMeterShown(); InvalidateRect(h, nullptr, FALSE); alignTick(); attAutoTick(); pttTick();
+        applyRadioState(); evTick(); gainAutoTick(); updateBandGain(); memAutoTick(); updateSpectrum(); g_rx.sShownDb = sMeterShown(); InvalidateRect(h, nullptr, FALSE); alignTick(); attAutoTick(); pttTick(); { static DWORD tAud = 0; DWORD tn = GetTickCount(); if (tn - tAud > 3000) { tAud = tn; g_aud.keepAudible(); } }
         { static bool fa = false, faDone = false; static DWORD faT = 0; if (!fa) { fa = true; wchar_t d[MAX_PATH] = {}; if (GetEnvironmentVariableW(L"COLIBRI_FORMAUDIT", d, MAX_PATH)) { g_formAuditDir = d; CreateDirectoryW(d, nullptr); } faT = GetTickCount(); }   // essai : photographie et controle de toutes les fenetres de reglages, puis fermeture
           if (!g_formAuditDir.empty() && !faDone && GetTickCount() - faT > 6000) { faDone = true; openSettings(); openCalibration(); openFilters(); openSource(); openDevice(); openAudio(); openSdrCatalog(); openEq(); openFreqMgr(); { MemItem mi; mi.f = 7074000; mi.mode = g_rx.mode.load(); mi.name = L"Test"; g_mems.push_back(mi); } openMems(); openKeypad(); auditKeypadList(); { COLORREF col = RGB(10, 120, 200); pickColor(g_hwnd, col, RGB(0, 0, 0), L"Couleur"); } auditMain(); PostMessageW(g_hwnd, WM_CLOSE, 0, 0); } }
         { static bool osInit = false, osOn = false; static DWORD osT = 0; static wchar_t os[8] = {}; if (!osInit) { osInit = true; GetEnvironmentVariableW(L"COLIBRI_OPENSETTINGS", os, 8); { wchar_t ot[8] = {}; if (GetEnvironmentVariableW(L"COLIBRI_OPENTAB", ot, 8)) g_formStartTab = _wtoi(ot); } osT = GetTickCount(); }   // essai : ouvre la fenetre de reglages puis la ferme

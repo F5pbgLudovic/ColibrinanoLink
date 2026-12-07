@@ -11,7 +11,7 @@ public:
     ~AudioOut() { stop(); }
     // ouvre le peripherique par defaut ; renvoie le debit du mixeur dans rate
     bool start(AudioRing* ring, std::string& err, bool exclusive = false);
-    void stop();
+    void stop(); void keepAudible();   // remet en marche la session du melangeur Windows si elle a ete coupee (sourdine)
     std::wstring devId;                       // identifiant du peripherique de sortie ("" = par defaut)
     static std::vector<std::pair<std::wstring, std::wstring>> listDevices();   // (id, nom)
     int rate = 48000;

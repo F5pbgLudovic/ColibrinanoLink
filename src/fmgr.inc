@@ -74,7 +74,7 @@ void runFreqMgr(HWND parent, std::vector<MgrBand>& bands, const std::vector<std:
         int k = i < 4 ? i : 4; HWND e = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, xs[i], y, ws[i], 24, h, (HMENU)(INT_PTR)(FM_ED0 + k), nullptr, nullptr); setFont(e); st.ed[k] = e;
     }
     const wchar_t* bt[7] = { L"Ajouter", L"Insérer", L"Remplacer", L"Monter", L"Descendre", L"Supprimer", L"Tout supprimer" }; int bid[7] = { FM_ADD, FM_INS, FM_REP, FM_UP, FM_DOWN, FM_DEL, FM_DELALL };
-    for (int i = 0; i < 7; i++) { HWND b = CreateWindowW(L"BUTTON", bt[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON | BS_MULTILINE, 8 + i * 88, y + 38, 82, 36, h, (HMENU)(INT_PTR)bid[i], nullptr, nullptr); setFont(b); }
+    for (int i = 0; i < 7; i++) { HWND b = CreateWindowW(L"BUTTON", bt[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON | BS_MULTILINE, 8 + i * 88, y + 38, 82, 46, h, (HMENU)(INT_PTR)bid[i], nullptr, nullptr); setFont(b); }
     HWND bc = CreateWindowW(L"BUTTON", L"Close", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON, cw - 90, y + 40, 82, 28, h, (HMENU)FM_CLOSE, nullptr, nullptr); setFont(bc);
     for (int i = 0; i < 5; i++) if (st.ed[i]) setFont(st.ed[i]);
     fmFill(&st); if (!bands.empty()) { ListView_SetItemState(st.list, 0, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED); } else if (current) fmToFields(&st, current());

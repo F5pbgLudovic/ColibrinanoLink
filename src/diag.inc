@@ -52,7 +52,7 @@ static void openSdrCatalog() {
     F.push_back(FormField::Label(L"La réception de la ColibriNANO n'est pas modifiée par ces entrées."));
     for (auto& r : SDR_REFS) {
         bool det = false; for (auto& p : r.vp) if (p[0] && usbHas(usb, p[0], p[1])) det = true;
-        F.push_back(FormField::Section(trw(r.name) + L"  —  " + trw(r.state)));
+        F.push_back(FormField::Section(trw(r.name))); F.push_back(FormField::Label(trw(r.state)));
         for (auto* ln : r.l) if (ln[0]) F.push_back(FormField::Label(ln));
         F.push_back(FormField::Label(det ? L"✔ Détecté sur ce PC" : L"Non détecté sur ce PC"));
     }
