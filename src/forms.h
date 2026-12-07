@@ -53,6 +53,12 @@ struct FormField {
 static inline RECT monWork(HWND p) { MONITORINFO mi = { sizeof mi }; GetMonitorInfoW(MonitorFromWindow(p ? p : GetDesktopWindow(), MONITOR_DEFAULTTONEAREST), &mi); return mi.rcWork; }   // zone de travail de l ecran de la fenetre p
 void auditKeypadList(); void auditWindow(HWND h, const std::wstring& title); extern std::wstring g_formAuditDir; extern int g_formStartTab; extern bool g_formAtOn; extern int g_formAtX, g_formAtY;
 HWND formTop(HWND def);   // fenetre de reglages ouverte en dernier (parent a donner a une fenetre ouverte depuis un bouton d'une fenetre)
+extern std::function<void(HWND)> g_formHelp;   // bouton « Aide » en bas a gauche de la prochaine fenetre (appele avec la fenetre)
+extern bool g_formModeless;   // vrai pour la prochaine fenetre : ne bloque pas la fenetre principale
+struct FormExtra { std::wstring label; std::function<void()> action; std::function<int()> color; std::function<std::wstring()> text; };   // bouton de la ligne du bas ; color() : 0 = neutre, 1 = vert, 2 = rouge (reevalue toutes les 300 ms)
+extern std::vector<FormExtra> g_formExtra;
+extern std::function<bool()> g_formTick;   // rappel toutes les 300 ms de la prochaine fenetre ; vrai = des variables ont change, les champs sont reecrits   // boutons de la ligne du bas de la prochaine fenetre, entre Aide et Sortir
+extern bool g_formSingleClose;   // vrai pour la prochaine fenetre : un seul bouton « Sortir » au lieu de OK / Annuler
 bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& fields);
 
 // Liste de memoires : rappel, ajout de l'etat courant, suppression.

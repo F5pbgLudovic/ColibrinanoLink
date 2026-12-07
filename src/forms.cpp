@@ -46,10 +46,10 @@ static int fieldRows(const FormField& f, int colW, int labW, int rowH) {   // li
 }
 static void setFont(HWND h) { SendMessageW(h, WM_SETFONT, (WPARAM)uiFont(), TRUE); }
 
-struct FormState { std::vector<FormField>* f; std::vector<HWND> ctl, lab; std::vector<std::vector<HWND>> parts; bool ok = false, done = false; HWND wnd = nullptr; std::vector<std::vector<HWND>> pages; HWND tabc = nullptr; };
+struct FormState { std::vector<FormField>* f; std::vector<HWND> ctl, lab; std::vector<std::vector<HWND>> parts; bool ok = false, done = false; std::function<void(HWND)> help; std::vector<FormExtra> extra; std::vector<int> excol; std::function<bool()> tick; HWND wnd = nullptr; std::vector<std::vector<HWND>> pages; HWND tabc = nullptr; };
 static std::vector<HWND> g_formStack;
 HWND formTop(HWND def) { return g_formStack.empty() ? def : g_formStack.back(); }
-enum { ID_OK = 1, ID_CANCEL = 2, ID_BASE = 100, ID_TABC = 5000 };
+enum { ID_OK = 1, ID_CANCEL = 2, ID_HELP = 3, ID_EXTRA = 10, ID_BASE = 100, ID_TABC = 5000 };
 std::wstring g_formAuditDir;   // essai : si defini (COLIBRI_FORMAUDIT), chaque fenetre de reglages est photographiee (une image par onglet), controlee (texte coupe ?) puis fermee
 static void auditShot(HWND h, const std::wstring& file) {
     RECT r; GetWindowRect(h, &r); int w = r.right - r.left, hh = r.bottom - r.top; HDC sd = GetDC(nullptr); HDC md = CreateCompatibleDC(sd);
@@ -152,6 +152,8 @@ static LRESULT CALLBACK FormProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
             }
             st->ok = true; st->done = true; return 0;
         }
+        if (LOWORD(wp) >= ID_EXTRA && LOWORD(wp) < ID_EXTRA + (int)st->extra.size()) { formReadAll(st); st->extra[LOWORD(wp) - ID_EXTRA].action(); formWriteAll(st); formApplyEnabled(st); return 0; }
+        if (LOWORD(wp) == ID_HELP) { if (st->help) st->help(h); return 0; }
         if (LOWORD(wp) == ID_CANCEL) { st->done = true; return 0; }
         break;
     case WM_TIMER:
@@ -159,6 +161,8 @@ static LRESULT CALLBACK FormProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
             auto& F = *st->f;
             for (size_t k = 0; k < F.size(); k++) { HWND c = st->ctl[k]; if (F[k].type == FormField::CHECK && c && F[k].b) *F[k].b = SendMessageW(c, BM_GETCHECK, 0, 0) == BST_CHECKED; }
             formApplyEnabled(st);
+            if (st->tick) { formReadAll(st); if (st->tick()) formWriteAll(st); }   // rappel periodique : renvoie vrai quand il a change des variables a reafficher
+            { st->excol.resize(st->extra.size(), -1); for (size_t i = 0; i < st->extra.size(); i++) { int c = st->extra[i].color ? st->extra[i].color() : 0; if (c != st->excol[i]) { st->excol[i] = c; InvalidateRect(GetDlgItem(h, ID_EXTRA + (int)i), nullptr, TRUE); } } }
             for (size_t k = 0; k < F.size(); k++) {
                 if (F[k].type == FormField::LABEL && F[k].live && st->lab[k]) { std::wstring t = trw(F[k].live()); wchar_t o[512] = {}; GetWindowTextW(st->lab[k], o, 512); if (t != o) SetWindowTextW(st->lab[k], t.c_str()); }
                 if (F[k].type == FormField::COMBO && F[k].liveSel && st->ctl[k] && !SendMessageW(st->ctl[k], CB_GETDROPPEDSTATE, 0, 0)) { int s = F[k].liveSel(); if (s >= 0 && s != (int)SendMessageW(st->ctl[k], CB_GETCURSEL, 0, 0)) SendMessageW(st->ctl[k], CB_SETCURSEL, s, 0); }
@@ -168,6 +172,12 @@ static LRESULT CALLBACK FormProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         break;
     case WM_DRAWITEM: {
         DRAWITEMSTRUCT* di = (DRAWITEMSTRUCT*)lp; int idc = (int)di->CtlID - ID_BASE;
+        if (st && di->CtlType == ODT_BUTTON && (int)di->CtlID >= ID_EXTRA && (int)di->CtlID < ID_EXTRA + (int)st->extra.size()) {   // boutons de la ligne du bas : meme relief que Aide / Sortir, teinte verte ou rouge selon l etat
+            auto& ex = st->extra[di->CtlID - ID_EXTRA]; int c = ex.color ? ex.color() : 0; bool dn = (di->itemState & ODS_SELECTED) != 0 && c != 1;   // vert (Mesure en cours) : le clic n a aucun effet visuel
+            RECT rc = di->rcItem; DrawFrameControl(di->hDC, &rc, DFC_BUTTON, DFCS_BUTTONPUSH | (dn ? DFCS_PUSHED : 0));
+            if (c) { RECT in = rc; InflateRect(&in, -2, -2); HBRUSH br = CreateSolidBrush(c == 1 ? RGB(40, 175, 40) : dn ? RGB(150, 20, 20) : RGB(205, 35, 35)); FillRect(di->hDC, &in, br); DeleteObject(br); }
+            RECT tr = rc; if (dn) OffsetRect(&tr, 1, 1); std::wstring t = trw(ex.text ? ex.text() : ex.label); SetBkMode(di->hDC, TRANSPARENT); SetTextColor(di->hDC, c ? RGB(255, 255, 255) : GetSysColor(COLOR_BTNTEXT)); HGDIOBJ of = SelectObject(di->hDC, uiFont());
+            DrawTextW(di->hDC, t.c_str(), -1, &tr, DT_CENTER | DT_VCENTER | DT_SINGLELINE); SelectObject(di->hDC, of); return TRUE; }
         if (st && di->CtlType == ODT_BUTTON && idc >= 0 && idc < (int)st->f->size() && (*st->f)[idc].red) {   // bouton rouge
             bool dis = (di->itemState & ODS_DISABLED) != 0, dn = (di->itemState & ODS_SELECTED) != 0;
             HBRUSH br = CreateSolidBrush(dis ? RGB(190, 150, 150) : dn ? RGB(150, 20, 20) : RGB(205, 35, 35)); FillRect(di->hDC, &di->rcItem, br); DeleteObject(br);
@@ -180,7 +190,7 @@ static LRESULT CALLBACK FormProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     return DefWindowProcW(h, m, wp, lp);
 }
 
-bool g_formAtOn = false; int g_formAtX = 0, g_formAtY = 0;
+bool g_formSingleClose = false, g_formModeless = false; std::function<void(HWND)> g_formHelp; std::vector<FormExtra> g_formExtra; std::function<bool()> g_formTick; bool g_formAtOn = false; int g_formAtX = 0, g_formAtY = 0;
 bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) {
     if (!g_formAuditDir.empty()) { FILE* d = _wfopen((g_formAuditDir + L"\\dbg.txt").c_str(), L"ab"); if (d) { fwprintf(d, L"runForm %s\n", title.c_str()); fclose(d); } }
     static bool reg = false;
@@ -239,15 +249,19 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
     if (tabs && g_formStartTab > 0 && g_formStartTab < npg) { TabCtrl_SetCurSel(st.tabc, g_formStartTab); for (size_t pg = 0; pg < st.pages.size(); pg++) for (HWND x : st.pages[pg]) ShowWindow(x, (int)pg == g_formStartTab ? SW_SHOW : SW_HIDE); }   // essais : onglet de depart
     g_formStartTab = 0;
     int by = top + usedRows * rowH + 12;
-    HWND bo = CreateWindowW(L"BUTTON", L"OK", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON, cw - 200, by, 90, 30, h, (HMENU)ID_OK, nullptr, nullptr); setFont(bo);
-    HWND bc = CreateWindowW(L"BUTTON", L"Annuler", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, cw - 100, by, 90, 30, h, (HMENU)ID_CANCEL, nullptr, nullptr); setFont(bc);
-    if (parent) EnableWindow(parent, FALSE);
+    bool single = g_formSingleClose; g_formSingleClose = false; st.help = g_formHelp; g_formHelp = nullptr; st.tick = g_formTick; g_formTick = nullptr;
+    st.extra = g_formExtra; g_formExtra.clear();   // boutons supplementaires sur la ligne du bas, entre Aide et Sortir
+    { int nx = (int)st.extra.size(); if (nx > 0) { int x0 = 110, wtot = cw - 220, gap = 10, bw = (wtot - (nx - 1) * gap) / nx; for (int i = 0; i < nx; i++) { HWND be = CreateWindowW(L"BUTTON", st.extra[i].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW, x0 + i * (bw + gap), by, bw, 30, h, (HMENU)(INT_PTR)(ID_EXTRA + i), nullptr, nullptr); setFont(be); } } }
+    if (st.help) { HWND bh = CreateWindowW(L"BUTTON", L"Aide", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 10, by, 90, 30, h, (HMENU)ID_HELP, nullptr, nullptr); setFont(bh); }
+    HWND bo = CreateWindowW(L"BUTTON", L"OK", (single ? 0 : WS_VISIBLE) | WS_CHILD | WS_TABSTOP | BS_DEFPUSHBUTTON, cw - 200, by, 90, 30, h, (HMENU)ID_OK, nullptr, nullptr); setFont(bo);
+    HWND bc = CreateWindowW(L"BUTTON", single ? L"Sortir" : L"Annuler", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, cw - 100, by, 90, 30, h, (HMENU)ID_CANCEL, nullptr, nullptr); setFont(bc);
+    bool modeless = g_formModeless; g_formModeless = false; if (parent && !modeless) EnableWindow(parent, FALSE);   // fenetre non bloquante : la fenetre principale reste utilisable (la boucle de messages sert toutes les fenetres)
     formApplyEnabled(&st); ShowWindow(h, SW_SHOW); UpdateWindow(h); SetTimer(h, 77, 300, nullptr);
     if (!g_formAuditDir.empty()) { auditForm(st, title, tabs, npg); st.done = true; }
     MSG msg;
-    while (!st.done && GetMessageW(&msg, nullptr, 0, 0)) { if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
-    if (parent) EnableWindow(parent, TRUE);
-    g_formStack.pop_back(); KillTimer(h, 77); DestroyWindow(h); if (parent) SetForegroundWindow(parent);
+    bool quit = false; while (!st.done) { BOOL gr = GetMessageW(&msg, nullptr, 0, 0); if (gr <= 0) { quit = (gr == 0); break; } if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
+    if (parent && !modeless && IsWindow(parent)) EnableWindow(parent, TRUE);
+    g_formStack.pop_back(); if (IsWindow(h)) { KillTimer(h, 77); DestroyWindow(h); } if (quit) PostQuitMessage(0); else if (parent && IsWindow(parent)) SetForegroundWindow(parent);
     return st.ok;
 }
 

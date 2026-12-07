@@ -39,8 +39,8 @@ namespace Gdiplus { using std::min; using std::max; }
 
 #define APP_NAME  L"ColibrinanoLink"
 #ifndef APP_VER
-#define APP_VER   L"1.35"
-#define APP_VER_A "1.35"
+#define APP_VER   L"1.36"
+#define APP_VER_A "1.36"
 #endif
 #define APP_TITLE L"ColibrinanoLink " APP_VER L" @F5PBG 2026"
 
@@ -260,7 +260,7 @@ static int g_dspSel = 0;   // fonction reglee par le curseur vertical : 1 NR, 2 
 static double nbToS(double k) { return std::max(0.0, std::min(1.0, 1.0 - (k - 2.0) / 18.0)); } static double sToNb(double sv) { return 2.0 + (1.0 - sv) * 18.0; }
 static std::vector<Btn> g_btns; static std::vector<Sld> g_slds; static std::vector<Drop> g_drops; static std::vector<Label> g_labels;
 enum { B_START = 1, B_MODE = 10, B_AGC = 30, B_INV = 40, B_NOTCH, B_NB, B_NBIF, B_NR, B_ANOTCH, B_AFC, B_MUTE, B_LOCK, B_LOEQ, B_ZOOMP, B_ZOOMM, B_PEAK, B_AUTO, B_IF, B_HRL, B_CTL,
-       B_SET, B_FILT, B_EQ, B_MEM, B_RECAF, B_RECIQ, B_STEPM, B_STEPP, B_HELP, B_SPL, B_SPR, B_AFSPL, B_AFSPR, B_SDRDEV, B_SOUND, B_OPT, B_FULL, B_MINI, B_EXIT, B_AGCCYC, B_VFO, B_SYNC, B_MUTEPTT, B_LATMIN, B_PTT, B_PAUSE, B_STOPREC, B_PLAY, B_RW, B_FF, B_LOOP, B_RECDIR, B_ATTAUTO, B_AGCAUTO, B_RATE = 100, B_BAND = 130, B_FPRE = 600 };
+       B_SET, B_FILT, B_EQ, B_MEM, B_RECAF, B_RECIQ, B_STEPM, B_STEPP, B_HELP, B_SPL, B_SPR, B_AFSPL, B_AFSPR, B_SDRDEV, B_SOUND, B_OPT, B_FULL, B_MINI, B_EXIT, B_AGCCYC, B_VFO, B_SYNC, B_MUTEPTT, B_LATMIN, B_PTT, B_PAUSE, B_STOPREC, B_PLAY, B_RW, B_FF, B_LOOP, B_RECDIR, B_ATTAUTO, B_AGCAUTO, B_IMD3, B_RATE = 100, B_BAND = 130, B_FPRE = 600 };
 
 // Frequency Manager : bandes (Name;Tune;Mode;Start;Stop;Step), valeurs par defaut = celles d'HDSDR (region ITU 1, relevees dans HDSDR.exe)
 static std::vector<MgrBand> g_bands;
@@ -870,6 +870,124 @@ static void dumpPeaks(const wchar_t* path) {
     }
     fclose(f);
 }
+// ---- Mesure de l IMD3 sur le spectre recu (bouton IMD3) : spectre instantane accumule pendant 8 a 50 s ----
+struct ImdTest {
+    bool active = false; DWORD t0 = 0, lastEval = 0; int type = 0, N0 = 0, b0 = 0, b1 = 0, i0 = 0, i1 = 0, i2 = 0, i3 = 0; double f1 = 0, f2 = 0, lo0 = 0, fs0 = 0, att0 = 0; float adcMax = 0.f;
+    std::vector<double> sum; std::vector<float> ps, pl, pu; std::vector<double> hist; std::wstring status, result; int phase = 0, calTry = 0; DWORD tPh = 0; double attPrev = 0, prog = 0, stab = 0, conf = 0, bestConf = -1, bestT = 0; std::wstring bestTxt, gainNote; bool attAutoPrev = false, agcAutoPrev = false, saved = false;
+};
+static ImdTest g_imd; static std::vector<float> g_inst;
+static int g_imdType = 0; static double g_imdKhz1 = 0, g_imdKhz2 = 0;
+static double imdFreqOfBin(const ImdTest& T, int k) { return T.lo0 + ((double)k / T.N0 - 0.5) * T.fs0; }
+static int imdBinOf(const ImdTest& T, double f) { return (int)floor((f - T.lo0) / T.fs0 * T.N0 + T.N0 / 2.0); }
+// Calcul du resultat a partir de ce qui est accumule. Renvoie false tant que rien de fiable n est disponible (txt = explication).
+static bool imdCompute(const ImdTest& T, double& imdOut, std::wstring& txt, double* conf = nullptr) {
+    const double bw = T.fs0 / T.N0; size_t F = T.ps.size(); txt.clear(); if (F < 30) return false;
+    int nb = T.b1 - T.b0 + 1; std::vector<double> avg(nb); for (int k = 0; k < nb; k++) avg[k] = T.sum[k] / (double)F;
+    std::vector<double> srt(avg); std::nth_element(srt.begin(), srt.begin() + srt.size() / 5, srt.end()); double flo = srt[srt.size() / 5];   // plancher : 20e centile du spectre moyen
+    double adcDb = 20.0 * log10((double)T.adcMax + 1e-9);
+    std::wstring warn; if (adcDb > -3.0) warn = W(L"ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).", adcDb);
+    if (T.type == 1) {   // ---- deux tons : pics etroits aux frequences exactes ; les voisins hors tolerance sont ignores
+        int tl = (int)ceil(std::max(3.0 * bw, 100.0) / bw);
+        auto pk = [&](double f, double& pw, double& fl, double& fpk) -> bool {
+            int c = imdBinOf(T, f), lo = std::max(T.b0 + 4, c - tl), hi = std::min(T.b1 - 4, c + tl); if (lo > hi) return false;
+            int best = lo; for (int k = lo; k <= hi; k++) if (avg[k - T.b0] > avg[best - T.b0]) best = k;
+            pw = 0; for (int k = best - 4; k <= best + 4; k++) pw += avg[k - T.b0];
+            std::vector<double> nz; for (int d = 12; d <= 60; d++) { int a = best - d, b = best + d; if (a >= T.b0) nz.push_back(avg[a - T.b0]); if (b <= T.b1) nz.push_back(avg[b - T.b0]); }
+            if (nz.empty()) return false; std::nth_element(nz.begin(), nz.begin() + nz.size() / 2, nz.end()); fl = nz[nz.size() / 2] * 9.0; fpk = imdFreqOfBin(T, best); return true; };
+        double p1, n1, g1, p2, n2, g2, pa, na, ga, pb, nb2, gb; double fa = 2 * T.f1 - T.f2, fb = 2 * T.f2 - T.f1;
+        if (!pk(T.f1, p1, n1, g1) || !pk(T.f2, p2, n2, g2) || !pk(fa, pa, na, ga) || !pk(fb, pb, nb2, gb)) { txt = W(L"Zone hors de la bande reçue."); return false; }
+        if (p1 < 100.0 * n1 || p2 < 100.0 * n2) { txt = W(L"Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible)."); return false; }
+        double tone = 0.5 * (p1 + p2); if (conf) *conf = 1.0;
+        auto side = [&](double pw, double fl, std::wstring& s) -> double { if (pw > 4.0 * fl) { double v = 10.0 * log10(tone / (pw - fl)); s = W(L"-%.1f dB", v); return v; } double v = 10.0 * log10(tone / (2.0 * fl)); s = W(L"mieux que -%.1f dB", v); return v; };
+        std::wstring sa, sb; double va = side(pa, na, sa), vb = side(pb, nb2, sb); imdOut = std::min(va, vb); if (conf) *conf = (pa > 4.0 * na && pb > 4.0 * nb2) ? 1.0 : 0.5;
+        txt = W(L"Tons : %.1f et %.1f dB (pleine échelle)", 10.0 * log10(p1), 10.0 * log10(p2)) + L"\r\n" + W(L"IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls", fa / 1000.0, sa.c_str(), fb / 1000.0, sb.c_str()) + L"\r\n" + W(L"IMD3 = -%.1f dB (pire côté)", imdOut) + L"\r\n";
+        if (fabs(10.0 * log10(p1 / p2)) > 3.0) txt += W(L"Tons déséquilibrés de plus de 3 dB.") + L"\r\n";
+        txt += W(L"Pics voisins hors de ± %.0f Hz ignorés.", std::max(3.0 * bw, 100.0)); if (!warn.empty()) txt += L"\r\n" + warn; return true;
+    }
+    // ---- signal a bande : l IM3 est proportionnel a la puissance du signal au cube, les voisins n en dependent pas : ajustement P_im = N + k * P_sig^3
+    std::vector<double> so(T.ps.begin(), T.ps.end()); size_t q = std::min(F - 1, (size_t)((double)F * 0.98)); std::nth_element(so.begin(), so.begin() + q, so.end()); double ppep = so[q]; if (ppep <= 0) return false;
+    if (ppep / std::max(1, T.i2 - T.i1) < 30.0 * flo) { txt = W(L"Signal trop faible ou absent (moins de 15 dB au-dessus du plancher)."); return false; }
+    struct Fit { double k = 0, r2 = 0, r2lin = 0, naive = 0, vx = 0; };
+    auto fit = [&](const std::vector<float>& y) -> Fit {
+        Fit r; double sx = 0, sy = 0, sxx = 0, sxy = 0, syy = 0, sl = 0, sll = 0, sly = 0, st = 0, sn = 0; int nt = 0;
+        for (size_t t = 0; t < F; t++) { double u = T.ps[t] / ppep, v = y[t] / ppep, x = u * u * u; sx += x; sy += v; sxx += x * x; sxy += x * v; syy += v * v; sl += u; sll += u * u; sly += u * v; if (u >= 0.5) { st += u; sn += v; nt++; } }
+        double n = (double)F, mx = sx / n, my = sy / n, vx = sxx / n - mx * mx, vy = syy / n - my * my, cv = sxy / n - mx * my, ml = sl / n, vl = sll / n - ml * ml, cl = sly / n - ml * my;
+        r.vx = vx; if (vx > 1e-12) r.k = cv / vx; if (vx > 1e-12 && vy > 1e-18) r.r2 = cv * cv / (vx * vy); if (vl > 1e-12 && vy > 1e-18) r.r2lin = cl * cl / (vl * vy);
+        r.naive = (nt > 0 && sn > 0) ? 10.0 * log10(st / sn) : 0.0; return r; };
+    Fit fl2 = fit(T.pl), fu = fit(T.pu);
+    auto res = [&](const Fit& f, std::wstring& s) -> double {
+        if (f.vx < 0.003) { s = W(L"-%.1f dB (signal trop constant, voisins non séparés)", f.naive); return f.naive; }
+        if (f.k <= 1e-9 || f.r2 < 0.03) { s = W(L"mieux que -%.1f dB", f.naive); return f.naive; }
+        double v = -10.0 * log10(f.k); s = W(L"-%.1f dB", v); return v; };
+    std::wstring sl2, su; double vl = res(fl2, sl2), vu = res(fu, su); imdOut = std::min(vl, vu); if (conf) { const Fit& fq = vl <= vu ? fl2 : fu; *conf = fq.vx < 0.003 ? 0.0 : fq.r2; }
+    txt = W(L"Signal crête : %.1f dB (pleine échelle)", 10.0 * log10(ppep)) + L"\r\n" + W(L"IM3 bas : %ls    IM3 haut : %ls", sl2.c_str(), su.c_str()) + L"\r\n" + W(L"IMD3 = -%.1f dB (pire côté)", imdOut) + L"\r\n"
+        + W(L"Brut, voisins inclus : -%.1f / -%.1f dB", fl2.naive, fu.naive);
+    { const Fit& fr = vl <= vu ? fl2 : fu; std::wstring cl = fr.vx < 0.003 ? trw(L"non évaluable (signal trop constant)") : fr.r2 >= 0.7 ? trw(L"bonne") : fr.r2 >= 0.3 ? trw(L"moyenne") : fr.r2 >= 0.03 ? trw(L"faible") : trw(L"non mesurable précisément"); txt += L"\r\n" + W(L"Confiance : %.2f / %.2f (%ls)", fl2.r2, fu.r2, cl.c_str()); }
+    if ((fl2.r2lin > fl2.r2 + 0.15 && fl2.r2lin > 0.3) || (fu.r2lin > fu.r2 + 0.15 && fu.r2lin > 0.3)) txt += L"\r\n" + W(L"Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.");
+    if (!warn.empty()) txt += L"\r\n" + warn; return true;
+}
+static void imdRestore() {   // gain et Auto du gain remis comme avant la mesure
+    ImdTest& T = g_imd; if (!T.saved) return; T.saved = false; g_attAuto = T.attAutoPrev; g_rx.agcAuto = T.agcAutoPrev;
+    if (g_attDb != T.attPrev) { g_attDb = T.attPrev; if (g_running) devSetAtt(g_attDb); g_adcPk = 0.f; } }
+static void imdKeepBest(ImdTest& T, const std::wstring& tx, double cf, double el) { if (cf >= T.bestConf) { T.bestConf = cf; T.bestTxt = tx; T.bestT = el; } }   // meilleure confiance de toutes les evaluations (a egalite, la plus recente)
+static void imdFinish(const std::wstring& st, bool partial) {   // fin de mesure (normale, arretee ou annulee) : dernier calcul, gain d origine retabli
+    ImdTest& T = g_imd; if (T.phase == 1) { if (partial) { double v = 0, cf = 0; std::wstring tx; if (imdCompute(T, v, tx, &cf)) { T.result = tx; imdKeepBest(T, tx, cf, (double)(GetTickCount() - T.t0) / 1000.0); } } if (!T.bestTxt.empty()) T.result = T.bestTxt + L"\r\n" + W(L"Meilleur résultat obtenu pendant la mesure (à %.0f s).", T.bestT); }
+    T.active = false; imdRestore(); T.status = st + L"  " + W(L"Gain d'origine rétabli."); }
+static std::wstring imdBar() { double p = std::min(1.0, std::max(0.0, g_imd.prog)); int n = 30, f = (int)(p * n + 0.5); std::wstring s = L"["; for (int i = 0; i < n; i++) s += i < f ? L'■' : L'□'; return s + W(L"] %.0f %%", p * 100.0); }
+static void imdFrame() {   // appelee a chaque image du spectre pendant la mesure
+    ImdTest& T = g_imd; if (!T.active) return;
+    DWORD now = GetTickCount();
+    if (!g_running || g_fftN != T.N0 || (int)g_inst.size() != T.N0 || fabs(srcLo() - T.lo0) > 1.0 || fabs(srcFs() - T.fs0) > 1.0) { imdFinish(W(L"Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt)."), false); return; }
+    if (T.phase == 0) {   // reglage du gain : crete du convertisseur ramenee vers -12 dBFS (marge pour que l IMD3 mesure soit celle de la source, pas du recepteur)
+        double pkDb = 20.0 * log10((double)g_adcPk.load() + 1e-9); T.status = W(L"Réglage du gain : %+.1f dB (crête %.1f dBFS)…", g_attDb, pkDb);
+        if (now - T.tPh >= 700) {
+            double nd = g_attDb;
+            if (pkDb > -9.0) nd = std::max(-31.5, g_attDb - std::ceil((pkDb + 12.0) * 2.0) / 2.0); else if (pkDb < -18.0) nd = std::min(6.0, g_attDb + std::floor((-12.0 - pkDb) * 2.0) / 2.0);
+            if (fabs(nd - g_attDb) >= 0.5 && ++T.calTry < 8) { g_attDb = nd; devSetAtt(nd); g_adcPk = 0.f; T.tPh = now; }
+            else { T.phase = 1; T.att0 = g_attDb; T.adcMax = 0.f; T.t0 = T.lastEval = now; }
+        }
+        return;
+    }
+    if (fabs(g_attDb - T.att0) > 0.01) { imdFinish(W(L"Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt)."), false); return; }
+    if (now - T.tPh >= 700 && g_attDb > -31.49) {   // convertisseur proche de la saturation : gain reduit le temps de la mesure (retabli a la fin), l accumulation repart de zero
+        double pkDb = 20.0 * log10((double)g_adcPk.load() + 1e-9);
+        if (pkDb > -3.0) {
+            double nd = std::max(-31.5, g_attDb - std::ceil((pkDb + 12.0) * 2.0) / 2.0); g_attDb = nd; devSetAtt(nd); g_adcPk = 0.f; T.att0 = nd; T.tPh = now;
+            std::fill(T.sum.begin(), T.sum.end(), 0.0); T.ps.clear(); T.pl.clear(); T.pu.clear(); T.hist.clear(); T.adcMax = 0.f; T.t0 = T.lastEval = now; T.bestConf = -1; T.bestTxt.clear(); T.conf = 0; T.stab = 0; T.result.clear();
+            T.gainNote = W(L"Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.", nd); T.status = T.gainNote; return;
+        }
+    }
+    double el = (double)(now - T.t0) / 1000.0; { double pr = 0.6 * std::min(1.0, el / (T.type == 1 ? 8.0 : 15.0)) + 0.4 * T.stab; if (T.type != 1 && T.conf < 0.3) pr = std::min(pr, 0.9); T.prog = std::min(0.99, pr); }
+    double a = 0, b = 0, c = 0;
+    for (int k = T.b0; k <= T.b1; k++) { double p = exp((double)g_inst[k] * 0.2302585093); T.sum[k - T.b0] += p; if (k >= T.i0 && k < T.i1) a += p; else if (k >= T.i1 && k < T.i2) b += p; else if (k >= T.i2 && k < T.i3) c += p; }
+    T.pl.push_back((float)a); T.ps.push_back((float)b); T.pu.push_back((float)c); T.adcMax = std::max(T.adcMax, g_adcPk.load());
+    T.status = W(L"Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…", el); if (!T.gainNote.empty()) T.status += L"  " + T.gainNote;
+    if (now - T.lastEval >= 2000) {
+        T.lastEval = now; double v = 0; std::wstring tx; double cf = 0; if (imdCompute(T, v, tx, &cf)) { T.result = tx; T.hist.push_back(v); T.conf = cf; imdKeepBest(T, tx, cf, el); } else if (!tx.empty()) T.result = tx;
+        size_t H = T.hist.size(); double need = T.type == 1 ? 8.0 : 15.0, spread = 99.0;
+        if (H >= 3) { double mn = 1e9, mx = -1e9; for (size_t i = H - 3; i < H; i++) { mn = std::min(mn, T.hist[i]); mx = std::max(mx, T.hist[i]); } spread = mx - mn; }
+        bool confOk = T.type == 1 || T.conf >= 0.3;   // bande : la zone d IM3 doit suivre le signal, sinon on continue d accumuler
+        T.stab = H >= 3 ? (spread < 0.7 ? 1.0 : std::max(0.0, 1.0 - (spread - 0.7) / 2.0)) : 0.0;
+        if (el >= need && spread < 0.7 && confOk) { T.prog = 1.0; imdFinish(W(L"Mesure terminée en %.0f s (résultat stabilisé).", el), false); return; }
+        if (el >= 300.0) { T.prog = 1.0; imdFinish(W(L"Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).", el), false); }
+    }
+}
+static void imdStart() {
+    ImdTest& T = g_imd; if (T.active) return; T.status.clear(); T.result.clear(); T.prog = 0; T.bestConf = -1; T.bestTxt.clear(); T.bestT = 0; T.gainNote.clear();
+    double f1 = g_imdKhz1 * 1000.0, f2 = g_imdKhz2 * 1000.0; if (f1 > f2) std::swap(f1, f2);
+    double Wd = f2 - f1, bw = srcFs() / g_fftN, pad = std::max(0.2 * Wd, 60.0 * bw + 300.0); std::wstring err;
+    if (!g_running) err = W(L"Démarrez la réception (Start) avant la mesure.");
+    else if (g_gainAutoOn) err = W(L"Un réglage automatique du gain est en cours : attendez sa fin.");
+    else if (g_imdType == 1 ? Wd < 20.0 * bw : Wd < 8.0 * bw) err = W(L"Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.", bw);
+    T.type = g_imdType; T.f1 = f1; T.f2 = f2; T.lo0 = srcLo(); T.fs0 = srcFs(); T.N0 = g_fftN; T.att0 = g_attDb;
+    T.i0 = imdBinOf(T, f1 - Wd); T.i1 = imdBinOf(T, f1); T.i2 = imdBinOf(T, f2); T.i3 = imdBinOf(T, f2 + Wd); T.b0 = imdBinOf(T, f1 - Wd - pad); T.b1 = imdBinOf(T, f2 + Wd + pad);
+    if (err.empty() && (T.b0 < 0 || T.b1 >= g_fftN)) err = W(L"Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.");
+    if (!err.empty()) { T.status = err; return; }
+    T.sum.assign(T.b1 - T.b0 + 1, 0.0); T.ps.clear(); T.pl.clear(); T.pu.clear(); T.hist.clear(); T.adcMax = 0.f; g_inst.assign(g_fftN, -140.f);
+    T.attPrev = g_attDb; T.attAutoPrev = g_attAuto; T.agcAutoPrev = g_rx.agcAuto.load(); T.saved = true; g_attAuto = false; g_rx.agcAuto = false; T.phase = 0; T.calTry = 0; T.tPh = GetTickCount();   // Auto du gain coupe, valeurs d origine gardees pour la fin
+    T.t0 = T.lastEval = GetTickCount(); T.active = true; T.status = W(L"Réglage du gain…");
+}
+
 struct WideStat { uint64_t frames = 0, fails = 0; double lastMs = 0, maxMs = 0, sumMs = 0; int adcMin = 0, adcMax = 0, clip = 0; double adcMean = 0, medDb = -200, peakDb = -200, peakHz = 0; float coarse[64] = {}; DWORD lastOk = 0; };
 static WideStat g_wst;
 static std::vector<float> g_wdb, g_wwin; static std::vector<int16_t> g_wraw; static std::vector<std::complex<float>> g_wtw; static int g_wwinN = 0, g_wwinType = -1;
@@ -910,15 +1028,15 @@ static void updateSpectrum() {
         if (wideOn()) { double sp0 = viewFs() / g_zoom, band = (g_specWideSrc ? 0.45 : 0.48) * ColibriDevice::rateHz(g_rateCode); wantWide = !(g_viewC - sp0 / 2 >= g_lo - band && g_viewC + sp0 / 2 <= g_lo + band); }
         static int wfr = 0; bool skipW = g_specWideSrc && g_wideSkip > 0 && (++wfr % (1 + g_wideSkip)) != 0; bool gotWide = wantWide && (skipW || wideCompute());
         if (gotWide != g_specWideSrc) { g_specWideSrc = gotWide; g_avgBoost = 4; g_smoothFrames = 10; std::fill(g_peak.begin(), g_peak.end(), -200.f); }
-        if (!gotWide) { g_rx.snapshot(g_buf.data(), g_fftN); for (int i = 0; i < g_fftN; i++) g_buf[i] *= g_win[i]; g_fft.run(g_buf.data()); }
+        bool imdOn = g_imd.active && (int)g_inst.size() == g_fftN; if (!gotWide) { g_rx.snapshot(g_buf.data(), g_fftN); for (int i = 0; i < g_fftN; i++) g_buf[i] *= g_win[i]; g_fft.run(g_buf.data()); }
         for (int k = 0; k < g_fftN; k++) {
             float db;
             if (gotWide) db = g_wdb[k];
             else { int src = (k + g_fftN / 2) % g_fftN; float p = std::norm(g_buf[src]) / (g_winSum * g_winSum); db = 10.f * log10f(p + 1e-20f); }
-            float al = g_avgBoost > 0 ? std::max(alpha, 0.7f) : alpha; g_sm[k] = g_sm[k] * (1 - al) + db * al;
+            if (imdOn) g_inst[k] = db; float al = g_avgBoost > 0 ? std::max(alpha, 0.7f) : alpha; g_sm[k] = g_sm[k] * (1 - al) + db * al;
             g_peak[k] = std::max(g_peak[k] - 0.15f, g_sm[k]);
         }
-        if (g_avgBoost > 0) g_avgBoost--;
+        if (g_avgBoost > 0) g_avgBoost--; if (imdOn) imdFrame();
         g_line.assign(W_, -200.f);
         double fs = viewFs(), span = fs / g_zoom;
         for (int x = 0; x < W_; x++) {
@@ -997,7 +1115,7 @@ static bool btnOn(int id) {
     if (id == B_IF) return g_ifMode; if (id == B_HRL) return g_hrlOn && g_hrlConn; if (id == B_CTL) return g_hrlCtl;
     if (id == B_AGCCYC) return g_agcSel != 0 || g_rx.agcAuto.load();
     if (id >= B_FPRE && id < B_FPRE + 5) { int i = id - B_FPRE; if (i == 4) { for (int j = 0; j < 4; j++) if (fabsf(g_rx.bwLo.load() - g_fpre[m][j][0]) < 0.5f && fabsf(g_rx.bwHi.load() - g_fpre[m][j][1]) < 0.5f) return false; return true; } return fabsf(g_rx.bwLo.load() - g_fpre[m][i][0]) < 0.5f && fabsf(g_rx.bwHi.load() - g_fpre[m][i][1]) < 0.5f; }
-    if (id == B_PTT) return g_hrlConn && g_txOn; if (id == B_LATMIN) return g_audioExcl; if (id == B_SYNC) return g_sync; if (id == B_MUTEPTT) return g_muteOnTx; if (id == B_EQ) return g_eqOn; if (id == B_ATTAUTO) return g_attAuto; if (id == B_AGCAUTO) return g_rx.agcAuto.load(); if (id == B_RECAF) return g_recAfOn; if (id == B_PAUSE) return g_recAfOn && g_recAf.paused.load(); if (id == B_RECIQ) return g_recIqOn;
+    if (id == B_IMD3) return g_imd.active; if (id == B_PTT) return g_hrlConn && g_txOn; if (id == B_LATMIN) return g_audioExcl; if (id == B_SYNC) return g_sync; if (id == B_MUTEPTT) return g_muteOnTx; if (id == B_EQ) return g_eqOn; if (id == B_ATTAUTO) return g_attAuto; if (id == B_AGCAUTO) return g_rx.agcAuto.load(); if (id == B_RECAF) return g_recAfOn; if (id == B_PAUSE) return g_recAfOn && g_recAf.paused.load(); if (id == B_RECIQ) return g_recIqOn;
     if (id >= B_RATE && id < B_RATE + 7) return g_rateCode == RATE_CODES[id - B_RATE];
     return false;
 }
@@ -1053,12 +1171,14 @@ static void layout(int W_, int H_) {
     add(cx + 330, y0 + 160, 36, 20, L"Auto", B_ATTAUTO, 3);
     add(cx + 250, y0 + 122, 36, 20, L"Auto", B_AGCAUTO, 3);   // CAG auto : meme bouton que celui du gain
     for (int i = 0; i < 5; i++) add(cx + i * 58, y0 + 196, 55, 20, L"", B_FPRE + i, 3);   // 4 filtres rapides du mode + USER
-    add(cx + 250, y0 + 252, 87, 44, L"PTT", B_PTT, 3);   // meme hauteur que AFC + ANotch avec leur intervalle, 1,5 fois la largeur d AFC
-    { Sld d; SetRect(&d.r, cx + 346, y0 + 261, cx + 358, y0 + 355); d.style = 9; d.mn = 0; d.mx = 1;
-      d.get = [] { return g_dspSel == 1 ? (g_nrType ? (g_nrLevel - 1) / 9.0 : (double)g_rx.nrAmount.load()) : g_dspSel == 2 ? nbToS(g_rx.nbLevel.load()) : g_dspSel == 4 ? (g_dnfLevel - 1) / 9.0 : nbToS(g_rx.nbIfLevel.load()); };
-      d.set = [](double v) { if (g_dspSel == 4) { g_dnfLevel = 1 + (int)floor(v * 9 + 0.5); applyFx(); } else if (g_dspSel == 1 && g_nrType) { g_nrLevel = 1 + (int)floor(v * 9 + 0.5); applyFx(); } else if (g_dspSel == 1) { g_rx.nrAmount = (float)v; g_nrAmount = v; } else if (g_dspSel == 2) { g_rx.nbLevel = (float)sToNb(v); g_nbLevel = sToNb(v); } else if (g_dspSel == 3) g_rx.nbIfLevel = (float)sToNb(v); };
-      d.fmt = [](double) { static const wchar_t* n[] = { L"", L"NR", L"NB-RF", L"NB-IF", L"ANotch" }; return std::wstring(n[g_dspSel % 5]); };
-      d.vis = [] { return g_dspSel != 0; }; g_slds.push_back(d); }
+    add(cx + 290, y0 + 196, 55, 20, L"IMD3", B_IMD3, 3);   // mesure d IMD3 sur le spectre, apres USER
+    add(8, y0 + 254, 116, 97, L"PTT", B_PTT, 3);   // sous Start (meme ecart de 3 px que les autres boutons), meme largeur, s arrete a la base de la ligne CPU
+    for (int k = 1; k <= 4; k++) {   // une reglette horizontale par filtre actif (NR, NB-RF, NB-IF, ANotch), empilees a la place de l ancien PTT
+      Sld d; SetRect(&d.r, cx + 250, y0 + 252 + 11 * (k - 1), cx + 370, y0 + 252 + 11 * (k - 1) + 10); d.style = 9; d.mn = 0; d.mx = 1;
+      d.get = [k] { return k == 1 ? (g_nrType ? (g_nrLevel - 1) / 9.0 : (double)g_rx.nrAmount.load()) : k == 2 ? nbToS(g_rx.nbLevel.load()) : k == 4 ? (g_dnfLevel - 1) / 9.0 : nbToS(g_rx.nbIfLevel.load()); };
+      d.set = [k](double v) { if (k == 4) { g_dnfLevel = 1 + (int)floor(v * 9 + 0.5); applyFx(); } else if (k == 1 && g_nrType) { g_nrLevel = 1 + (int)floor(v * 9 + 0.5); applyFx(); } else if (k == 1) { g_rx.nrAmount = (float)v; g_nrAmount = v; } else if (k == 2) { g_rx.nbLevel = (float)sToNb(v); g_nbLevel = sToNb(v); } else if (k == 3) g_rx.nbIfLevel = (float)sToNb(v); };
+      d.fmt = [k](double) { static const wchar_t* n[] = { L"", L"NR", L"NB-RF", L"NB-IF", L"ANotch" }; return std::wstring(n[k]); };
+      d.vis = [k] { return k == 1 ? g_rx.nrOn.load() : k == 2 ? g_rx.nbRfOn.load() : k == 3 ? g_rx.nbIfOn.load() : (g_rx.anotchOn.load() && g_dnfType); }; g_slds.push_back(d); }
     // ---- colonne 3 : bandeaux et spectre audio (comme HDSDR) ----
     int rx = 512, ry = y0 - 22; x = rx; int right = W_ - 6;
     // bandeau RF (comme HDSDR : Waterfall / Spectrum / fleches / RBW + liste / Avg / Zoom / Speed)
@@ -1353,8 +1473,8 @@ static void drawSlider(HDC dc, const Sld& s) {
     RECT r = s.r; double v = s.get(); double t = clampf((v - s.mn) / (s.mx - s.mn), 0, 1);
     auto track = [&](float x1, float x2, float y) { if (!G) { lineD(dc, (int)x1, (int)y, (int)x2, (int)y, RGB(200, 200, 200), 2); return; } gp::Pen p1(GCm(255, 225, 228, 235), 2.f), p2(GCm(255, 60, 62, 72), 1.f); p1.SetStartCap(gp::LineCapRound); p1.SetEndCap(gp::LineCapRound); G->DrawLine(&p1, x1, y, x2, y); G->DrawLine(&p2, x1, y + 1.5f, x2, y + 1.5f); };
     auto knob = [&](float kx, float cy, float w, float h) { if (!G) { RECT k = { (int)(kx - w / 2), (int)(cy - h / 2), (int)(kx + w / 2), (int)(cy + h / 2) }; fillR(dc, k, RGB(95, 100, 110)); return; } RECT k = { (int)(kx - w / 2), (int)(cy - h / 2), (int)(kx + w / 2), (int)(cy + h / 2) }; gRoundBox(k, 0.5f, RGB(110, 114, 126), RGB(84, 88, 100), RGB(225, 228, 238)); };
-    if (s.style == 9) { if (s.vis && !s.vis()) return; int mx = (r.left + r.right) / 2; txt(dc, mx, r.top - 14, s.fmt(0), RGB(255, 255, 255), fTiny, TA_CENTER);
-        lineD(dc, mx, r.top + 3, mx, r.bottom - 3, RGB(200, 200, 205), 2); int ky = r.bottom - 5 - (int)(t * (r.bottom - r.top - 10)); RECT k = { r.left, ky - 4, r.right, ky + 4 }; fillR(dc, k, RGB(120, 124, 136)); frameR(dc, k, RGB(210, 214, 225)); return; }
+    if (s.style == 9) { if (s.vis && !s.vis()) return; txt(dc, r.left, r.top - 2, s.fmt(0), RGB(255, 255, 255), fTiny);
+        int my = (r.top + r.bottom) / 2, x1 = r.left + 44; lineD(dc, x1 + 3, my, r.right - 3, my, RGB(200, 200, 205), 2); int kx = x1 + 5 + (int)(t * (r.right - x1 - 10)); RECT k = { kx - 4, r.top, kx + 4, r.bottom }; fillR(dc, k, RGB(120, 124, 136)); frameR(dc, k, RGB(210, 214, 225)); return; }
     if (s.style == 3) { float ty = (float)(r.top + r.bottom) / 2; track((float)r.left, (float)r.right, ty); float kx = r.left + (float)t * (r.right - r.left - 8) + 4;
         if (G) { gp::SolidBrush kb(GCm(255, 150, 215, 255)); gp::Pen kp(GCm(255, 240, 250, 255), 1.f); G->FillEllipse(&kb, kx - 4.5f, ty - 4.5f, 9.f, 9.f); G->DrawEllipse(&kp, kx - 4.5f, ty - 4.5f, 9.f, 9.f); G->Flush(gp::FlushIntentionSync); } return; }
     if (s.style == 2) { float ty = (float)(r.top + r.bottom) / 2; float tx1 = (float)r.left + 4, tx2 = (float)r.right - 4; track(tx1, tx2, ty); knob(tx1 + (float)t * (tx2 - tx1), ty, 9.f, (float)(r.bottom - r.top - 2)); return; }
@@ -2082,6 +2202,54 @@ static void auditMain() {   // essai (COLIBRI_FORMAUDIT) : boutons de la fenetre
     SelectObject(dc, fSmall); for (auto& s : g_slds) { if (s.style == 9 || s.style == 3 || s.style == 2 || s.label.empty()) continue; std::wstring t = trw(s.label); SIZE sz = {}; GetTextExtentPoint32W(dc, t.c_str(), (int)t.size(), &sz); int vw = s.style == 4 ? sldVw4() : 44, room = (s.r.right - vw - s.r.left) - 24; if (sz.cx + 6 > room && lf) fwprintf(lf, L"COUPE: [curseur] libelle %d px pour %d px : %.60s\r\n", (int)sz.cx + 6, room, t.c_str()); }
     SelectObject(dc, o); ReleaseDC(g_hwnd, dc); if (lf) fclose(lf); auditWindow(g_hwnd, L"Principale");
 }
+static void imdHelp(HWND h) {   // aide technique de la mesure IMD3
+    bool fr = g_langCode == L"fr";
+    MessageBoxW(h, fr ?
+        L"MESURE DE L'IMD3 : PRINCIPE ET METHODE\n\n"
+        L"1. Definition. L'IMD3 est le rapport (dB) entre la puissance du signal et celle des produits d'intermodulation d'ordre 3. Deux tons f1 et f2 donnent des produits en 2f1-f2 et 2f2-f1. Un signal a bande (BLU, voix) de largeur L donne deux epaules de meme largeur L, de part et d'autre : [fmin-L ; fmin] et [fmax ; fmax+L]. -35 dB = produits 35 dB sous le signal ; plus c'est bas, mieux c'est.\n\n"
+        L"2. Donnees. A chaque image, le spectre instantane (FFT de N points, fenetre de ponderation) est lu SANS le lissage d'affichage ; les puissances sont additionnees en lineaire (jamais en dB). Resolution = frequence d'echantillonnage / N. Deux tons : ecart >= 20 cases ; bande : largeur >= 8 cases (sinon, augmentez la FFT).\n\n"
+        L"3. Gain. Le gain Auto est coupe et l'ATT / preampli est regle pour que la crete du convertisseur soit vers -12 dBFS (plage -18 a -9). Un convertisseur trop charge cree sa propre IMD3 (+2 dB par dB de niveau) et fausserait la mesure ; trop de gain en perdrait la dynamique. Gain et Auto sont retablis a la fin, a l'arret ou a la fermeture. Si la crete depasse -3 dBFS pendant la mesure, le gain est reduit automatiquement (et retabli a la fin) et la mesure repart de zero ; un avertissement apparait si le gain est deja au minimum.\n\n"
+        L"4. Deux tons. Les puissances sont moyennees dans le temps. Les pics sont cherches a +/- max(3 cases ; 100 Hz) de la frequence theorique et integres sur +/- 4 cases. Le plancher est la mediane des cases situees de 12 a 60 cases du pic (x 9). Produit detecte s'il depasse 4 x le plancher (6 dB) ; sinon resultat « mieux que » (borne). IMD3 = 10 log (puissance moyenne des tons / (produit - plancher)) ; on retient le pire des deux cotes. Un voisin hors tolerance est ignore ; un voisin DANS la tolerance ne peut pas etre separe.\n\n"
+        L"5. Signal a bande (voisins ignores). Pour chaque image : Ps (signal), Pb et Ph (zones d'IM3 basse et haute). Un produit d'ordre 3 est proportionnel a Ps au cube ; bruit et stations voisines ne dependent pas de Ps. Modele : P_zone(t) = N + k . Ps(t)^3, ajuste par moindres carres sur toutes les images (normalisees par la crete = centile 98 de Ps). N absorbe bruit et voisins ; IMD3 = -10 log k par rapport a la crete (PEP). « Brut » = rapport simple sur les images fortes (Ps >= 50 % de la crete) : voisins inclus, donc pessimiste.\n\n"
+        L"6. Confiance (R2). Part des variations de la zone d'IM3 expliquee par le modele en cube : >= 0,7 bonne ; 0,3 a 0,7 moyenne ; 0,03 a 0,3 faible ; < 0,03 nulle (le resultat devient « mieux que » = valeur brute). Signal trop constant (porteuse, CW) : ajustement impossible, voisins non separes. « Elargissement plutot lineaire » : la zone suit Ps a la puissance 1 (filtre, bruit de phase), pas de l'IMD3 pur.\n\n"
+        L"7. Duree. Evaluation toutes les 2 s. Arret automatique quand les 3 dernieres evaluations different de moins de 0,7 dB, apres 8 s minimum (deux tons) ou 15 s (bande) ET, pour une bande, que la confiance atteint 0,3 ; sinon la mesure continue sans limite de 50 s (5 min au plus). Le bouton Arreter garde la meilleure mesure obtenue jusque-la (celle de plus haute confiance).\n\n"
+        L"8. Limites. Frequence, gain et taille de FFT ne doivent pas changer pendant le test (sinon annule). Le signal doit depasser le plancher d'au moins 15 dB ; le resultat est limite par cette dynamique et par la linearite du recepteur. Mesure relative (dB), non calibree en dBm. Un voisin correle au signal (meme station, repetiteur) ne peut pas etre elimine."
+        :
+        L"IMD3 MEASUREMENT: PRINCIPLE AND METHOD\n\n"
+        L"1. Definition. IMD3 is the ratio (dB) between the signal power and the power of the third-order intermodulation products. Two tones f1 and f2 give products at 2f1-f2 and 2f2-f1. A band signal (SSB, voice) of width L gives two shoulders of the same width L on either side: [fmin-L ; fmin] and [fmax ; fmax+L]. -35 dB = products 35 dB below the signal; lower is better.\n\n"
+        L"2. Data. For every frame, the instantaneous spectrum (N-point FFT, window) is read WITHOUT the display smoothing; powers are added in linear units (never in dB). Resolution = sample rate / N. Two tones: spacing >= 20 bins; band: width >= 8 bins (otherwise increase the FFT size).\n\n"
+        L"3. Gain. Gain Auto is turned off and the ATT / preamp is set so that the converter peak is around -12 dBFS (range -18 to -9). An overloaded converter creates its own IMD3 (+2 dB per dB of level) and would spoil the result; too much attenuation loses dynamic range. Gain and Auto are restored at the end, on stop or on close. If the peak exceeds -3 dBFS during the measurement, the gain is reduced automatically (and restored at the end) and the measurement restarts from zero; a warning is shown if the gain is already at its minimum.\n\n"
+        L"4. Two tones. Powers are averaged over time. Peaks are searched within +/- max(3 bins ; 100 Hz) of the expected frequency and integrated over +/- 4 bins. The floor is the median of the bins 12 to 60 bins away from the peak (x 9). A product is detected if it exceeds 4 x the floor (6 dB); otherwise the result is « better than » (a bound). IMD3 = 10 log (mean tone power / (product - floor)); the worst of the two sides is kept. A neighbour outside the tolerance is ignored; a neighbour INSIDE the tolerance cannot be separated.\n\n"
+        L"5. Band signal (neighbours ignored). For each frame: Ps (signal), Pl and Pu (low and high IM3 zones). A third-order product is proportional to Ps cubed; noise and neighbouring stations do not depend on Ps. Model: P_zone(t) = N + k . Ps(t)^3, fitted by least squares over all frames (normalised by the peak = 98th percentile of Ps). N absorbs noise and neighbours; IMD3 = -10 log k relative to the peak (PEP). « Raw » = plain ratio over the strong frames (Ps >= 50 % of the peak): neighbours included, hence pessimistic.\n\n"
+        L"6. Confidence (R2). Share of the IM3 zone variations explained by the cubic model: >= 0.7 good; 0.3 to 0.7 fair; 0.03 to 0.3 low; < 0.03 none (the result becomes « better than » = raw value). Signal too steady (carrier, CW): no fit possible, neighbours not separated. « Mostly linear broadening »: the zone follows Ps to the power 1 (filter, phase noise), not pure IMD3.\n\n"
+        L"7. Duration. Evaluation every 2 s. Automatic stop when the last 3 evaluations differ by less than 0.7 dB, after at least 8 s (two tones) or 15 s (band) AND, for a band, a confidence of at least 0.3; otherwise the measurement carries on with no 50 s limit (5 min at most). The Stop button keeps the best measurement obtained so far (the one with the highest confidence).\n\n"
+        L"8. Limits. Frequency, gain and FFT size must not change during the test (otherwise it is cancelled). The signal must exceed the floor by at least 15 dB; the result is limited by this dynamic range and by the receiver linearity. Relative measurement (dB), not calibrated in dBm. A neighbour correlated with the signal (same station, repeater) cannot be removed.",
+        fr ? L"Aide : mesure IMD3" : L"Help: IMD3 measurement", MB_OK | MB_ICONINFORMATION);
+}
+
+static void imdDefaults() {
+    { int m = g_rx.mode.load(); double bf = std::max(3000.0, (double)std::max(fabsf(g_rx.bwLo.load()), fabsf(g_rx.bwHi.load()))); double lo = -bf, hi = bf; if (m == M_LSB) { lo = -bf; hi = 0; } else if (m == M_USB || m == M_DIG) { lo = 0; hi = bf; } else if (m == M_CW) { lo = -500; hi = 500; }   /* bf : 3 kHz, ou la largeur BF du filtre si elle est plus grande */ g_imdKhz1 = (g_rxHz + lo) / 1000.0; g_imdKhz2 = (g_rxHz + hi) / 1000.0; }   // valeurs par defaut selon le mode (modifiables) : LSB -3 kHz, USB +3 kHz, AM/FM +-3 kHz, CW +-0,5 kHz autour de la frequence affichee
+}
+static double g_imdSig[4];
+static void imdSigNow(double* o) { o[0] = g_rxHz; o[1] = g_rx.mode.load(); o[2] = g_rx.bwLo.load(); o[3] = g_rx.bwHi.load(); }
+static void imdSigSet() { imdSigNow(g_imdSig); }
+static bool imdTick() {   // frequence, mode ou largeur BF changes dans les spectres : valeurs par defaut recalculees (sauf pendant la mesure)
+    double n[4]; imdSigNow(n); bool ch = false; for (int k = 0; k < 4; k++) if (fabs(n[k] - g_imdSig[k]) > 0.5) ch = true; if (!ch) return false;
+    imdSigSet(); if (g_imd.active) return false; imdDefaults(); return true; }
+static void openImd() {
+    static bool opened = false; if (opened) return; opened = true;   // fenetre non bloquante : une seule a la fois
+    imdDefaults(); imdSigSet();
+    std::vector<FormField> f;
+    f.push_back(FormField::Label(L"Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin."));
+    f.push_back(FormField::Combo(L"Type de signal", &g_imdType, { trw(L"Signal à bande (BLU, voix)"), trw(L"Deux tons") }));
+    f.push_back(FormField::Num(L"Fréquence mini (kHz)", &g_imdKhz1, 0, 1e7));
+    f.push_back(FormField::Num(L"Fréquence maxi (kHz)", &g_imdKhz2, 0, 1e7));
+    f.push_back(FormField::Live([] { return imdBar(); }));
+    f.push_back(FormField::Live([] { return g_imd.status + L"\r\n \r\n "; }));   // 3 lignes reservees : le statut peut passer a la ligne sans etre coupe
+    f.push_back(FormField::Live([] { std::wstring r = g_imd.result; int n = 0; for (wchar_t c : r) if (c == L'\n') n++; for (; n < 9; n++) r += L"\r\n "; return r; }));
+    g_formExtra = { { L"Lancer la mesure", [] { imdStart(); }, [] { return g_imd.active ? 1 : 0; }, [] { return std::wstring(g_imd.active ? L"Mesure en cours" : L"Lancer la mesure"); } }, { L"Arrêter la mesure", [] { if (g_imd.active) imdFinish(W(L"Mesure arrêtée (meilleur résultat conservé)."), true); }, [] { return g_imd.active ? 2 : 0; } } }; g_formTick = imdTick; g_formSingleClose = true; g_formModeless = true; g_formHelp = imdHelp; runForm(formTop(g_hwnd), L"Mesure de l'IMD3", f); if (g_imd.active) imdFinish(W(L"Mesure arrêtée."), true); else imdRestore(); opened = false;
+}
+
 static void openEq() {
     static const wchar_t* nm[10] = { L"31 Hz", L"62 Hz", L"125 Hz", L"250 Hz", L"500 Hz", L"1 kHz", L"2 kHz", L"4 kHz", L"8 kHz", L"12 kHz" };
     bool on = g_eqOn; double v[10], old[10]; bool oldOn = g_eqOn; for (int k = 0; k < 10; k++) old[k] = v[k] = g_eq[k];
@@ -2296,7 +2464,7 @@ static void syncMenu(int px, int py) {      // clic droit sur Sync : ce que la r
     saveSettings(); g_status = trw(L"Sync") + L" : " + (g_syncNoTx ? trw(g_muteOnTx ? L"émission ignorée (le son est coupé pendant l'émission)" : L"émission ignorée, son du récepteur gardé") : trw(L"fréquence du poste suivie en tout temps")) + (g_syncNoMode ? L" ; " + trw(L"mode du poste non suivi") : L"");
 }
 static void doButton(int id) {
-    if (id == B_PTT) { pttToggle(); return; }
+    if (id == B_PTT) { pttToggle(); return; } if (id == B_IMD3) { openImd(); return; }
     if (id >= B_FPRE && id < B_FPRE + 5) {
         int i = id - B_FPRE, m = g_rx.mode.load(); bool userOn = btnOn(B_FPRE + 4);
         if (i >= 4) {      // USER : retrouve la derniere largeur personnalisee (memorisee quand on choisit un filtre rapide)
@@ -2352,7 +2520,7 @@ static void doButton(int id) {
     else if (id >= B_BAND && id < B_BAND + (int)g_bands.size()) setBandIdx(id - B_BAND);
 }
 static void sliderSetFromX(int i, int x, int y = 0) { Sld& s = g_slds[i];
-    if (s.style == 9) { double t = clampf(1.0 - (double)(y - (s.r.top + 5)) / (s.r.bottom - s.r.top - 10), 0, 1); s.set(s.mn + t * (s.mx - s.mn)); return; } int lw = (s.style == 2 || s.style == 3) ? 4 : (s.style == 4 ? 36 : 92), vw = (s.style == 2 || s.style == 3) ? 4 : (s.style == 4 ? sldVw4() : 44); int tx1 = s.r.left + lw, tx2 = s.r.right - vw; double t = clampf((double)(x - tx1) / (tx2 - tx1), 0, 1); s.set(s.mn + t * (s.mx - s.mn)); }
+    if (s.style == 9) { double t = clampf((double)(x - (s.r.left + 49)) / (s.r.right - s.r.left - 54), 0, 1); s.set(s.mn + t * (s.mx - s.mn)); return; } int lw = (s.style == 2 || s.style == 3) ? 4 : (s.style == 4 ? 36 : 92), vw = (s.style == 2 || s.style == 3) ? 4 : (s.style == 4 ? sldVw4() : 44); int tx1 = s.r.left + lw, tx2 = s.r.right - vw; double t = clampf((double)(x - tx1) / (tx2 - tx1), 0, 1); s.set(s.mn + t * (s.mx - s.mn)); }
 static void digitStepRow(const RECT& row, bool tune, int x, int y, int dir) {
     int xs[12]; wchar_t dg[12]; int fi, nd; double base = tune ? g_rxHz : g_lo; freqDigits(base, row, xs, dg, &fi, &nd);
     int pos = -1; for (int i = fi; i < nd; i++) if (x >= xs[i] && x < xs[i] + digW(nd)) { pos = i; break; }
@@ -2477,7 +2645,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         int x = GET_X_LPARAM(lp), y = GET_Y_LPARAM(lp); POINT pt = { x, y }; SetFocus(h);
         for (auto& d : g_drops) if (PtInRect(&d.r, pt)) { POINT p = { d.r.left, d.r.bottom }; ctsC(h, &p); d.open(p.x, p.y); return 0; }
         for (auto& b : g_btns) if (PtInRect(&b.r, pt)) { if (b.id == B_OPT) { POINT p = { b.r.right, b.r.top }; ctsC(h, &p); menuOptions(p.x, p.y); } else doButton(b.id); return 0; }
-        for (size_t i = 0; i < g_slds.size(); i++) { RECT r = g_slds[i].r; if (g_slds[i].vis && !g_slds[i].vis()) continue; if (g_slds[i].style == 0) r.left += 88; if (g_slds[i].style == 4) r.left += 34; if (g_slds[i].style == 9) { r.left -= 6; r.right += 6; } if (PtInRect(&r, pt)) { g_drag = 5; g_dragSld = (int)i; sliderSetFromX((int)i, x, y); SetCapture(h); return 0; } }
+        for (size_t i = 0; i < g_slds.size(); i++) { RECT r = g_slds[i].r; if (g_slds[i].vis && !g_slds[i].vis()) continue; if (g_slds[i].style == 0) r.left += 88; if (g_slds[i].style == 4) r.left += 34; if (g_slds[i].style == 9) { r.left += 40; } if (PtInRect(&r, pt)) { g_drag = 5; g_dragSld = (int)i; sliderSetFromX((int)i, x, y); SetCapture(h); return 0; } }
         if (PtInRect(&R_freq, pt)) { digitStepRow(R_freq, true, x, y, (y > (R_freq.top + R_freq.bottom) / 2) ? -1 : +1); return 0; }
         if (PtInRect(&R_loRow, pt)) { digitStepRow(R_loRow, false, x, y, +1); return 0; }
         if (PtInRect(&R_meter, pt)) { g_meterDb = !g_meterDb; return 0; }
@@ -2591,7 +2759,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, PWSTR cmdLine, int nShow) {
     RegisterClassW(&wc);
     auto gi = [&](const wchar_t* k, int d) { return (int)GetPrivateProfileIntW(L"General", k, d, g_ini.c_str()); };
     int wx = gi(L"winX", CW_USEDEFAULT), wy = gi(L"winY", CW_USEDEFAULT), ww = gi(L"winW", 1400), wh = gi(L"winH", 900); if (ww < 1000) ww = 1400; if (wh < 640) wh = 900;
-    if (wx != CW_USEDEFAULT) { POINT tp = { wx + 100, wy + 12 }, tq = { wx + ww - 100, wy + 12 }; if (!MonitorFromPoint(tp, MONITOR_DEFAULTTONULL) && !MonitorFromPoint(tq, MONITOR_DEFAULTTONULL)) { wx = wy = CW_USEDEFAULT; ww = 1400; wh = 900; } }   // position enregistree hors de tout ecran (ecran retire, valeurs corrompues) : fenetre recentree
+    if (wx != CW_USEDEFAULT) { RECT sr = { wx, wy, wx + ww, wy + wh }; MONITORINFO mi = { sizeof mi }; if (GetMonitorInfoW(MonitorFromRect(&sr, MONITOR_DEFAULTTONEAREST), &mi)) { const RECT& wa = mi.rcWork; ww = std::min(ww, (int)(wa.right - wa.left)); wh = std::min(wh, (int)(wa.bottom - wa.top)); wx = std::max((int)wa.left, std::min(wx, (int)wa.right - ww)); wy = std::max((int)wa.top, std::min(wy, (int)wa.bottom - wh)); } }   // meme ecran qu a la fermeture (celui qui recouvre le plus la position enregistree, ou le plus proche s il a ete retire), fenetre entierement dans sa zone de travail
     g_hwnd = CreateWindowW(wc.lpszClassName, APP_TITLE, WS_OVERLAPPEDWINDOW | WS_VISIBLE, wx, wy, ww, wh, nullptr, nullptr, hi, nullptr);
     ShowWindow(g_hwnd, gi(L"zoomed", 0) ? SW_SHOWMAXIMIZED : nShow);
     ChangeWindowMessageFilterEx(g_hwnd, WM_COPYDATA, MSGFLT_ALLOW, nullptr);   // 1.35 : bande passante de SDRLink, meme si l'un des deux tourne en administrateur
