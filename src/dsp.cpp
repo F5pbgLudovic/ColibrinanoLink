@@ -210,7 +210,8 @@ void Receiver::demodSample(cd y) {
         float s = (float)(((c3 * t + c2) * t + c1) * t + c0);
         uint32_t aw = afW_.load(std::memory_order_relaxed); afRing_[aw & (afRing_.size() - 1)] = s; afW_.store(aw + 1, std::memory_order_release);
         if (Recorder* r = recAf.load()) r->push(&s, 1);
-        volCur_ += 0.0005 * (vol - volCur_);
+        if (AudioRing* nt = netTap.load(std::memory_order_acquire)) nt->push(txMute.load() ? 0.f : s);
+        volCur_+= 0.0005 * (vol - volCur_);
         audio.push((float)tanh(s * volCur_));
         rsPos_ += ratio;
     }

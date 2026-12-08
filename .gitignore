@@ -43,3 +43,4 @@ tests/fake_rtl/*.exp
 tests/fake_rtl/obj/
 tests/run_wfm/
 tests/run_wfm_perso/
+*.old

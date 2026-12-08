@@ -237,6 +237,8 @@ public:
     std::atomic<uint64_t> samplesIn{0};
     std::atomic<int> audioFillTarget{384};
     std::atomic<Recorder*> recAf{nullptr}, recIq{nullptr};
+    std::atomic<AudioRing*> netTap{nullptr};   // 1.42 : copie de l'audio demodule (avant volume, 0 pendant la coupure TX) pour le serveur distant
+    void afFeed(float s) { uint32_t aw = afW_.load(std::memory_order_relaxed); afRing_[aw & (afRing_.size() - 1)] = s; afW_.store(aw + 1, std::memory_order_release); }   // 1.42 : client distant (spectre audio)
 
     // instantane du signal IQ (apres inversion), pour le spectre ; renvoie n echantillons
     void snapshot(std::complex<float>* dst, int n);

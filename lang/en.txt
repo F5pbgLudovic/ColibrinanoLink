@@ -572,3 +572,57 @@ Couple de tons	Tone pair
 1100 + 1900 Hz	1100 + 1900 Hz
 Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Forbidden tone pair: the tones and their IM3 products must fall inside the transmitter passband (300 to 2800 Hz).
 Arrêter l'émission	Stop the transmission
+# 1.42 ecran deporte
+Serveur distant activé (écran déporté)	Remote server enabled (remote display)
+Serveur distant…	Remote server…
+Serveur distant	Remote server
+Serveur distant (écran déporté)	Remote server (remote display)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Enable the server: another PC or a smartphone can display and control ColibrinanoLink
+Port TCP	TCP port
+Mot de passe (obligatoire)	Password (required)
+Sortie audio vers le poste (micro distant)	Audio output to the radio (remote microphone)
+(même sortie que le Test Émission de l'IMD3)	(same output as the IMD3 Transmit Test)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	IP address(es) of this PC to enter on the other device: 
+Serveur arrêté	Server stopped
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Local network: on the other PC, choose the « Remote ColibrinanoLink » source (SDR-Device > Receiver source) with this PC's IP address and the same password. On first start, Windows asks to allow ColibrinanoLink through the firewall: accept for private networks.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	The remote PTT goes through HamRadioLink (« Control » on); it is released if the link stays silent for 1 s. The remote microphone is played on the audio output chosen above (the radio's USB audio input).
+Un mot de passe est obligatoire pour activer le serveur.	A password is required to enable the server.
+Serveur distant désactivé	Remote server disabled
+Serveur distant activé	Remote server enabled
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	Remote ColibrinanoLink (remote display: another PC is the server)
+ColibrinanoLink distant (écran déporté)	Remote ColibrinanoLink (remote display)
+Adresse du PC serveur (IP ou nom)	Server PC address (IP or name)
+Port TCP du serveur	Server TCP port
+Mot de passe du serveur	Server password
+Micro de ce PC (envoyé au poste pendant le PTT)	This PC's microphone (sent to the radio during PTT)
+Micro par défaut de Windows (communications)	Windows default microphone (communications)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	On the station PC: Options > Remote server (same port and same password). Sound, spectrum and S-meter come from the server; settings changed here are sent to it.
+Distant	Remote
+Serveur	Server
+non connecté	not connected
+en attente	waiting
+Serveur : 	Server: 
+Mot de passe refusé	Password refused
+Mot de passe non défini sur le serveur	No password set on the server
+Un autre client est déjà connecté	Another client is already connected
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT refused: HamRadioLink not connected or « Control » off on the server
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Server: no audio output to the radio is chosen (Options > Remote server), the remote microphone is not sent
+Non disponible en mode distant (à faire sur le PC de la station)	Not available in remote mode (do it on the station PC)
+PTT distant : émission demandée	Remote PTT: transmit requested
+PTT distant : retour en réception	Remote PTT: back to receive
+Distant : pas de liaison avec le serveur	Remote: no link with the server
+Le port %.0f est déjà utilisé par un autre programme.	Port %.0f is already used by another program.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Use free port %d? (set it on the other device too)
+Choisissez un autre port dans la fenêtre Serveur distant.	Choose another port in the Remote server window.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	In remote mode, this setting is done on the station PC (server).
+Affichage essentiel (fenêtre réduite aux commandes)	Essential view (window reduced to the controls)
+Son (débit de la liaison)	Sound (link bit rate)
+Spectre et cascade : images par seconde	Spectrum and waterfall: frames per second
+Normal (non compressé, environ 400 kbit/s : réseau local)	Normal (uncompressed, about 400 kbit/s: local network)
+Économe (compressé, environ 100 kbit/s : Internet)	Economy (compressed, about 100 kbit/s: Internet)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	High economy (compressed, 5 kHz band, about 50 kbit/s: slow link, 4G)
+Toutes (environ 30)	All (about 30)
+8 (liaison lente)	8 (slow link)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	On the station PC: Options > Remote server (same port and same password). Sound, spectrum and S-meter come from the server; settings made here are sent to it. The link is always encrypted (AES-256); over the Internet, choose « Economy » or « High economy ».
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Over the Internet: the link is always encrypted (AES-256, key derived from the password). On the station PC's router, forward the TCP port above to this PC; on the other device, enter the router's public address (or a DynDNS / No-IP name). Choose a long password (12 characters or more) and, on the client, the « Economy » or « High economy » sound.
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	ColibrinanoLink server too old or encryption unavailable
