@@ -518,3 +518,57 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Test Réception	Receive test
+Test Émission	Transmit test
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Transmit test: ColibrinanoLink generates a two-tone signal sent to the radio (PTT or VOX) and measures the transmitter IMD3 on the key. Dummy load and reduced power recommended. The generated two-tone signal needs USB or LSB mode. During the measurement, do not change the frequency or the FFT size.
+Émission	Transmit
+Résultat de l'IMD3	IMD3 result
+Avec le deux tons généré	With the generated two tones
+Sur le signal reçu seulement (sans émettre)	On the received signal only (no transmit)
+Émission du deux tons	Two-tone transmission
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (the radio decides)
+Sortie audio vers le poste	Audio output to the radio
+(choisir la sortie vers le poste)	(choose the output to the radio)
+Ton 1	Tone 1
+Ton 2	Tone 2
+Niveau de chaque ton	Level of each tone
+Durée maximale d'émission	Maximum transmit time
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Key in baseband: on the transmitter frequency, no IF offset (restored after the test)
+Mesure	Measurement
+Générer le deux tons	Generate the two tones
+Arrêter le deux tons	Stop the two tones
+Démarrez la réception (Start) avant le test.	Start reception (Start) before the test.
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Choose the audio output connected to the radio input (USB, line or mic).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Incorrect tones: tone 1 at least 50 Hz, tone 2 at least 200 Hz higher, 5000 Hz at most.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink must be connected with "Control the radio" active. Otherwise choose VOX.
+Le poste émet déjà.	The radio is already transmitting.
+Émission annulée.	Transmission cancelled.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink is going to TRANSMIT a two-tone signal through the radio (PTT or VOX).\n\nCheck: dummy load (or an antenna suited to this frequency), reduced power, audio output connected to the radio input, cautious level, USB or LSB mode.\n\nTransmit now?
+Test Émission	Transmit test
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	The radio does not go into transmit (check HamRadioLink and the CAT link).
+Émission arrêtée : durée maximale atteinte.	Transmission stopped: maximum duration reached.
+Mesure arrêtée (durée maximale d'émission).	Measurement stopped (maximum transmit time).
+Le poste est repassé en réception : test arrêté.	The radio went back to receive: test stopped.
+Mesure arrêtée (le poste a quitté l'émission).	Measurement stopped (the radio left transmit).
+PTT demandé, attente de l'émission du poste…	PTT requested, waiting for the radio to transmit…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● TRANSMITTING two tones %.0f + %.0f Hz (%s), automatic stop in %d s
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Measuring the received signal, key in baseband.
+Pas d'émission.	Not transmitting.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Key in baseband (no IF offset), restored at the end of the test.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	The generated two-tone signal needs USB or LSB mode (change the radio or reception mode).
+Sortie audio vers le poste : 	Audio output to the radio: 
+Bande latérale émise	Transmitted sideband
+Automatique (mode du poste)	Automatic (radio mode)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	The generated two tones need USB or LSB: choose the transmitted sideband (the radio mode is neither USB nor LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Tones found at %.3f and %.3f kHz (expected: %.3f and %.3f kHz): measurement re-aligned on the tones seen.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	The two tones are not found at the given frequencies (level too low). Strongest peak seen at %.3f kHz.
+Couple de tons	Tone pair
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (recommended)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Forbidden tone pair: the tones and their IM3 products must fall inside the transmitter passband (300 to 2800 Hz).
+Arrêter l'émission	Stop the transmission

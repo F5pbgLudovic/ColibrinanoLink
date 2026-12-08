@@ -39,7 +39,7 @@ static int fieldRows(const FormField& f, int colW, int labW, int rowH) {   // li
     switch (f.type) {
     case FormField::LABEL: return rowsFor(f.live ? f.live() : f.label, colW - 24, rowH);
     case FormField::CHECK: return rowsFor(f.label, colW - 16 - 26, rowH);
-    case FormField::BUTTON: return f.red ? 1 : rowsFor(f.label, colW - 16 - 20, rowH);
+    case FormField::BUTTON: return (f.red || f.green) ? 1 : rowsFor(f.label, colW - 16 - 20, rowH);
     case FormField::COMBO: return comboStacked(f) ? 2 : rowsFor(f.label, labW - 6, rowH);   // liste au texte long : le libelle au-dessus, la liste sur toute la largeur
     case FormField::NUM: case FormField::TEXT: return rowsFor(f.label, labW - 6, rowH);
     default: return 1; }
@@ -87,7 +87,7 @@ void auditWindow(HWND h, const std::wstring& title) {   // fenetres annexes (ega
     if (lf) { fwprintf(lf, L"IMAGE: %s = %s\r\n", nm, title.c_str()); fclose(lf); }
 }
 
-static std::wstring fmtNum(double v) { wchar_t b[64]; if (v == floor(v) && fabs(v) < 1e15) swprintf(b, 64, L"%.0f", v); else swprintf(b, 64, L"%.6g", v); std::wstring s = b; for (auto& c : s) if (c == L'.') c = L','; return s; }
+static std::wstring fmtNum(double v) { wchar_t b[64]; if (v == floor(v) && fabs(v) < 1e15) swprintf(b, 64, L"%.0f", v); else swprintf(b, 64, L"%.10g", v); std::wstring s = b; for (auto& c : s) if (c == L'.') c = L','; return s; }
 static double parseNum(const wchar_t* t) { std::wstring s = t; for (auto& c : s) if (c == L',') c = L'.'; return wcstod(s.c_str(), nullptr); }
 
 static void formApplyEnabled(FormState* st) {   // grise les champs dont enabled() renvoie false
@@ -178,10 +178,11 @@ static LRESULT CALLBACK FormProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
             if (c) { RECT in = rc; InflateRect(&in, -2, -2); HBRUSH br = CreateSolidBrush(c == 1 ? RGB(40, 175, 40) : dn ? RGB(150, 20, 20) : RGB(205, 35, 35)); FillRect(di->hDC, &in, br); DeleteObject(br); }
             RECT tr = rc; if (dn) OffsetRect(&tr, 1, 1); std::wstring t = trw(ex.text ? ex.text() : ex.label); SetBkMode(di->hDC, TRANSPARENT); SetTextColor(di->hDC, c ? RGB(255, 255, 255) : GetSysColor(COLOR_BTNTEXT)); HGDIOBJ of = SelectObject(di->hDC, uiFont());
             DrawTextW(di->hDC, t.c_str(), -1, &tr, DT_CENTER | DT_VCENTER | DT_SINGLELINE); SelectObject(di->hDC, of); return TRUE; }
-        if (st && di->CtlType == ODT_BUTTON && idc >= 0 && idc < (int)st->f->size() && (*st->f)[idc].red) {   // bouton rouge
+        if (st && di->CtlType == ODT_BUTTON && idc >= 0 && idc < (int)st->f->size() && ((*st->f)[idc].red || (*st->f)[idc].green)) {   // bouton rouge ou vert
+            bool gr = (*st->f)[idc].green;
             bool dis = (di->itemState & ODS_DISABLED) != 0, dn = (di->itemState & ODS_SELECTED) != 0;
-            HBRUSH br = CreateSolidBrush(dis ? RGB(190, 150, 150) : dn ? RGB(150, 20, 20) : RGB(205, 35, 35)); FillRect(di->hDC, &di->rcItem, br); DeleteObject(br);
-            HBRUSH fb = CreateSolidBrush(RGB(110, 10, 10)); FrameRect(di->hDC, &di->rcItem, fb); DeleteObject(fb);
+            HBRUSH br = CreateSolidBrush(gr ? (dis ? RGB(150, 190, 150) : dn ? RGB(25, 125, 25) : RGB(40, 175, 40)) : dis ? RGB(190, 150, 150) : dn ? RGB(150, 20, 20) : RGB(205, 35, 35)); FillRect(di->hDC, &di->rcItem, br); DeleteObject(br);
+            HBRUSH fb = CreateSolidBrush(gr ? RGB(10, 90, 10) : RGB(110, 10, 10)); FrameRect(di->hDC, &di->rcItem, fb); DeleteObject(fb);
             std::wstring t = trw((*st->f)[idc].label); SetBkMode(di->hDC, TRANSPARENT); SetTextColor(di->hDC, RGB(255, 255, 255)); HGDIOBJ of = SelectObject(di->hDC, uiFont());
             DrawTextW(di->hDC, t.c_str(), -1, &di->rcItem, DT_CENTER | DT_VCENTER | DT_SINGLELINE); SelectObject(di->hDC, of); return TRUE; }
         break; }
@@ -235,7 +236,7 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
             c = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", v.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, x + labW, y + 1, ctlW, 24, h, nullptr, nullptr, nullptr);
             if (!F[k].hint.empty()) { HWND hh = CreateWindowW(L"STATIC", F[k].hint.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x + labW + ctlW + 6, y + 4, 90, 22, h, nullptr, nullptr, nullptr); setFont(hh); ex = hh; }
             break; }
-        case FormField::BUTTON: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_MULTILINE | (F[k].red ? BS_OWNERDRAW : BS_PUSHBUTTON), x, y, colW - 16, rowH * span[k] - 3, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); break;
+        case FormField::BUTTON: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_MULTILINE | ((F[k].red || F[k].green) ? BS_OWNERDRAW : BS_PUSHBUTTON), x, y, colW - 16, rowH * span[k] - 3, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); break;
         case FormField::CHECK: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTOCHECKBOX | BS_MULTILINE, x, y + 2, colW - 16, rowH * span[k] - 4, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); SendMessageW(c, BM_SETCHECK, (F[k].b && *F[k].b) ? BST_CHECKED : BST_UNCHECKED, 0); break;
         case FormField::COMBO: {
             l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, labW, rowH * span[k] - 6, h, nullptr, nullptr, nullptr);
