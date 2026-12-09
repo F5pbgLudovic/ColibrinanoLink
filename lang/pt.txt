@@ -684,15 +684,18 @@ KiwiSDR arrêté	KiwiSDR parado
 KiwiSDR redirigé vers 	KiwiSDR redirecionado para 
 déconnecté par le KiwiSDR	desligado pelo KiwiSDR
 liaison avec le KiwiSDR perdue	ligação ao KiwiSDR perdida
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	este KiwiSDR não aceita aplicações (o proprietário reserva-o à sua interface web): escolher outro KiwiSDR
 le KiwiSDR ne répond plus	o KiwiSDR já não responde
 le KiwiSDR a fermé la liaison	o KiwiSDR fechou a ligação
 KiwiSDR : reconnexion...	KiwiSDR: a religar...
  ; nouvel essai dans %d s	 ; nova tentativa em %d s
-KiwiSDR (réseau)	KiwiSDR (rede)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	Endereço do KiwiSDR (nome ou IP, porta 8073 por omissão)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR pela rede (ensaio: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	Lista pública dos KiwiSDR (kiwisdr.com)
 Modèle	Modelo
 Mot de passe (seulement si le KiwiSDR en demande un)	Palavra-passe (só se o KiwiSDR a pedir)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: receção de 10 kHz a 30 MHz pela Internet ou pela rede local, sem hardware neste PC. A lupa abre a lista pública dos KiwiSDR (kiwisdr.com): copiar o endereço de um recetor (por exemplo http://nome.proxy.kiwisdr.com ou nome.ddns.net:8073). O som e o espetro (cerca de 10 kHz em torno da sintonia) chegam com cerca de 0,3 s de atraso; o KiwiSDR recentra-se sozinho quando se sintoniza mais longe. Um KiwiSDR público é partilhado: não o ocupar inutilmente. Alguns proprietários reservam o seu KiwiSDR à interface web: o ColibrinanoLink indica-o, escolher outro. Ligação cortada: nova tentativa a cada 15 s.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (ensaio: KiwiSDR 1 ou 2, o seu na rede local ou um KiwiSDR público)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	Endereço do KiwiSDR (IP na sua rede local ou nome; porta 8073 por omissão)
+Liste publique des KiwiSDR (kiwisdr.com)…	Lista pública dos KiwiSDR (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	Procurar os KiwiSDR da rede local
+Recherche des KiwiSDR du réseau local	Pesquisa de KiwiSDR na rede local
+   ·   auditeurs %s / %s	   ·   ouvintes %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	este KiwiSDR não aceita aplicações: se for o seu, autorize-as na página de administração; caso contrário, escolha outro KiwiSDR
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Clique num KiwiSDR para colocar o seu endereço. Nenhum KiwiSDR encontrado: verifique se está ligado e conectado por cabo Ethernet ao mesmo router (ou switch) que este PC.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: recetor 10 kHz - 30 MHz ligado por cabo Ethernet ao router (não USB), recebido pela rede. A lupa encontra o seu na rede local; o botão abre a lista pública. Banda de cerca de 10 kHz (20 kHz em 3 canais largos), cerca de 0,3 s de atraso. Aplicações a autorizar na página de administração do KiwiSDR. Ligação cortada: nova tentativa a cada 15 s.

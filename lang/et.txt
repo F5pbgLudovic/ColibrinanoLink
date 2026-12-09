@@ -692,15 +692,18 @@ KiwiSDR arrêté	KiwiSDR peatatud
 KiwiSDR redirigé vers 	KiwiSDR suunati aadressile 
 déconnecté par le KiwiSDR	KiwiSDR katkestas ühenduse
 liaison avec le KiwiSDR perdue	ühendus KiwiSDR-iga kadus
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	see KiwiSDR ei võta rakendusi vastu (omanik hoiab selle oma veebiliidese jaoks): valige teine KiwiSDR
 le KiwiSDR ne répond plus	KiwiSDR ei vasta enam
 le KiwiSDR a fermé la liaison	KiwiSDR sulges ühenduse
 KiwiSDR : reconnexion...	KiwiSDR: taasühendamine...
  ; nouvel essai dans %d s	 ; uus katse %d s pärast
-KiwiSDR (réseau)	KiwiSDR (võrk)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	KiwiSDR-i aadress (nimi või IP, vaikimisi port 8073)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR võrgu kaudu (katse: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	KiwiSDR-ide avalik nimekiri (kiwisdr.com)
 Modèle	Mudel
 Mot de passe (seulement si le KiwiSDR en demande un)	Parool (ainult kui KiwiSDR seda nõuab)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: vastuvõtt 10 kHz kuni 30 MHz Interneti või kohtvõrgu kaudu, ilma riistvarata selles arvutis. Luup avab KiwiSDR-ide avaliku nimekirja (kiwisdr.com): kopeerige vastuvõtja aadress (näiteks http://nimi.proxy.kiwisdr.com või nimi.ddns.net:8073). Heli ja spekter (umbes 10 kHz häälestuse ümber) saabuvad umbes 0,3 s viivitusega; KiwiSDR tsentreerib end ise, kui häälestate kaugemale. Avalik KiwiSDR on jagatud: ärge hõivake seda asjata. Mõned omanikud hoiavad oma KiwiSDR-i veebiliidese jaoks: ColibrinanoLink annab sellest teada, valige teine. Ühendus katkes: uus katse iga 15 s järel.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (katse: KiwiSDR 1 või 2, teie oma kohtvõrgus või avalik KiwiSDR)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	KiwiSDR-i aadress (IP kohtvõrgus või nimi; vaikimisi port 8073)
+Liste publique des KiwiSDR (kiwisdr.com)…	KiwiSDR-ide avalik nimekiri (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	Otsi KiwiSDR-e kohtvõrgust
+Recherche des KiwiSDR du réseau local	KiwiSDR-ide otsing kohtvõrgus
+   ·   auditeurs %s / %s	   ·   kuulajad %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	see KiwiSDR ei võta rakendusi vastu: kui see on teie oma, lubage need selle halduslehel; muidu valige teine KiwiSDR
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Klõpsake KiwiSDR-il, et selle aadress sisestada. KiwiSDR-i ei leitud: kontrollige, et see on sisse lülitatud ja Etherneti kaabliga ühendatud samasse ruuterisse (või kommutaatorisse) kui see arvuti.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: vastuvõtja 10 kHz - 30 MHz, ühendatud Etherneti kaabliga ruuterisse (mitte USB), võetakse vastu võrgu kaudu. Luup leiab teie oma kohtvõrgust; nupp avab avaliku nimekirja. Umbes 10 kHz riba (3 laia kanaliga 20 kHz), umbes 0,3 s viivitus. Rakendused tuleb lubada KiwiSDR-i halduslehel. Ühendus katkes: uus katse iga 15 s järel.

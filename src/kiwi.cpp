@@ -182,7 +182,7 @@ void KiwiDevice::netLoop() {
         if (n > 0) { rx.insert(rx.end(), b, b + n); lastData = GetTickCount(); }
         else if (n == 0 || WSAGetLastError() != WSAETIMEDOUT) { logLine("recv=" + std::to_string(n) + " erreur=" + std::to_string(WSAGetLastError())); if (run_) { if (lastMsg.empty()) lastMsg = "liaison avec le KiwiSDR perdue"; removed = true; } break; }
         if (GetTickCount() - lastKa > 5000) { lastKa = GetTickCount(); sendText("SET keepalive"); }
-        if (!gotMsg_ && GetTickCount() - t0 > 6000) { lastMsg = "ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR"; logLine("aucune reponse : applications refusees"); noRetry = true; removed = true; break; }
+        if (!gotMsg_ && GetTickCount() - t0 > 6000) { lastMsg = "ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR"; logLine("aucune reponse : applications refusees"); noRetry = true; removed = true; break; }
         if (GetTickCount() - lastData > 10000) { logLine("plus de donnees depuis 10 s"); lastMsg = "le KiwiSDR ne répond plus"; removed = true; break; }
         size_t p = 0;
         for (;;) {

@@ -683,15 +683,18 @@ KiwiSDR arrêté	KiwiSDR stoppad
 KiwiSDR redirigé vers 	KiwiSDR omdirigerad till 
 déconnecté par le KiwiSDR	frånkopplad av KiwiSDR:n
 liaison avec le KiwiSDR perdue	anslutningen till KiwiSDR:n förlorad
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	denna KiwiSDR tar inte emot program (ägaren reserverar den för sitt webbgränssnitt): välj en annan KiwiSDR
 le KiwiSDR ne répond plus	KiwiSDR:n svarar inte längre
 le KiwiSDR a fermé la liaison	KiwiSDR:n stängde anslutningen
 KiwiSDR : reconnexion...	KiwiSDR: återansluter...
  ; nouvel essai dans %d s	 ; nytt försök om %d s
-KiwiSDR (réseau)	KiwiSDR (nätverk)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	KiwiSDR-adress (namn eller IP, port 8073 som standard)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR via nätverket (test: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	Offentlig lista över KiwiSDR (kiwisdr.com)
 Modèle	Modell
 Mot de passe (seulement si le KiwiSDR en demande un)	Lösenord (endast om KiwiSDR:n begär ett)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: mottagning från 10 kHz till 30 MHz via Internet eller det lokala nätverket, utan hårdvara på denna dator. Förstoringsglaset öppnar den offentliga listan över KiwiSDR (kiwisdr.com): kopiera adressen till en mottagare (till exempel http://namn.proxy.kiwisdr.com eller namn.ddns.net:8073). Ljud och spektrum (cirka 10 kHz runt avstämningen) kommer med cirka 0,3 s fördröjning; KiwiSDR:n centrerar om sig själv när man stämmer av längre bort. En offentlig KiwiSDR delas: uppta den inte i onödan. Vissa ägare reserverar sin KiwiSDR för webbgränssnittet: ColibrinanoLink talar om det, välj en annan. Anslutning bruten: nytt försök var 15:e s.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (test: KiwiSDR 1 eller 2, din egen på det lokala nätverket eller en offentlig KiwiSDR)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	KiwiSDR-adress (IP på ditt lokala nätverk eller namn; port 8073 som standard)
+Liste publique des KiwiSDR (kiwisdr.com)…	Offentlig lista över KiwiSDR (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	Sök efter KiwiSDR på det lokala nätverket
+Recherche des KiwiSDR du réseau local	Sökning efter KiwiSDR på det lokala nätverket
+   ·   auditeurs %s / %s	   ·   lyssnare %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	denna KiwiSDR tar inte emot program: om det är din, tillåt dem på dess administrationssida; annars välj en annan KiwiSDR
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Klicka på en KiwiSDR för att fylla i dess adress. Ingen KiwiSDR hittades: kontrollera att den är påslagen och ansluten med Ethernet-kabel till samma router (eller switch) som denna dator.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: mottagare 10 kHz - 30 MHz ansluten med Ethernet-kabel till routern (inte USB), mottagen via nätverket. Förstoringsglaset hittar din på det lokala nätverket; knappen öppnar den offentliga listan. Band på cirka 10 kHz (20 kHz med 3 breda kanaler), cirka 0,3 s fördröjning. Program måste tillåtas på KiwiSDR:ns administrationssida. Anslutning bruten: nytt försök var 15:e s.

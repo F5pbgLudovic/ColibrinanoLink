@@ -688,15 +688,18 @@ KiwiSDR arrêté	KiwiSDR pysäytetty
 KiwiSDR redirigé vers 	KiwiSDR ohjattu osoitteeseen 
 déconnecté par le KiwiSDR	KiwiSDR katkaisi yhteyden
 liaison avec le KiwiSDR perdue	yhteys KiwiSDR:ään menetetty
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	tämä KiwiSDR ei hyväksy sovelluksia (omistaja varaa sen verkkokäyttöliittymälleen): valitse toinen KiwiSDR
 le KiwiSDR ne répond plus	KiwiSDR ei enää vastaa
 le KiwiSDR a fermé la liaison	KiwiSDR sulki yhteyden
 KiwiSDR : reconnexion...	KiwiSDR: yhdistetään uudelleen...
  ; nouvel essai dans %d s	 ; uusi yritys %d s kuluttua
-KiwiSDR (réseau)	KiwiSDR (verkko)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	KiwiSDR:n osoite (nimi tai IP, oletusportti 8073)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR verkon kautta (kokeilu: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	KiwiSDR-laitteiden julkinen luettelo (kiwisdr.com)
 Modèle	Malli
 Mot de passe (seulement si le KiwiSDR en demande un)	Salasana (vain jos KiwiSDR pyytää sitä)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: vastaanotto 10 kHz – 30 MHz Internetin tai lähiverkon kautta, ilman laitteistoa tässä tietokoneessa. Suurennuslasi avaa KiwiSDR-laitteiden julkisen luettelon (kiwisdr.com): kopioi vastaanottimen osoite (esimerkiksi http://nimi.proxy.kiwisdr.com tai nimi.ddns.net:8073). Ääni ja spektri (noin 10 kHz viritystaajuuden ympärillä) saapuvat noin 0,3 s viiveellä; KiwiSDR keskittyy itse uudelleen, kun viritetään kauemmas. Julkinen KiwiSDR on jaettu: älä varaa sitä turhaan. Jotkut omistajat varaavat KiwiSDR:nsä verkkokäyttöliittymälle: ColibrinanoLink kertoo sen, valitse toinen. Yhteys katkesi: uusi yritys 15 s välein.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (kokeilu: KiwiSDR 1 tai 2, omasi lähiverkossa tai julkinen KiwiSDR)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	KiwiSDR:n osoite (IP lähiverkossa tai nimi; oletusportti 8073)
+Liste publique des KiwiSDR (kiwisdr.com)…	KiwiSDR-laitteiden julkinen luettelo (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	Etsi KiwiSDR-laitteita lähiverkosta
+Recherche des KiwiSDR du réseau local	KiwiSDR-laitteiden haku lähiverkosta
+   ·   auditeurs %s / %s	   ·   kuulijat %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	tämä KiwiSDR ei hyväksy sovelluksia: jos se on omasi, salli ne sen hallintasivulla; muuten valitse toinen KiwiSDR
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Napsauta KiwiSDR:ää, niin sen osoite täytetään. KiwiSDR:ää ei löytynyt: tarkista, että se on päällä ja kytketty Ethernet-kaapelilla samaan reitittimeen (tai kytkimeen) kuin tämä tietokone.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: vastaanotin 10 kHz - 30 MHz, kytketty Ethernet-kaapelilla reitittimeen (ei USB), vastaanotetaan verkon kautta. Suurennuslasi löytää omasi lähiverkosta; painike avaa julkisen luettelon. Noin 10 kHz:n kaista (20 kHz 3 leveällä kanavalla), noin 0,3 s viive. Sovellukset on sallittava KiwiSDR:n hallintasivulla. Yhteys katkesi: uusi yritys 15 s välein.

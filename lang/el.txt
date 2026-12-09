@@ -687,15 +687,18 @@ KiwiSDR arrêté	KiwiSDR σταματημένο
 KiwiSDR redirigé vers 	KiwiSDR ανακατευθύνθηκε σε 
 déconnecté par le KiwiSDR	αποσυνδέθηκε από το KiwiSDR
 liaison avec le KiwiSDR perdue	η σύνδεση με το KiwiSDR χάθηκε
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	αυτό το KiwiSDR δεν δέχεται εφαρμογές (ο ιδιοκτήτης το κρατά για τη διαδικτυακή του διεπαφή): επιλέξτε άλλο KiwiSDR
 le KiwiSDR ne répond plus	το KiwiSDR δεν απαντά πια
 le KiwiSDR a fermé la liaison	το KiwiSDR έκλεισε τη σύνδεση
 KiwiSDR : reconnexion...	KiwiSDR: επανασύνδεση...
  ; nouvel essai dans %d s	 ; νέα προσπάθεια σε %d s
-KiwiSDR (réseau)	KiwiSDR (δίκτυο)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	Διεύθυνση KiwiSDR (όνομα ή IP, θύρα 8073 εξ ορισμού)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR μέσω δικτύου (δοκιμή: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	Δημόσια λίστα των KiwiSDR (kiwisdr.com)
 Modèle	Μοντέλο
 Mot de passe (seulement si le KiwiSDR en demande un)	Κωδικός (μόνο αν το KiwiSDR ζητά)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: λήψη από 10 kHz έως 30 MHz μέσω Internet ή τοπικού δικτύου, χωρίς υλικό σε αυτόν τον υπολογιστή. Ο μεγεθυντικός φακός ανοίγει τη δημόσια λίστα των KiwiSDR (kiwisdr.com): αντιγράψτε τη διεύθυνση ενός δέκτη (για παράδειγμα http://onoma.proxy.kiwisdr.com ή onoma.ddns.net:8073). Ο ήχος και το φάσμα (περίπου 10 kHz γύρω από τον συντονισμό) φτάνουν με καθυστέρηση περίπου 0,3 s· το KiwiSDR επανακεντράρεται μόνο του όταν συντονίζετε πιο μακριά. Ένα δημόσιο KiwiSDR είναι κοινόχρηστο: μην το καταλαμβάνετε άσκοπα. Ορισμένοι ιδιοκτήτες κρατούν το KiwiSDR τους για τη διαδικτυακή διεπαφή: το ColibrinanoLink το επισημαίνει, επιλέξτε άλλο. Διακοπή σύνδεσης: νέα προσπάθεια κάθε 15 s.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (δοκιμή: KiwiSDR 1 ή 2, το δικό σας στο τοπικό δίκτυο ή δημόσιο KiwiSDR)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	Διεύθυνση KiwiSDR (IP στο τοπικό δίκτυο ή όνομα· θύρα 8073 εξ ορισμού)
+Liste publique des KiwiSDR (kiwisdr.com)…	Δημόσια λίστα των KiwiSDR (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	Αναζήτηση KiwiSDR στο τοπικό δίκτυο
+Recherche des KiwiSDR du réseau local	Αναζήτηση KiwiSDR στο τοπικό δίκτυο
+   ·   auditeurs %s / %s	   ·   ακροατές %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	αυτό το KiwiSDR δεν δέχεται εφαρμογές: αν είναι δικό σας, επιτρέψτε τες στη σελίδα διαχείρισής του· αλλιώς επιλέξτε άλλο KiwiSDR
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Κάντε κλικ σε ένα KiwiSDR για να μπει η διεύθυνσή του. Δεν βρέθηκε KiwiSDR: ελέγξτε ότι είναι αναμμένο και συνδεδεμένο με καλώδιο Ethernet στον ίδιο δρομολογητή (ή μεταγωγέα) με αυτόν τον υπολογιστή.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: δέκτης 10 kHz - 30 MHz συνδεδεμένος με καλώδιο Ethernet στον δρομολογητή (όχι USB), λαμβάνεται μέσω δικτύου. Ο φακός βρίσκει το δικό σας στο τοπικό δίκτυο· το κουμπί ανοίγει τη δημόσια λίστα. Ζώνη περίπου 10 kHz (20 kHz με 3 ευρέα κανάλια), καθυστέρηση περίπου 0,3 s. Οι εφαρμογές πρέπει να επιτρέπονται στη σελίδα διαχείρισης του KiwiSDR. Διακοπή σύνδεσης: νέα προσπάθεια κάθε 15 s.

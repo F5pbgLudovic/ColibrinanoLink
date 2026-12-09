@@ -692,15 +692,18 @@ KiwiSDR arrêté	KiwiSDR zastavený
 KiwiSDR redirigé vers 	KiwiSDR presmerovaný na 
 déconnecté par le KiwiSDR	odpojené KiwiSDR
 liaison avec le KiwiSDR perdue	spojenie s KiwiSDR stratené
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	tento KiwiSDR neprijíma aplikácie (majiteľ ho vyhradzuje svojmu webovému rozhraniu): zvoliť iný KiwiSDR
 le KiwiSDR ne répond plus	KiwiSDR už neodpovedá
 le KiwiSDR a fermé la liaison	KiwiSDR ukončil spojenie
 KiwiSDR : reconnexion...	KiwiSDR: nové pripojenie...
  ; nouvel essai dans %d s	 ; nový pokus o %d s
-KiwiSDR (réseau)	KiwiSDR (sieť)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	Adresa KiwiSDR (názov alebo IP, predvolený port 8073)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR cez sieť (skúška: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	Verejný zoznam KiwiSDR (kiwisdr.com)
 Modèle	Model
 Mot de passe (seulement si le KiwiSDR en demande un)	Heslo (len ak ho KiwiSDR vyžaduje)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: príjem od 10 kHz do 30 MHz cez Internet alebo miestnu sieť, bez hardvéru v tomto PC. Lupa otvorí verejný zoznam KiwiSDR (kiwisdr.com): skopírovať adresu prijímača (napríklad http://nazov.proxy.kiwisdr.com alebo nazov.ddns.net:8073). Zvuk a spektrum (asi 10 kHz okolo ladenia) prichádzajú s oneskorením asi 0,3 s; KiwiSDR sa sám prestredí, keď sa ladí ďalej. Verejný KiwiSDR je zdieľaný: zbytočne ho neobsadzovať. Niektorí majitelia vyhradzujú svoj KiwiSDR webovému rozhraniu: ColibrinanoLink to oznámi, zvoliť iný. Spojenie prerušené: nový pokus každých 15 s.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (skúška: KiwiSDR 1 alebo 2, váš v miestnej sieti alebo verejný KiwiSDR)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	Adresa KiwiSDR (IP v miestnej sieti alebo názov; predvolený port 8073)
+Liste publique des KiwiSDR (kiwisdr.com)…	Verejný zoznam KiwiSDR (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	Hľadať KiwiSDR v miestnej sieti
+Recherche des KiwiSDR du réseau local	Hľadanie KiwiSDR v miestnej sieti
+   ·   auditeurs %s / %s	   ·   poslucháči %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	tento KiwiSDR neprijíma aplikácie: ak je váš, povoľte ich na jeho stránke správy; inak zvoľte iný KiwiSDR
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Kliknutím na KiwiSDR vložíte jeho adresu. Žiadny KiwiSDR sa nenašiel: skontrolujte, či je zapnutý a pripojený ethernetovým káblom k rovnakému routeru (alebo switchu) ako tento počítač.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: prijímač 10 kHz - 30 MHz pripojený ethernetovým káblom k routeru (nie USB), prijímaný cez sieť. Lupa nájde váš v miestnej sieti; tlačidlo otvorí verejný zoznam. Pásmo asi 10 kHz (20 kHz pri 3 širokých kanáloch), oneskorenie asi 0,3 s. Aplikácie treba povoliť na stránke správy KiwiSDR. Spojenie prerušené: nový pokus každých 15 s.

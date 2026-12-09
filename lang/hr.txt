@@ -691,15 +691,18 @@ KiwiSDR arrêté	KiwiSDR zaustavljen
 KiwiSDR redirigé vers 	KiwiSDR preusmjeren na 
 déconnecté par le KiwiSDR	KiwiSDR je prekinuo vezu
 liaison avec le KiwiSDR perdue	veza s KiwiSDR-om izgubljena
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	ovaj KiwiSDR ne prihvaća aplikacije (vlasnik ga čuva za svoje web sučelje): odaberite drugi KiwiSDR
 le KiwiSDR ne répond plus	KiwiSDR više ne odgovara
 le KiwiSDR a fermé la liaison	KiwiSDR je zatvorio vezu
 KiwiSDR : reconnexion...	KiwiSDR: ponovno povezivanje...
  ; nouvel essai dans %d s	 ; novi pokušaj za %d s
-KiwiSDR (réseau)	KiwiSDR (mreža)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	Adresa KiwiSDR-a (ime ili IP, zadani priključak 8073)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR preko mreže (proba: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	Javni popis KiwiSDR-a (kiwisdr.com)
 Modèle	Model
 Mot de passe (seulement si le KiwiSDR en demande un)	Lozinka (samo ako je KiwiSDR traži)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: prijem od 10 kHz do 30 MHz preko interneta ili lokalne mreže, bez hardvera na ovom računalu. Povećalo otvara javni popis KiwiSDR-a (kiwisdr.com): kopirajte adresu prijamnika (na primjer http://ime.proxy.kiwisdr.com ili ime.ddns.net:8073). Zvuk i spektar (oko 10 kHz oko ugađanja) stižu s oko 0,3 s kašnjenja; KiwiSDR se sam ponovno centrira kad ugađate dalje. Javni KiwiSDR je dijeljen: ne zauzimajte ga bez potrebe. Neki vlasnici čuvaju svoj KiwiSDR za web sučelje: ColibrinanoLink to javlja, odaberite drugi. Veza prekinuta: novi pokušaj svakih 15 s.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (proba: KiwiSDR 1 ili 2, vaš u lokalnoj mreži ili javni KiwiSDR)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	Adresa KiwiSDR-a (IP u lokalnoj mreži ili ime; zadani priključak 8073)
+Liste publique des KiwiSDR (kiwisdr.com)…	Javni popis KiwiSDR-a (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	Traži KiwiSDR u lokalnoj mreži
+Recherche des KiwiSDR du réseau local	Traženje KiwiSDR-a u lokalnoj mreži
+   ·   auditeurs %s / %s	   ·   slušatelji %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	ovaj KiwiSDR ne prihvaća aplikacije: ako je vaš, dopustite ih na njegovoj administratorskoj stranici; inače odaberite drugi KiwiSDR
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Kliknite KiwiSDR da biste upisali njegovu adresu. Nije pronađen nijedan KiwiSDR: provjerite je li uključen i spojen Ethernet kabelom na isti usmjerivač (ili preklopnik) kao ovo računalo.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: prijamnik 10 kHz - 30 MHz spojen Ethernet kabelom na usmjerivač (ne USB), prima se preko mreže. Povećalo pronalazi vaš u lokalnoj mreži; gumb otvara javni popis. Pojas od oko 10 kHz (20 kHz s 3 široka kanala), kašnjenje oko 0,3 s. Aplikacije treba dopustiti na administratorskoj stranici KiwiSDR-a. Veza prekinuta: novi pokušaj svakih 15 s.

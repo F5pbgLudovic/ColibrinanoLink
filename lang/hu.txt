@@ -692,15 +692,18 @@ KiwiSDR arrêté	KiwiSDR leállítva
 KiwiSDR redirigé vers 	KiwiSDR átirányítva ide: 
 déconnecté par le KiwiSDR	a KiwiSDR bontotta a kapcsolatot
 liaison avec le KiwiSDR perdue	a kapcsolat a KiwiSDR-rel megszakadt
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	ez a KiwiSDR nem fogad alkalmazásokat (a tulajdonos a webes felületének tartja fenn): válasszon másik KiwiSDR-t
 le KiwiSDR ne répond plus	a KiwiSDR nem válaszol
 le KiwiSDR a fermé la liaison	a KiwiSDR lezárta a kapcsolatot
 KiwiSDR : reconnexion...	KiwiSDR: újracsatlakozás...
  ; nouvel essai dans %d s	 ; új próbálkozás %d s múlva
-KiwiSDR (réseau)	KiwiSDR (hálózat)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	A KiwiSDR címe (név vagy IP, alapértelmezett port 8073)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR hálózaton keresztül (próba: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	A KiwiSDR-ek nyilvános listája (kiwisdr.com)
 Modèle	Modell
 Mot de passe (seulement si le KiwiSDR en demande un)	Jelszó (csak ha a KiwiSDR kér)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: vétel 10 kHz és 30 MHz között az interneten vagy a helyi hálózaton át, hardver nélkül ezen a PC-n. A nagyító megnyitja a KiwiSDR-ek nyilvános listáját (kiwisdr.com): másolja ki egy vevő címét (például http://nev.proxy.kiwisdr.com vagy nev.ddns.net:8073). A hang és a spektrum (kb. 10 kHz a hangolás körül) kb. 0,3 s késéssel érkezik; a KiwiSDR magától újraközpontoz, ha távolabbra hangol. A nyilvános KiwiSDR közös: ne foglalja feleslegesen. Néhány tulajdonos a webes felületnek tartja fenn KiwiSDR-jét: a ColibrinanoLink jelzi, válasszon másikat. Megszakadt kapcsolat: új próbálkozás 15 s-onként.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (próba: KiwiSDR 1 vagy 2, a sajátja a helyi hálózaton vagy egy nyilvános KiwiSDR)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	A KiwiSDR címe (IP a helyi hálózaton vagy név; alapértelmezett port 8073)
+Liste publique des KiwiSDR (kiwisdr.com)…	A KiwiSDR-ek nyilvános listája (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	KiwiSDR-ek keresése a helyi hálózaton
+Recherche des KiwiSDR du réseau local	KiwiSDR-ek keresése a helyi hálózaton
+   ·   auditeurs %s / %s	   ·   hallgatók %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	ez a KiwiSDR nem fogad alkalmazásokat: ha az öné, engedélyezze őket az adminisztrációs oldalán; különben válasszon másik KiwiSDR-t
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Kattintson egy KiwiSDR-re a címe beírásához. Nem található KiwiSDR: ellenőrizze, hogy be van-e kapcsolva, és Ethernet-kábellel ugyanarra a routerre (vagy switchre) csatlakozik-e, mint ez a PC.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: 10 kHz - 30 MHz-es vevő, Ethernet-kábellel a routerhez csatlakozik (nem USB), a hálózaton át vehető. A nagyító megtalálja az önét a helyi hálózaton; a gomb megnyitja a nyilvános listát. Kb. 10 kHz-es sáv (3 széles csatornával 20 kHz), kb. 0,3 s késés. Az alkalmazásokat a KiwiSDR adminisztrációs oldalán kell engedélyezni. Megszakadt kapcsolat: új próbálkozás 15 s-onként.

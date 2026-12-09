@@ -688,15 +688,18 @@ KiwiSDR arrêté	KiwiSDR zastaven
 KiwiSDR redirigé vers 	KiwiSDR přesměrován na 
 déconnecté par le KiwiSDR	odpojeno KiwiSDR
 liaison avec le KiwiSDR perdue	spojení s KiwiSDR ztraceno
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	tento KiwiSDR nepřijímá aplikace (majitel ho vyhrazuje svému webovému rozhraní): zvolit jiný KiwiSDR
 le KiwiSDR ne répond plus	KiwiSDR už neodpovídá
 le KiwiSDR a fermé la liaison	KiwiSDR ukončil spojení
 KiwiSDR : reconnexion...	KiwiSDR: nové připojení...
  ; nouvel essai dans %d s	 ; nový pokus za %d s
-KiwiSDR (réseau)	KiwiSDR (síť)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	Adresa KiwiSDR (název nebo IP, výchozí port 8073)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR přes síť (zkouška: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	Veřejný seznam KiwiSDR (kiwisdr.com)
 Modèle	Model
 Mot de passe (seulement si le KiwiSDR en demande un)	Heslo (jen pokud ho KiwiSDR vyžaduje)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: příjem od 10 kHz do 30 MHz přes Internet nebo místní síť, bez hardwaru v tomto PC. Lupa otevře veřejný seznam KiwiSDR (kiwisdr.com): zkopírovat adresu přijímače (například http://nazev.proxy.kiwisdr.com nebo nazev.ddns.net:8073). Zvuk a spektrum (asi 10 kHz kolem ladění) přicházejí se zpožděním asi 0,3 s; KiwiSDR se sám přecentruje, když se ladí dál. Veřejný KiwiSDR je sdílený: zbytečně ho neobsazovat. Někteří majitelé vyhrazují svůj KiwiSDR webovému rozhraní: ColibrinanoLink to oznámí, zvolit jiný. Spojení přerušeno: nový pokus každých 15 s.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (zkouška: KiwiSDR 1 nebo 2, váš v místní síti nebo veřejný KiwiSDR)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	Adresa KiwiSDR (IP v místní síti nebo název; výchozí port 8073)
+Liste publique des KiwiSDR (kiwisdr.com)…	Veřejný seznam KiwiSDR (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	Hledat KiwiSDR v místní síti
+Recherche des KiwiSDR du réseau local	Hledání KiwiSDR v místní síti
+   ·   auditeurs %s / %s	   ·   posluchači %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	tento KiwiSDR nepřijímá aplikace: pokud je váš, povolte je na jeho stránce správy; jinak zvolte jiný KiwiSDR
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Klepnutím na KiwiSDR vložíte jeho adresu. Žádný KiwiSDR nenalezen: zkontrolujte, že je zapnutý a připojený ethernetovým kabelem ke stejnému routeru (nebo switchi) jako tento počítač.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: přijímač 10 kHz - 30 MHz připojený ethernetovým kabelem k routeru (ne USB), přijímaný přes síť. Lupa najde váš v místní síti; tlačítko otevře veřejný seznam. Pásmo asi 10 kHz (20 kHz při 3 širokých kanálech), zpoždění asi 0,3 s. Aplikace je třeba povolit na stránce správy KiwiSDR. Spojení přerušeno: nový pokus každých 15 s.

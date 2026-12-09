@@ -683,15 +683,18 @@ KiwiSDR arrêté	KiwiSDR gestoppt
 KiwiSDR redirigé vers 	KiwiSDR umgeleitet nach 
 déconnecté par le KiwiSDR	vom KiwiSDR getrennt
 liaison avec le KiwiSDR perdue	Verbindung zum KiwiSDR verloren
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	dieser KiwiSDR nimmt keine Anwendungen an (sein Besitzer behält ihn seiner Weboberfläche vor): einen anderen KiwiSDR wählen
 le KiwiSDR ne répond plus	der KiwiSDR antwortet nicht mehr
 le KiwiSDR a fermé la liaison	der KiwiSDR hat die Verbindung geschlossen
 KiwiSDR : reconnexion...	KiwiSDR: neue Verbindung...
  ; nouvel essai dans %d s	 ; neuer Versuch in %d s
-KiwiSDR (réseau)	KiwiSDR (Netzwerk)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	KiwiSDR-Adresse (Name oder IP, Port 8073 als Standard)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR über das Netzwerk (Test: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	Öffentliche Liste der KiwiSDR (kiwisdr.com)
 Modèle	Modell
 Mot de passe (seulement si le KiwiSDR en demande un)	Passwort (nur wenn der KiwiSDR eines verlangt)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: Empfang von 10 kHz bis 30 MHz über das Internet oder das lokale Netzwerk, ohne Hardware an diesem PC. Die Lupe öffnet die öffentliche Liste der KiwiSDR (kiwisdr.com): die Adresse eines Empfängers kopieren (zum Beispiel http://name.proxy.kiwisdr.com oder name.ddns.net:8073). Ton und Spektrum (etwa 10 kHz um die Abstimmung) kommen etwa 0,3 s verzögert an; der KiwiSDR zentriert sich selbst neu, wenn weiter abgestimmt wird. Ein öffentlicher KiwiSDR wird geteilt: ihn nicht unnötig belegen. Manche Besitzer behalten ihren KiwiSDR seiner Weboberfläche vor: ColibrinanoLink meldet es, einen anderen wählen. Verbindung unterbrochen: neuer Versuch alle 15 s.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (Test: KiwiSDR 1 oder 2, Ihrer im lokalen Netzwerk oder ein öffentlicher KiwiSDR)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	KiwiSDR-Adresse (IP im lokalen Netzwerk oder Name; Port 8073 als Standard)
+Liste publique des KiwiSDR (kiwisdr.com)…	Öffentliche Liste der KiwiSDR (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	KiwiSDR im lokalen Netzwerk suchen
+Recherche des KiwiSDR du réseau local	Suche nach KiwiSDR im lokalen Netzwerk
+   ·   auditeurs %s / %s	   ·   Hörer %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	dieser KiwiSDR nimmt keine Anwendungen an: wenn es Ihrer ist, sie auf seiner Admin-Seite erlauben; sonst einen anderen KiwiSDR wählen
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Auf einen KiwiSDR klicken, um seine Adresse einzusetzen. Kein KiwiSDR gefunden: prüfen, ob er eingeschaltet und per Ethernet-Kabel am selben Router (oder Switch) wie dieser PC angeschlossen ist.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: Empfänger 10 kHz - 30 MHz, per Ethernet-Kabel am Router angeschlossen (nicht USB), über das Netzwerk empfangen. Die Lupe findet Ihren im lokalen Netzwerk; die Schaltfläche öffnet die öffentliche Liste. Band von etwa 10 kHz (20 kHz bei 3 breiten Kanälen), etwa 0,3 s Verzögerung. Anwendungen auf der Admin-Seite des KiwiSDR erlauben. Verbindung unterbrochen: neuer Versuch alle 15 s.

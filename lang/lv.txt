@@ -692,15 +692,18 @@ KiwiSDR arrêté	KiwiSDR apturēts
 KiwiSDR redirigé vers 	KiwiSDR novirzīts uz 
 déconnecté par le KiwiSDR	KiwiSDR pārtrauca savienojumu
 liaison avec le KiwiSDR perdue	savienojums ar KiwiSDR zaudēts
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	šis KiwiSDR nepieņem lietotnes (īpašnieks to patur savai tīmekļa saskarnei): izvēlieties citu KiwiSDR
 le KiwiSDR ne répond plus	KiwiSDR vairs neatbild
 le KiwiSDR a fermé la liaison	KiwiSDR aizvēra savienojumu
 KiwiSDR : reconnexion...	KiwiSDR: atkārtota savienošana...
  ; nouvel essai dans %d s	 ; jauns mēģinājums pēc %d s
-KiwiSDR (réseau)	KiwiSDR (tīkls)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	KiwiSDR adrese (nosaukums vai IP, noklusējuma ports 8073)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR caur tīklu (izmēģinājums: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	Publisks KiwiSDR saraksts (kiwisdr.com)
 Modèle	Modelis
 Mot de passe (seulement si le KiwiSDR en demande un)	Parole (tikai ja KiwiSDR to prasa)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: uztveršana no 10 kHz līdz 30 MHz caur internetu vai lokālo tīklu, bez aparatūras šajā datorā. Lupa atver publisko KiwiSDR sarakstu (kiwisdr.com): nokopējiet uztvērēja adresi (piemēram, http://vards.proxy.kiwisdr.com vai vards.ddns.net:8073). Skaņa un spektrs (apmēram 10 kHz ap skaņojumu) pienāk ar apmēram 0,3 s aizkavi; KiwiSDR pats pārcentrējas, kad skaņojat tālāk. Publisks KiwiSDR ir koplietots: neaizņemiet to bez vajadzības. Daži īpašnieki savu KiwiSDR patur tīmekļa saskarnei: ColibrinanoLink to paziņo, izvēlieties citu. Savienojums pārtraukts: jauns mēģinājums ik pēc 15 s.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (izmēģinājums: KiwiSDR 1 vai 2, jūsu lokālajā tīklā vai publisks KiwiSDR)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	KiwiSDR adrese (IP lokālajā tīklā vai nosaukums; noklusējuma ports 8073)
+Liste publique des KiwiSDR (kiwisdr.com)…	Publisks KiwiSDR saraksts (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	Meklēt KiwiSDR lokālajā tīklā
+Recherche des KiwiSDR du réseau local	KiwiSDR meklēšana lokālajā tīklā
+   ·   auditeurs %s / %s	   ·   klausītāji %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	šis KiwiSDR nepieņem lietotnes: ja tas ir jūsu, atļaujiet tās tā administrēšanas lapā; citādi izvēlieties citu KiwiSDR
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Noklikšķiniet uz KiwiSDR, lai ievietotu tā adresi. KiwiSDR nav atrasts: pārbaudiet, vai tas ir ieslēgts un ar Ethernet kabeli pievienots tam pašam maršrutētājam (vai komutatoram) kā šis dators.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: uztvērējs 10 kHz - 30 MHz, ar Ethernet kabeli pievienots maršrutētājam (nevis USB), uztverams caur tīklu. Lupa atrod jūsējo lokālajā tīklā; poga atver publisko sarakstu. Apmēram 10 kHz josla (20 kHz ar 3 platiem kanāliem), apmēram 0,3 s aizkave. Lietotnes jāatļauj KiwiSDR administrēšanas lapā. Savienojums pārtraukts: jauns mēģinājums ik pēc 15 s.

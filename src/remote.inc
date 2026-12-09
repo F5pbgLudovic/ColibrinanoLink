@@ -587,7 +587,7 @@ struct LanHost { uint32_t ip = 0; std::wstring name, detail; };
 struct LanScan {
     std::atomic<bool> stop{false}; std::atomic<int> next{0}, done{0}, running{0};
     std::vector<uint32_t> targets; std::vector<uint32_t> own, gw; std::vector<std::pair<uint32_t, uint32_t>> nets;   // adresses en ordre hote ; reseaux (adresse, masque)
-    int port = 7830; std::mutex mu; std::vector<LanHost> found;
+    int port = 7830; bool kiwi = false; std::mutex mu; std::vector<LanHost> found;   // kiwi : seuls les KiwiSDR (page /status) sont gardes
 };
 static std::wstring lanIpTxt(uint32_t ip) { return W(L"%u.%u.%u.%u", (ip >> 24) & 255, (ip >> 16) & 255, (ip >> 8) & 255, ip & 255); }
 static std::wstring lanNbName(uint32_t ip, std::wstring& group, std::wstring& mac) {   // nom NetBIOS (PC Windows, NAS...) : requete NBSTAT sur le port UDP 137
@@ -608,6 +608,19 @@ static bool lanPortOpen(uint32_t ip, int port) {   // connexion TCP tentee 0,5 s
     fd_set ws, es; FD_ZERO(&ws); FD_SET(s, &ws); FD_ZERO(&es); FD_SET(s, &es); timeval tv = { 0, 500000 }; bool ok = select(0, nullptr, &ws, &es, &tv) == 1 && FD_ISSET(s, &ws);
     closesocket(s); return ok;
 }
+static std::wstring lanKiwi(uint32_t ip, int port) {   // KiwiSDR : lit sa page d'etat /status (nom, modele, auditeurs) ; vide = pas un KiwiSDR
+    SOCKET s = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP); if (s == INVALID_SOCKET) return L""; u_long nb = 1; ioctlsocket(s, FIONBIO, &nb);
+    sockaddr_in a = {}; a.sin_family = AF_INET; a.sin_port = htons((u_short)port); a.sin_addr.s_addr = htonl(ip); connect(s, (sockaddr*)&a, sizeof a);
+    fd_set ws; FD_ZERO(&ws); FD_SET(s, &ws); timeval tv = { 0, 600000 }; if (select(0, nullptr, &ws, nullptr, &tv) != 1) { closesocket(s); return L""; }
+    nb = 0; ioctlsocket(s, FIONBIO, &nb); DWORD to = 1500; setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (const char*)&to, sizeof to);
+    const char rq[] = "GET /status HTTP/1.0\r\nUser-Agent: ColibrinanoLink\r\n\r\n"; send(s, rq, (int)sizeof rq - 1, 0);
+    std::string r; char b[2048]; for (int i = 0; i < 16; i++) { int n = recv(s, b, sizeof b, 0); if (n <= 0) break; r.append(b, n); if (r.size() > 16384) break; } closesocket(s);
+    auto val = [&](const char* k) { std::string key = std::string("\n") + k + "="; size_t q = r.find(key); if (q == std::string::npos) return std::string(); q += key.size(); size_t e = r.find_first_of("\r\n", q); return r.substr(q, e == std::string::npos ? std::string::npos : e - q); };
+    std::string hw = val("sdr_hw"); if (hw.find("KiwiSDR") == std::string::npos) return L"";
+    { size_t c = 0; while (c < hw.size() && (unsigned char)hw[c] < 0x80) c++; hw = hw.substr(0, c); while (!hw.empty() && hw.back() == ' ') hw.pop_back(); }
+    std::string nm = val("name"), us = val("users"), um = val("users_max"); std::wstring d = widen(hw); if (!nm.empty()) d += L"   ·   " + widen(nm.size() > 70 ? nm.substr(0, 67) + "..." : nm);
+    if (!um.empty()) d += W(trw(L"   ·   auditeurs %s / %s").c_str(), widen(us).c_str(), widen(um).c_str()); return d;
+}
 static DWORD WINAPI lanWorker(LPVOID p) {
     std::shared_ptr<LanScan>* hold = (std::shared_ptr<LanScan>*)p; std::shared_ptr<LanScan> S = *hold; delete hold;
     HANDLE ic = IcmpCreateFile();
@@ -620,9 +633,10 @@ static DWORD WINAPI lanWorker(LPVOID p) {
         if (alive && !S->stop) {
             LanHost h; h.ip = ip; std::wstring grp, nbMac; h.name = lanNbName(ip, grp, nbMac); if (mac.empty()) mac = nbMac;
             if (h.name.empty() && !S->stop) { sockaddr_in a = {}; a.sin_family = AF_INET; a.sin_addr.s_addr = htonl(ip); wchar_t hn[NI_MAXHOST] = {}; if (GetNameInfoW((sockaddr*)&a, sizeof a, hn, NI_MAXHOST, nullptr, 0, NI_NAMEREQD) == 0) h.name = hn; }
-            bool srv = !S->stop && lanPortOpen(ip, S->port);
+            std::wstring kw; if (S->kiwi) { kw = S->stop ? L"" : lanKiwi(ip, S->port); if (kw.empty()) { S->done++; continue; } }   // recherche des KiwiSDR : les autres appareils ne sont pas listes
+            bool srv = !S->kiwi && !S->stop && lanPortOpen(ip, S->port);
             std::wstring d; auto add = [&](const std::wstring& t) { if (t.empty()) return; if (!d.empty()) d += L"   ·   "; d += t; };
-            if (srv) add(W(trw(L"port %d ouvert : serveur ColibrinanoLink probable").c_str(), S->port));
+            add(kw); if (srv) add(W(trw(L"port %d ouvert : serveur ColibrinanoLink probable").c_str(), S->port));
             if (own) add(trw(L"ce PC")); if (isGw) add(trw(L"passerelle (box / routeur)"));
             if (!grp.empty()) add(trw(L"groupe ") + grp); if (ms >= 0) add(W(L"ping %d ms", ms)); else if (!own) add(trw(L"ne répond pas au ping (pare-feu)"));
             if (!mac.empty()) { add(L"MAC " + mac); unsigned b0 = wcstoul(mac.substr(0, 2).c_str(), nullptr, 16); std::wstring o = mac.substr(0, 8);
@@ -646,10 +660,10 @@ static void lanPrepare(LanScan& S) {   // reseaux IPv4 des cartes actives : on b
             auto net = std::make_pair(v & mask, mask); auto& L = hasGw ? withGw : noGw; if (std::find(L.begin(), L.end(), net) == L.end()) L.push_back(net); } }
     for (auto* L : { &withGw, &noGw }) for (auto& n : *L) { if (std::find(S.nets.begin(), S.nets.end(), n) != S.nets.end()) continue; S.nets.push_back(n); for (uint32_t ip = n.first + 1; ip < (n.first | ~n.second); ip++) S.targets.push_back(ip); }
 }
-struct LanUi { std::shared_ptr<LanScan> S; HWND list = nullptr, prog = nullptr, stat = nullptr, bStop = nullptr; size_t shown = 0; bool done = false, ok = false; std::string ip; };
+struct LanUi { std::shared_ptr<LanScan> S; HWND list = nullptr, prog = nullptr, stat = nullptr, bStop = nullptr; size_t shown = 0; bool done = false, ok = false, kiwi = false; std::string ip; };
 enum { LAN_LIST = 300, LAN_STOP, LAN_CLOSE };
 static void lanStart(LanUi* u, int port) {
-    u->S = std::make_shared<LanScan>(); u->S->port = port; lanPrepare(*u->S); remWsa(); u->shown = 0; ListView_DeleteAllItems(u->list);
+    bool kw = u->kiwi; u->S = std::make_shared<LanScan>(); u->S->port = port; u->S->kiwi = kw; lanPrepare(*u->S); remWsa(); u->shown = 0; ListView_DeleteAllItems(u->list);
     SendMessageW(u->prog, PBM_SETRANGE32, 0, std::max(1, (int)u->S->targets.size())); SendMessageW(u->prog, PBM_SETPOS, 0, 0);
     int n = std::min(160, std::max(1, (int)u->S->targets.size())); u->S->running = n;
     for (int i = 0; i < n; i++) { HANDLE t = CreateThread(nullptr, 128 * 1024, lanWorker, new std::shared_ptr<LanScan>(u->S), STACK_SIZE_PARAM_IS_A_RESERVATION, nullptr); if (t) CloseHandle(t); else u->S->running--; }
@@ -679,12 +693,12 @@ static LRESULT CALLBACK LanProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     }
     return DefWindowProcW(h, m, wp, lp);
 }
-static bool remScanLan(HWND parent, int port, std::string& outIp) {   // renvoie vrai si une ligne a ete cliquee (outIp = son adresse)
+static bool remScanLan(HWND parent, int port, std::string& outIp, bool kiwi) {   // renvoie vrai si une ligne a ete cliquee (outIp = son adresse)
     static bool reg = false; if (!reg) { WNDCLASSW wc = {}; wc.lpfnWndProc = LanProc; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"CLLanScan"; wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1); wc.hCursor = LoadCursor(nullptr, IDC_ARROW); RegisterClassW(&wc); reg = true; }
     INITCOMMONCONTROLSEX ic = { sizeof ic, ICC_LISTVIEW_CLASSES | ICC_PROGRESS_CLASS }; InitCommonControlsEx(&ic);
-    LanUi u; RECT pr = { 0, 0, 800, 600 }; if (parent) GetWindowRect(parent, &pr); RECT wr = { 0, 0, 860, 520 }; AdjustWindowRect(&wr, WS_POPUP | WS_CAPTION | WS_SYSMENU, FALSE);
+    LanUi u; u.kiwi = kiwi; RECT pr = { 0, 0, 800, 600 }; if (parent) GetWindowRect(parent, &pr); RECT wr = { 0, 0, 860, 520 }; AdjustWindowRect(&wr, WS_POPUP | WS_CAPTION | WS_SYSMENU, FALSE);
     int ww = wr.right - wr.left, wh = wr.bottom - wr.top; RECT wa = monWork(parent); int wx = std::max((int)wa.left, std::min((int)wa.right - ww, (int)(pr.left + 40))), wy = std::max((int)wa.top, std::min((int)wa.bottom - wh, (int)(pr.top + 60)));
-    HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLLanScan", trw(L"Recherche des appareils du réseau local").c_str(), WS_POPUP | WS_CAPTION | WS_SYSMENU, wx, wy, ww, wh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
+    HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLLanScan", trw(kiwi ? L"Recherche des KiwiSDR du réseau local" : L"Recherche des appareils du réseau local").c_str(), WS_POPUP | WS_CAPTION | WS_SYSMENU, wx, wy, ww, wh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
     HFONT f = (HFONT)SendMessageW(parent, WM_GETFONT, 0, 0); { LOGFONTW l = {}; l.lfHeight = -15; wcscpy_s(l.lfFaceName, L"Segoe UI"); l.lfQuality = CLEARTYPE_QUALITY; f = CreateFontIndirectW(&l); }
     auto mk = [&](HWND c) { SendMessageW(c, WM_SETFONT, (WPARAM)f, TRUE); return c; };
     u.stat = mk(CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_LEFT, 12, 10, 836, 22, h, nullptr, nullptr, nullptr));
@@ -692,7 +706,7 @@ static bool remScanLan(HWND parent, int port, std::string& outIp) {   // renvoie
     u.list = mk(CreateWindowExW(WS_EX_CLIENTEDGE, WC_LISTVIEWW, L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS, 12, 62, 836, 346, h, (HMENU)LAN_LIST, nullptr, nullptr));
     ListView_SetExtendedListViewStyle(u.list, LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES | LVS_EX_LABELTIP | LVS_EX_INFOTIP);
     { const wchar_t* cn[] = { L"Adresse IP", L"Nom", L"Détail" }; int cw[] = { 120, 200, 490 }; for (int i = 0; i < 3; i++) { std::wstring t = trw(cn[i]); LVCOLUMNW c = {}; c.mask = LVCF_TEXT | LVCF_WIDTH; c.pszText = (LPWSTR)t.c_str(); c.cx = cw[i]; ListView_InsertColumn(u.list, i, &c); } }
-    mk(CreateWindowW(L"STATIC", trw(L"Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.").c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, 12, 414, 560, 66, h, nullptr, nullptr, nullptr));
+    mk(CreateWindowW(L"STATIC", trw(kiwi ? L"Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC." : L"Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.").c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, 12, 414, 560, 66, h, nullptr, nullptr, nullptr));
     u.bStop = mk(CreateWindowW(L"BUTTON", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 584, 428, 170, 32, h, (HMENU)LAN_STOP, nullptr, nullptr));
     mk(CreateWindowW(L"BUTTON", trw(L"Fermer").c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 762, 428, 86, 32, h, (HMENU)LAN_CLOSE, nullptr, nullptr));
     SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&u); lanStart(&u, port);

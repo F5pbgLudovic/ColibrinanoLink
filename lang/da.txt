@@ -682,15 +682,18 @@ KiwiSDR arrêté	KiwiSDR stoppet
 KiwiSDR redirigé vers 	KiwiSDR omdirigeret til 
 déconnecté par le KiwiSDR	afbrudt af KiwiSDR'en
 liaison avec le KiwiSDR perdue	forbindelsen til KiwiSDR'en mistet
-ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	denne KiwiSDR accepterer ikke programmer (ejeren forbeholder den sin webgrænseflade): vælg en anden KiwiSDR
 le KiwiSDR ne répond plus	KiwiSDR'en svarer ikke længere
 le KiwiSDR a fermé la liaison	KiwiSDR'en lukkede forbindelsen
 KiwiSDR : reconnexion...	KiwiSDR: genforbinder...
  ; nouvel essai dans %d s	 ; nyt forsøg om %d s
-KiwiSDR (réseau)	KiwiSDR (netværk)
-Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	KiwiSDR-adresse (navn eller IP, port 8073 som standard)
-KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR via netværket (forsøg: KiwiSDR 1, KiwiSDR 2)
-Liste publique des KiwiSDR (kiwisdr.com)	Offentlig liste over KiwiSDR (kiwisdr.com)
 Modèle	Model
 Mot de passe (seulement si le KiwiSDR en demande un)	Adgangskode (kun hvis KiwiSDR'en beder om en)
-KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: modtagelse fra 10 kHz til 30 MHz via internettet eller det lokale netværk, uden hardware på denne pc. Luppen åbner den offentlige liste over KiwiSDR (kiwisdr.com): kopiér adressen på en modtager (for eksempel http://navn.proxy.kiwisdr.com eller navn.ddns.net:8073). Lyd og spektrum (ca. 10 kHz omkring afstemningen) kommer ca. 0,3 s forsinket; KiwiSDR'en centrerer sig selv, når der afstemmes længere væk. En offentlig KiwiSDR deles: optag den ikke unødigt. Nogle ejere forbeholder deres KiwiSDR dens webgrænseflade: ColibrinanoLink siger det, vælg en anden. Forbindelse afbrudt: nyt forsøg hvert 15. s.
+KiwiSDR (essai : KiwiSDR 1 ou 2, le vôtre sur le réseau local ou un KiwiSDR public)	KiwiSDR (forsøg: KiwiSDR 1 eller 2, din egen på det lokale netværk eller en offentlig KiwiSDR)
+Adresse du KiwiSDR (IP sur votre réseau local ou nom ; port 8073 par défaut)	KiwiSDR-adresse (IP på dit lokale netværk eller navn; port 8073 som standard)
+Liste publique des KiwiSDR (kiwisdr.com)…	Offentlig liste over KiwiSDR (kiwisdr.com)…
+Rechercher les KiwiSDR du réseau local	Søg efter KiwiSDR på det lokale netværk
+Recherche des KiwiSDR du réseau local	Søgning efter KiwiSDR på det lokale netværk
+   ·   auditeurs %s / %s	   ·   lyttere %s / %s
+ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	denne KiwiSDR accepterer ikke programmer: hvis det er din, så tillad dem på dens administrationsside; ellers vælg en anden KiwiSDR
+Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Klik på en KiwiSDR for at indsætte dens adresse. Ingen KiwiSDR fundet: kontrollér, at den er tændt og forbundet med Ethernet-kabel til samme router (eller switch) som denne pc.
+KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: modtager 10 kHz - 30 MHz tilsluttet med Ethernet-kabel til routeren (ikke USB), modtaget via netværket. Luppen finder din på det lokale netværk; knappen åbner den offentlige liste. Bånd på ca. 10 kHz (20 kHz med 3 brede kanaler), ca. 0,3 s forsinkelse. Programmer skal tillades på KiwiSDR'ens administrationsside. Forbindelse afbrudt: nyt forsøg hvert 15. s.
