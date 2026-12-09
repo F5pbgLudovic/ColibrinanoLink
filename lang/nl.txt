@@ -667,3 +667,31 @@ Décocher « Activation Client » reprend le récepteur local utilisé avant. M�
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	ColibrinanoLink op afstand (scherm op afstand): deze bron kiezen opent Opties > Keuze externe server / client (serveradres, wachtwoord, microfoon, geluid), waar de hele client wordt ingesteld.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokaal netwerk: vink op de andere pc «Clientactivering» aan in ditzelfde venster met het IP-adres van deze pc en hetzelfde wachtwoord. Bij de eerste start vraagt Windows om ColibrinanoLink toe te laten in de firewall: accepteer voor privénetwerken.
 Niveau %d	Niveau %d
+Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Automatische detectie (model gelezen van de statuspagina van de KiwiSDR)
+KiwiSDR 1 (BeagleBone Green ou AI : 0 à 30 MHz, 4 ou 8 canaux, IQ 12 kHz)	KiwiSDR 1 (BeagleBone Green of AI: 0 tot 30 MHz, 4 of 8 kanalen, IQ 12 kHz)
+KiwiSDR 2 (BeagleBone Green ou AI-64 : 0 à 30 MHz, 4 ou 8 canaux, IQ 12 kHz)	KiwiSDR 2 (BeagleBone Green of AI-64: 0 tot 30 MHz, 4 of 8 kanalen, IQ 12 kHz)
+KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1 in modus 3 brede kanalen (rx3: IQ 20,25 kHz)
+KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2 in modus 3 brede kanalen (rx3: IQ 20,25 kHz)
+pas de réponse de 	geen antwoord van 
+adresse introuvable : 	adres niet gevonden: 
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	adres van de KiwiSDR niet ingevuld (SDR-Device > Ontvangstbron)
+KiwiSDR hors service (page d'état : offline)	KiwiSDR buiten dienst (statuspagina: offline)
+KiwiSDR complet (	KiwiSDR vol (
+réessayer plus tard ou choisir un autre KiwiSDR	later opnieuw proberen of een andere KiwiSDR kiezen
+le KiwiSDR refuse la liaison (	de KiwiSDR weigert de verbinding (
+KiwiSDR arrêté	KiwiSDR gestopt
+KiwiSDR redirigé vers 	KiwiSDR omgeleid naar 
+déconnecté par le KiwiSDR	verbroken door de KiwiSDR
+liaison avec le KiwiSDR perdue	verbinding met de KiwiSDR verloren
+ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	deze KiwiSDR aanvaardt geen toepassingen (de eigenaar houdt hem voor zijn webinterface): een andere KiwiSDR kiezen
+le KiwiSDR ne répond plus	de KiwiSDR antwoordt niet meer
+le KiwiSDR a fermé la liaison	de KiwiSDR heeft de verbinding gesloten
+KiwiSDR : reconnexion...	KiwiSDR: opnieuw verbinden...
+ ; nouvel essai dans %d s	 ; nieuwe poging over %d s
+KiwiSDR (réseau)	KiwiSDR (netwerk)
+Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	Adres van de KiwiSDR (naam of IP, standaard poort 8073)
+KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR via het netwerk (test: KiwiSDR 1, KiwiSDR 2)
+Liste publique des KiwiSDR (kiwisdr.com)	Openbare lijst van KiwiSDR's (kiwisdr.com)
+Modèle	Model
+Mot de passe (seulement si le KiwiSDR en demande un)	Wachtwoord (alleen als de KiwiSDR erom vraagt)
+KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: ontvangst van 10 kHz tot 30 MHz via internet of het lokale netwerk, zonder hardware op deze pc. Het vergrootglas opent de openbare lijst van KiwiSDR's (kiwisdr.com): kopieer het adres van een ontvanger (bijvoorbeeld http://naam.proxy.kiwisdr.com of naam.ddns.net:8073). Geluid en spectrum (ongeveer 10 kHz rond de afstemming) komen ongeveer 0,3 s vertraagd binnen; de KiwiSDR centreert zichzelf opnieuw bij verder afstemmen. Een openbare KiwiSDR wordt gedeeld: niet onnodig bezet houden. Sommige eigenaars houden hun KiwiSDR voor de webinterface: ColibrinanoLink meldt het, kies een andere. Verbinding verbroken: nieuwe poging elke 15 s.

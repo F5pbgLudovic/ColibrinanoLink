@@ -676,3 +676,31 @@ Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se c
 Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Zrušenie „Aktivácia klienta“ vráti predtým používaný lokálny prijímač. Rovnaké nastavenie ako SDR-Device > Zdroj príjmu > „Vzdialený ColibrinanoLink“.
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Vzdialený ColibrinanoLink (vzdialená obrazovka): voľba tohto zdroja otvorí Možnosti > Voľba Vzdialený server / Klient (adresa servera, heslo, mikrofón, zvuk), kde sa nastavuje celý klient.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokálna sieť: na druhom PC zaškrtnite „Aktivácia klienta“ v tom istom okne s IP adresou tohto PC a rovnakým heslom. Pri prvom spustení Windows požiada o povolenie ColibrinanoLink vo firewalle: povoľte pre súkromné siete.
+Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Automatické rozpoznanie (model prečítaný zo stavovej stránky KiwiSDR)
+KiwiSDR 1 (BeagleBone Green ou AI : 0 à 30 MHz, 4 ou 8 canaux, IQ 12 kHz)	KiwiSDR 1 (BeagleBone Green alebo AI: 0 až 30 MHz, 4 alebo 8 kanálov, IQ 12 kHz)
+KiwiSDR 2 (BeagleBone Green ou AI-64 : 0 à 30 MHz, 4 ou 8 canaux, IQ 12 kHz)	KiwiSDR 2 (BeagleBone Green alebo AI-64: 0 až 30 MHz, 4 alebo 8 kanálov, IQ 12 kHz)
+KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1 v režime 3 širokých kanálov (rx3: IQ 20,25 kHz)
+KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2 v režime 3 širokých kanálov (rx3: IQ 20,25 kHz)
+pas de réponse de 	žiadna odpoveď od 
+adresse introuvable : 	adresa nenájdená: 
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	adresa KiwiSDR nie je zadaná (SDR-Device > Zdroj príjmu)
+KiwiSDR hors service (page d'état : offline)	KiwiSDR mimo prevádzky (stavová stránka: offline)
+KiwiSDR complet (	KiwiSDR plný (
+réessayer plus tard ou choisir un autre KiwiSDR	skúsiť neskôr alebo zvoliť iný KiwiSDR
+le KiwiSDR refuse la liaison (	KiwiSDR odmieta spojenie (
+KiwiSDR arrêté	KiwiSDR zastavený
+KiwiSDR redirigé vers 	KiwiSDR presmerovaný na 
+déconnecté par le KiwiSDR	odpojené KiwiSDR
+liaison avec le KiwiSDR perdue	spojenie s KiwiSDR stratené
+ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	tento KiwiSDR neprijíma aplikácie (majiteľ ho vyhradzuje svojmu webovému rozhraniu): zvoliť iný KiwiSDR
+le KiwiSDR ne répond plus	KiwiSDR už neodpovedá
+le KiwiSDR a fermé la liaison	KiwiSDR ukončil spojenie
+KiwiSDR : reconnexion...	KiwiSDR: nové pripojenie...
+ ; nouvel essai dans %d s	 ; nový pokus o %d s
+KiwiSDR (réseau)	KiwiSDR (sieť)
+Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	Adresa KiwiSDR (názov alebo IP, predvolený port 8073)
+KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR cez sieť (skúška: KiwiSDR 1, KiwiSDR 2)
+Liste publique des KiwiSDR (kiwisdr.com)	Verejný zoznam KiwiSDR (kiwisdr.com)
+Modèle	Model
+Mot de passe (seulement si le KiwiSDR en demande un)	Heslo (len ak ho KiwiSDR vyžaduje)
+KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: príjem od 10 kHz do 30 MHz cez Internet alebo miestnu sieť, bez hardvéru v tomto PC. Lupa otvorí verejný zoznam KiwiSDR (kiwisdr.com): skopírovať adresu prijímača (napríklad http://nazov.proxy.kiwisdr.com alebo nazov.ddns.net:8073). Zvuk a spektrum (asi 10 kHz okolo ladenia) prichádzajú s oneskorením asi 0,3 s; KiwiSDR sa sám prestredí, keď sa ladí ďalej. Verejný KiwiSDR je zdieľaný: zbytočne ho neobsadzovať. Niektorí majitelia vyhradzujú svoj KiwiSDR webovému rozhraniu: ColibrinanoLink to oznámi, zvoliť iný. Spojenie prerušené: nový pokus každých 15 s.

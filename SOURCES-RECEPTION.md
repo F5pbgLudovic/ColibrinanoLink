@@ -144,5 +144,27 @@ Pour toutes les sources non-ColibriNANO : pas de mode FI ; l'accord suit la **Sy
 **Status**: trial, not validated on every model. Reports welcome: **f5pbg29@gmail.com** (Options > Settings > Diagnostic > Export the log).
 ---
 
+## KiwiSDR (1.45, essai / trial)
+
+### FR
+- **SDR-Device > Source de réception > « KiwiSDR par le réseau »**, puis l'adresse du récepteur : nom ou IP, port 8073 par défaut (par exemple `http://nom.proxy.kiwisdr.com` ou `nom.ddns.net:8073`). La loupe ouvre la liste publique **kiwisdr.com**. Mot de passe seulement si le KiwiSDR en demande un.
+- Modèles : **KiwiSDR 1** et **KiwiSDR 2** (BeagleBone Green, AI ou AI-64), 0 à 30 MHz, 4 ou 8 canaux en IQ 12 kHz, ou mode « 3 canaux larges » (rx3, IQ 20,25 kHz). Le modèle et la couverture sont lus sur la page d'état du KiwiSDR (« Détection automatique »).
+- Pas de matériel sur le PC, pas de mode FI. Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Le S-mètre est calé en continu sur celui du KiwiSDR.
+- Gain : le curseur ATT règle le gain manuel du KiwiSDR pour ce seul auditeur. L'atténuateur matériel du KiwiSDR, commun à tous les auditeurs, n'est jamais touché.
+- Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Liaison coupée ou KiwiSDR complet : nouvel essai toutes les 15 s.
+- Certains propriétaires réservent leur KiwiSDR à son interface web (applications refusées ou limitées). ColibrinanoLink le signale et n'insiste pas : en choisir un autre.
+- Diagnostic : variable d'environnement `COLIBRI_KIWILOG=<fichier>` = journal de la liaison (messages du KiwiSDR, réserve, pertes, niveau).
+
+### EN
+- **SDR-Device > Receive source > "KiwiSDR over the network"**, then the receiver address: name or IP, port 8073 by default (for example `http://name.proxy.kiwisdr.com` or `name.ddns.net:8073`). The magnifier opens the public list **kiwisdr.com**. Password only if the KiwiSDR asks for one.
+- Models: **KiwiSDR 1** and **KiwiSDR 2** (BeagleBone Green, AI or AI-64), 0 to 30 MHz, 4 or 8 channels at IQ 12 kHz, or "3 wide channels" mode (rx3, IQ 20.25 kHz). Model and coverage are read from the KiwiSDR status page ("Automatic detection").
+- No hardware on the PC, no IF mode. Sound and spectrum (about 10 kHz around the tuning) arrive about 0.3 s late; the KiwiSDR recenters by itself when you tune further away. The S-meter is continuously matched to the KiwiSDR's.
+- Gain: the ATT slider sets the KiwiSDR manual gain for this listener only. The KiwiSDR hardware attenuator, shared by all listeners, is never touched.
+- A public KiwiSDR is shared: do not occupy it needlessly. Connection lost or KiwiSDR full: new attempt every 15 s.
+- Some owners keep their KiwiSDR for its web interface (applications refused or limited). ColibrinanoLink reports it and does not insist: choose another one.
+- Diagnostic: environment variable `COLIBRI_KIWILOG=<file>` = connection log (KiwiSDR messages, reserve, losses, level).
+
+---
+
 ## Rapport d'essai / Test report
 Options > Réglages > Diagnostic > **Exporter le journal** → fichier dans `Documents\ColibrinanoLink`, à envoyer à **f5pbg29@gmail.com** avec : la source choisie, la station écoutée (fréquence, mode), ce qui est normal ou non (son, niveau, spectre à l'endroit ou inversé, effet du gain). / Export the log, send it with the chosen source, the station listened to, and what is normal or not.

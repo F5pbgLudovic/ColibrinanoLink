@@ -672,3 +672,31 @@ Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se c
 Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	”Asiakkaan aktivointi” -valinnan poistaminen palauttaa aiemmin käytetyn paikallisen vastaanottimen. Sama asetus kuin SDR-Device > Vastaanottolähde > ”Etä-ColibrinanoLink”.
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Etä-ColibrinanoLink (etänäyttö): tämän lähteen valinta avaa kohdan Asetukset > Etäpalvelimen / asiakkaan valinta (palvelimen osoite, salasana, mikrofoni, ääni), jossa koko asiakas säädetään.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lähiverkko: valitse toisessa PC:ssä ”Asiakkaan aktivointi” tässä samassa ikkunassa tämän PC:n IP-osoitteella ja samalla salasanalla. Ensimmäisellä käynnistyskerralla Windows pyytää sallimaan ColibrinanoLinkin palomuurissa: hyväksy yksityisille verkoille.
+Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Automaattinen tunnistus (malli luettu KiwiSDR:n tilasivulta)
+KiwiSDR 1 (BeagleBone Green ou AI : 0 à 30 MHz, 4 ou 8 canaux, IQ 12 kHz)	KiwiSDR 1 (BeagleBone Green tai AI: 0–30 MHz, 4 tai 8 kanavaa, IQ 12 kHz)
+KiwiSDR 2 (BeagleBone Green ou AI-64 : 0 à 30 MHz, 4 ou 8 canaux, IQ 12 kHz)	KiwiSDR 2 (BeagleBone Green tai AI-64: 0–30 MHz, 4 tai 8 kanavaa, IQ 12 kHz)
+KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1, 3 leveän kanavan tila (rx3: IQ 20,25 kHz)
+KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2, 3 leveän kanavan tila (rx3: IQ 20,25 kHz)
+pas de réponse de 	ei vastausta osoitteesta 
+adresse introuvable : 	osoitetta ei löydy: 
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	KiwiSDR:n osoite puuttuu (SDR-Device > Vastaanottolähde)
+KiwiSDR hors service (page d'état : offline)	KiwiSDR poissa käytöstä (tilasivu: offline)
+KiwiSDR complet (	KiwiSDR täynnä (
+réessayer plus tard ou choisir un autre KiwiSDR	yritä myöhemmin uudelleen tai valitse toinen KiwiSDR
+le KiwiSDR refuse la liaison (	KiwiSDR torjuu yhteyden (
+KiwiSDR arrêté	KiwiSDR pysäytetty
+KiwiSDR redirigé vers 	KiwiSDR ohjattu osoitteeseen 
+déconnecté par le KiwiSDR	KiwiSDR katkaisi yhteyden
+liaison avec le KiwiSDR perdue	yhteys KiwiSDR:ään menetetty
+ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	tämä KiwiSDR ei hyväksy sovelluksia (omistaja varaa sen verkkokäyttöliittymälleen): valitse toinen KiwiSDR
+le KiwiSDR ne répond plus	KiwiSDR ei enää vastaa
+le KiwiSDR a fermé la liaison	KiwiSDR sulki yhteyden
+KiwiSDR : reconnexion...	KiwiSDR: yhdistetään uudelleen...
+ ; nouvel essai dans %d s	 ; uusi yritys %d s kuluttua
+KiwiSDR (réseau)	KiwiSDR (verkko)
+Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	KiwiSDR:n osoite (nimi tai IP, oletusportti 8073)
+KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR verkon kautta (kokeilu: KiwiSDR 1, KiwiSDR 2)
+Liste publique des KiwiSDR (kiwisdr.com)	KiwiSDR-laitteiden julkinen luettelo (kiwisdr.com)
+Modèle	Malli
+Mot de passe (seulement si le KiwiSDR en demande un)	Salasana (vain jos KiwiSDR pyytää sitä)
+KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: vastaanotto 10 kHz – 30 MHz Internetin tai lähiverkon kautta, ilman laitteistoa tässä tietokoneessa. Suurennuslasi avaa KiwiSDR-laitteiden julkisen luettelon (kiwisdr.com): kopioi vastaanottimen osoite (esimerkiksi http://nimi.proxy.kiwisdr.com tai nimi.ddns.net:8073). Ääni ja spektri (noin 10 kHz viritystaajuuden ympärillä) saapuvat noin 0,3 s viiveellä; KiwiSDR keskittyy itse uudelleen, kun viritetään kauemmas. Julkinen KiwiSDR on jaettu: älä varaa sitä turhaan. Jotkut omistajat varaavat KiwiSDR:nsä verkkokäyttöliittymälle: ColibrinanoLink kertoo sen, valitse toinen. Yhteys katkesi: uusi yritys 15 s välein.

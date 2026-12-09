@@ -667,3 +667,31 @@ Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se c
 Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Desmarcar «Activación del cliente» vuelve al receptor local usado antes. Mismo ajuste que SDR-Device > Fuente de recepción > «ColibrinanoLink remoto».
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	ColibrinanoLink remoto (pantalla remota): elegir esta fuente abre Opciones > Elección Servidor remoto / Cliente (dirección del servidor, contraseña, micrófono, sonido), donde se ajusta todo el cliente.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Red local: en el otro PC, marque «Activación del cliente» en esta misma ventana con la dirección IP de este PC y la misma contraseña. En el primer inicio, Windows pide autorizar ColibrinanoLink en el cortafuegos: aceptar para las redes privadas.
+Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Detección automática (modelo leído en la página de estado del KiwiSDR)
+KiwiSDR 1 (BeagleBone Green ou AI : 0 à 30 MHz, 4 ou 8 canaux, IQ 12 kHz)	KiwiSDR 1 (BeagleBone Green o AI: 0 a 30 MHz, 4 u 8 canales, IQ 12 kHz)
+KiwiSDR 2 (BeagleBone Green ou AI-64 : 0 à 30 MHz, 4 ou 8 canaux, IQ 12 kHz)	KiwiSDR 2 (BeagleBone Green o AI-64: 0 a 30 MHz, 4 u 8 canales, IQ 12 kHz)
+KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1 en modo 3 canales anchos (rx3: IQ 20,25 kHz)
+KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2 en modo 3 canales anchos (rx3: IQ 20,25 kHz)
+pas de réponse de 	sin respuesta de 
+adresse introuvable : 	dirección no encontrada: 
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	dirección del KiwiSDR no indicada (SDR-Device > Fuente de recepción)
+KiwiSDR hors service (page d'état : offline)	KiwiSDR fuera de servicio (página de estado: offline)
+KiwiSDR complet (	KiwiSDR lleno (
+réessayer plus tard ou choisir un autre KiwiSDR	reintentar más tarde o elegir otro KiwiSDR
+le KiwiSDR refuse la liaison (	el KiwiSDR rechaza la conexión (
+KiwiSDR arrêté	KiwiSDR detenido
+KiwiSDR redirigé vers 	KiwiSDR redirigido a 
+déconnecté par le KiwiSDR	desconectado por el KiwiSDR
+liaison avec le KiwiSDR perdue	conexión con el KiwiSDR perdida
+ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	este KiwiSDR no acepta aplicaciones (su propietario lo reserva a su interfaz web): elegir otro KiwiSDR
+le KiwiSDR ne répond plus	el KiwiSDR ya no responde
+le KiwiSDR a fermé la liaison	el KiwiSDR cerró la conexión
+KiwiSDR : reconnexion...	KiwiSDR: reconexión...
+ ; nouvel essai dans %d s	 ; nuevo intento en %d s
+KiwiSDR (réseau)	KiwiSDR (red)
+Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	Dirección del KiwiSDR (nombre o IP, puerto 8073 por defecto)
+KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR por la red (prueba: KiwiSDR 1, KiwiSDR 2)
+Liste publique des KiwiSDR (kiwisdr.com)	Lista pública de KiwiSDR (kiwisdr.com)
+Modèle	Modelo
+Mot de passe (seulement si le KiwiSDR en demande un)	Contraseña (solo si el KiwiSDR la pide)
+KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: recepción de 10 kHz a 30 MHz por Internet o la red local, sin hardware en este PC. La lupa abre la lista pública de KiwiSDR (kiwisdr.com): copiar la dirección de un receptor (por ejemplo http://nombre.proxy.kiwisdr.com o nombre.ddns.net:8073). El sonido y el espectro (unos 10 kHz alrededor de la sintonía) llegan con unos 0,3 s de retraso; el KiwiSDR se recentra solo al sintonizar más lejos. Un KiwiSDR público es compartido: no ocuparlo inútilmente. Algunos propietarios reservan su KiwiSDR a su interfaz web: ColibrinanoLink lo indica, elegir otro. Conexión cortada: nuevo intento cada 15 s.

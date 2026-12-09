@@ -668,3 +668,31 @@ ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options 
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Rede local: no outro PC, marque «Ativação do cliente» nesta mesma janela com o endereço IP deste PC e a mesma palavra-passe. No primeiro arranque, o Windows pede para autorizar o ColibrinanoLink na firewall: aceite para as redes privadas.
  (FI)	 (FI)
 8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.	8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838.
+Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Deteção automática (modelo lido na página de estado do KiwiSDR)
+KiwiSDR 1 (BeagleBone Green ou AI : 0 à 30 MHz, 4 ou 8 canaux, IQ 12 kHz)	KiwiSDR 1 (BeagleBone Green ou AI: 0 a 30 MHz, 4 ou 8 canais, IQ 12 kHz)
+KiwiSDR 2 (BeagleBone Green ou AI-64 : 0 à 30 MHz, 4 ou 8 canaux, IQ 12 kHz)	KiwiSDR 2 (BeagleBone Green ou AI-64: 0 a 30 MHz, 4 ou 8 canais, IQ 12 kHz)
+KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1 em modo 3 canais largos (rx3: IQ 20,25 kHz)
+KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2 em modo 3 canais largos (rx3: IQ 20,25 kHz)
+pas de réponse de 	sem resposta de 
+adresse introuvable : 	endereço não encontrado: 
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	endereço do KiwiSDR não indicado (SDR-Device > Fonte de receção)
+KiwiSDR hors service (page d'état : offline)	KiwiSDR fora de serviço (página de estado: offline)
+KiwiSDR complet (	KiwiSDR cheio (
+réessayer plus tard ou choisir un autre KiwiSDR	tentar mais tarde ou escolher outro KiwiSDR
+le KiwiSDR refuse la liaison (	o KiwiSDR recusa a ligação (
+KiwiSDR arrêté	KiwiSDR parado
+KiwiSDR redirigé vers 	KiwiSDR redirecionado para 
+déconnecté par le KiwiSDR	desligado pelo KiwiSDR
+liaison avec le KiwiSDR perdue	ligação ao KiwiSDR perdida
+ce KiwiSDR n'accepte pas les applications (son propriétaire les réserve à son interface web) : choisir un autre KiwiSDR	este KiwiSDR não aceita aplicações (o proprietário reserva-o à sua interface web): escolher outro KiwiSDR
+le KiwiSDR ne répond plus	o KiwiSDR já não responde
+le KiwiSDR a fermé la liaison	o KiwiSDR fechou a ligação
+KiwiSDR : reconnexion...	KiwiSDR: a religar...
+ ; nouvel essai dans %d s	 ; nova tentativa em %d s
+KiwiSDR (réseau)	KiwiSDR (rede)
+Adresse du KiwiSDR (nom ou IP, port 8073 par défaut)	Endereço do KiwiSDR (nome ou IP, porta 8073 por omissão)
+KiwiSDR par le réseau (essai : KiwiSDR 1, KiwiSDR 2)	KiwiSDR pela rede (ensaio: KiwiSDR 1, KiwiSDR 2)
+Liste publique des KiwiSDR (kiwisdr.com)	Lista pública dos KiwiSDR (kiwisdr.com)
+Modèle	Modelo
+Mot de passe (seulement si le KiwiSDR en demande un)	Palavra-passe (só se o KiwiSDR a pedir)
+KiwiSDR : réception de 10 kHz à 30 MHz par Internet ou le réseau local, sans matériel sur ce PC. La loupe ouvre la liste publique des KiwiSDR (kiwisdr.com) : copier l'adresse d'un récepteur (par exemple http://nom.proxy.kiwisdr.com ou nom.ddns.net:8073). Le son et le spectre (environ 10 kHz autour de l'accord) arrivent avec environ 0,3 s de retard ; le KiwiSDR se recentre tout seul quand on accorde plus loin. Un KiwiSDR public est partagé : ne pas l'occuper inutilement. Certains propriétaires réservent leur KiwiSDR à son interface web : ColibrinanoLink le signale, en choisir un autre. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: receção de 10 kHz a 30 MHz pela Internet ou pela rede local, sem hardware neste PC. A lupa abre a lista pública dos KiwiSDR (kiwisdr.com): copiar o endereço de um recetor (por exemplo http://nome.proxy.kiwisdr.com ou nome.ddns.net:8073). O som e o espetro (cerca de 10 kHz em torno da sintonia) chegam com cerca de 0,3 s de atraso; o KiwiSDR recentra-se sozinho quando se sintoniza mais longe. Um KiwiSDR público é partilhado: não o ocupar inutilmente. Alguns proprietários reservam o seu KiwiSDR à interface web: o ColibrinanoLink indica-o, escolher outro. Ligação cortada: nova tentativa a cada 15 s.
