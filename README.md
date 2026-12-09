@@ -88,7 +88,7 @@ Aucun raccourci clavier : tout se commande à la souris. / No keyboard shortcuts
 Visual Studio 2022 Build Tools (x86) : `build.bat` → `bin\ColibrinanoLink.exe` (copier aussi le `ftd2xx.dll` 32 bits de FTDI et le dossier `lang` à côté). Sources : `src\` (`main.cpp` interface et logique, `diag.inc` diagnostic, `dsp.*` traitement, `colibri.*` pilote USB ColibriNANO, `rx888.*` source RX888 (CYUSB3 + convertisseur numérique), `rtl.*` source RTL-SDR (rtlsdr.dll chargée à l'exécution), `audio.*` WASAPI, `forms.*` fenêtres et traduction, `fmgr.inc`, `fkeypad.inc`). Reprise rapide : `REPRISE.md`.
 
 ## Protocole de la clé / Key protocol (résumé)
-Trames de 11 octets `55 55 55 55 55 01 cmd d0 d1 d2 d3` : `01` fréquence (f·2³²/122,88 MHz), `02` contrôle (cadence, marche), `03` registres ADC (préampli `03 C0 25`), `04` atténuation (= 2×\|dB\|). Flux : paquets de 512 octets (I24/Q24, ou I16/Q16 pour les cadences ≥ 1,5 M). Détails : `REPRISE.md`, `REPRENDRE.txt`.
+Trames de 11 octets `55 55 55 55 55 01 cmd d0 d1 d2 d3` : `01` fréquence (f·2³²/122,88 MHz), `02` contrôle (cadence, marche), `03` registres ADC (préampli `03 C0 25`), `04` atténuation (= 2×\|dB\|). Flux : paquets de 512 octets (I24/Q24, ou I16/Q16 pour les cadences ≥ 1,5 M). Détails : `REPRISE.md`.
 
 ## Licence / License
 MIT (voir `LICENSE`). `ftd2xx.dll` appartient à FTDI (licence FTDI). Fait par F5PBG — 73.

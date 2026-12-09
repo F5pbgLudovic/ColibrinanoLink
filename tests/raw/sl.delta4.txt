@@ -1,2 +1,0 @@
-432|Povezava s HamRadioLink ni mogoča (%hs:%d).\n\nPreverite, ali je HamRadioLink zagnan in ali je njegov strežnik IP na tem vratih omogočen (v HamRadioLink).\nVrata se spremenijo v Možnosti > Nastavitve > Radio.\n\nDa = ne poskušaj se več povezati s HamRadioLink\nNe = poskušaj naprej
-433|ni povezave (strežnik IP omogočen?)

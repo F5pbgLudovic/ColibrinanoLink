@@ -1,2 +1,0 @@
-432|Nepavyksta prisijungti prie HamRadioLink (%hs:%d).\n\nPatikrinkite, ar HamRadioLink paleista ir ar jos IP serveris šiame prievade įjungtas (HamRadioLink programoje).\nPrievadas keičiamas skiltyje Parinktys > Nustatymai > Radijas.\n\nTaip = nebebandyti jungtis prie HamRadioLink\nNe = toliau bandyti
-433|neprisijungta (IP serveris įjungtas?)

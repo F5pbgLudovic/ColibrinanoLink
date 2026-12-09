@@ -1,2 +1,0 @@
-432|Impossibile connettersi a HamRadioLink (%hs:%d).\n\nVerifica che HamRadioLink sia avviato e che il suo server IP sia attivato su questa porta (in HamRadioLink).\nLa porta si modifica in Opzioni > Impostazioni > Apparato.\n\nSì = non provare più a connettersi a HamRadioLink\nNo = continua a provare
-433|non connesso (server IP attivato?)

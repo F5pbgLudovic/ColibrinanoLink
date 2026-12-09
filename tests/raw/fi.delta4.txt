@@ -1,2 +1,0 @@
-432|HamRadioLink-yhteyttä (%hs:%d) ei voi muodostaa.\n\nTarkista, että HamRadioLink on käynnissä ja että sen IP-palvelin on otettu käyttöön tässä portissa (HamRadioLinkissä).\nPorttia muutetaan kohdassa Valinnat > Asetukset > Radio.\n\nKyllä = älä yritä enää yhdistää HamRadioLinkiin\nEi = jatka yrittämistä
-433|ei yhteyttä (IP-palvelin käytössä?)

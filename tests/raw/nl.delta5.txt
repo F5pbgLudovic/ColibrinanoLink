@@ -1,1 +1,0 @@
-434|Geen ontvangst (stick ontbreekt of is gestopt): er wordt geen commando naar de transceiver gestuurd

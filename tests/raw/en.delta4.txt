@@ -1,2 +1,0 @@
-432|Cannot connect to HamRadioLink (%hs:%d).\n\nCheck that HamRadioLink is running and that its IP server is enabled on this port (in HamRadioLink).\nThe port can be changed in Options > Settings > Radio.\n\nYes = stop trying to connect to HamRadioLink\nNo = keep trying
-433|not connected (IP server enabled?)

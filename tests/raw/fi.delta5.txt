@@ -1,1 +1,0 @@
-434|Ei vastaanottoa (avain puuttuu tai on pysäytetty): lähetin-vastaanottimelle ei lähetetä komentoja

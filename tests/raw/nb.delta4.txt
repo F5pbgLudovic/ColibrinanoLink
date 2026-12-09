@@ -1,2 +1,0 @@
-432|Kan ikke koble til HamRadioLink (%hs:%d).\n\nKontroller at HamRadioLink er startet og at IP-serveren er aktivert på denne porten (i HamRadioLink).\nPorten endres under Valg > Innstillinger > Radio.\n\nJa = ikke prøv å koble til HamRadioLink lenger\nNei = fortsett å prøve
-433|ikke tilkoblet (IP-server aktivert?)

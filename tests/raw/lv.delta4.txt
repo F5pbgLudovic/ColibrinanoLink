@@ -1,2 +1,0 @@
-432|Nevar izveidot savienojumu ar HamRadioLink (%hs:%d).\n\nPārbaudiet, vai HamRadioLink ir palaists un vai tā IP serveris ir ieslēgts šajā portā (programmā HamRadioLink).\nPortu maina sadaļā Opcijas > Iestatījumi > Radio.\n\nJā = vairs nemēģināt savienoties ar HamRadioLink\nNē = turpināt mēģināt
-433|nav savienojuma (vai IP serveris ir ieslēgts?)

@@ -1,1 +1,0 @@
-434|Nessuna ricezione (chiave assente o ferma): nessun comando viene inviato al ricetrasmettitore

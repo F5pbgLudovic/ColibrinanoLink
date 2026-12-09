@@ -1,1 +1,0 @@
-434|Brak odbioru (klucz nieobecny lub zatrzymany): do transceivera nie jest wysyłane żadne polecenie

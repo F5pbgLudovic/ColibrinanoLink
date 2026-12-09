@@ -1,7 +1,0 @@
-param([string]$proc = 'ColibrinanoLink')
-Add-Type @"
-using System; using System.Runtime.InteropServices; using System.Text; public class LW { public delegate bool EP(IntPtr h, IntPtr l); [DllImport("user32.dll")] public static extern bool EnumWindows(EP p, IntPtr l); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid); [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h); [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out R r); [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr h, StringBuilder s, int n); [StructLayout(LayoutKind.Sequential)] public struct R { public int L,T,Rr,B; } }
-"@
-$ids = (Get-Process $proc -ErrorAction SilentlyContinue).Id
-$cb = [LW+EP]{ param($h, $l) $q = 0; [void][LW]::GetWindowThreadProcessId($h, [ref]$q); if ($ids -contains $q) { $r = New-Object LW+R; [void][LW]::GetWindowRect($h, [ref]$r); $t = New-Object Text.StringBuilder 120; [void][LW]::GetWindowText($h, $t, 120); $c = New-Object Text.StringBuilder 80; [void][LW]::GetClassName($h, $c, 80); "$h class=$($c.ToString()) vis=$([LW]::IsWindowVisible($h)) '$($t.ToString())' $($r.L),$($r.T),$($r.Rr),$($r.B)" }; $true }
-[void][LW]::EnumWindows($cb, [IntPtr]::Zero)

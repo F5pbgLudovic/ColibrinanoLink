@@ -44,3 +44,11 @@ tests/fake_rtl/obj/
 tests/run_wfm/
 tests/run_wfm_perso/
 *.old
+
+# fichiers de travail locaux (jamais en ligne)
+tests/
+REPRENDRE.txt
+click.ps1
+crop.ps1
+shot.ps1
+ui.ps1
