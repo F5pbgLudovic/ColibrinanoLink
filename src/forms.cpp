@@ -233,7 +233,7 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
             l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, labW, rowH * span[k] - 6, h, nullptr, nullptr, nullptr);
             std::wstring v = F[k].type == FormField::NUM ? (F[k].d ? fmtNum(*F[k].d) : L"") : L"";
             if (F[k].type == FormField::TEXT && F[k].sa) { int n = MultiByteToWideChar(CP_UTF8, 0, F[k].sa->c_str(), -1, nullptr, 0); v.assign(n ? n - 1 : 0, 0); MultiByteToWideChar(CP_UTF8, 0, F[k].sa->c_str(), -1, &v[0], n); }
-            c = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", v.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, x + labW, y + 1, ctlW, 24, h, nullptr, nullptr, nullptr);
+            c = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", v.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL | (F[k].password ? ES_PASSWORD : 0), x + labW, y + 1, ctlW, 24, h, nullptr, nullptr, nullptr);
             if (!F[k].hint.empty()) { HWND hh = CreateWindowW(L"STATIC", F[k].hint.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x + labW + ctlW + 6, y + 4, 90, 22, h, nullptr, nullptr, nullptr); setFont(hh); ex = hh; }
             break; }
         case FormField::BUTTON: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_MULTILINE | ((F[k].red || F[k].green) ? BS_OWNERDRAW : BS_PUSHBUTTON), x, y, colW - 16, rowH * span[k] - 3, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); break;

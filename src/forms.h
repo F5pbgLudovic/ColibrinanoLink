@@ -35,6 +35,7 @@ struct FormField {
     std::function<void()> change;         // COMBO / CHECK : appele quand l'utilisateur change la valeur (les variables sont deja lues ; les controles sont relus ensuite)
     std::function<bool()> enabled;       // grise le champ quand elle renvoie false (evaluee toutes les 300 ms et apres chaque changement)
     bool green = false;                   // BUTTON : bouton vert (choix actif, ex. mode courant)
+    bool password = false;                // TEXT : saisie masquee (mot de passe)
     bool red = false;                     // BUTTON : bouton rouge (action destructive, ex. reinitialisation)
     std::function<bool()> action;         // BUTTON : appele au clic (les valeurs saisies sont deja lues) ; renvoie true = fermer la fenetre comme OK
     static FormField Section(const std::wstring& t) { FormField f; f.type = SECTION; f.label = t; return f; }
@@ -47,6 +48,7 @@ struct FormField {
     static FormField Combo(const std::wstring& t, int* p, const std::vector<std::wstring>& it) { FormField f; f.type = COMBO; f.label = t; f.i = p; f.items = it; return f; }
     static FormField Button(const std::wstring& t, std::function<bool()> a) { FormField f; f.type = BUTTON; f.label = t; f.action = a; return f; }
     static FormField Text(const std::wstring& t, std::string* p) { FormField f; f.type = TEXT; f.label = t; f.sa = p; return f; }
+    static FormField Password(const std::wstring& t, std::string* p) { FormField f = Text(t, p); f.password = true; return f; }
 };
 
 // Affiche la fenetre (modale). Renvoie true si OK (les variables pointees sont alors mises a jour).

@@ -583,7 +583,7 @@ static void openRemoteServer() {
     std::vector<FormField> F = { FormField::Section(L"Serveur distant (écran déporté)"),
         FormField::Check(L"Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink", &on),
         FormField::Num(L"Port TCP", &port, 1024, 65535),
-        FormField::Text(L"Mot de passe (obligatoire)", &pass),
+        FormField::Password(L"Mot de passe (obligatoire)", &pass),
         FormField::Combo(L"Sortie audio vers le poste (micro distant)", &sel, names),
         FormField::Label(trw(L"Adresse(s) IP de ce PC à saisir sur l'autre appareil : ") + remLocalIps()),
         FormField::Live([] { std::wstring t = g_srvOn ? remGetTxt(g_srvInfo) : trw(L"Serveur arrêté"); if (g_srvSession) t += W(L"   —   %.0f ko envoyés, micro reçu %.0f ko", g_srvTx.load() / 1024.0, g_srvMicBytes.load() / 1024.0); return t; }),
