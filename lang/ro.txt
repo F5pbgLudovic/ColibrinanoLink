@@ -520,3 +520,151 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
+Mem : 	Mem.: 
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+Test Réception	Test recepție
+Test Émission	Test emisie
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Test emisie: ColibrinanoLink generează un semnal cu două tonuri trimis stației (PTT sau VOX) și măsoară IMD3 al emițătorului pe cheia SDR. Se recomandă sarcină artificială și putere redusă. Semnalul cu două tonuri generat necesită modul USB sau LSB. În timpul măsurării, nu schimbați nici frecvența, nici dimensiunea FFT.
+Émission	Emisie
+Résultat de l'IMD3	Rezultatul IMD3
+Avec le deux tons généré	Cu cele două tonuri generate
+Sur le signal reçu seulement (sans émettre)	Doar pe semnalul recepționat (fără emisie)
+Émission du deux tons	Emisia celor două tonuri
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (decide stația)
+Sortie audio vers le poste	Ieșire audio spre stație
+(choisir la sortie vers le poste)	(alegeți ieșirea spre stație)
+Ton 1	Ton 1
+Ton 2	Ton 2
+Niveau de chaque ton	Nivelul fiecărui ton
+Durée maximale d'émission	Durata maximă de emisie
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Cheia SDR în banda de bază: pe frecvența emițătorului, fără decalaj IF (restabilit după test)
+Mesure	Măsurare
+Générer le deux tons	Generează cele două tonuri
+Arrêter le deux tons	Oprește cele două tonuri
+Démarrez la réception (Start) avant le test.	Porniți recepția (Start) înainte de test.
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Alegeți ieșirea audio conectată la intrarea stației (USB, linie sau microfon).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Tonuri incorecte: tonul 1 de cel puțin 50 Hz, tonul 2 mai mare cu cel puțin 200 Hz, cel mult 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink trebuie să fie conectat cu „Controlează stația” activ. Altfel alegeți VOX.
+Le poste émet déjà.	Stația emite deja.
+Émission annulée.	Emisie anulată.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink va EMITE un semnal cu două tonuri prin stație (PTT sau VOX).\n\nVerificați: sarcină artificială (sau antenă adaptată acestei frecvențe), putere redusă, ieșire audio conectată la intrarea stației, nivel prudent, mod USB sau LSB.\n\nEmiteți acum?
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Stația nu trece în emisie (verificați HamRadioLink și legătura CAT).
+Émission arrêtée : durée maximale atteinte.	Emisie oprită: durata maximă atinsă.
+Mesure arrêtée (durée maximale d'émission).	Măsurare oprită (durata maximă de emisie).
+Le poste est repassé en réception : test arrêté.	Stația a revenit în recepție: test oprit.
+Mesure arrêtée (le poste a quitté l'émission).	Măsurare oprită (stația a ieșit din emisie).
+PTT demandé, attente de l'émission du poste…	PTT cerut, se așteaptă emisia stației…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● EMISIE două tonuri %.0f + %.0f Hz (%s), oprire automată în %d s
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Măsurarea semnalului recepționat, cheia SDR în banda de bază.
+Pas d'émission.	Nicio emisie.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Cheia SDR în banda de bază (fără decalaj IF), restabilit la sfârșitul testului.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Semnalul cu două tonuri generat necesită modul USB sau LSB (schimbați modul stației sau al recepției).
+Sortie audio vers le poste : 	Ieșire audio spre stație: 
+Bande latérale émise	Banda laterală emisă
+Automatique (mode du poste)	Automat (modul stației)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Cele două tonuri generate necesită USB sau LSB: alegeți banda laterală emisă (modul stației nu este nici USB, nici LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Tonuri găsite la %.3f și %.3f kHz (așteptate: %.3f și %.3f kHz): măsurare realiniată pe tonurile văzute.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	Cele două tonuri nu au fost găsite la frecvențele date (nivel prea mic). Cel mai puternic vârf văzut la %.3f kHz.
+Couple de tons	Pereche de tonuri
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (recomandat)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Pereche de tonuri interzisă: tonurile și produsele lor IM3 trebuie să cadă în banda emițătorului (300 la 2800 Hz).
+Arrêter l'émission	Oprește emisia
+Serveur distant activé (écran déporté)	Server la distanță activat (ecran la distanță)
+Serveur distant…	Server la distanță…
+Serveur distant	Server la distanță
+Serveur distant (écran déporté)	Server la distanță (ecran la distanță)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Activează serverul: alt PC sau un smartphone poate afișa și comanda ColibrinanoLink
+Port TCP	Port TCP
+Mot de passe (obligatoire)	Parolă (obligatorie)
+Sortie audio vers le poste (micro distant)	Ieșire audio spre stație (microfon la distanță)
+(même sortie que le Test Émission de l'IMD3)	(aceeași ieșire ca la Test emisie IMD3)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Adresa (adresele) IP a acestui PC de introdus pe celălalt aparat: 
+Serveur arrêté	Server oprit
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Rețea locală: pe celălalt PC, alegeți sursa „ColibrinanoLink la distanță” (SDR-Device > Sursă de recepție) cu adresa IP a acestui PC și aceeași parolă. La prima pornire, Windows cere să permiteți ColibrinanoLink în firewall: acceptați pentru rețelele private.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	PTT la distanță trece prin HamRadioLink („Control” activ); este eliberat dacă legătura tace timp de 1 s. Microfonul la distanță este redat pe ieșirea audio aleasă mai sus (intrarea audio USB a stației).
+Un mot de passe est obligatoire pour activer le serveur.	Este necesară o parolă pentru a activa serverul.
+Serveur distant désactivé	Server la distanță dezactivat
+Serveur distant activé	Server la distanță activat
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	ColibrinanoLink la distanță (ecran la distanță: alt PC este serverul)
+ColibrinanoLink distant (écran déporté)	ColibrinanoLink la distanță (ecran la distanță)
+Adresse du PC serveur (IP ou nom)	Adresa PC-ului server (IP sau nume)
+Port TCP du serveur	Portul TCP al serverului
+Mot de passe du serveur	Parola serverului
+Micro de ce PC (envoyé au poste pendant le PTT)	Microfonul acestui PC (trimis stației în timpul PTT)
+Micro par défaut de Windows (communications)	Microfonul implicit Windows (comunicații)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	Pe PC-ul stației: Opțiuni > Server la distanță (același port și aceeași parolă). Sunetul, spectrul și S-metrul vin de la server; setările făcute aici îi sunt trimise.
+Distant	La distanță
+Serveur	Server
+non connecté	neconectat
+en attente	în așteptare
+Serveur : 	Server: 
+Mot de passe refusé	Parolă refuzată
+Mot de passe non défini sur le serveur	Nicio parolă definită pe server
+Un autre client est déjà connecté	Alt client este deja conectat
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT refuzat: HamRadioLink neconectat sau „Control” oprit pe server
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Server: nu este aleasă nicio ieșire audio spre stație (Opțiuni > Server la distanță), microfonul la distanță nu este transmis
+Non disponible en mode distant (à faire sur le PC de la station)	Indisponibil în modul la distanță (de făcut pe PC-ul stației)
+PTT distant : émission demandée	PTT la distanță: emisie cerută
+PTT distant : retour en réception	PTT la distanță: revenire în recepție
+Distant : pas de liaison avec le serveur	La distanță: nicio legătură cu serverul
+Le port %.0f est déjà utilisé par un autre programme.	Portul %.0f este deja folosit de alt program.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Folosiți portul liber %d? (de setat și pe celălalt aparat)
+Choisissez un autre port dans la fenêtre Serveur distant.	Alegeți alt port în fereastra Server la distanță.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	În modul la distanță, această setare se face pe PC-ul stației (server).
+Affichage essentiel (fenêtre réduite aux commandes)	Afișaj esențial (fereastră redusă la comenzi)
+Son (débit de la liaison)	Sunet (debitul legăturii)
+Spectre et cascade : images par seconde	Spectru și waterfall: imagini pe secundă
+Normal (non compressé, environ 400 kbit/s : réseau local)	Normal (necomprimat, circa 400 kbit/s: rețea locală)
+Économe (compressé, environ 100 kbit/s : Internet)	Economic (comprimat, circa 100 kbit/s: Internet)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Foarte economic (comprimat, bandă 5 kHz, circa 50 kbit/s: legătură lentă, 4G)
+Toutes (environ 30)	Toate (circa 30)
+8 (liaison lente)	8 (legătură lentă)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	Pe PC-ul stației: Opțiuni > Server la distanță (același port și aceeași parolă). Sunetul, spectrul și S-metrul vin de la server; setările făcute aici îi sunt trimise. Legătura este mereu criptată (AES-256); prin Internet, alegeți „Economic” sau „Foarte economic”.
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Prin Internet: legătura este mereu criptată (AES-256, cheie derivată din parolă). Pe routerul PC-ului stației, redirecționați portul TCP de mai sus spre acest PC; pe celălalt aparat, introduceți adresa publică a routerului (sau un nume DynDNS / No-IP). Alegeți o parolă lungă (12 caractere sau mai mult) și, la client, sunetul „Economic” sau „Foarte economic”.
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	Server ColibrinanoLink prea vechi sau criptare indisponibilă
+Choix Serveur distant / Client…	Alegere Server la distanță / Client…
+Choix Serveur distant / Client	Alegere Server la distanță / Client
+Client (ce PC affiche un ColibrinanoLink distant)	Client (acest PC afișează un ColibrinanoLink la distanță)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Activare client: acest PC afișează și comandă ColibrinanoLink-ul altui PC (serverul)
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Microfonul, debitul sunetului și imaginile pe secundă ale clientului: SDR-Device > Sursă de recepție. Debifarea „Activare client” reia receptorul local folosit înainte.
+Indiquez l'adresse du PC serveur pour activer le client.	Indicați adresa PC-ului server pentru a activa clientul.
+Client activé : affichage du ColibrinanoLink distant	Client activat: afișarea ColibrinanoLink-ului la distanță
+Client désactivé : retour au récepteur local	Client dezactivat: revenire la receptorul local
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Rețea locală: pe celălalt PC, bifați „Activare client” în aceeași fereastră (sau SDR-Device > Sursă de recepție > „ColibrinanoLink la distanță”) cu adresa IP a acestui PC și aceeași parolă. La prima pornire, Windows cere să permiteți ColibrinanoLink în firewall: acceptați pentru rețelele private.
+Rechercher les adresses IP du réseau local	Caută adresele IP din rețeaua locală
+port %d ouvert : serveur ColibrinanoLink probable	port %d deschis: probabil server ColibrinanoLink
+ce PC	acest PC
+passerelle (box / routeur)	gateway (router)
+groupe 	grup 
+ne répond pas au ping (pare-feu)	nu răspunde la ping (firewall)
+adresse MAC privée (smartphone, tablette ?)	adresă MAC privată (smartphone, tabletă?)
+Arrêter la recherche	Oprește căutarea
+Relancer la recherche	Caută din nou
+(sans nom)	(fără nume)
+Aucun réseau local trouvé (carte réseau active ?)	Nicio rețea locală găsită (placă de rețea activă?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Căutare oprită: %d aparat(e) găsit(e) din %d adrese încercate.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Căutare terminată: %d aparat(e) găsit(e) din %d adrese.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Căutare în curs: %d / %d adrese, %d aparat(e) găsit(e)…
+Recherche des appareils du réseau local	Căutarea aparatelor din rețeaua locală
+Adresse IP	Adresă IP
+Nom	Nume
+Détail	Detaliu
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Faceți clic pe un aparat pentru a pune adresa lui IP în caseta „Adresa PC-ului server”. PC-ul stației are adesea portul serverului deschis, dacă serverul său la distanță este activat.
+VMware (carte réseau virtuelle)	VMware (placă de rețea virtuală)
+Hyper-V (carte réseau virtuelle)	Hyper-V (placă de rețea virtuală)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Client activat: acest PC afișează ColibrinanoLink-ul la distanță, receptorul nu se schimbă aici. Pentru a reveni la un receptor local, debifați „Activare client” în Opțiuni > Alegere Server la distanță / Client.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Debifarea „Activare client” reia receptorul local folosit înainte. Aceeași setare ca SDR-Device > Sursă de recepție > „ColibrinanoLink la distanță”.
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	ColibrinanoLink la distanță (ecran la distanță): alegerea acestei surse deschide Opțiuni > Alegere Server la distanță / Client (adresa serverului, parolă, microfon, sunet), unde se reglează tot clientul.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Rețea locală: pe celălalt PC, bifați „Activare client” în aceeași fereastră cu adresa IP a acestui PC și aceeași parolă. La prima pornire, Windows cere să permiteți ColibrinanoLink în firewall: acceptați pentru rețelele private.
+Violet	Violet
+AGC lent	AGC lent
+Lent	Lent
+Diagnostic	Diagnostic

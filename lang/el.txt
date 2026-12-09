@@ -527,3 +527,147 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
+Mem : 	Μνήμη: 
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+Test Réception	Δοκιμή λήψης
+Test Émission	Δοκιμή εκπομπής
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Δοκιμή εκπομπής: το ColibrinanoLink παράγει σήμα δύο τόνων που στέλνεται στον πομποδέκτη (PTT ή VOX) και μετρά το IMD3 του πομπού με το κλειδί. Συνιστάται εικονικό φορτίο και μειωμένη ισχύς. Το παραγόμενο σήμα δύο τόνων απαιτεί λειτουργία USB ή LSB. Κατά τη μέτρηση, μην αλλάζετε ούτε τη συχνότητα ούτε το μέγεθος του FFT.
+Émission	Εκπομπή
+Résultat de l'IMD3	Αποτέλεσμα IMD3
+Avec le deux tons généré	Με τους παραγόμενους δύο τόνους
+Sur le signal reçu seulement (sans émettre)	Μόνο στο λαμβανόμενο σήμα (χωρίς εκπομπή)
+Émission du deux tons	Εκπομπή δύο τόνων
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (αποφασίζει ο πομποδέκτης)
+Sortie audio vers le poste	Έξοδος ήχου προς τον πομποδέκτη
+(choisir la sortie vers le poste)	(επιλέξτε την έξοδο προς τον πομποδέκτη)
+Ton 1	Τόνος 1
+Ton 2	Τόνος 2
+Niveau de chaque ton	Στάθμη κάθε τόνου
+Durée maximale d'émission	Μέγιστος χρόνος εκπομπής
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Κλειδί σε βασική ζώνη: στη συχνότητα του πομπού, χωρίς μετατόπιση ΕΣ (επαναφέρεται μετά τη δοκιμή)
+Mesure	Μέτρηση
+Générer le deux tons	Παραγωγή δύο τόνων
+Arrêter le deux tons	Διακοπή δύο τόνων
+Démarrez la réception (Start) avant le test.	Ξεκινήστε τη λήψη (Start) πριν από τη δοκιμή.
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Επιλέξτε την έξοδο ήχου που συνδέεται στην είσοδο του πομποδέκτη (USB, γραμμή ή μικρόφωνο).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Λανθασμένοι τόνοι: τόνος 1 τουλάχιστον 50 Hz, τόνος 2 τουλάχιστον 200 Hz υψηλότερος, το πολύ 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: το HamRadioLink πρέπει να είναι συνδεδεμένο με την επιλογή «Έλεγχος του πομποδέκτη» ενεργή. Διαφορετικά επιλέξτε VOX.
+Le poste émet déjà.	Ο πομποδέκτης εκπέμπει ήδη.
+Émission annulée.	Η εκπομπή ακυρώθηκε.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	Το ColibrinanoLink θα ΕΚΠΕΜΨΕΙ σήμα δύο τόνων μέσω του πομποδέκτη (PTT ή VOX).\n\nΕλέγξτε: εικονικό φορτίο (ή κεραία προσαρμοσμένη σε αυτή τη συχνότητα), μειωμένη ισχύ, έξοδο ήχου συνδεδεμένη στην είσοδο του πομποδέκτη, προσεκτική στάθμη, λειτουργία USB ή LSB.\n\nΕκπομπή τώρα;
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Ο πομποδέκτης δεν περνά σε εκπομπή (ελέγξτε το HamRadioLink και τη σύνδεση CAT).
+Émission arrêtée : durée maximale atteinte.	Η εκπομπή σταμάτησε: συμπληρώθηκε ο μέγιστος χρόνος.
+Mesure arrêtée (durée maximale d'émission).	Η μέτρηση σταμάτησε (μέγιστος χρόνος εκπομπής).
+Le poste est repassé en réception : test arrêté.	Ο πομποδέκτης επέστρεψε σε λήψη: η δοκιμή σταμάτησε.
+Mesure arrêtée (le poste a quitté l'émission).	Η μέτρηση σταμάτησε (ο πομποδέκτης βγήκε από την εκπομπή).
+PTT demandé, attente de l'émission du poste…	Ζητήθηκε PTT, αναμονή για εκπομπή του πομποδέκτη…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● ΕΚΠΟΜΠΗ δύο τόνων %.0f + %.0f Hz (%s), αυτόματη διακοπή σε %d s
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Μέτρηση του λαμβανόμενου σήματος, κλειδί σε βασική ζώνη.
+Pas d'émission.	Δεν γίνεται εκπομπή.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Κλειδί σε βασική ζώνη (χωρίς μετατόπιση ΕΣ), επαναφέρεται στο τέλος της δοκιμής.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Το παραγόμενο σήμα δύο τόνων απαιτεί λειτουργία USB ή LSB (αλλάξτε τη λειτουργία του πομποδέκτη ή της λήψης).
+Sortie audio vers le poste : 	Έξοδος ήχου προς τον πομποδέκτη: 
+Bande latérale émise	Πλευρική ζώνη εκπομπής
+Automatique (mode du poste)	Αυτόματα (λειτουργία του πομποδέκτη)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Οι παραγόμενοι δύο τόνοι απαιτούν USB ή LSB: επιλέξτε την πλευρική ζώνη εκπομπής (η λειτουργία του πομποδέκτη δεν είναι ούτε USB ούτε LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Τόνοι βρέθηκαν στα %.3f και %.3f kHz (αναμενόμενοι: %.3f και %.3f kHz): η μέτρηση ευθυγραμμίστηκε στους τόνους που εντοπίστηκαν.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	Οι δύο τόνοι δεν βρέθηκαν στις δοσμένες συχνότητες (πολύ χαμηλή στάθμη). Ισχυρότερη κορυφή στα %.3f kHz.
+Couple de tons	Ζεύγος τόνων
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (συνιστάται)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Μη επιτρεπτό ζεύγος τόνων: οι τόνοι και τα προϊόντα IM3 τους πρέπει να πέφτουν μέσα στη ζώνη διέλευσης του πομπού (300 έως 2800 Hz).
+Arrêter l'émission	Διακοπή εκπομπής
+Serveur distant activé (écran déporté)	Απομακρυσμένος διακομιστής ενεργός (απομακρυσμένη οθόνη)
+Serveur distant…	Απομακρυσμένος διακομιστής…
+Serveur distant	Απομακρυσμένος διακομιστής
+Serveur distant (écran déporté)	Απομακρυσμένος διακομιστής (απομακρυσμένη οθόνη)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Ενεργοποίηση διακομιστή: άλλος υπολογιστής ή smartphone μπορεί να εμφανίζει και να ελέγχει το ColibrinanoLink
+Port TCP	Θύρα TCP
+Mot de passe (obligatoire)	Κωδικός πρόσβασης (υποχρεωτικός)
+Sortie audio vers le poste (micro distant)	Έξοδος ήχου προς τον πομποδέκτη (απομακρυσμένο μικρόφωνο)
+(même sortie que le Test Émission de l'IMD3)	(ίδια έξοδος με τη Δοκιμή εκπομπής του IMD3)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Διεύθυνση(-εις) IP αυτού του υπολογιστή για εισαγωγή στην άλλη συσκευή: 
+Serveur arrêté	Ο διακομιστής σταμάτησε
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Τοπικό δίκτυο: στον άλλο υπολογιστή, επιλέξτε την πηγή «Απομακρυσμένο ColibrinanoLink» (SDR-Device > Πηγή λήψης) με τη διεύθυνση IP αυτού του υπολογιστή και τον ίδιο κωδικό. Στην πρώτη εκκίνηση, τα Windows ζητούν να επιτραπεί το ColibrinanoLink στο τείχος προστασίας: αποδεχτείτε για ιδιωτικά δίκτυα.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Το απομακρυσμένο PTT περνά από το HamRadioLink («Έλεγχος του πομποδέκτη» ενεργός)· απελευθερώνεται αν η σύνδεση σιγήσει για 1 s. Το απομακρυσμένο μικρόφωνο αναπαράγεται στην έξοδο ήχου που επιλέχθηκε παραπάνω (είσοδος ήχου USB του πομποδέκτη).
+Un mot de passe est obligatoire pour activer le serveur.	Απαιτείται κωδικός πρόσβασης για την ενεργοποίηση του διακομιστή.
+Serveur distant désactivé	Απομακρυσμένος διακομιστής ανενεργός
+Serveur distant activé	Απομακρυσμένος διακομιστής ενεργός
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	Απομακρυσμένο ColibrinanoLink (απομακρυσμένη οθόνη: άλλος υπολογιστής είναι ο διακομιστής)
+ColibrinanoLink distant (écran déporté)	Απομακρυσμένο ColibrinanoLink (απομακρυσμένη οθόνη)
+Adresse du PC serveur (IP ou nom)	Διεύθυνση υπολογιστή διακομιστή (IP ή όνομα)
+Port TCP du serveur	Θύρα TCP διακομιστή
+Mot de passe du serveur	Κωδικός πρόσβασης διακομιστή
+Micro de ce PC (envoyé au poste pendant le PTT)	Μικρόφωνο αυτού του υπολογιστή (στέλνεται στον πομποδέκτη κατά το PTT)
+Micro par défaut de Windows (communications)	Προεπιλεγμένο μικρόφωνο Windows (επικοινωνίες)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	Στον υπολογιστή του σταθμού: Επιλογές > Απομακρυσμένος διακομιστής (ίδια θύρα και ίδιος κωδικός). Ο ήχος, το φάσμα και το S-meter έρχονται από τον διακομιστή· οι ρυθμίσεις που γίνονται εδώ στέλνονται σε αυτόν.
+Distant	Απομακρυσμένο
+Serveur	Διακομιστής
+non connecté	μη συνδεδεμένο
+en attente	σε αναμονή
+Serveur : 	Διακομιστής: 
+Mot de passe refusé	Ο κωδικός απορρίφθηκε
+Mot de passe non défini sur le serveur	Δεν έχει οριστεί κωδικός στον διακομιστή
+Un autre client est déjà connecté	Άλλος πελάτης είναι ήδη συνδεδεμένος
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	Το PTT απορρίφθηκε: το HamRadioLink δεν είναι συνδεδεμένο ή ο «Έλεγχος του πομποδέκτη» είναι ανενεργός στον διακομιστή
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Διακομιστής: δεν έχει επιλεγεί έξοδος ήχου προς τον πομποδέκτη (Επιλογές > Απομακρυσμένος διακομιστής), το απομακρυσμένο μικρόφωνο δεν μεταδίδεται
+Non disponible en mode distant (à faire sur le PC de la station)	Μη διαθέσιμο σε απομακρυσμένη λειτουργία (κάντε το στον υπολογιστή του σταθμού)
+PTT distant : émission demandée	Απομακρυσμένο PTT: ζητήθηκε εκπομπή
+PTT distant : retour en réception	Απομακρυσμένο PTT: επιστροφή σε λήψη
+Distant : pas de liaison avec le serveur	Απομακρυσμένο: καμία σύνδεση με τον διακομιστή
+Le port %.0f est déjà utilisé par un autre programme.	Η θύρα %.0f χρησιμοποιείται ήδη από άλλο πρόγραμμα.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Χρήση της ελεύθερης θύρας %d; (ορίστε την και στην άλλη συσκευή)
+Choisissez un autre port dans la fenêtre Serveur distant.	Επιλέξτε άλλη θύρα στο παράθυρο Απομακρυσμένος διακομιστής.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	Σε απομακρυσμένη λειτουργία, αυτή η ρύθμιση γίνεται στον υπολογιστή του σταθμού (διακομιστή).
+Affichage essentiel (fenêtre réduite aux commandes)	Βασική προβολή (παράθυρο μόνο με τα χειριστήρια)
+Son (débit de la liaison)	Ήχος (ρυθμός δεδομένων σύνδεσης)
+Spectre et cascade : images par seconde	Φάσμα και waterfall: καρέ ανά δευτερόλεπτο
+Normal (non compressé, environ 400 kbit/s : réseau local)	Κανονικό (χωρίς συμπίεση, περίπου 400 kbit/s: τοπικό δίκτυο)
+Économe (compressé, environ 100 kbit/s : Internet)	Οικονομικό (με συμπίεση, περίπου 100 kbit/s: Internet)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Πολύ οικονομικό (με συμπίεση, ζώνη 5 kHz, περίπου 50 kbit/s: αργή σύνδεση, 4G)
+Toutes (environ 30)	Όλα (περίπου 30)
+8 (liaison lente)	8 (αργή σύνδεση)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	Στον υπολογιστή του σταθμού: Επιλογές > Απομακρυσμένος διακομιστής (ίδια θύρα και ίδιος κωδικός). Ο ήχος, το φάσμα και το S-meter έρχονται από τον διακομιστή· οι ρυθμίσεις που γίνονται εδώ στέλνονται σε αυτόν. Η σύνδεση είναι πάντα κρυπτογραφημένη (AES-256)· μέσω Internet, επιλέξτε «Οικονομικό» ή «Πολύ οικονομικό».
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Μέσω Internet: η σύνδεση είναι πάντα κρυπτογραφημένη (AES-256, κλειδί που προκύπτει από τον κωδικό). Στον δρομολογητή του υπολογιστή του σταθμού, προωθήστε την παραπάνω θύρα TCP σε αυτόν τον υπολογιστή· στην άλλη συσκευή, εισαγάγετε τη δημόσια διεύθυνση του δρομολογητή (ή ένα όνομα DynDNS / No-IP). Επιλέξτε μακρύ κωδικό (12 χαρακτήρες ή περισσότερους) και, στην πλευρά του πελάτη, τον ήχο «Οικονομικό» ή «Πολύ οικονομικό».
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	Διακομιστής ColibrinanoLink πολύ παλιός ή μη διαθέσιμη κρυπτογράφηση
+Choix Serveur distant / Client…	Επιλογή απομακρυσμένου διακομιστή / πελάτη…
+Choix Serveur distant / Client	Επιλογή απομακρυσμένου διακομιστή / πελάτη
+Client (ce PC affiche un ColibrinanoLink distant)	Πελάτης (αυτός ο υπολογιστής εμφανίζει ένα απομακρυσμένο ColibrinanoLink)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Ενεργοποίηση πελάτη: αυτός ο υπολογιστής εμφανίζει και ελέγχει το ColibrinanoLink άλλου υπολογιστή (του διακομιστή)
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Μικρόφωνο, ρυθμός ήχου και καρέ ανά δευτερόλεπτο του πελάτη: SDR-Device > Πηγή λήψης. Η αποεπιλογή του «Ενεργοποίηση πελάτη» επαναφέρει τον τοπικό δέκτη που χρησιμοποιούνταν πριν.
+Indiquez l'adresse du PC serveur pour activer le client.	Εισαγάγετε τη διεύθυνση του υπολογιστή διακομιστή για να ενεργοποιήσετε τον πελάτη.
+Client activé : affichage du ColibrinanoLink distant	Ο πελάτης ενεργοποιήθηκε: εμφάνιση του απομακρυσμένου ColibrinanoLink
+Client désactivé : retour au récepteur local	Ο πελάτης απενεργοποιήθηκε: επιστροφή στον τοπικό δέκτη
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Τοπικό δίκτυο: στον άλλο υπολογιστή, επιλέξτε «Ενεργοποίηση πελάτη» σε αυτό το ίδιο παράθυρο (ή SDR-Device > Πηγή λήψης > «Απομακρυσμένο ColibrinanoLink») με τη διεύθυνση IP αυτού του υπολογιστή και τον ίδιο κωδικό. Στην πρώτη εκκίνηση, τα Windows ζητούν να επιτραπεί το ColibrinanoLink στο τείχος προστασίας: αποδεχτείτε για ιδιωτικά δίκτυα.
+Rechercher les adresses IP du réseau local	Αναζήτηση διευθύνσεων IP του τοπικού δικτύου
+port %d ouvert : serveur ColibrinanoLink probable	θύρα %d ανοιχτή: πιθανώς διακομιστής ColibrinanoLink
+ce PC	αυτός ο υπολογιστής
+passerelle (box / routeur)	πύλη (δρομολογητής)
+groupe 	ομάδα 
+ne répond pas au ping (pare-feu)	δεν απαντά σε ping (τείχος προστασίας)
+adresse MAC privée (smartphone, tablette ?)	ιδιωτική διεύθυνση MAC (smartphone, tablet;)
+Arrêter la recherche	Διακοπή αναζήτησης
+Relancer la recherche	Νέα αναζήτηση
+(sans nom)	(χωρίς όνομα)
+Aucun réseau local trouvé (carte réseau active ?)	Δεν βρέθηκε τοπικό δίκτυο (είναι ενεργή η κάρτα δικτύου;)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Η αναζήτηση σταμάτησε: βρέθηκαν %d συσκευές σε %d διευθύνσεις που δοκιμάστηκαν.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Η αναζήτηση ολοκληρώθηκε: βρέθηκαν %d συσκευές σε %d διευθύνσεις.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Αναζήτηση σε εξέλιξη: %d / %d διευθύνσεις, βρέθηκαν %d συσκευές…
+Recherche des appareils du réseau local	Αναζήτηση συσκευών του τοπικού δικτύου
+Adresse IP	Διεύθυνση IP
+Nom	Όνομα
+Détail	Λεπτομέρειες
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Κάντε κλικ σε μια συσκευή για να τοποθετήσετε τη διεύθυνση IP της στο πεδίο «Διεύθυνση υπολογιστή διακομιστή». Ο υπολογιστής του σταθμού έχει συχνά ανοιχτή τη θύρα του διακομιστή, αν ο απομακρυσμένος διακομιστής του είναι ενεργός.
+VMware (carte réseau virtuelle)	VMware (εικονική κάρτα δικτύου)
+Hyper-V (carte réseau virtuelle)	Hyper-V (εικονική κάρτα δικτύου)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Ο πελάτης ενεργοποιήθηκε: αυτός ο υπολογιστής εμφανίζει το απομακρυσμένο ColibrinanoLink, ο δέκτης δεν αλλάζει εδώ. Για επιστροφή σε τοπικό δέκτη, αποεπιλέξτε το «Ενεργοποίηση πελάτη» στις Επιλογές > Επιλογή απομακρυσμένου διακομιστή / πελάτη.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Η αποεπιλογή του «Ενεργοποίηση πελάτη» επαναφέρει τον τοπικό δέκτη που χρησιμοποιούνταν πριν. Ίδια ρύθμιση με SDR-Device > Πηγή λήψης > «Απομακρυσμένο ColibrinanoLink».
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Απομακρυσμένο ColibrinanoLink (απομακρυσμένη οθόνη): η επιλογή αυτής της πηγής ανοίγει Επιλογές > Επιλογή απομακρυσμένου διακομιστή / πελάτη (διεύθυνση διακομιστή, κωδικός, μικρόφωνο, ήχος), όπου ρυθμίζεται όλος ο πελάτης.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Τοπικό δίκτυο: στον άλλο υπολογιστή, επιλέξτε «Ενεργοποίηση πελάτη» σε αυτό το ίδιο παράθυρο με τη διεύθυνση IP αυτού του υπολογιστή και τον ίδιο κωδικό. Στην πρώτη εκκίνηση, τα Windows ζητούν να επιτραπεί το ColibrinanoLink στο τείχος προστασίας: αποδεχτείτε για ιδιωτικά δίκτυα.

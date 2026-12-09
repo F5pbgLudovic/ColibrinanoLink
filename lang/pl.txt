@@ -529,3 +529,145 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
+Mem : 	Pam.: 
+Test Réception	Test odbioru
+Test Émission	Test nadawania
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Test nadawania: ColibrinanoLink generuje sygnał dwutonowy wysyłany do radia (PTT lub VOX) i mierzy IMD3 nadajnika na kluczu. Zalecane sztuczne obciążenie i zmniejszona moc. Wygenerowany sygnał dwutonowy wymaga trybu USB lub LSB. Podczas pomiaru nie zmieniaj częstotliwości ani rozmiaru FFT.
+Émission	Nadawanie
+Résultat de l'IMD3	Wynik IMD3
+Avec le deux tons généré	Z wygenerowanym sygnałem dwutonowym
+Sur le signal reçu seulement (sans émettre)	Tylko na odbieranym sygnale (bez nadawania)
+Émission du deux tons	Nadawanie sygnału dwutonowego
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (decyduje radio)
+Sortie audio vers le poste	Wyjście audio do radia
+(choisir la sortie vers le poste)	(wybierz wyjście do radia)
+Ton 1	Ton 1
+Ton 2	Ton 2
+Niveau de chaque ton	Poziom każdego tonu
+Durée maximale d'émission	Maksymalny czas nadawania
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Klucz w paśmie podstawowym: na częstotliwości nadajnika, bez przesunięcia IF (przywracane po teście)
+Mesure	Pomiar
+Générer le deux tons	Generuj sygnał dwutonowy
+Arrêter le deux tons	Zatrzymaj sygnał dwutonowy
+Démarrez la réception (Start) avant le test.	Uruchom odbiór (Start) przed testem.
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Wybierz wyjście audio połączone z wejściem radia (USB, liniowe lub mikrofonowe).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Nieprawidłowe tony: ton 1 co najmniej 50 Hz, ton 2 wyższy o co najmniej 200 Hz, najwyżej 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink musi być połączony z aktywnym „Steruj radiem”. W przeciwnym razie wybierz VOX.
+Le poste émet déjà.	Radio już nadaje.
+Émission annulée.	Nadawanie anulowane.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink za chwilę będzie NADAWAĆ sygnał dwutonowy przez radio (PTT lub VOX).\n\nSprawdź: sztuczne obciążenie (lub antena dopasowana do tej częstotliwości), zmniejszona moc, wyjście audio połączone z wejściem radia, ostrożny poziom, tryb USB lub LSB.\n\nNadawać teraz?
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Radio nie przechodzi na nadawanie (sprawdź HamRadioLink i połączenie CAT).
+Émission arrêtée : durée maximale atteinte.	Nadawanie zatrzymane: osiągnięto maksymalny czas.
+Mesure arrêtée (durée maximale d'émission).	Pomiar zatrzymany (maksymalny czas nadawania).
+Le poste est repassé en réception : test arrêté.	Radio wróciło do odbioru: test zatrzymany.
+Mesure arrêtée (le poste a quitté l'émission).	Pomiar zatrzymany (radio przestało nadawać).
+PTT demandé, attente de l'émission du poste…	Zażądano PTT, oczekiwanie na nadawanie radia…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● NADAWANIE dwóch tonów %.0f + %.0f Hz (%s), automatyczne zatrzymanie za %d s
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Pomiar odbieranego sygnału, klucz w paśmie podstawowym.
+Pas d'émission.	Brak nadawania.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Klucz w paśmie podstawowym (bez przesunięcia IF), przywracane na końcu testu.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Wygenerowany sygnał dwutonowy wymaga trybu USB lub LSB (zmień tryb radia lub odbioru).
+Sortie audio vers le poste : 	Wyjście audio do radia: 
+Bande latérale émise	Nadawana wstęga boczna
+Automatique (mode du poste)	Automatycznie (tryb radia)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Wygenerowany sygnał dwutonowy wymaga USB lub LSB: wybierz nadawaną wstęgę boczną (tryb radia nie jest ani USB, ani LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Tony znalezione przy %.3f i %.3f kHz (oczekiwane: %.3f i %.3f kHz): pomiar wyrównany do widocznych tonów.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	Nie znaleziono dwóch tonów na podanych częstotliwościach (za niski poziom). Najsilniejszy szczyt przy %.3f kHz.
+Couple de tons	Para tonów
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (zalecane)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Niedozwolona para tonów: tony i ich produkty IM3 muszą mieścić się w paśmie nadajnika (300 do 2800 Hz).
+Arrêter l'émission	Zatrzymaj nadawanie
+Serveur distant activé (écran déporté)	Serwer zdalny włączony (zdalny ekran)
+Serveur distant…	Serwer zdalny…
+Serveur distant	Serwer zdalny
+Serveur distant (écran déporté)	Serwer zdalny (zdalny ekran)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Włącz serwer: inny komputer lub smartfon może wyświetlać i sterować ColibrinanoLink
+Port TCP	Port TCP
+Mot de passe (obligatoire)	Hasło (wymagane)
+Sortie audio vers le poste (micro distant)	Wyjście audio do radia (zdalny mikrofon)
+(même sortie que le Test Émission de l'IMD3)	(to samo wyjście co Test nadawania IMD3)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Adres(y) IP tego komputera do wpisania na drugim urządzeniu: 
+Serveur arrêté	Serwer zatrzymany
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Sieć lokalna: na drugim komputerze wybierz źródło „Zdalny ColibrinanoLink” (SDR-Device > Źródło odbioru) z adresem IP tego komputera i tym samym hasłem. Przy pierwszym uruchomieniu Windows prosi o zezwolenie dla ColibrinanoLink w zaporze: zaakceptuj dla sieci prywatnych.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Zdalne PTT przechodzi przez HamRadioLink (aktywne „Steruj”); jest zwalniane, jeśli połączenie milczy przez 1 s. Zdalny mikrofon jest odtwarzany na wybranym powyżej wyjściu audio (wejście audio USB radia).
+Un mot de passe est obligatoire pour activer le serveur.	Do włączenia serwera wymagane jest hasło.
+Serveur distant désactivé	Serwer zdalny wyłączony
+Serveur distant activé	Serwer zdalny włączony
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	Zdalny ColibrinanoLink (zdalny ekran: inny komputer jest serwerem)
+ColibrinanoLink distant (écran déporté)	Zdalny ColibrinanoLink (zdalny ekran)
+Adresse du PC serveur (IP ou nom)	Adres komputera serwera (IP lub nazwa)
+Port TCP du serveur	Port TCP serwera
+Mot de passe du serveur	Hasło serwera
+Micro de ce PC (envoyé au poste pendant le PTT)	Mikrofon tego komputera (wysyłany do radia podczas PTT)
+Micro par défaut de Windows (communications)	Domyślny mikrofon Windows (komunikacja)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	Na komputerze stacji: Opcje > Serwer zdalny (ten sam port i to samo hasło). Dźwięk, widmo i S-metr pochodzą z serwera; ustawienia zmienione tutaj są do niego wysyłane.
+Distant	Zdalny
+Serveur	Serwer
+non connecté	niepołączony
+en attente	oczekiwanie
+Serveur : 	Serwer: 
+Mot de passe refusé	Hasło odrzucone
+Mot de passe non défini sur le serveur	Brak hasła na serwerze
+Un autre client est déjà connecté	Inny klient jest już połączony
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT odrzucone: HamRadioLink niepołączony lub „Steruj” wyłączone na serwerze
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Serwer: nie wybrano wyjścia audio do radia (Opcje > Serwer zdalny), zdalny mikrofon nie jest przesyłany
+Non disponible en mode distant (à faire sur le PC de la station)	Niedostępne w trybie zdalnym (wykonaj na komputerze stacji)
+PTT distant : émission demandée	Zdalne PTT: żądanie nadawania
+PTT distant : retour en réception	Zdalne PTT: powrót do odbioru
+Distant : pas de liaison avec le serveur	Zdalny: brak połączenia z serwerem
+Le port %.0f est déjà utilisé par un autre programme.	Port %.0f jest już używany przez inny program.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Użyć wolnego portu %d? (ustaw go też na drugim urządzeniu)
+Choisissez un autre port dans la fenêtre Serveur distant.	Wybierz inny port w oknie Serwer zdalny.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	W trybie zdalnym to ustawienie wykonuje się na komputerze stacji (serwerze).
+Affichage essentiel (fenêtre réduite aux commandes)	Widok podstawowy (okno ograniczone do elementów sterujących)
+Son (débit de la liaison)	Dźwięk (przepływność połączenia)
+Spectre et cascade : images par seconde	Widmo i wodospad: klatki na sekundę
+Normal (non compressé, environ 400 kbit/s : réseau local)	Normalny (bez kompresji, ok. 400 kbit/s: sieć lokalna)
+Économe (compressé, environ 100 kbit/s : Internet)	Oszczędny (z kompresją, ok. 100 kbit/s: Internet)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Bardzo oszczędny (z kompresją, pasmo 5 kHz, ok. 50 kbit/s: wolne łącze, 4G)
+Toutes (environ 30)	Wszystkie (ok. 30)
+8 (liaison lente)	8 (wolne łącze)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	Na komputerze stacji: Opcje > Serwer zdalny (ten sam port i to samo hasło). Dźwięk, widmo i S-metr pochodzą z serwera; ustawienia zmienione tutaj są do niego wysyłane. Połączenie jest zawsze szyfrowane (AES-256); przez Internet wybierz „Oszczędny” lub „Bardzo oszczędny”.
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Przez Internet: połączenie jest zawsze szyfrowane (AES-256, klucz wyprowadzony z hasła). Na routerze komputera stacji przekieruj powyższy port TCP na ten komputer; na drugim urządzeniu wpisz publiczny adres routera (lub nazwę DynDNS / No-IP). Wybierz długie hasło (12 znaków lub więcej), a po stronie klienta dźwięk „Oszczędny” lub „Bardzo oszczędny”.
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	Serwer ColibrinanoLink zbyt stary lub szyfrowanie niedostępne
+Choix Serveur distant / Client…	Wybór: serwer zdalny / klient…
+Choix Serveur distant / Client	Wybór: serwer zdalny / klient
+Client (ce PC affiche un ColibrinanoLink distant)	Klient (ten komputer wyświetla zdalny ColibrinanoLink)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Aktywacja klienta: ten komputer wyświetla i steruje ColibrinanoLink innego komputera (serwera)
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Mikrofon, przepływność dźwięku i klatki na sekundę klienta: SDR-Device > Źródło odbioru. Odznaczenie „Aktywacja klienta” przywraca poprzednio używany odbiornik lokalny.
+Indiquez l'adresse du PC serveur pour activer le client.	Podaj adres komputera serwera, aby włączyć klienta.
+Client activé : affichage du ColibrinanoLink distant	Klient włączony: wyświetlanie zdalnego ColibrinanoLink
+Client désactivé : retour au récepteur local	Klient wyłączony: powrót do odbiornika lokalnego
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Sieć lokalna: na drugim komputerze zaznacz „Aktywacja klienta” w tym samym oknie (lub SDR-Device > Źródło odbioru > „Zdalny ColibrinanoLink”) z adresem IP tego komputera i tym samym hasłem. Przy pierwszym uruchomieniu Windows prosi o zezwolenie dla ColibrinanoLink w zaporze: zaakceptuj dla sieci prywatnych.
+Rechercher les adresses IP du réseau local	Szukaj adresów IP w sieci lokalnej
+port %d ouvert : serveur ColibrinanoLink probable	port %d otwarty: prawdopodobnie serwer ColibrinanoLink
+ce PC	ten komputer
+passerelle (box / routeur)	brama (router)
+groupe 	grupa 
+ne répond pas au ping (pare-feu)	nie odpowiada na ping (zapora)
+adresse MAC privée (smartphone, tablette ?)	prywatny adres MAC (smartfon, tablet?)
+Arrêter la recherche	Zatrzymaj wyszukiwanie
+Relancer la recherche	Szukaj ponownie
+(sans nom)	(bez nazwy)
+Aucun réseau local trouvé (carte réseau active ?)	Nie znaleziono sieci lokalnej (karta sieciowa aktywna?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Wyszukiwanie zatrzymane: znaleziono %d urządzeń na %d sprawdzonych adresów.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Wyszukiwanie zakończone: znaleziono %d urządzeń na %d adresów.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Wyszukiwanie: %d / %d adresów, znaleziono %d urządzeń…
+Recherche des appareils du réseau local	Wyszukiwanie urządzeń w sieci lokalnej
+Adresse IP	Adres IP
+Nom	Nazwa
+Détail	Szczegóły
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Kliknij urządzenie, aby wstawić jego adres IP w pole „Adres komputera serwera”. Komputer stacji zwykle ma otwarty port serwera, jeśli jego serwer zdalny jest włączony.
+VMware (carte réseau virtuelle)	VMware (wirtualna karta sieciowa)
+Hyper-V (carte réseau virtuelle)	Hyper-V (wirtualna karta sieciowa)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klient włączony: ten komputer wyświetla zdalny ColibrinanoLink, odbiornika nie zmienia się tutaj. Aby wrócić do odbiornika lokalnego, odznacz „Aktywacja klienta” w Opcje > Wybór: serwer zdalny / klient.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Odznaczenie „Aktywacja klienta” przywraca poprzednio używany odbiornik lokalny. To samo ustawienie co SDR-Device > Źródło odbioru > „Zdalny ColibrinanoLink”.
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Zdalny ColibrinanoLink (zdalny ekran): wybranie tego źródła otwiera Opcje > Wybór: serwer zdalny / klient (adres serwera, hasło, mikrofon, dźwięk), gdzie ustawia się całego klienta.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Sieć lokalna: na drugim komputerze zaznacz „Aktywacja klienta” w tym samym oknie z adresem IP tego komputera i tym samym hasłem. Przy pierwszym uruchomieniu Windows prosi o zezwolenie dla ColibrinanoLink w zaporze: zaakceptuj dla sieci prywatnych.

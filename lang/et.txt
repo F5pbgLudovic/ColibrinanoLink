@@ -534,3 +534,145 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+Test Réception	Vastuvõtutest
+Test Émission	Saatetest
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Saatetest: ColibrinanoLink genereerib kahetoonilise signaali, mis saadetakse transiiverile (PTT või VOX), ja mõõdab saatja IMD3 võtmel. Soovitatav on näivkoormus ja vähendatud võimsus. Genereeritud kahetoonsignaal vajab USB või LSB režiimi. Mõõtmise ajal ärge muutke sagedust ega FFT suurust.
+Émission	Saade
+Résultat de l'IMD3	IMD3 tulemus
+Avec le deux tons généré	Genereeritud kahe tooniga
+Sur le signal reçu seulement (sans émettre)	Ainult vastuvõetud signaalil (ilma saatmata)
+Émission du deux tons	Kahetoonsignaali saatmine
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (transiiver otsustab)
+Sortie audio vers le poste	Heliväljund transiiverisse
+(choisir la sortie vers le poste)	(vali väljund transiiverisse)
+Ton 1	Toon 1
+Ton 2	Toon 2
+Niveau de chaque ton	Iga tooni tase
+Durée maximale d'émission	Maksimaalne saateaeg
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Võti põhiribas: saatja sagedusel, ilma vahesageduse nihketa (taastatakse pärast testi)
+Mesure	Mõõtmine
+Générer le deux tons	Genereeri kaks tooni
+Arrêter le deux tons	Peata kaks tooni
+Démarrez la réception (Start) avant le test.	Käivitage vastuvõtt (Start) enne testi.
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Valige heliväljund, mis on ühendatud transiiveri sisendiga (USB, liin või mikrofon).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Valed toonid: toon 1 vähemalt 50 Hz, toon 2 vähemalt 200 Hz kõrgem, kuni 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink peab olema ühendatud ja „Juhi transiiverit“ sees. Muidu valige VOX.
+Le poste émet déjà.	Transiiver juba saadab.
+Émission annulée.	Saatmine tühistatud.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink hakkab SAATMA kahetoonilist signaali transiiveri kaudu (PTT või VOX).\n\nKontrollige: näivkoormus (või sellele sagedusele sobiv antenn), vähendatud võimsus, heliväljund ühendatud transiiveri sisendiga, ettevaatlik tase, USB või LSB režiim.\n\nSaata kohe?
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Transiiver ei lähe saatele (kontrollige HamRadioLinki ja CAT-ühendust).
+Émission arrêtée : durée maximale atteinte.	Saatmine peatatud: maksimaalne kestus saavutatud.
+Mesure arrêtée (durée maximale d'émission).	Mõõtmine peatatud (maksimaalne saateaeg).
+Le poste est repassé en réception : test arrêté.	Transiiver läks tagasi vastuvõtule: test peatatud.
+Mesure arrêtée (le poste a quitté l'émission).	Mõõtmine peatatud (transiiver lõpetas saatmise).
+PTT demandé, attente de l'émission du poste…	PTT nõutud, ootan transiiveri saatmist…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● SAADE kaks tooni %.0f + %.0f Hz (%s), automaatne peatus %d s pärast
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Vastuvõetud signaali mõõtmine, võti põhiribas.
+Pas d'émission.	Saade puudub.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Võti põhiribas (ilma vahesageduse nihketa), taastatakse testi lõpus.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Genereeritud kahetoonsignaal vajab USB või LSB režiimi (muutke transiiveri või vastuvõtu režiimi).
+Sortie audio vers le poste : 	Heliväljund transiiverisse:
+Bande latérale émise	Saadetav külgriba
+Automatique (mode du poste)	Automaatne (transiiveri režiim)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Genereeritud kahetoonsignaal vajab USB või LSB: valige saadetav külgriba (transiiveri režiim ei ole USB ega LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Toonid leitud %.3f ja %.3f kHz juures (oodatud: %.3f ja %.3f kHz): mõõtmine joondati nähtud toonidele.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	Kahte tooni ei leitud antud sagedustel (tase liiga madal). Tugevaim tipp nähtud %.3f kHz juures.
+Couple de tons	Toonipaar
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (soovitatav)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Keelatud toonipaar: toonid ja nende IM3 produktid peavad jääma saatja pääsuribasse (300 kuni 2800 Hz).
+Arrêter l'émission	Peata saatmine
+Serveur distant activé (écran déporté)	Kaugserver lubatud (kaugekraan)
+Serveur distant…	Kaugserver…
+Serveur distant	Kaugserver
+Serveur distant (écran déporté)	Kaugserver (kaugekraan)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Luba server: teine PC või nutitelefon saab ColibrinanoLinki kuvada ja juhtida
+Port TCP	TCP port
+Mot de passe (obligatoire)	Parool (kohustuslik)
+Sortie audio vers le poste (micro distant)	Heliväljund transiiverisse (kaugmikrofon)
+(même sortie que le Test Émission de l'IMD3)	(sama väljund mis IMD3 saatetestil)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Selle PC IP-aadress(id), mis tuleb sisestada teises seadmes:
+Serveur arrêté	Server peatatud
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Kohtvõrk: teises PC-s valige allikas „Kaug-ColibrinanoLink“ (SDR-Device > Vastuvõtuallikas) selle PC IP-aadressi ja sama parooliga. Esimesel käivitamisel küsib Windows luba ColibrinanoLinkile tulemüüris: lubage privaatvõrkude jaoks.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Kaug-PTT käib läbi HamRadioLinki („Juhi“ sees); see vabastatakse, kui ühendus vaikib 1 s. Kaugmikrofoni esitatakse ülal valitud heliväljundisse (transiiveri USB-helisisend).
+Un mot de passe est obligatoire pour activer le serveur.	Serveri lubamiseks on parool kohustuslik.
+Serveur distant désactivé	Kaugserver keelatud
+Serveur distant activé	Kaugserver lubatud
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	Kaug-ColibrinanoLink (kaugekraan: teine PC on server)
+ColibrinanoLink distant (écran déporté)	Kaug-ColibrinanoLink (kaugekraan)
+Adresse du PC serveur (IP ou nom)	Serveri-PC aadress (IP või nimi)
+Port TCP du serveur	Serveri TCP port
+Mot de passe du serveur	Serveri parool
+Micro de ce PC (envoyé au poste pendant le PTT)	Selle PC mikrofon (saadetakse transiiverile PTT ajal)
+Micro par défaut de Windows (communications)	Windowsi vaikemikrofon (side)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	Jaama PC-s: Valikud > Kaugserver (sama port ja sama parool). Heli, spekter ja S-meeter tulevad serverist; siin tehtud seaded saadetakse sellele.
+Distant	Kaug
+Serveur	Server
+non connecté	pole ühendatud
+en attente	ootel
+Serveur : 	Server:
+Mot de passe refusé	Parool tagasi lükatud
+Mot de passe non défini sur le serveur	Serveris pole parooli määratud
+Un autre client est déjà connecté	Teine klient on juba ühendatud
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT keelatud: HamRadioLink pole ühendatud või „Juhi“ on serveris väljas
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Server: heliväljundit transiiverisse pole valitud (Valikud > Kaugserver), kaugmikrofoni ei edastata
+Non disponible en mode distant (à faire sur le PC de la station)	Kaugrežiimis pole saadaval (tehke seda jaama PC-s)
+PTT distant : émission demandée	Kaug-PTT: saade nõutud
+PTT distant : retour en réception	Kaug-PTT: tagasi vastuvõtule
+Distant : pas de liaison avec le serveur	Kaug: ühendus serveriga puudub
+Le port %.0f est déjà utilisé par un autre programme.	Port %.0f on juba teise programmi kasutuses.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Kasutada vaba porti %d? (määrake see ka teises seadmes)
+Choisissez un autre port dans la fenêtre Serveur distant.	Valige kaugserveri aknas teine port.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	Kaugrežiimis tehakse see seadistus jaama PC-s (serveris).
+Affichage essentiel (fenêtre réduite aux commandes)	Põhivaade (aken vähendatud juhtnuppudeni)
+Son (débit de la liaison)	Heli (ühenduse bitikiirus)
+Spectre et cascade : images par seconde	Spekter ja joonvoog: kaadrit sekundis
+Normal (non compressé, environ 400 kbit/s : réseau local)	Tavaline (pakkimata, umbes 400 kbit/s: kohtvõrk)
+Économe (compressé, environ 100 kbit/s : Internet)	Säästlik (pakitud, umbes 100 kbit/s: Internet)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Väga säästlik (pakitud, riba 5 kHz, umbes 50 kbit/s: aeglane ühendus, 4G)
+Toutes (environ 30)	Kõik (umbes 30)
+8 (liaison lente)	8 (aeglane ühendus)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	Jaama PC-s: Valikud > Kaugserver (sama port ja sama parool). Heli, spekter ja S-meeter tulevad serverist; siin tehtud seaded saadetakse sellele. Ühendus on alati krüpteeritud (AES-256); Interneti kaudu valige „Säästlik“ või „Väga säästlik“.
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Interneti kaudu: ühendus on alati krüpteeritud (AES-256, võti tuletatud paroolist). Jaama PC ruuteris suunake ülaltoodud TCP port sellele PC-le; teises seadmes sisestage ruuteri avalik aadress (või DynDNS / No-IP nimi). Valige pikk parool (12 märki või rohkem) ja kliendi poolel heli „Säästlik“ või „Väga säästlik“.
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	ColibrinanoLinki server on liiga vana või krüpteerimine pole saadaval
+Choix Serveur distant / Client…	Kaugserveri / kliendi valik…
+Choix Serveur distant / Client	Kaugserveri / kliendi valik
+Client (ce PC affiche un ColibrinanoLink distant)	Klient (see PC kuvab kaug-ColibrinanoLinki)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Kliendi aktiveerimine: see PC kuvab ja juhib teise PC (serveri) ColibrinanoLinki
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Kliendi mikrofon, heli kiirus ja kaadrit sekundis: SDR-Device > Vastuvõtuallikas. „Kliendi aktiveerimine“ märke eemaldamine taastab varem kasutatud kohaliku vastuvõtja.
+Indiquez l'adresse du PC serveur pour activer le client.	Kliendi lubamiseks sisestage serveri-PC aadress.
+Client activé : affichage du ColibrinanoLink distant	Klient lubatud: kaug-ColibrinanoLinki kuvamine
+Client désactivé : retour au récepteur local	Klient keelatud: tagasi kohaliku vastuvõtja juurde
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Kohtvõrk: teises PC-s märkige „Kliendi aktiveerimine“ samas aknas (või SDR-Device > Vastuvõtuallikas > „Kaug-ColibrinanoLink“) selle PC IP-aadressi ja sama parooliga. Esimesel käivitamisel küsib Windows luba ColibrinanoLinkile tulemüüris: lubage privaatvõrkude jaoks.
+Rechercher les adresses IP du réseau local	Otsi kohtvõrgu IP-aadresse
+port %d ouvert : serveur ColibrinanoLink probable	port %d avatud: tõenäoliselt ColibrinanoLinki server
+ce PC	see PC
+passerelle (box / routeur)	lüüs (ruuter)
+groupe 	grupp
+ne répond pas au ping (pare-feu)	ei vasta pingile (tulemüür)
+adresse MAC privée (smartphone, tablette ?)	privaatne MAC-aadress (nutitelefon, tahvel?)
+Arrêter la recherche	Peata otsing
+Relancer la recherche	Otsi uuesti
+(sans nom)	(nimeta)
+Aucun réseau local trouvé (carte réseau active ?)	Kohtvõrku ei leitud (kas võrgukaart on aktiivne?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Otsing peatatud: leitud %d seade(t) %d proovitud aadressist.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Otsing lõpetatud: leitud %d seade(t) %d aadressist.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Otsin: %d / %d aadressi, leitud %d seade(t)…
+Recherche des appareils du réseau local	Kohtvõrgu seadmete otsing
+Adresse IP	IP-aadress
+Nom	Nimi
+Détail	Üksikasjad
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Klõpsake seadmel, et panna selle IP-aadress lahtrisse „Serveri-PC aadress“. Jaama PC-l on serveri port tavaliselt avatud, kui selle kaugserver on lubatud.
+VMware (carte réseau virtuelle)	VMware (virtuaalne võrgukaart)
+Hyper-V (carte réseau virtuelle)	Hyper-V (virtuaalne võrgukaart)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klient lubatud: see PC kuvab kaug-ColibrinanoLinki, vastuvõtjat siin ei muudeta. Kohaliku vastuvõtja juurde naasmiseks eemaldage märge „Kliendi aktiveerimine“ menüüs Valikud > Kaugserveri / kliendi valik.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	„Kliendi aktiveerimine“ märke eemaldamine taastab varem kasutatud kohaliku vastuvõtja. Sama seadistus mis SDR-Device > Vastuvõtuallikas > „Kaug-ColibrinanoLink“.
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Kaug-ColibrinanoLink (kaugekraan): selle allika valimine avab Valikud > Kaugserveri / kliendi valik (serveri aadress, parool, mikrofon, heli), kus kogu klient seadistatakse.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Kohtvõrk: teises PC-s märkige „Kliendi aktiveerimine“ samas aknas selle PC IP-aadressi ja sama parooliga. Esimesel käivitamisel küsib Windows luba ColibrinanoLinkile tulemüüris: lubage privaatvõrkude jaoks.

@@ -38,6 +38,8 @@ struct FormField {
     bool password = false;                // TEXT : saisie masquee (mot de passe)
     bool red = false;                     // BUTTON : bouton rouge (action destructive, ex. reinitialisation)
     std::function<bool()> action;         // BUTTON : appele au clic (les valeurs saisies sont deja lues) ; renvoie true = fermer la fenetre comme OK
+    std::function<bool()> side;           // TEXT / NUM : petit bouton carre (loupe) a droite de la case ; appele au clic (valeurs deja lues), vrai = champs reecrits
+    std::wstring sideTip;                 // bulle d'aide du petit bouton carre
     static FormField Section(const std::wstring& t) { FormField f; f.type = SECTION; f.label = t; return f; }
     static FormField Tab(const std::wstring& t) { FormField f; f.type = TAB; f.label = t; return f; }
     static FormField Label(const std::wstring& t) { FormField f; f.type = LABEL; f.label = t; return f; }

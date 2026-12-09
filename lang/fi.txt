@@ -530,3 +530,145 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+CPU ColibrinanoLink : %.0f %%	ColibrinanoLink CPU: %.0f %%
+Mem : 	Muisti:
+Test Réception	Vastaanottotesti
+Test Émission	Lähetystesti
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Lähetystesti: ColibrinanoLink tuottaa kaksisävysignaalin, joka lähetetään radioon (PTT tai VOX), ja mittaa lähettimen IMD3:n avaimella. Keinokuorma ja pienennetty teho suositeltavia. Tuotettu kaksisävysignaali vaatii USB- tai LSB-moden. Älä muuta mittauksen aikana taajuutta äläkä FFT:n kokoa.
+Émission	Lähetys
+Résultat de l'IMD3	IMD3-tulos
+Avec le deux tons généré	Tuotetuilla kahdella sävyllä
+Sur le signal reçu seulement (sans émettre)	Vain vastaanotetusta signaalista (ilman lähetystä)
+Émission du deux tons	Kaksisävylähetys
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (radio päättää)
+Sortie audio vers le poste	Äänilähtö radioon
+(choisir la sortie vers le poste)	(valitse lähtö radioon)
+Ton 1	Sävy 1
+Ton 2	Sävy 2
+Niveau de chaque ton	Kunkin sävyn taso
+Durée maximale d'émission	Lähetyksen enimmäisaika
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Avain kantataajuudella: lähettimen taajuudella, ilman välitaajuussiirtoa (palautetaan testin jälkeen)
+Mesure	Mittaus
+Générer le deux tons	Tuota kaksi sävyä
+Arrêter le deux tons	Pysäytä kaksi sävyä
+Démarrez la réception (Start) avant le test.	Käynnistä vastaanotto (Start) ennen testiä.
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Valitse äänilähtö, joka on kytketty radion tuloon (USB, linja tai mikrofoni).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Virheelliset sävyt: sävy 1 vähintään 50 Hz, sävy 2 vähintään 200 Hz korkeampi, enintään 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLinkin on oltava yhdistetty ja ”Ohjaa radiota” päällä. Muuten valitse VOX.
+Le poste émet déjà.	Radio lähettää jo.
+Émission annulée.	Lähetys peruttu.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink aikoo LÄHETTÄÄ kaksisävysignaalin radion kautta (PTT tai VOX).\n\nTarkista: keinokuorma (tai tälle taajuudelle sopiva antenni), pienennetty teho, äänilähtö kytketty radion tuloon, varovainen taso, USB- tai LSB-mode.\n\nLähetetäänkö nyt?
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Radio ei siirry lähetykseen (tarkista HamRadioLink ja CAT-yhteys).
+Émission arrêtée : durée maximale atteinte.	Lähetys pysäytetty: enimmäisaika saavutettu.
+Mesure arrêtée (durée maximale d'émission).	Mittaus pysäytetty (lähetyksen enimmäisaika).
+Le poste est repassé en réception : test arrêté.	Radio palasi vastaanottoon: testi pysäytetty.
+Mesure arrêtée (le poste a quitté l'émission).	Mittaus pysäytetty (radio lopetti lähetyksen).
+PTT demandé, attente de l'émission du poste…	PTT pyydetty, odotetaan radion lähetystä…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● LÄHETYS kaksi sävyä %.0f + %.0f Hz (%s), automaattinen pysäytys %d s kuluttua
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Vastaanotetun signaalin mittaus, avain kantataajuudella.
+Pas d'émission.	Ei lähetystä.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Avain kantataajuudella (ilman välitaajuussiirtoa), palautetaan testin lopussa.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Tuotettu kaksisävysignaali vaatii USB- tai LSB-moden (vaihda radion tai vastaanoton mode).
+Sortie audio vers le poste : 	Äänilähtö radioon:
+Bande latérale émise	Lähetettävä sivukaista
+Automatique (mode du poste)	Automaattinen (radion mode)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Tuotetut kaksi sävyä vaativat USB:n tai LSB:n: valitse lähetettävä sivukaista (radion mode ei ole USB eikä LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Sävyt löytyivät taajuuksilta %.3f ja %.3f kHz (odotettu: %.3f ja %.3f kHz): mittaus kohdistettu nähtyihin sävyihin.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	Kahta sävyä ei löydy annetuilta taajuuksilta (taso liian matala). Voimakkain huippu nähty taajuudella %.3f kHz.
+Couple de tons	Sävypari
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (suositus)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Kielletty sävypari: sävyjen ja niiden IM3-tuotteiden on osuttava lähettimen päästökaistalle (300–2800 Hz).
+Arrêter l'émission	Pysäytä lähetys
+Serveur distant activé (écran déporté)	Etäpalvelin käytössä (etänäyttö)
+Serveur distant…	Etäpalvelin…
+Serveur distant	Etäpalvelin
+Serveur distant (écran déporté)	Etäpalvelin (etänäyttö)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Ota palvelin käyttöön: toinen PC tai älypuhelin voi näyttää ja ohjata ColibrinanoLinkiä
+Port TCP	TCP-portti
+Mot de passe (obligatoire)	Salasana (pakollinen)
+Sortie audio vers le poste (micro distant)	Äänilähtö radioon (etämikrofoni)
+(même sortie que le Test Émission de l'IMD3)	(sama lähtö kuin IMD3:n lähetystestissä)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Tämän PC:n IP-osoite (-osoitteet) syötettäväksi toiseen laitteeseen:
+Serveur arrêté	Palvelin pysäytetty
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lähiverkko: valitse toisessa PC:ssä lähde ”Etä-ColibrinanoLink” (SDR-Device > Vastaanottolähde) tämän PC:n IP-osoitteella ja samalla salasanalla. Ensimmäisellä käynnistyskerralla Windows pyytää sallimaan ColibrinanoLinkin palomuurissa: hyväksy yksityisille verkoille.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Etä-PTT kulkee HamRadioLinkin kautta (”Ohjaa” päällä); se vapautetaan, jos yhteys on hiljaa 1 s. Etämikrofoni toistetaan yllä valittuun äänilähtöön (radion USB-äänitulo).
+Un mot de passe est obligatoire pour activer le serveur.	Palvelimen käyttöönotto vaatii salasanan.
+Serveur distant désactivé	Etäpalvelin pois käytöstä
+Serveur distant activé	Etäpalvelin käytössä
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	Etä-ColibrinanoLink (etänäyttö: toinen PC toimii palvelimena)
+ColibrinanoLink distant (écran déporté)	Etä-ColibrinanoLink (etänäyttö)
+Adresse du PC serveur (IP ou nom)	Palvelin-PC:n osoite (IP tai nimi)
+Port TCP du serveur	Palvelimen TCP-portti
+Mot de passe du serveur	Palvelimen salasana
+Micro de ce PC (envoyé au poste pendant le PTT)	Tämän PC:n mikrofoni (lähetetään radioon PTT:n aikana)
+Micro par défaut de Windows (communications)	Windowsin oletusmikrofoni (viestintä)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	Aseman PC:ssä: Asetukset > Etäpalvelin (sama portti ja sama salasana). Ääni, spektri ja S-mittari tulevat palvelimelta; täällä tehdyt asetukset lähetetään sille.
+Distant	Etä
+Serveur	Palvelin
+non connecté	ei yhdistetty
+en attente	odottaa
+Serveur : 	Palvelin:
+Mot de passe refusé	Salasana hylätty
+Mot de passe non défini sur le serveur	Palvelimelle ei ole asetettu salasanaa
+Un autre client est déjà connecté	Toinen asiakas on jo yhdistetty
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT hylätty: HamRadioLink ei yhdistetty tai ”Ohjaa” pois päältä palvelimella
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Palvelin: äänilähtöä radioon ei ole valittu (Asetukset > Etäpalvelin), etämikrofonia ei välitetä
+Non disponible en mode distant (à faire sur le PC de la station)	Ei käytettävissä etätilassa (tee se aseman PC:ssä)
+PTT distant : émission demandée	Etä-PTT: lähetys pyydetty
+PTT distant : retour en réception	Etä-PTT: paluu vastaanottoon
+Distant : pas de liaison avec le serveur	Etä: ei yhteyttä palvelimeen
+Le port %.0f est déjà utilisé par un autre programme.	Portti %.0f on jo toisen ohjelman käytössä.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Käytetäänkö vapaata porttia %d? (aseta se myös toiseen laitteeseen)
+Choisissez un autre port dans la fenêtre Serveur distant.	Valitse toinen portti Etäpalvelin-ikkunassa.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	Etätilassa tämä asetus tehdään aseman PC:ssä (palvelimella).
+Affichage essentiel (fenêtre réduite aux commandes)	Olennainen näkymä (ikkuna pienennetty säätimiin)
+Son (débit de la liaison)	Ääni (yhteyden bittinopeus)
+Spectre et cascade : images par seconde	Spektri ja vesiputous: kuvaa sekunnissa
+Normal (non compressé, environ 400 kbit/s : réseau local)	Normaali (pakkaamaton, noin 400 kbit/s: lähiverkko)
+Économe (compressé, environ 100 kbit/s : Internet)	Säästävä (pakattu, noin 100 kbit/s: Internet)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Erittäin säästävä (pakattu, kaista 5 kHz, noin 50 kbit/s: hidas yhteys, 4G)
+Toutes (environ 30)	Kaikki (noin 30)
+8 (liaison lente)	8 (hidas yhteys)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	Aseman PC:ssä: Asetukset > Etäpalvelin (sama portti ja sama salasana). Ääni, spektri ja S-mittari tulevat palvelimelta; täällä tehdyt asetukset lähetetään sille. Yhteys on aina salattu (AES-256); Internetin kautta valitse ”Säästävä” tai ”Erittäin säästävä”.
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Internetin kautta: yhteys on aina salattu (AES-256, avain johdettu salasanasta). Ohjaa aseman PC:n reitittimessä yllä oleva TCP-portti tähän PC:hen; syötä toiseen laitteeseen reitittimen julkinen osoite (tai DynDNS / No-IP -nimi). Valitse pitkä salasana (vähintään 12 merkkiä) ja asiakaspäässä ääni ”Säästävä” tai ”Erittäin säästävä”.
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	ColibrinanoLink-palvelin liian vanha tai salaus ei käytettävissä
+Choix Serveur distant / Client…	Etäpalvelimen / asiakkaan valinta…
+Choix Serveur distant / Client	Etäpalvelimen / asiakkaan valinta
+Client (ce PC affiche un ColibrinanoLink distant)	Asiakas (tämä PC näyttää etä-ColibrinanoLinkin)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Asiakkaan aktivointi: tämä PC näyttää ja ohjaa toisen PC:n (palvelimen) ColibrinanoLinkiä
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Asiakkaan mikrofoni, äänen nopeus ja kuvaa sekunnissa: SDR-Device > Vastaanottolähde. ”Asiakkaan aktivointi” -valinnan poistaminen palauttaa aiemmin käytetyn paikallisen vastaanottimen.
+Indiquez l'adresse du PC serveur pour activer le client.	Anna palvelin-PC:n osoite asiakkaan käyttöönottoa varten.
+Client activé : affichage du ColibrinanoLink distant	Asiakas käytössä: näytetään etä-ColibrinanoLink
+Client désactivé : retour au récepteur local	Asiakas pois käytöstä: paluu paikalliseen vastaanottimeen
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lähiverkko: valitse toisessa PC:ssä ”Asiakkaan aktivointi” tässä samassa ikkunassa (tai SDR-Device > Vastaanottolähde > ”Etä-ColibrinanoLink”) tämän PC:n IP-osoitteella ja samalla salasanalla. Ensimmäisellä käynnistyskerralla Windows pyytää sallimaan ColibrinanoLinkin palomuurissa: hyväksy yksityisille verkoille.
+Rechercher les adresses IP du réseau local	Etsi lähiverkon IP-osoitteet
+port %d ouvert : serveur ColibrinanoLink probable	portti %d auki: todennäköisesti ColibrinanoLink-palvelin
+ce PC	tämä PC
+passerelle (box / routeur)	yhdyskäytävä (reititin)
+groupe 	ryhmä
+ne répond pas au ping (pare-feu)	ei vastaa pingiin (palomuuri)
+adresse MAC privée (smartphone, tablette ?)	yksityinen MAC-osoite (älypuhelin, tabletti?)
+Arrêter la recherche	Pysäytä haku
+Relancer la recherche	Hae uudelleen
+(sans nom)	(nimetön)
+Aucun réseau local trouvé (carte réseau active ?)	Lähiverkkoa ei löytynyt (onko verkkokortti käytössä?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Haku pysäytetty: %d laite(tta) löytyi %d kokeillusta osoitteesta.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Haku valmis: %d laite(tta) löytyi %d osoitteesta.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Haetaan: %d / %d osoitetta, %d laite(tta) löytyi…
+Recherche des appareils du réseau local	Lähiverkon laitteiden haku
+Adresse IP	IP-osoite
+Nom	Nimi
+Détail	Tiedot
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Napsauta laitetta asettaaksesi sen IP-osoitteen ruutuun ”Palvelin-PC:n osoite”. Aseman PC:ssä palvelimen portti on yleensä auki, jos sen etäpalvelin on käytössä.
+VMware (carte réseau virtuelle)	VMware (virtuaalinen verkkokortti)
+Hyper-V (carte réseau virtuelle)	Hyper-V (virtuaalinen verkkokortti)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Asiakas käytössä: tämä PC näyttää etä-ColibrinanoLinkin, vastaanotinta ei vaihdeta täällä. Palataksesi paikalliseen vastaanottimeen poista valinta ”Asiakkaan aktivointi” kohdasta Asetukset > Etäpalvelimen / asiakkaan valinta.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	”Asiakkaan aktivointi” -valinnan poistaminen palauttaa aiemmin käytetyn paikallisen vastaanottimen. Sama asetus kuin SDR-Device > Vastaanottolähde > ”Etä-ColibrinanoLink”.
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Etä-ColibrinanoLink (etänäyttö): tämän lähteen valinta avaa kohdan Asetukset > Etäpalvelimen / asiakkaan valinta (palvelimen osoite, salasana, mikrofoni, ääni), jossa koko asiakas säädetään.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lähiverkko: valitse toisessa PC:ssä ”Asiakkaan aktivointi” tässä samassa ikkunassa tämän PC:n IP-osoitteella ja samalla salasanalla. Ensimmäisellä käynnistyskerralla Windows pyytää sallimaan ColibrinanoLinkin palomuurissa: hyväksy yksityisille verkoille.

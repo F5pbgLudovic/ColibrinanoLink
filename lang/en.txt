@@ -626,3 +626,37 @@ Toutes (environ 30)	All (about 30)
 Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	On the station PC: Options > Remote server (same port and same password). Sound, spectrum and S-meter come from the server; settings made here are sent to it. The link is always encrypted (AES-256); over the Internet, choose « Economy » or « High economy ».
 Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Over the Internet: the link is always encrypted (AES-256, key derived from the password). On the station PC's router, forward the TCP port above to this PC; on the other device, enter the router's public address (or a DynDNS / No-IP name). Choose a long password (12 characters or more) and, on the client, the « Economy » or « High economy » sound.
 Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	ColibrinanoLink server too old or encryption unavailable
+Choix Serveur distant / Client…	Remote server / Client choice…
+Choix Serveur distant / Client	Remote server / Client choice
+Client (ce PC affiche un ColibrinanoLink distant)	Client (this PC shows a remote ColibrinanoLink)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Client activation: this PC shows and controls the ColibrinanoLink of another PC (the server)
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Client microphone, sound rate and frames per second: SDR-Device > Reception source. Unticking “Client activation” returns to the local receiver used before.
+Indiquez l'adresse du PC serveur pour activer le client.	Enter the server PC address to enable the client.
+Client activé : affichage du ColibrinanoLink distant	Client enabled: showing the remote ColibrinanoLink
+Client désactivé : retour au récepteur local	Client disabled: back to the local receiver
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Local network: on the other PC, tick “Client activation” in this same window (or SDR-Device > Reception source > “Remote ColibrinanoLink”) with this PC's IP address and the same password. On first launch, Windows asks to allow ColibrinanoLink through the firewall: accept for private networks.
+Rechercher les adresses IP du réseau local	Search the local network IP addresses
+port %d ouvert : serveur ColibrinanoLink probable	port %d open: probably a ColibrinanoLink server
+ce PC	this PC
+passerelle (box / routeur)	gateway (router)
+groupe 	group 
+ne répond pas au ping (pare-feu)	no ping reply (firewall)
+adresse MAC privée (smartphone, tablette ?)	private MAC address (smartphone, tablet?)
+Arrêter la recherche	Stop the search
+Relancer la recherche	Search again
+(sans nom)	(no name)
+Aucun réseau local trouvé (carte réseau active ?)	No local network found (network adapter enabled?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Search stopped: %d device(s) found among %d addresses tried.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Search finished: %d device(s) found among %d addresses.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Searching: %d / %d addresses, %d device(s) found…
+Recherche des appareils du réseau local	Local network device search
+Adresse IP	IP address
+Nom	Name
+Détail	Details
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Click a device to put its IP address in the “Server PC address” box. The station PC usually shows the server port open, if its remote server is enabled.
+VMware (carte réseau virtuelle)	VMware (virtual network adapter)
+Hyper-V (carte réseau virtuelle)	Hyper-V (virtual network adapter)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Client enabled: this PC shows the remote ColibrinanoLink, the receiver cannot be changed here. To go back to a local receiver, untick “Client activation” in Options > Remote server / Client choice.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Unticking “Client activation” returns to the local receiver used before. Same setting as SDR-Device > Reception source > “Remote ColibrinanoLink”.
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Remote ColibrinanoLink (remote display): choosing this source opens Options > Remote server / Client choice (server address, password, microphone, sound), where the whole client is set.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Local network: on the other PC, tick “Client activation” in this same window with this PC's IP address and the same password. On first launch, Windows asks to allow ColibrinanoLink through the firewall: accept for private networks.

@@ -535,3 +535,145 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+Test Réception	Priėmimo testas
+Test Émission	Siuntimo testas
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Siuntimo testas: ColibrinanoLink generuoja dviejų tonų signalą, siunčiamą į radiją (PTT arba VOX), ir rakte matuoja siųstuvo IMD3. Rekomenduojama ekvivalentinė apkrova ir sumažinta galia. Sugeneruotam dviejų tonų signalui reikia USB arba LSB režimo. Matavimo metu nekeiskite nei dažnio, nei FFT dydžio.
+Émission	Siuntimas
+Résultat de l'IMD3	IMD3 rezultatas
+Avec le deux tons généré	Su sugeneruotais dviem tonais
+Sur le signal reçu seulement (sans émettre)	Tik priimtame signale (be siuntimo)
+Émission du deux tons	Dviejų tonų siuntimas
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (sprendžia radijas)
+Sortie audio vers le poste	Garso išvestis į radiją
+(choisir la sortie vers le poste)	(pasirinkite išvestį į radiją)
+Ton 1	Tonas 1
+Ton 2	Tonas 2
+Niveau de chaque ton	Kiekvieno tono lygis
+Durée maximale d'émission	Didžiausia siuntimo trukmė
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Raktas bazinėje juostoje: siųstuvo dažniu, be IF poslinkio (atkuriama po testo)
+Mesure	Matavimas
+Générer le deux tons	Generuoti du tonus
+Arrêter le deux tons	Stabdyti du tonus
+Démarrez la réception (Start) avant le test.	Prieš testą paleiskite priėmimą (Start).
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Pasirinkite garso išvestį, prijungtą prie radijo įvesties (USB, linijinė ar mikrofono).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Netinkami tonai: tonas 1 ne mažiau kaip 50 Hz, tonas 2 bent 200 Hz aukštesnis, ne daugiau kaip 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink turi būti prijungta, o „Valdyti radiją“ įjungta. Kitu atveju pasirinkite VOX.
+Le poste émet déjà.	Radijas jau siunčia.
+Émission annulée.	Siuntimas atšauktas.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink tuoj SIUS dviejų tonų signalą per radiją (PTT arba VOX).\n\nPatikrinkite: ekvivalentinė apkrova (arba šiam dažniui suderinta antena), sumažinta galia, garso išvestis prijungta prie radijo įvesties, atsargus lygis, USB arba LSB režimas.\n\nSiųsti dabar?
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Radijas nepereina į siuntimą (patikrinkite HamRadioLink ir CAT ryšį).
+Émission arrêtée : durée maximale atteinte.	Siuntimas sustabdytas: pasiekta didžiausia trukmė.
+Mesure arrêtée (durée maximale d'émission).	Matavimas sustabdytas (didžiausia siuntimo trukmė).
+Le poste est repassé en réception : test arrêté.	Radijas grįžo į priėmimą: testas sustabdytas.
+Mesure arrêtée (le poste a quitté l'émission).	Matavimas sustabdytas (radijas nutraukė siuntimą).
+PTT demandé, attente de l'émission du poste…	PTT užklaustas, laukiama, kol radijas pradės siųsti…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● SIUNČIAMA du tonai %.0f + %.0f Hz (%s), automatinis sustabdymas po %d s
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Matuojamas priimtas signalas, raktas bazinėje juostoje.
+Pas d'émission.	Nesiunčiama.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Raktas bazinėje juostoje (be IF poslinkio), atkuriama testo pabaigoje.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Sugeneruotam dviejų tonų signalui reikia USB arba LSB režimo (pakeiskite radijo arba priėmimo režimą).
+Sortie audio vers le poste : 	Garso išvestis į radiją: 
+Bande latérale émise	Siunčiama šoninė juosta
+Automatique (mode du poste)	Automatiškai (radijo režimas)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Sugeneruotiems dviem tonams reikia USB arba LSB: pasirinkite siunčiamą šoninę juostą (radijo režimas nėra nei USB, nei LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Tonai rasti ties %.3f ir %.3f kHz (tikėtasi: %.3f ir %.3f kHz): matavimas perderintas pagal matomus tonus.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	Du tonai nerasti nurodytais dažniais (per žemas lygis). Stipriausia smailė matoma ties %.3f kHz.
+Couple de tons	Tonų pora
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (rekomenduojama)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Neleistina tonų pora: tonai ir jų IM3 produktai turi patekti į siųstuvo pralaidumo juostą (nuo 300 iki 2800 Hz).
+Arrêter l'émission	Stabdyti siuntimą
+Serveur distant activé (écran déporté)	Nuotolinis serveris įjungtas (nuotolinis ekranas)
+Serveur distant…	Nuotolinis serveris…
+Serveur distant	Nuotolinis serveris
+Serveur distant (écran déporté)	Nuotolinis serveris (nuotolinis ekranas)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Įjungti serverį: kitas kompiuteris ar išmanusis telefonas gali rodyti ir valdyti ColibrinanoLink
+Port TCP	TCP prievadas
+Mot de passe (obligatoire)	Slaptažodis (privalomas)
+Sortie audio vers le poste (micro distant)	Garso išvestis į radiją (nuotolinis mikrofonas)
+(même sortie que le Test Émission de l'IMD3)	(ta pati išvestis kaip IMD3 siuntimo teste)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Šio kompiuterio IP adresas (-ai), kurį reikia įvesti kitame įrenginyje: 
+Serveur arrêté	Serveris sustabdytas
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Vietinis tinklas: kitame kompiuteryje pasirinkite šaltinį „Nuotolinis ColibrinanoLink“ (SDR-Device > Priėmimo šaltinis) su šio kompiuterio IP adresu ir tuo pačiu slaptažodžiu. Pirmą kartą paleidus, Windows paprašys leisti ColibrinanoLink per užkardą: sutikite privatiems tinklams.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Nuotolinis PTT veikia per HamRadioLink („Valdyti“ įjungta); jis atleidžiamas, jei ryšys nutyla 1 s. Nuotolinis mikrofonas grojamas per aukščiau pasirinktą garso išvestį (radijo USB garso įvestį).
+Un mot de passe est obligatoire pour activer le serveur.	Norint įjungti serverį, būtinas slaptažodis.
+Serveur distant désactivé	Nuotolinis serveris išjungtas
+Serveur distant activé	Nuotolinis serveris įjungtas
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	Nuotolinis ColibrinanoLink (nuotolinis ekranas: serveris yra kitas kompiuteris)
+ColibrinanoLink distant (écran déporté)	Nuotolinis ColibrinanoLink (nuotolinis ekranas)
+Adresse du PC serveur (IP ou nom)	Serverio kompiuterio adresas (IP arba vardas)
+Port TCP du serveur	Serverio TCP prievadas
+Mot de passe du serveur	Serverio slaptažodis
+Micro de ce PC (envoyé au poste pendant le PTT)	Šio kompiuterio mikrofonas (siunčiamas į radiją per PTT)
+Micro par défaut de Windows (communications)	Numatytasis Windows mikrofonas (ryšiai)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	Stoties kompiuteryje: Parinktys > Nuotolinis serveris (tas pats prievadas ir tas pats slaptažodis). Garsas, spektras ir S-metras gaunami iš serverio; čia pakeisti nustatymai siunčiami jam.
+Distant	Nuotolinis
+Serveur	Serveris
+non connecté	neprijungta
+en attente	laukiama
+Serveur : 	Serveris: 
+Mot de passe refusé	Slaptažodis atmestas
+Mot de passe non défini sur le serveur	Serveryje slaptažodis nenustatytas
+Un autre client est déjà connecté	Kitas klientas jau prijungtas
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT atmestas: HamRadioLink neprijungta arba „Valdyti“ serveryje išjungta
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Serveris: nepasirinkta garso išvestis į radiją (Parinktys > Nuotolinis serveris), nuotolinis mikrofonas neperduodamas
+Non disponible en mode distant (à faire sur le PC de la station)	Neprieinama nuotoliniu režimu (atlikite stoties kompiuteryje)
+PTT distant : émission demandée	Nuotolinis PTT: paprašyta siuntimo
+PTT distant : retour en réception	Nuotolinis PTT: grįžta į priėmimą
+Distant : pas de liaison avec le serveur	Nuotolinis: nėra ryšio su serveriu
+Le port %.0f est déjà utilisé par un autre programme.	Prievadą %.0f jau naudoja kita programa.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Naudoti laisvą prievadą %d? (nustatykite jį ir kitame įrenginyje)
+Choisissez un autre port dans la fenêtre Serveur distant.	Pasirinkite kitą prievadą lange Nuotolinis serveris.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	Nuotoliniu režimu šis nustatymas atliekamas stoties kompiuteryje (serveryje).
+Affichage essentiel (fenêtre réduite aux commandes)	Esminis vaizdas (langas sumažintas iki valdiklių)
+Son (débit de la liaison)	Garsas (ryšio sparta)
+Spectre et cascade : images par seconde	Spektras ir krioklys: kadrai per sekundę
+Normal (non compressé, environ 400 kbit/s : réseau local)	Įprastas (nesuglaudintas, apie 400 kbit/s: vietinis tinklas)
+Économe (compressé, environ 100 kbit/s : Internet)	Taupus (suglaudintas, apie 100 kbit/s: internetas)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Labai taupus (suglaudintas, 5 kHz juosta, apie 50 kbit/s: lėtas ryšys, 4G)
+Toutes (environ 30)	Visi (apie 30)
+8 (liaison lente)	8 (lėtas ryšys)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	Stoties kompiuteryje: Parinktys > Nuotolinis serveris (tas pats prievadas ir tas pats slaptažodis). Garsas, spektras ir S-metras gaunami iš serverio; čia atlikti nustatymai siunčiami jam. Ryšys visada šifruojamas (AES-256); per internetą pasirinkite „Taupus“ arba „Labai taupus“.
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Per internetą: ryšys visada šifruojamas (AES-256, raktas gaunamas iš slaptažodžio). Stoties kompiuterio maršrutizatoriuje peradresuokite aukščiau nurodytą TCP prievadą į šį kompiuterį; kitame įrenginyje įveskite viešąjį maršrutizatoriaus adresą (arba DynDNS / No-IP vardą). Pasirinkite ilgą slaptažodį (12 ar daugiau simbolių), o kliento pusėje – garsą „Taupus“ arba „Labai taupus“.
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	ColibrinanoLink serveris per senas arba šifravimas neprieinamas
+Choix Serveur distant / Client…	Nuotolinio serverio / kliento pasirinkimas…
+Choix Serveur distant / Client	Nuotolinio serverio / kliento pasirinkimas
+Client (ce PC affiche un ColibrinanoLink distant)	Klientas (šis kompiuteris rodo nuotolinį ColibrinanoLink)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Kliento aktyvavimas: šis kompiuteris rodo ir valdo kito kompiuterio (serverio) ColibrinanoLink
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Kliento mikrofonas, garso sparta ir kadrai per sekundę: SDR-Device > Priėmimo šaltinis. Nuėmus žymę „Kliento aktyvavimas“, grįžtama prie anksčiau naudoto vietinio imtuvo.
+Indiquez l'adresse du PC serveur pour activer le client.	Norėdami įjungti klientą, nurodykite serverio kompiuterio adresą.
+Client activé : affichage du ColibrinanoLink distant	Klientas įjungtas: rodomas nuotolinis ColibrinanoLink
+Client désactivé : retour au récepteur local	Klientas išjungtas: grįžta prie vietinio imtuvo
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Vietinis tinklas: kitame kompiuteryje pažymėkite „Kliento aktyvavimas“ šiame pačiame lange (arba SDR-Device > Priėmimo šaltinis > „Nuotolinis ColibrinanoLink“) su šio kompiuterio IP adresu ir tuo pačiu slaptažodžiu. Pirmą kartą paleidus, Windows paprašys leisti ColibrinanoLink per užkardą: sutikite privatiems tinklams.
+Rechercher les adresses IP du réseau local	Ieškoti vietinio tinklo IP adresų
+port %d ouvert : serveur ColibrinanoLink probable	prievadas %d atviras: tikriausiai ColibrinanoLink serveris
+ce PC	šis kompiuteris
+passerelle (box / routeur)	šliuzas (maršrutizatorius)
+groupe 	grupė 
+ne répond pas au ping (pare-feu)	neatsako į ping (užkarda)
+adresse MAC privée (smartphone, tablette ?)	privatus MAC adresas (išmanusis telefonas, planšetė?)
+Arrêter la recherche	Stabdyti paiešką
+Relancer la recherche	Ieškoti iš naujo
+(sans nom)	(be vardo)
+Aucun réseau local trouvé (carte réseau active ?)	Vietinis tinklas nerastas (ar tinklo plokštė įjungta?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Paieška sustabdyta: rasta įrenginių – %d iš %d išbandytų adresų.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Paieška baigta: rasta įrenginių – %d iš %d adresų.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Ieškoma: %d / %d adresų, rasta įrenginių – %d…
+Recherche des appareils du réseau local	Vietinio tinklo įrenginių paieška
+Adresse IP	IP adresas
+Nom	Vardas
+Détail	Išsamiau
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Spustelėkite įrenginį, kad jo IP adresas būtų įrašytas į laukelį „Serverio kompiuterio adresas“. Stoties kompiuteryje serverio prievadas dažnai būna atviras, jei jo nuotolinis serveris įjungtas.
+VMware (carte réseau virtuelle)	VMware (virtuali tinklo plokštė)
+Hyper-V (carte réseau virtuelle)	Hyper-V (virtuali tinklo plokštė)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klientas įjungtas: šis kompiuteris rodo nuotolinį ColibrinanoLink, imtuvo čia pakeisti negalima. Norėdami grįžti prie vietinio imtuvo, nuimkite žymę „Kliento aktyvavimas“ skiltyje Parinktys > Nuotolinio serverio / kliento pasirinkimas.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Nuėmus žymę „Kliento aktyvavimas“, grįžtama prie anksčiau naudoto vietinio imtuvo. Tas pats nustatymas kaip SDR-Device > Priėmimo šaltinis > „Nuotolinis ColibrinanoLink“.
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Nuotolinis ColibrinanoLink (nuotolinis ekranas): pasirinkus šį šaltinį atidaroma Parinktys > Nuotolinio serverio / kliento pasirinkimas (serverio adresas, slaptažodis, mikrofonas, garsas), kur nustatomas visas klientas.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Vietinis tinklas: kitame kompiuteryje pažymėkite „Kliento aktyvavimas“ šiame pačiame lange su šio kompiuterio IP adresu ir tuo pačiu slaptažodžiu. Pirmą kartą paleidus, Windows paprašys leisti ColibrinanoLink per užkardą: sutikite privatiems tinklams.

@@ -524,3 +524,145 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Test Réception	Modtagetest
+Test Émission	Sendetest
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Sendetest: ColibrinanoLink genererer et totonesignal, der sendes til transceiveren (PTT eller VOX), og måler senderens IMD3 med donglen. Dummy load og reduceret effekt anbefales. Det genererede totonesignal kræver USB- eller LSB-mode. Under målingen må hverken frekvensen eller FFT-størrelsen ændres.
+Émission	Sending
+Résultat de l'IMD3	IMD3-resultat
+Avec le deux tons généré	Med den genererede totone
+Sur le signal reçu seulement (sans émettre)	Kun på det modtagne signal (uden at sende)
+Émission du deux tons	Udsendelse af totone
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (transceiveren bestemmer)
+Sortie audio vers le poste	Lydudgang til transceiveren
+(choisir la sortie vers le poste)	(vælg udgangen til transceiveren)
+Ton 1	Tone 1
+Ton 2	Tone 2
+Niveau de chaque ton	Niveau for hver tone
+Durée maximale d'émission	Maksimal sendetid
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Dongle i basisbånd: på senderens frekvens, uden MF-forskydning (gendannes efter testen)
+Mesure	Måling
+Générer le deux tons	Generér totone
+Arrêter le deux tons	Stop totone
+Démarrez la réception (Start) avant le test.	Start modtagelsen (Start) før testen.
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Vælg den lydudgang, der er forbundet til transceiverens indgang (USB, line eller mikrofon).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Ugyldige toner: tone 1 mindst 50 Hz, tone 2 mindst 200 Hz højere, højst 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink skal være forbundet med «Styr transceiveren» aktiv. Ellers vælg VOX.
+Le poste émet déjà.	Transceiveren sender allerede.
+Émission annulée.	Sending annulleret.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink vil SENDE et totonesignal gennem transceiveren (PTT eller VOX).\n\nKontrollér: dummy load (eller en antenne tilpasset denne frekvens), reduceret effekt, lydudgang forbundet til transceiverens indgang, forsigtigt niveau, USB- eller LSB-mode.\n\nSend nu?
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Transceiveren går ikke på sending (kontrollér HamRadioLink og CAT-forbindelsen).
+Émission arrêtée : durée maximale atteinte.	Sending stoppet: maksimal varighed nået.
+Mesure arrêtée (durée maximale d'émission).	Måling stoppet (maksimal sendetid).
+Le poste est repassé en réception : test arrêté.	Transceiveren er gået tilbage til modtagelse: test stoppet.
+Mesure arrêtée (le poste a quitté l'émission).	Måling stoppet (transceiveren har forladt sending).
+PTT demandé, attente de l'émission du poste…	PTT anmodet, venter på at transceiveren sender…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● SENDER totone %.0f + %.0f Hz (%s), automatisk stop om %d s
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Måling af det modtagne signal, dongle i basisbånd.
+Pas d'émission.	Sender ikke.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Dongle i basisbånd (uden MF-forskydning), gendannes ved testens afslutning.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Den genererede totone kræver USB- eller LSB-mode (skift transceiverens eller modtagelsens mode).
+Sortie audio vers le poste : 	Lydudgang til transceiveren: 
+Bande latérale émise	Udsendt sidebånd
+Automatique (mode du poste)	Automatisk (transceiverens mode)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Den genererede totone kræver USB eller LSB: vælg det udsendte sidebånd (transceiverens mode er hverken USB eller LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Toner fundet ved %.3f og %.3f kHz (forventet: %.3f og %.3f kHz): måling justeret efter de fundne toner.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	De to toner blev ikke fundet ved de angivne frekvenser (for lavt niveau). Stærkeste top set ved %.3f kHz.
+Couple de tons	Tonepar
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (anbefalet)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Ugyldigt tonepar: tonerne og deres IM3-produkter skal ligge inden for senderens pasbånd (300 til 2800 Hz).
+Arrêter l'émission	Stop sendingen
+Serveur distant activé (écran déporté)	Fjernserver aktiveret (fjernskærm)
+Serveur distant…	Fjernserver…
+Serveur distant	Fjernserver
+Serveur distant (écran déporté)	Fjernserver (fjernskærm)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Aktivér serveren: en anden pc eller en smartphone kan vise og styre ColibrinanoLink
+Port TCP	TCP-port
+Mot de passe (obligatoire)	Adgangskode (påkrævet)
+Sortie audio vers le poste (micro distant)	Lydudgang til transceiveren (fjernmikrofon)
+(même sortie que le Test Émission de l'IMD3)	(samme udgang som IMD3-sendetesten)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	IP-adresse(r) for denne pc, der skal indtastes på den anden enhed: 
+Serveur arrêté	Server stoppet
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalt netværk: på den anden pc vælges kilden «Fjern-ColibrinanoLink» (SDR-Device > Modtagekilde) med denne pc's IP-adresse og samme adgangskode. Ved første start beder Windows om at tillade ColibrinanoLink i firewallen: acceptér for private netværk.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Fjern-PTT går gennem HamRadioLink («Styr transceiveren» aktiv); den slippes, hvis forbindelsen er tavs i 1 s. Fjernmikrofonen afspilles på lydudgangen valgt ovenfor (transceiverens USB-lydindgang).
+Un mot de passe est obligatoire pour activer le serveur.	En adgangskode er påkrævet for at aktivere serveren.
+Serveur distant désactivé	Fjernserver deaktiveret
+Serveur distant activé	Fjernserver aktiveret
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	Fjern-ColibrinanoLink (fjernskærm: en anden pc er server)
+ColibrinanoLink distant (écran déporté)	Fjern-ColibrinanoLink (fjernskærm)
+Adresse du PC serveur (IP ou nom)	Serverpc'ens adresse (IP eller navn)
+Port TCP du serveur	Serverens TCP-port
+Mot de passe du serveur	Serverens adgangskode
+Micro de ce PC (envoyé au poste pendant le PTT)	Denne pc's mikrofon (sendes til transceiveren under PTT)
+Micro par défaut de Windows (communications)	Windows' standardmikrofon (kommunikation)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	På stationens pc: Options > Fjernserver (samme port og samme adgangskode). Lyd, spektrum og S-meter kommer fra serveren; indstillinger ændret her sendes til den.
+Distant	Fjern
+Serveur	Server
+non connecté	ikke forbundet
+en attente	venter
+Serveur : 	Server: 
+Mot de passe refusé	Adgangskode afvist
+Mot de passe non défini sur le serveur	Ingen adgangskode angivet på serveren
+Un autre client est déjà connecté	En anden klient er allerede forbundet
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT afvist: HamRadioLink ikke forbundet eller «Styr transceiveren» slået fra på serveren
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Server: ingen lydudgang til transceiveren er valgt (Options > Fjernserver), fjernmikrofonen overføres ikke
+Non disponible en mode distant (à faire sur le PC de la station)	Ikke tilgængelig i fjerntilstand (gøres på stationens pc)
+PTT distant : émission demandée	Fjern-PTT: sending anmodet
+PTT distant : retour en réception	Fjern-PTT: tilbage til modtagelse
+Distant : pas de liaison avec le serveur	Fjern: ingen forbindelse til serveren
+Le port %.0f est déjà utilisé par un autre programme.	Port %.0f bruges allerede af et andet program.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Brug den ledige port %d? (indstil den også på den anden enhed)
+Choisissez un autre port dans la fenêtre Serveur distant.	Vælg en anden port i vinduet Fjernserver.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	I fjerntilstand foretages denne indstilling på stationens pc (serveren).
+Affichage essentiel (fenêtre réduite aux commandes)	Kompakt visning (vinduet reduceret til betjeningselementerne)
+Son (débit de la liaison)	Lyd (forbindelsens bithastighed)
+Spectre et cascade : images par seconde	Spektrum og waterfall: billeder pr. sekund
+Normal (non compressé, environ 400 kbit/s : réseau local)	Normal (ukomprimeret, ca. 400 kbit/s: lokalt netværk)
+Économe (compressé, environ 100 kbit/s : Internet)	Sparsom (komprimeret, ca. 100 kbit/s: internet)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Meget sparsom (komprimeret, 5 kHz-bånd, ca. 50 kbit/s: langsom forbindelse, 4G)
+Toutes (environ 30)	Alle (ca. 30)
+8 (liaison lente)	8 (langsom forbindelse)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	På stationens pc: Options > Fjernserver (samme port og samme adgangskode). Lyd, spektrum og S-meter kommer fra serveren; indstillinger foretaget her sendes til den. Forbindelsen er altid krypteret (AES-256); via internettet vælges «Sparsom» eller «Meget sparsom».
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Via internettet: forbindelsen er altid krypteret (AES-256, nøgle afledt af adgangskoden). På routeren ved stationens pc videresendes TCP-porten ovenfor til denne pc; på den anden enhed indtastes routerens offentlige adresse (eller et DynDNS- / No-IP-navn). Vælg en lang adgangskode (12 tegn eller flere) og på klientsiden lyden «Sparsom» eller «Meget sparsom».
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	ColibrinanoLink-server for gammel eller kryptering ikke tilgængelig
+Choix Serveur distant / Client…	Valg af fjernserver / klient…
+Choix Serveur distant / Client	Valg af fjernserver / klient
+Client (ce PC affiche un ColibrinanoLink distant)	Klient (denne pc viser en fjern-ColibrinanoLink)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Klientaktivering: denne pc viser og styrer ColibrinanoLink på en anden pc (serveren)
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Klientens mikrofon, lydhastighed og billeder pr. sekund: SDR-Device > Modtagekilde. Fjernes fluebenet ved «Klientaktivering», genoptages den lokale modtager, der blev brugt før.
+Indiquez l'adresse du PC serveur pour activer le client.	Angiv serverpc'ens adresse for at aktivere klienten.
+Client activé : affichage du ColibrinanoLink distant	Klient aktiveret: viser fjern-ColibrinanoLink
+Client désactivé : retour au récepteur local	Klient deaktiveret: tilbage til den lokale modtager
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalt netværk: på den anden pc sættes flueben ved «Klientaktivering» i dette samme vindue (eller SDR-Device > Modtagekilde > «Fjern-ColibrinanoLink») med denne pc's IP-adresse og samme adgangskode. Ved første start beder Windows om at tillade ColibrinanoLink i firewallen: acceptér for private netværk.
+Rechercher les adresses IP du réseau local	Søg efter IP-adresser på det lokale netværk
+port %d ouvert : serveur ColibrinanoLink probable	port %d åben: sandsynligvis en ColibrinanoLink-server
+ce PC	denne pc
+passerelle (box / routeur)	gateway (router)
+groupe 	gruppe 
+ne répond pas au ping (pare-feu)	svarer ikke på ping (firewall)
+adresse MAC privée (smartphone, tablette ?)	privat MAC-adresse (smartphone, tablet?)
+Arrêter la recherche	Stop søgningen
+Relancer la recherche	Søg igen
+(sans nom)	(uden navn)
+Aucun réseau local trouvé (carte réseau active ?)	Intet lokalt netværk fundet (netværkskort aktivt?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Søgning stoppet: %d enhed(er) fundet blandt %d afprøvede adresser.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Søgning afsluttet: %d enhed(er) fundet blandt %d adresser.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Søger: %d / %d adresser, %d enhed(er) fundet…
+Recherche des appareils du réseau local	Søgning efter enheder på det lokale netværk
+Adresse IP	IP-adresse
+Nom	Navn
+Détail	Detaljer
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Klik på en enhed for at sætte dens IP-adresse i feltet «Serverpc'ens adresse». Stationens pc har ofte serverporten åben, hvis dens fjernserver er aktiveret.
+VMware (carte réseau virtuelle)	VMware (virtuelt netværkskort)
+Hyper-V (carte réseau virtuelle)	Hyper-V (virtuelt netværkskort)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klient aktiveret: denne pc viser fjern-ColibrinanoLink, modtageren kan ikke ændres her. For at vende tilbage til en lokal modtager fjernes fluebenet ved «Klientaktivering» i Options > Valg af fjernserver / klient.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Fjernes fluebenet ved «Klientaktivering», genoptages den lokale modtager, der blev brugt før. Samme indstilling som SDR-Device > Modtagekilde > «Fjern-ColibrinanoLink».
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Fjern-ColibrinanoLink (fjernskærm): valg af denne kilde åbner Options > Valg af fjernserver / klient (serveradresse, adgangskode, mikrofon, lyd), hvor hele klienten indstilles.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalt netværk: på den anden pc sættes flueben ved «Klientaktivering» i dette samme vindue med denne pc's IP-adresse og samme adgangskode. Ved første start beder Windows om at tillade ColibrinanoLink i firewallen: acceptér for private netværk.
+Violet	Lilla
+Niveau %d	Niveau %d

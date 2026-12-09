@@ -536,3 +536,143 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Test Réception	Vételi teszt
+Test Émission	Adásteszt
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Adásteszt: a ColibrinanoLink kéthangú jelet állít elő, amelyet az adóvevőre küld (PTT vagy VOX), és a kulcson méri az adó IMD3 értékét. Műterhelés és csökkentett teljesítmény ajánlott. Az előállított kéthangú jelhez USB vagy LSB mód szükséges. Mérés közben ne változtassa a frekvenciát és az FFT méretét.
+Émission	Adás
+Résultat de l'IMD3	IMD3 eredmény
+Avec le deux tons généré	Az előállított két hanggal
+Sur le signal reçu seulement (sans émettre)	Csak a vett jelen (adás nélkül)
+Émission du deux tons	Kéthangú adás
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (az adóvevő dönt)
+Sortie audio vers le poste	Hangkimenet az adóvevő felé
+(choisir la sortie vers le poste)	(válassza ki az adóvevő felé menő kimenetet)
+Ton 1	1. hang
+Ton 2	2. hang
+Niveau de chaque ton	Hangonkénti szint
+Durée maximale d'émission	Maximális adásidő
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Kulcs alapsávban: az adó frekvenciáján, KF-eltolás nélkül (a teszt után visszaáll)
+Mesure	Mérés
+Générer le deux tons	Két hang előállítása
+Arrêter le deux tons	Két hang leállítása
+Démarrez la réception (Start) avant le test.	Indítsa el a vételt (Start) a teszt előtt.
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Válassza ki az adóvevő bemenetére kötött hangkimenetet (USB, vonal vagy mikrofon).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Hibás hangok: 1. hang legalább 50 Hz, 2. hang legalább 200 Hz-cel magasabb, legfeljebb 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: a HamRadioLinknek csatlakoztatva kell lennie, bekapcsolt „Adóvevő vezérlése” mellett. Különben válassza a VOX-ot.
+Le poste émet déjà.	Az adóvevő már ad.
+Émission annulée.	Adás megszakítva.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	A ColibrinanoLink kéthangú jelet fog ADNI az adóvevőn keresztül (PTT vagy VOX).\n\nEllenőrizze: műterhelés (vagy erre a frekvenciára illesztett antenna), csökkentett teljesítmény, az adóvevő bemenetére kötött hangkimenet, óvatos szint, USB vagy LSB mód.\n\nAdás most?
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Az adóvevő nem vált adásra (ellenőrizze a HamRadioLinket és a CAT kapcsolatot).
+Émission arrêtée : durée maximale atteinte.	Adás leállítva: elérte a maximális időt.
+Mesure arrêtée (durée maximale d'émission).	Mérés leállítva (maximális adásidő).
+Le poste est repassé en réception : test arrêté.	Az adóvevő visszaállt vételre: teszt leállítva.
+Mesure arrêtée (le poste a quitté l'émission).	Mérés leállítva (az adóvevő kilépett az adásból).
+PTT demandé, attente de l'émission du poste…	PTT kérve, várakozás az adóvevő adására…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● ADÁS két hang %.0f + %.0f Hz (%s), automatikus leállás %d s múlva
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	A vett jel mérése, kulcs alapsávban.
+Pas d'émission.	Nincs adás.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Kulcs alapsávban (KF-eltolás nélkül), a teszt végén visszaáll.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Az előállított kéthangú jelhez USB vagy LSB mód szükséges (változtassa meg az adóvevő vagy a vétel módját).
+Sortie audio vers le poste : 	Hangkimenet az adóvevő felé:
+Bande latérale émise	Adott oldalsáv
+Automatique (mode du poste)	Automatikus (adóvevő módja)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Az előállított két hanghoz USB vagy LSB kell: válassza ki az adott oldalsávot (az adóvevő módja sem nem USB, sem nem LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Hangok megtalálva: %.3f és %.3f kHz (várt: %.3f és %.3f kHz): a mérés a látott hangokhoz igazítva.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	A két hang nem található a megadott frekvenciákon (túl alacsony szint). A legerősebb csúcs: %.3f kHz.
+Couple de tons	Hangpár
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (ajánlott)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Tiltott hangpár: a hangoknak és IM3 termékeiknek az adó áteresztősávjába kell esniük (300–2800 Hz).
+Arrêter l'émission	Adás leállítása
+Serveur distant activé (écran déporté)	Távoli szerver bekapcsolva (távoli képernyő)
+Serveur distant…	Távoli szerver…
+Serveur distant	Távoli szerver
+Serveur distant (écran déporté)	Távoli szerver (távoli képernyő)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Szerver bekapcsolása: egy másik PC vagy okostelefon megjelenítheti és vezérelheti a ColibrinanoLinket
+Port TCP	TCP port
+Mot de passe (obligatoire)	Jelszó (kötelező)
+Sortie audio vers le poste (micro distant)	Hangkimenet az adóvevő felé (távoli mikrofon)
+(même sortie que le Test Émission de l'IMD3)	(ugyanaz a kimenet, mint az IMD3 adástesztnél)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	A PC IP-címe(i), amelyet a másik eszközön meg kell adni:
+Serveur arrêté	Szerver leállítva
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Helyi hálózat: a másik PC-n válassza a „Távoli ColibrinanoLink” forrást (SDR-Device > Vételi forrás) ennek a PC-nek az IP-címével és ugyanazzal a jelszóval. Első indításkor a Windows engedélyt kér a ColibrinanoLink számára a tűzfalon: fogadja el a magánhálózatokra.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	A távoli PTT a HamRadioLinken keresztül megy („Vezérlés” bekapcsolva); elenged, ha a kapcsolat 1 s-ig néma. A távoli mikrofon a fent kiválasztott hangkimeneten szól (az adóvevő USB hangbemenete).
+Un mot de passe est obligatoire pour activer le serveur.	A szerver bekapcsolásához jelszó szükséges.
+Serveur distant désactivé	Távoli szerver kikapcsolva
+Serveur distant activé	Távoli szerver bekapcsolva
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	Távoli ColibrinanoLink (távoli képernyő: egy másik PC a szerver)
+ColibrinanoLink distant (écran déporté)	Távoli ColibrinanoLink (távoli képernyő)
+Adresse du PC serveur (IP ou nom)	Szerver PC címe (IP vagy név)
+Port TCP du serveur	Szerver TCP portja
+Mot de passe du serveur	Szerver jelszava
+Micro de ce PC (envoyé au poste pendant le PTT)	E PC mikrofonja (PTT alatt az adóvevőre küldve)
+Micro par défaut de Windows (communications)	Windows alapértelmezett mikrofon (kommunikáció)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	Az állomás PC-jén: Opciók > Távoli szerver (ugyanaz a port és jelszó). A hang, a spektrum és az S-mérő a szerverről jön; az itt végzett beállítások hozzá kerülnek.
+Distant	Távoli
+Serveur	Szerver
+non connecté	nincs csatlakozva
+en attente	várakozik
+Serveur : 	Szerver:
+Mot de passe refusé	Jelszó elutasítva
+Mot de passe non défini sur le serveur	Nincs jelszó beállítva a szerveren
+Un autre client est déjà connecté	Már csatlakozik egy másik kliens
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT elutasítva: a HamRadioLink nincs csatlakozva, vagy a „Vezérlés” ki van kapcsolva a szerveren
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Szerver: nincs kiválasztva hangkimenet az adóvevő felé (Opciók > Távoli szerver), a távoli mikrofon nem kerül továbbításra
+Non disponible en mode distant (à faire sur le PC de la station)	Távoli módban nem érhető el (az állomás PC-jén végezze)
+PTT distant : émission demandée	Távoli PTT: adás kérve
+PTT distant : retour en réception	Távoli PTT: vissza vételre
+Distant : pas de liaison avec le serveur	Távoli: nincs kapcsolat a szerverrel
+Le port %.0f est déjà utilisé par un autre programme.	A(z) %.0f portot már egy másik program használja.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	A szabad %d portot használja? (a másik eszközön is állítsa be)
+Choisissez un autre port dans la fenêtre Serveur distant.	Válasszon másik portot a Távoli szerver ablakban.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	Távoli módban ez a beállítás az állomás PC-jén (szerveren) történik.
+Affichage essentiel (fenêtre réduite aux commandes)	Alapnézet (ablak a vezérlőkre szűkítve)
+Son (débit de la liaison)	Hang (kapcsolat bitsebessége)
+Spectre et cascade : images par seconde	Spektrum és vízesés: képkocka másodpercenként
+Normal (non compressé, environ 400 kbit/s : réseau local)	Normál (tömörítetlen, kb. 400 kbit/s: helyi hálózat)
+Économe (compressé, environ 100 kbit/s : Internet)	Takarékos (tömörített, kb. 100 kbit/s: Internet)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Nagyon takarékos (tömörített, 5 kHz sáv, kb. 50 kbit/s: lassú kapcsolat, 4G)
+Toutes (environ 30)	Mind (kb. 30)
+8 (liaison lente)	8 (lassú kapcsolat)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	Az állomás PC-jén: Opciók > Távoli szerver (ugyanaz a port és jelszó). A hang, a spektrum és az S-mérő a szerverről jön; az itt végzett beállítások hozzá kerülnek. A kapcsolat mindig titkosított (AES-256); interneten keresztül válassza a „Takarékos” vagy „Nagyon takarékos” lehetőséget.
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Interneten keresztül: a kapcsolat mindig titkosított (AES-256, a kulcs a jelszóból származik). Az állomás PC-jének routerén irányítsa át a fenti TCP portot erre a PC-re; a másik eszközön adja meg a router nyilvános címét (vagy egy DynDNS / No-IP nevet). Válasszon hosszú jelszót (12 karakter vagy több), a kliens oldalon pedig a „Takarékos” vagy „Nagyon takarékos” hangot.
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	A ColibrinanoLink szerver túl régi, vagy a titkosítás nem érhető el
+Choix Serveur distant / Client…	Távoli szerver / kliens választása…
+Choix Serveur distant / Client	Távoli szerver / kliens választása
+Client (ce PC affiche un ColibrinanoLink distant)	Kliens (ez a PC egy távoli ColibrinanoLinket jelenít meg)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Kliens aktiválása: ez a PC egy másik PC (a szerver) ColibrinanoLinkjét jeleníti meg és vezérli
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	A kliens mikrofonja, hangsebessége és képkocka/s értéke: SDR-Device > Vételi forrás. A „Kliens aktiválása” kikapcsolása visszaállítja a korábban használt helyi vevőt.
+Indiquez l'adresse du PC serveur pour activer le client.	A kliens bekapcsolásához adja meg a szerver PC címét.
+Client activé : affichage du ColibrinanoLink distant	Kliens bekapcsolva: a távoli ColibrinanoLink megjelenítése
+Client désactivé : retour au récepteur local	Kliens kikapcsolva: vissza a helyi vevőre
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Helyi hálózat: a másik PC-n jelölje be a „Kliens aktiválása” lehetőséget ugyanebben az ablakban (vagy SDR-Device > Vételi forrás > „Távoli ColibrinanoLink”) ennek a PC-nek az IP-címével és ugyanazzal a jelszóval. Első indításkor a Windows engedélyt kér a ColibrinanoLink számára a tűzfalon: fogadja el a magánhálózatokra.
+Rechercher les adresses IP du réseau local	Helyi hálózat IP-címeinek keresése
+port %d ouvert : serveur ColibrinanoLink probable	%d port nyitva: valószínűleg ColibrinanoLink szerver
+ce PC	ez a PC
+passerelle (box / routeur)	átjáró (router)
+groupe 	csoport
+ne répond pas au ping (pare-feu)	nem válaszol a pingre (tűzfal)
+adresse MAC privée (smartphone, tablette ?)	privát MAC-cím (okostelefon, táblagép?)
+Arrêter la recherche	Keresés leállítása
+Relancer la recherche	Keresés újra
+(sans nom)	(névtelen)
+Aucun réseau local trouvé (carte réseau active ?)	Nem található helyi hálózat (aktív a hálózati kártya?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Keresés leállítva: %d eszköz található %d kipróbált címből.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Keresés befejezve: %d eszköz található %d címből.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Keresés folyamatban: %d / %d cím, %d eszköz található…
+Recherche des appareils du réseau local	Helyi hálózati eszközök keresése
+Adresse IP	IP-cím
+Nom	Név
+Détail	Részletek
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Kattintson egy eszközre, hogy az IP-címét a „Szerver PC címe” mezőbe tegye. Az állomás PC-jén általában nyitva van a szerver portja, ha a távoli szervere be van kapcsolva.
+VMware (carte réseau virtuelle)	VMware (virtuális hálózati kártya)
+Hyper-V (carte réseau virtuelle)	Hyper-V (virtuális hálózati kártya)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Kliens bekapcsolva: ez a PC a távoli ColibrinanoLinket jeleníti meg, a vevő itt nem változtatható. A helyi vevőre való visszatéréshez kapcsolja ki a „Kliens aktiválása” lehetőséget az Opciók > Távoli szerver / kliens választása menüben.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	A „Kliens aktiválása” kikapcsolása visszaállítja a korábban használt helyi vevőt. Ugyanaz a beállítás, mint SDR-Device > Vételi forrás > „Távoli ColibrinanoLink”.
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Távoli ColibrinanoLink (távoli képernyő): ennek a forrásnak a választása megnyitja az Opciók > Távoli szerver / kliens választása ablakot (szerver címe, jelszó, mikrofon, hang), ahol az egész kliens beállítható.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Helyi hálózat: a másik PC-n jelölje be a „Kliens aktiválása” lehetőséget ugyanebben az ablakban ennek a PC-nek az IP-címével és ugyanazzal a jelszóval. Első indításkor a Windows engedélyt kér a ColibrinanoLink számára a tűzfalon: fogadja el a magánhálózatokra.

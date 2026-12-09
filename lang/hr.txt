@@ -535,3 +535,143 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Test Réception	Test prijema
+Test Émission	Test odašiljanja
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Test odašiljanja: ColibrinanoLink generira dvotonski signal koji se šalje radiju (PTT ili VOX) i mjeri IMD3 odašiljača na ključu. Preporučuju se umjetno opterećenje i smanjena snaga. Generirani dvotonski signal zahtijeva način USB ili LSB. Tijekom mjerenja ne mijenjajte frekvenciju ni veličinu FFT-a.
+Émission	Odašiljanje
+Résultat de l'IMD3	Rezultat IMD3
+Avec le deux tons généré	S generiranim dvotonskim signalom
+Sur le signal reçu seulement (sans émettre)	Samo na primljenom signalu (bez odašiljanja)
+Émission du deux tons	Odašiljanje dvotonskog signala
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (radio odlučuje)
+Sortie audio vers le poste	Audio izlaz prema radiju
+(choisir la sortie vers le poste)	(odaberite izlaz prema radiju)
+Ton 1	Ton 1
+Ton 2	Ton 2
+Niveau de chaque ton	Razina svakog tona
+Durée maximale d'émission	Najdulje trajanje odašiljanja
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Ključ u osnovnom pojasu: na frekvenciji odašiljača, bez MF pomaka (vraća se nakon testa)
+Mesure	Mjerenje
+Générer le deux tons	Generiraj dva tona
+Arrêter le deux tons	Zaustavi dva tona
+Démarrez la réception (Start) avant le test.	Pokrenite prijem (Start) prije testa.
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Odaberite audio izlaz spojen na ulaz radija (USB, linijski ili mikrofonski).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Neispravni tonovi: ton 1 najmanje 50 Hz, ton 2 najmanje 200 Hz viši, najviše 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink mora biti spojen s uključenim „Upravljaj radijem“. Inače odaberite VOX.
+Le poste émet déjà.	Radio već odašilje.
+Émission annulée.	Odašiljanje otkazano.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink će ODAŠILJATI dvotonski signal preko radija (PTT ili VOX).\n\nProvjerite: umjetno opterećenje (ili antena prilagođena ovoj frekvenciji), smanjena snaga, audio izlaz spojen na ulaz radija, oprezna razina, način USB ili LSB.\n\nOdašiljati sada?
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Radio ne prelazi na odašiljanje (provjerite HamRadioLink i CAT vezu).
+Émission arrêtée : durée maximale atteinte.	Odašiljanje zaustavljeno: dosegnuto najdulje trajanje.
+Mesure arrêtée (durée maximale d'émission).	Mjerenje zaustavljeno (najdulje trajanje odašiljanja).
+Le poste est repassé en réception : test arrêté.	Radio se vratio na prijem: test zaustavljen.
+Mesure arrêtée (le poste a quitté l'émission).	Mjerenje zaustavljeno (radio je prestao odašiljati).
+PTT demandé, attente de l'émission du poste…	PTT zatražen, čeka se odašiljanje radija…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● ODAŠILJANJE dva tona %.0f + %.0f Hz (%s), automatsko zaustavljanje za %d s
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Mjerenje primljenog signala, ključ u osnovnom pojasu.
+Pas d'émission.	Nema odašiljanja.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Ključ u osnovnom pojasu (bez MF pomaka), vraća se na kraju testa.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Generirani dvotonski signal zahtijeva način USB ili LSB (promijenite način radija ili prijema).
+Sortie audio vers le poste : 	Audio izlaz prema radiju:
+Bande latérale émise	Odašiljani bočni pojas
+Automatique (mode du poste)	Automatski (način radija)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Generirani dvotonski signal zahtijeva USB ili LSB: odaberite odašiljani bočni pojas (način radija nije ni USB ni LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Tonovi pronađeni na %.3f i %.3f kHz (očekivano: %.3f i %.3f kHz): mjerenje poravnato na viđene tonove.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	Dva tona nisu pronađena na zadanim frekvencijama (razina preniska). Najjači vrh viđen na %.3f kHz.
+Couple de tons	Par tonova
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (preporučeno)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Nedopušten par tonova: tonovi i njihovi IM3 produkti moraju pasti unutar propusnog pojasa odašiljača (300 do 2800 Hz).
+Arrêter l'émission	Zaustavi odašiljanje
+Serveur distant activé (écran déporté)	Udaljeni poslužitelj uključen (udaljeni zaslon)
+Serveur distant…	Udaljeni poslužitelj…
+Serveur distant	Udaljeni poslužitelj
+Serveur distant (écran déporté)	Udaljeni poslužitelj (udaljeni zaslon)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Uključi poslužitelj: drugo računalo ili pametni telefon može prikazivati i upravljati ColibrinanoLinkom
+Port TCP	TCP priključak
+Mot de passe (obligatoire)	Lozinka (obavezna)
+Sortie audio vers le poste (micro distant)	Audio izlaz prema radiju (udaljeni mikrofon)
+(même sortie que le Test Émission de l'IMD3)	(isti izlaz kao za Test odašiljanja IMD3)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	IP adresa(e) ovog računala za unos na drugom uređaju:
+Serveur arrêté	Poslužitelj zaustavljen
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalna mreža: na drugom računalu odaberite izvor „Udaljeni ColibrinanoLink“ (SDR-Device > Izvor prijema) s IP adresom ovog računala i istom lozinkom. Pri prvom pokretanju Windows traži dopuštenje za ColibrinanoLink u vatrozidu: prihvatite za privatne mreže.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Udaljeni PTT ide preko HamRadioLinka („Upravljaj“ uključeno); otpušta se ako veza utihne 1 s. Udaljeni mikrofon reproducira se na gore odabranom audio izlazu (USB audio ulaz radija).
+Un mot de passe est obligatoire pour activer le serveur.	Za uključivanje poslužitelja potrebna je lozinka.
+Serveur distant désactivé	Udaljeni poslužitelj isključen
+Serveur distant activé	Udaljeni poslužitelj uključen
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	Udaljeni ColibrinanoLink (udaljeni zaslon: drugo računalo je poslužitelj)
+ColibrinanoLink distant (écran déporté)	Udaljeni ColibrinanoLink (udaljeni zaslon)
+Adresse du PC serveur (IP ou nom)	Adresa poslužiteljskog računala (IP ili ime)
+Port TCP du serveur	TCP priključak poslužitelja
+Mot de passe du serveur	Lozinka poslužitelja
+Micro de ce PC (envoyé au poste pendant le PTT)	Mikrofon ovog računala (šalje se radiju tijekom PTT-a)
+Micro par défaut de Windows (communications)	Zadani mikrofon sustava Windows (komunikacija)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	Na računalu stanice: Opcije > Udaljeni poslužitelj (isti priključak i ista lozinka). Zvuk, spektar i S-metar dolaze s poslužitelja; ovdje napravljene postavke šalju mu se.
+Distant	Udaljeno
+Serveur	Poslužitelj
+non connecté	nije spojeno
+en attente	na čekanju
+Serveur : 	Poslužitelj:
+Mot de passe refusé	Lozinka odbijena
+Mot de passe non défini sur le serveur	Lozinka nije postavljena na poslužitelju
+Un autre client est déjà connecté	Drugi klijent je već spojen
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT odbijen: HamRadioLink nije spojen ili je „Upravljaj“ isključeno na poslužitelju
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Poslužitelj: nije odabran audio izlaz prema radiju (Opcije > Udaljeni poslužitelj), udaljeni mikrofon se ne prenosi
+Non disponible en mode distant (à faire sur le PC de la station)	Nije dostupno u udaljenom načinu (napravite to na računalu stanice)
+PTT distant : émission demandée	Udaljeni PTT: zatraženo odašiljanje
+PTT distant : retour en réception	Udaljeni PTT: povratak na prijem
+Distant : pas de liaison avec le serveur	Udaljeno: nema veze s poslužiteljem
+Le port %.0f est déjà utilisé par un autre programme.	Priključak %.0f već koristi drugi program.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Koristiti slobodni priključak %d? (postavite ga i na drugom uređaju)
+Choisissez un autre port dans la fenêtre Serveur distant.	Odaberite drugi priključak u prozoru Udaljeni poslužitelj.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	U udaljenom načinu ova se postavka radi na računalu stanice (poslužitelju).
+Affichage essentiel (fenêtre réduite aux commandes)	Osnovni prikaz (prozor sveden na kontrole)
+Son (débit de la liaison)	Zvuk (brzina veze)
+Spectre et cascade : images par seconde	Spektar i vodopad: slika u sekundi
+Normal (non compressé, environ 400 kbit/s : réseau local)	Normalno (nekomprimirano, oko 400 kbit/s: lokalna mreža)
+Économe (compressé, environ 100 kbit/s : Internet)	Štedljivo (komprimirano, oko 100 kbit/s: Internet)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Vrlo štedljivo (komprimirano, pojas 5 kHz, oko 50 kbit/s: spora veza, 4G)
+Toutes (environ 30)	Sve (oko 30)
+8 (liaison lente)	8 (spora veza)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	Na računalu stanice: Opcije > Udaljeni poslužitelj (isti priključak i ista lozinka). Zvuk, spektar i S-metar dolaze s poslužitelja; ovdje napravljene postavke šalju mu se. Veza je uvijek šifrirana (AES-256); preko Interneta odaberite „Štedljivo“ ili „Vrlo štedljivo“.
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Preko Interneta: veza je uvijek šifrirana (AES-256, ključ izveden iz lozinke). Na usmjerniku računala stanice preusmjerite gornji TCP priključak na ovo računalo; na drugom uređaju unesite javnu adresu usmjernika (ili DynDNS / No-IP ime). Odaberite dugu lozinku (12 znakova ili više) i, na strani klijenta, zvuk „Štedljivo“ ili „Vrlo štedljivo“.
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	ColibrinanoLink poslužitelj je prestar ili šifriranje nije dostupno
+Choix Serveur distant / Client…	Izbor udaljeni poslužitelj / klijent…
+Choix Serveur distant / Client	Izbor udaljeni poslužitelj / klijent
+Client (ce PC affiche un ColibrinanoLink distant)	Klijent (ovo računalo prikazuje udaljeni ColibrinanoLink)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Aktivacija klijenta: ovo računalo prikazuje i upravlja ColibrinanoLinkom drugog računala (poslužitelja)
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Mikrofon, brzina zvuka i slike u sekundi klijenta: SDR-Device > Izvor prijema. Poništavanje „Aktivacija klijenta“ vraća prethodno korišteni lokalni prijamnik.
+Indiquez l'adresse du PC serveur pour activer le client.	Unesite adresu poslužiteljskog računala za uključivanje klijenta.
+Client activé : affichage du ColibrinanoLink distant	Klijent uključen: prikaz udaljenog ColibrinanoLinka
+Client désactivé : retour au récepteur local	Klijent isključen: povratak na lokalni prijamnik
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalna mreža: na drugom računalu označite „Aktivacija klijenta“ u ovom istom prozoru (ili SDR-Device > Izvor prijema > „Udaljeni ColibrinanoLink“) s IP adresom ovog računala i istom lozinkom. Pri prvom pokretanju Windows traži dopuštenje za ColibrinanoLink u vatrozidu: prihvatite za privatne mreže.
+Rechercher les adresses IP du réseau local	Traži IP adrese lokalne mreže
+port %d ouvert : serveur ColibrinanoLink probable	priključak %d otvoren: vjerojatno ColibrinanoLink poslužitelj
+ce PC	ovo računalo
+passerelle (box / routeur)	pristupnik (usmjernik)
+groupe 	grupa
+ne répond pas au ping (pare-feu)	ne odgovara na ping (vatrozid)
+adresse MAC privée (smartphone, tablette ?)	privatna MAC adresa (pametni telefon, tablet?)
+Arrêter la recherche	Zaustavi traženje
+Relancer la recherche	Traži ponovno
+(sans nom)	(bez imena)
+Aucun réseau local trouvé (carte réseau active ?)	Nije pronađena lokalna mreža (je li mrežna kartica aktivna?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Traženje zaustavljeno: pronađeno %d uređaj(a) od %d isprobanih adresa.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Traženje završeno: pronađeno %d uređaj(a) od %d adresa.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Traženje u tijeku: %d / %d adresa, pronađeno %d uređaj(a)…
+Recherche des appareils du réseau local	Traženje uređaja lokalne mreže
+Adresse IP	IP adresa
+Nom	Ime
+Détail	Detalji
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Kliknite uređaj da biste njegovu IP adresu stavili u polje „Adresa poslužiteljskog računala“. Računalo stanice obično ima otvoren priključak poslužitelja ako je njegov udaljeni poslužitelj uključen.
+VMware (carte réseau virtuelle)	VMware (virtualna mrežna kartica)
+Hyper-V (carte réseau virtuelle)	Hyper-V (virtualna mrežna kartica)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klijent uključen: ovo računalo prikazuje udaljeni ColibrinanoLink, prijamnik se ovdje ne mijenja. Za povratak na lokalni prijamnik poništite „Aktivacija klijenta“ u Opcije > Izbor udaljeni poslužitelj / klijent.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Poništavanje „Aktivacija klijenta“ vraća prethodno korišteni lokalni prijamnik. Ista postavka kao SDR-Device > Izvor prijema > „Udaljeni ColibrinanoLink“.
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Udaljeni ColibrinanoLink (udaljeni zaslon): odabir ovog izvora otvara Opcije > Izbor udaljeni poslužitelj / klijent (adresa poslužitelja, lozinka, mikrofon, zvuk), gdje se podešava cijeli klijent.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalna mreža: na drugom računalu označite „Aktivacija klijenta“ u ovom istom prozoru s IP adresom ovog računala i istom lozinkom. Pri prvom pokretanju Windows traži dopuštenje za ColibrinanoLink u vatrozidu: prihvatite za privatne mreže.

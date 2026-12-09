@@ -536,3 +536,143 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Test Réception	Test príjmu
+Test Émission	Test vysielania
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Test vysielania: ColibrinanoLink generuje dvojtónový signál posielaný do transceivera (PTT alebo VOX) a meria IMD3 vysielača na kľúči. Odporúča sa umelá záťaž a znížený výkon. Generovaný dvojtónový signál vyžaduje režim USB alebo LSB. Počas merania nemeňte frekvenciu ani veľkosť FFT.
+Émission	Vysielanie
+Résultat de l'IMD3	Výsledok IMD3
+Avec le deux tons généré	S generovanými dvoma tónmi
+Sur le signal reçu seulement (sans émettre)	Len na prijímanom signáli (bez vysielania)
+Émission du deux tons	Vysielanie dvoch tónov
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (rozhoduje transceiver)
+Sortie audio vers le poste	Zvukový výstup do transceivera
+(choisir la sortie vers le poste)	(zvoľte výstup do transceivera)
+Ton 1	Tón 1
+Ton 2	Tón 2
+Niveau de chaque ton	Úroveň každého tónu
+Durée maximale d'émission	Maximálny čas vysielania
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Kľúč v základnom pásme: na frekvencii vysielača, bez posunu IF (obnovené po teste)
+Mesure	Meranie
+Générer le deux tons	Generovať dva tóny
+Arrêter le deux tons	Zastaviť dva tóny
+Démarrez la réception (Start) avant le test.	Pred testom spustite príjem (Štart).
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Zvoľte zvukový výstup pripojený na vstup transceivera (USB, linka alebo mikrofón).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Nesprávne tóny: tón 1 aspoň 50 Hz, tón 2 vyšší aspoň o 200 Hz, najviac 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink musí byť pripojený s aktívnym „Riadiť transceiver“. Inak zvoľte VOX.
+Le poste émet déjà.	Transceiver už vysiela.
+Émission annulée.	Vysielanie zrušené.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink bude VYSIELAŤ dvojtónový signál cez transceiver (PTT alebo VOX).\n\nSkontrolujte: umelá záťaž (alebo anténa prispôsobená tejto frekvencii), znížený výkon, zvukový výstup pripojený na vstup transceivera, opatrná úroveň, režim USB alebo LSB.\n\nVysielať teraz?
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Transceiver neprechádza na vysielanie (skontrolujte HamRadioLink a spojenie CAT).
+Émission arrêtée : durée maximale atteinte.	Vysielanie zastavené: dosiahnutý maximálny čas.
+Mesure arrêtée (durée maximale d'émission).	Meranie zastavené (maximálny čas vysielania).
+Le poste est repassé en réception : test arrêté.	Transceiver sa vrátil na príjem: test zastavený.
+Mesure arrêtée (le poste a quitté l'émission).	Meranie zastavené (transceiver prestal vysielať).
+PTT demandé, attente de l'émission du poste…	PTT vyžiadané, čaká sa na vysielanie transceivera…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● VYSIELANIE dvoch tónov %.0f + %.0f Hz (%s), automatické zastavenie o %d s
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Meranie prijímaného signálu, kľúč v základnom pásme.
+Pas d'émission.	Žiadne vysielanie.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Kľúč v základnom pásme (bez posunu IF), obnovené na konci testu.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Generovaný dvojtónový signál vyžaduje režim USB alebo LSB (zmeňte režim transceivera alebo príjmu).
+Sortie audio vers le poste : 	Zvukový výstup do transceivera: 
+Bande latérale émise	Vysielané postranné pásmo
+Automatique (mode du poste)	Automaticky (režim transceivera)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Generované dva tóny vyžadujú USB alebo LSB: zvoľte vysielané postranné pásmo (režim transceivera nie je USB ani LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Tóny nájdené na %.3f a %.3f kHz (očakávané: %.3f a %.3f kHz): meranie prispôsobené videným tónom.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	Dva tóny sa nenašli na zadaných frekvenciách (príliš nízka úroveň). Najsilnejší vrchol na %.3f kHz.
+Couple de tons	Dvojica tónov
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (odporúčané)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Zakázaná dvojica tónov: tóny a ich produkty IM3 musia padnúť do pásma vysielača (300 až 2800 Hz).
+Arrêter l'émission	Zastaviť vysielanie
+Serveur distant activé (écran déporté)	Vzdialený server zapnutý (vzdialená obrazovka)
+Serveur distant…	Vzdialený server…
+Serveur distant	Vzdialený server
+Serveur distant (écran déporté)	Vzdialený server (vzdialená obrazovka)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Zapnúť server: iný PC alebo smartfón môže zobrazovať a ovládať ColibrinanoLink
+Port TCP	Port TCP
+Mot de passe (obligatoire)	Heslo (povinné)
+Sortie audio vers le poste (micro distant)	Zvukový výstup do transceivera (vzdialený mikrofón)
+(même sortie que le Test Émission de l'IMD3)	(rovnaký výstup ako Test vysielania IMD3)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	IP adresa(y) tohto PC na zadanie v druhom zariadení: 
+Serveur arrêté	Server zastavený
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokálna sieť: na druhom PC zvoľte zdroj „Vzdialený ColibrinanoLink“ (SDR-Device > Zdroj príjmu) s IP adresou tohto PC a rovnakým heslom. Pri prvom spustení Windows požiada o povolenie ColibrinanoLink vo firewalle: povoľte pre súkromné siete.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Vzdialené PTT ide cez HamRadioLink (aktívne „Riadiť“); uvoľní sa, ak spojenie mlčí 1 s. Vzdialený mikrofón sa prehráva na zvukovom výstupe zvolenom vyššie (zvukový vstup USB transceivera).
+Un mot de passe est obligatoire pour activer le serveur.	Na zapnutie servera je potrebné heslo.
+Serveur distant désactivé	Vzdialený server vypnutý
+Serveur distant activé	Vzdialený server zapnutý
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	Vzdialený ColibrinanoLink (vzdialená obrazovka: iný PC je server)
+ColibrinanoLink distant (écran déporté)	Vzdialený ColibrinanoLink (vzdialená obrazovka)
+Adresse du PC serveur (IP ou nom)	Adresa PC servera (IP alebo názov)
+Port TCP du serveur	Port TCP servera
+Mot de passe du serveur	Heslo servera
+Micro de ce PC (envoyé au poste pendant le PTT)	Mikrofón tohto PC (posielaný do transceivera počas PTT)
+Micro par défaut de Windows (communications)	Predvolený mikrofón Windows (komunikácia)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	Na PC stanice: Možnosti > Vzdialený server (rovnaký port a rovnaké heslo). Zvuk, spektrum a S-meter prichádzajú zo servera; nastavenia urobené tu sa mu posielajú.
+Distant	Vzdialený
+Serveur	Server
+non connecté	nepripojené
+en attente	čaká sa
+Serveur : 	Server: 
+Mot de passe refusé	Heslo odmietnuté
+Mot de passe non défini sur le serveur	Na serveri nie je nastavené heslo
+Un autre client est déjà connecté	Iný klient je už pripojený
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT odmietnuté: HamRadioLink nepripojený alebo „Riadiť“ vypnuté na serveri
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Server: nie je zvolený zvukový výstup do transceivera (Možnosti > Vzdialený server), vzdialený mikrofón sa neprenáša
+Non disponible en mode distant (à faire sur le PC de la station)	Nedostupné vo vzdialenom režime (urobte na PC stanice)
+PTT distant : émission demandée	Vzdialené PTT: vyžiadané vysielanie
+PTT distant : retour en réception	Vzdialené PTT: návrat na príjem
+Distant : pas de liaison avec le serveur	Vzdialený: žiadne spojenie so serverom
+Le port %.0f est déjà utilisé par un autre programme.	Port %.0f už používa iný program.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Použiť voľný port %d? (nastavte ho aj v druhom zariadení)
+Choisissez un autre port dans la fenêtre Serveur distant.	Zvoľte iný port v okne Vzdialený server.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	Vo vzdialenom režime sa toto nastavenie robí na PC stanice (server).
+Affichage essentiel (fenêtre réduite aux commandes)	Základné zobrazenie (okno zmenšené na ovládacie prvky)
+Son (débit de la liaison)	Zvuk (dátový tok spojenia)
+Spectre et cascade : images par seconde	Spektrum a vodopád: snímky za sekundu
+Normal (non compressé, environ 400 kbit/s : réseau local)	Normálny (nekomprimovaný, asi 400 kbit/s: lokálna sieť)
+Économe (compressé, environ 100 kbit/s : Internet)	Úsporný (komprimovaný, asi 100 kbit/s: Internet)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Veľmi úsporný (komprimovaný, pásmo 5 kHz, asi 50 kbit/s: pomalé spojenie, 4G)
+Toutes (environ 30)	Všetky (asi 30)
+8 (liaison lente)	8 (pomalé spojenie)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	Na PC stanice: Možnosti > Vzdialený server (rovnaký port a rovnaké heslo). Zvuk, spektrum a S-meter prichádzajú zo servera; nastavenia urobené tu sa mu posielajú. Spojenie je vždy šifrované (AES-256); cez Internet zvoľte „Úsporný“ alebo „Veľmi úsporný“.
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Cez Internet: spojenie je vždy šifrované (AES-256, kľúč odvodený z hesla). Na routeri PC stanice presmerujte vyššie uvedený port TCP na tento PC; v druhom zariadení zadajte verejnú adresu routera (alebo názov DynDNS / No-IP). Zvoľte dlhé heslo (12 znakov alebo viac) a na strane klienta zvuk „Úsporný“ alebo „Veľmi úsporný“.
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	Server ColibrinanoLink je príliš starý alebo šifrovanie nie je dostupné
+Choix Serveur distant / Client…	Voľba Vzdialený server / Klient…
+Choix Serveur distant / Client	Voľba Vzdialený server / Klient
+Client (ce PC affiche un ColibrinanoLink distant)	Klient (tento PC zobrazuje vzdialený ColibrinanoLink)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Aktivácia klienta: tento PC zobrazuje a ovláda ColibrinanoLink iného PC (servera)
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Mikrofón, dátový tok zvuku a snímky za sekundu klienta: SDR-Device > Zdroj príjmu. Zrušenie „Aktivácia klienta“ vráti predtým používaný lokálny prijímač.
+Indiquez l'adresse du PC serveur pour activer le client.	Zadajte adresu PC servera na zapnutie klienta.
+Client activé : affichage du ColibrinanoLink distant	Klient zapnutý: zobrazuje sa vzdialený ColibrinanoLink
+Client désactivé : retour au récepteur local	Klient vypnutý: návrat na lokálny prijímač
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokálna sieť: na druhom PC zaškrtnite „Aktivácia klienta“ v tom istom okne (alebo SDR-Device > Zdroj príjmu > „Vzdialený ColibrinanoLink“) s IP adresou tohto PC a rovnakým heslom. Pri prvom spustení Windows požiada o povolenie ColibrinanoLink vo firewalle: povoľte pre súkromné siete.
+Rechercher les adresses IP du réseau local	Hľadať IP adresy v lokálnej sieti
+port %d ouvert : serveur ColibrinanoLink probable	port %d otvorený: pravdepodobne server ColibrinanoLink
+ce PC	tento PC
+passerelle (box / routeur)	brána (router)
+groupe 	skupina 
+ne répond pas au ping (pare-feu)	neodpovedá na ping (firewall)
+adresse MAC privée (smartphone, tablette ?)	súkromná MAC adresa (smartfón, tablet?)
+Arrêter la recherche	Zastaviť hľadanie
+Relancer la recherche	Hľadať znova
+(sans nom)	(bez názvu)
+Aucun réseau local trouvé (carte réseau active ?)	Nenašla sa žiadna lokálna sieť (sieťová karta aktívna?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Hľadanie zastavené: nájdených %d zariadení z %d skúšaných adries.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Hľadanie dokončené: nájdených %d zariadení z %d adries.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Hľadá sa: %d / %d adries, nájdených %d zariadení…
+Recherche des appareils du réseau local	Hľadanie zariadení v lokálnej sieti
+Adresse IP	IP adresa
+Nom	Názov
+Détail	Podrobnosti
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Kliknite na zariadenie, aby sa jeho IP adresa vložila do poľa „Adresa PC servera“. PC stanice má zvyčajne otvorený port servera, ak je jeho vzdialený server zapnutý.
+VMware (carte réseau virtuelle)	VMware (virtuálna sieťová karta)
+Hyper-V (carte réseau virtuelle)	Hyper-V (virtuálna sieťová karta)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klient zapnutý: tento PC zobrazuje vzdialený ColibrinanoLink, prijímač sa tu nemení. Na návrat k lokálnemu prijímaču zrušte „Aktivácia klienta“ v Možnosti > Voľba Vzdialený server / Klient.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Zrušenie „Aktivácia klienta“ vráti predtým používaný lokálny prijímač. Rovnaké nastavenie ako SDR-Device > Zdroj príjmu > „Vzdialený ColibrinanoLink“.
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Vzdialený ColibrinanoLink (vzdialená obrazovka): voľba tohto zdroja otvorí Možnosti > Voľba Vzdialený server / Klient (adresa servera, heslo, mikrofón, zvuk), kde sa nastavuje celý klient.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokálna sieť: na druhom PC zaškrtnite „Aktivácia klienta“ v tom istom okne s IP adresou tohto PC a rovnakým heslom. Pri prvom spustení Windows požiada o povolenie ColibrinanoLink vo firewalle: povoľte pre súkromné siete.

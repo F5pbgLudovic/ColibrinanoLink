@@ -526,3 +526,144 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Test Réception	Ontvangsttest
+Test Émission	Zendtest
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Zendtest: ColibrinanoLink genereert een tweetoonsignaal dat naar de transceiver wordt gestuurd (PTT of VOX) en meet de IMD3 van de zender op de dongle. Kunstantenne en verlaagd vermogen aanbevolen. Het gegenereerde tweetoonsignaal vereist de modus USB of LSB. Wijzig tijdens de meting de frequentie en de FFT-grootte niet.
+Émission	Zenden
+Résultat de l'IMD3	IMD3-resultaat
+Avec le deux tons généré	Met de gegenereerde twee tonen
+Sur le signal reçu seulement (sans émettre)	Alleen op het ontvangen signaal (zonder zenden)
+Émission du deux tons	Uitzenden van de twee tonen
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (de transceiver beslist)
+Sortie audio vers le poste	Audio-uitgang naar de transceiver
+(choisir la sortie vers le poste)	(kies de uitgang naar de transceiver)
+Ton 1	Toon 1
+Ton 2	Toon 2
+Niveau de chaque ton	Niveau van elke toon
+Durée maximale d'émission	Maximale zendtijd
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Dongle in basisband: op de zendfrequentie, zonder IF-offset (hersteld na de test)
+Mesure	Meting
+Générer le deux tons	Twee tonen genereren
+Arrêter le deux tons	Twee tonen stoppen
+Démarrez la réception (Start) avant le test.	Start de ontvangst (Start) vóór de test.
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Kies de audio-uitgang die verbonden is met de ingang van de transceiver (USB, lijn of microfoon).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Onjuiste tonen: toon 1 minstens 50 Hz, toon 2 minstens 200 Hz hoger, hoogstens 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink moet verbonden zijn met «De transceiver besturen» actief. Kies anders VOX.
+Le poste émet déjà.	De transceiver zendt al.
+Émission annulée.	Zenden geannuleerd.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink gaat een tweetoonsignaal UITZENDEN via de transceiver (PTT of VOX).\n\nControleer: kunstantenne (of een antenne die geschikt is voor deze frequentie), verlaagd vermogen, audio-uitgang verbonden met de ingang van de transceiver, voorzichtig niveau, modus USB of LSB.\n\nNu zenden?
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	De transceiver gaat niet op zenden (controleer HamRadioLink en de CAT-verbinding).
+Émission arrêtée : durée maximale atteinte.	Zenden gestopt: maximale duur bereikt.
+Mesure arrêtée (durée maximale d'émission).	Meting gestopt (maximale zendtijd).
+Le poste est repassé en réception : test arrêté.	De transceiver is terug op ontvangst: test gestopt.
+Mesure arrêtée (le poste a quitté l'émission).	Meting gestopt (de transceiver is gestopt met zenden).
+PTT demandé, attente de l'émission du poste…	PTT aangevraagd, wachten tot de transceiver zendt…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● ZENDEN twee tonen %.0f + %.0f Hz (%s), automatische stop over %d s
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Meting van het ontvangen signaal, dongle in basisband.
+Pas d'émission.	Niet aan het zenden.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Dongle in basisband (zonder IF-offset), hersteld aan het einde van de test.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Het gegenereerde tweetoonsignaal vereist de modus USB of LSB (wijzig de modus van de transceiver of van de ontvangst).
+Sortie audio vers le poste : 	Audio-uitgang naar de transceiver: 
+Bande latérale émise	Uitgezonden zijband
+Automatique (mode du poste)	Automatisch (modus van de transceiver)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	De gegenereerde twee tonen vereisen USB of LSB: kies de uitgezonden zijband (de modus van de transceiver is noch USB noch LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Tonen gevonden op %.3f en %.3f kHz (verwacht: %.3f en %.3f kHz): meting bijgesteld op de waargenomen tonen.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	De twee tonen zijn niet gevonden op de opgegeven frequenties (niveau te laag). Sterkste piek gezien op %.3f kHz.
+Couple de tons	Toonpaar
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (aanbevolen)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Toonpaar niet toegestaan: de tonen en hun IM3-producten moeten binnen de doorlaatband van de zender vallen (300 tot 2800 Hz).
+Arrêter l'émission	Zenden stoppen
+Serveur distant activé (écran déporté)	Externe server ingeschakeld (scherm op afstand)
+Serveur distant…	Externe server…
+Serveur distant	Externe server
+Serveur distant (écran déporté)	Externe server (scherm op afstand)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Server inschakelen: een andere pc of een smartphone kan ColibrinanoLink weergeven en bedienen
+Port TCP	TCP-poort
+Mot de passe (obligatoire)	Wachtwoord (verplicht)
+Sortie audio vers le poste (micro distant)	Audio-uitgang naar de transceiver (microfoon op afstand)
+(même sortie que le Test Émission de l'IMD3)	(zelfde uitgang als de IMD3-zendtest)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	IP-adres(sen) van deze pc om op het andere apparaat in te voeren: 
+Serveur arrêté	Server gestopt
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokaal netwerk: kies op de andere pc de bron «ColibrinanoLink op afstand» (SDR-Device > Ontvangstbron) met het IP-adres van deze pc en hetzelfde wachtwoord. Bij de eerste start vraagt Windows om ColibrinanoLink toe te laten in de firewall: accepteer voor privénetwerken.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	De PTT op afstand loopt via HamRadioLink («Besturen» actief); hij wordt losgelaten als de verbinding 1 s stil blijft. De microfoon op afstand wordt afgespeeld op de hierboven gekozen audio-uitgang (USB-audio-ingang van de transceiver).
+Un mot de passe est obligatoire pour activer le serveur.	Een wachtwoord is verplicht om de server in te schakelen.
+Serveur distant désactivé	Externe server uitgeschakeld
+Serveur distant activé	Externe server ingeschakeld
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	ColibrinanoLink op afstand (scherm op afstand: een andere pc is de server)
+ColibrinanoLink distant (écran déporté)	ColibrinanoLink op afstand (scherm op afstand)
+Adresse du PC serveur (IP ou nom)	Adres van de server-pc (IP of naam)
+Port TCP du serveur	TCP-poort van de server
+Mot de passe du serveur	Wachtwoord van de server
+Micro de ce PC (envoyé au poste pendant le PTT)	Microfoon van deze pc (naar de transceiver gestuurd tijdens PTT)
+Micro par défaut de Windows (communications)	Standaardmicrofoon van Windows (communicatie)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	Op de stations-pc: Opties > Externe server (zelfde poort en zelfde wachtwoord). Geluid, spectrum en S-meter komen van de server; instellingen die hier worden gewijzigd, worden ernaar gestuurd.
+Distant	Op afstand
+Serveur	Server
+non connecté	niet verbonden
+en attente	wachten
+Serveur : 	Server: 
+Mot de passe refusé	Wachtwoord geweigerd
+Mot de passe non défini sur le serveur	Geen wachtwoord ingesteld op de server
+Un autre client est déjà connecté	Er is al een andere client verbonden
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT geweigerd: HamRadioLink niet verbonden of «Besturen» uit op de server
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Server: geen audio-uitgang naar de transceiver gekozen (Opties > Externe server), de microfoon op afstand wordt niet doorgestuurd
+Non disponible en mode distant (à faire sur le PC de la station)	Niet beschikbaar in modus op afstand (te doen op de stations-pc)
+PTT distant : émission demandée	PTT op afstand: zenden aangevraagd
+PTT distant : retour en réception	PTT op afstand: terug naar ontvangst
+Distant : pas de liaison avec le serveur	Op afstand: geen verbinding met de server
+Le port %.0f est déjà utilisé par un autre programme.	Poort %.0f wordt al gebruikt door een ander programma.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Vrije poort %d gebruiken? (ook op het andere apparaat instellen)
+Choisissez un autre port dans la fenêtre Serveur distant.	Kies een andere poort in het venster Externe server.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	In modus op afstand wordt deze instelling op de stations-pc (server) gedaan.
+Affichage essentiel (fenêtre réduite aux commandes)	Essentiële weergave (venster beperkt tot de bediening)
+Son (débit de la liaison)	Geluid (bitrate van de verbinding)
+Spectre et cascade : images par seconde	Spectrum en waterfall: beelden per seconde
+Normal (non compressé, environ 400 kbit/s : réseau local)	Normaal (niet gecomprimeerd, ongeveer 400 kbit/s: lokaal netwerk)
+Économe (compressé, environ 100 kbit/s : Internet)	Zuinig (gecomprimeerd, ongeveer 100 kbit/s: internet)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Zeer zuinig (gecomprimeerd, band 5 kHz, ongeveer 50 kbit/s: trage verbinding, 4G)
+Toutes (environ 30)	Alle (ongeveer 30)
+8 (liaison lente)	8 (trage verbinding)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	Op de stations-pc: Opties > Externe server (zelfde poort en zelfde wachtwoord). Geluid, spectrum en S-meter komen van de server; instellingen die hier worden gedaan, worden ernaar gestuurd. De verbinding is altijd versleuteld (AES-256); kies via internet «Zuinig» of «Zeer zuinig».
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Via internet: de verbinding is altijd versleuteld (AES-256, sleutel afgeleid van het wachtwoord). Stuur op de router van de stations-pc de TCP-poort hierboven door naar deze pc; voer op het andere apparaat het publieke adres van de router in (of een DynDNS / No-IP-naam). Kies een lang wachtwoord (12 tekens of meer) en, aan de clientzijde, het geluid «Zuinig» of «Zeer zuinig».
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	ColibrinanoLink-server te oud of versleuteling niet beschikbaar
+Choix Serveur distant / Client…	Keuze externe server / client…
+Choix Serveur distant / Client	Keuze externe server / client
+Client (ce PC affiche un ColibrinanoLink distant)	Client (deze pc toont een ColibrinanoLink op afstand)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Clientactivering: deze pc toont en bedient de ColibrinanoLink van een andere pc (de server)
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Microfoon, geluidsbitrate en beelden per seconde van de client: SDR-Device > Ontvangstbron. «Clientactivering» uitvinken keert terug naar de eerder gebruikte lokale ontvanger.
+Indiquez l'adresse du PC serveur pour activer le client.	Voer het adres van de server-pc in om de client in te schakelen.
+Client activé : affichage du ColibrinanoLink distant	Client ingeschakeld: weergave van de ColibrinanoLink op afstand
+Client désactivé : retour au récepteur local	Client uitgeschakeld: terug naar de lokale ontvanger
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokaal netwerk: vink op de andere pc «Clientactivering» aan in ditzelfde venster (of SDR-Device > Ontvangstbron > «ColibrinanoLink op afstand») met het IP-adres van deze pc en hetzelfde wachtwoord. Bij de eerste start vraagt Windows om ColibrinanoLink toe te laten in de firewall: accepteer voor privénetwerken.
+Rechercher les adresses IP du réseau local	IP-adressen van het lokale netwerk zoeken
+port %d ouvert : serveur ColibrinanoLink probable	poort %d open: waarschijnlijk een ColibrinanoLink-server
+ce PC	deze pc
+passerelle (box / routeur)	gateway (router)
+groupe 	groep 
+ne répond pas au ping (pare-feu)	reageert niet op ping (firewall)
+adresse MAC privée (smartphone, tablette ?)	privé MAC-adres (smartphone, tablet?)
+Arrêter la recherche	Zoeken stoppen
+Relancer la recherche	Opnieuw zoeken
+(sans nom)	(geen naam)
+Aucun réseau local trouvé (carte réseau active ?)	Geen lokaal netwerk gevonden (netwerkadapter actief?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Zoeken gestopt: %d apparaat/apparaten gevonden op %d geprobeerde adressen.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Zoeken voltooid: %d apparaat/apparaten gevonden op %d adressen.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Bezig met zoeken: %d / %d adressen, %d apparaat/apparaten gevonden…
+Recherche des appareils du réseau local	Apparaten in het lokale netwerk zoeken
+Adresse IP	IP-adres
+Nom	Naam
+Détail	Details
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Klik op een apparaat om het IP-adres in het vak «Adres van de server-pc» te zetten. Op de stations-pc staat de serverpoort meestal open, als de externe server ervan is ingeschakeld.
+VMware (carte réseau virtuelle)	VMware (virtuele netwerkadapter)
+Hyper-V (carte réseau virtuelle)	Hyper-V (virtuele netwerkadapter)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Client ingeschakeld: deze pc toont de ColibrinanoLink op afstand, de ontvanger wordt hier niet gewijzigd. Om terug te gaan naar een lokale ontvanger, vink «Clientactivering» uit in Opties > Keuze externe server / client.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	«Clientactivering» uitvinken keert terug naar de eerder gebruikte lokale ontvanger. Zelfde instelling als SDR-Device > Ontvangstbron > «ColibrinanoLink op afstand».
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	ColibrinanoLink op afstand (scherm op afstand): deze bron kiezen opent Opties > Keuze externe server / client (serveradres, wachtwoord, microfoon, geluid), waar de hele client wordt ingesteld.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokaal netwerk: vink op de andere pc «Clientactivering» aan in ditzelfde venster met het IP-adres van deze pc en hetzelfde wachtwoord. Bij de eerste start vraagt Windows om ColibrinanoLink toe te laten in de firewall: accepteer voor privénetwerken.
+Niveau %d	Niveau %d

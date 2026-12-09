@@ -14,6 +14,10 @@
 #pragma comment(lib, "bcrypt.lib")
 #include <map>
 #include <deque>
+#include <iphlpapi.h>
+#include <icmpapi.h>
+#include <commctrl.h>
+#pragma comment(lib, "iphlpapi.lib")
 
 // ---------------- outils ----------------
 static std::string remSha256Hex(const std::string& s) {
@@ -387,6 +391,7 @@ static void srvTick() {
             else if (sscanf_s(ln.c_str(), "ptt %lf", &v) == 1) {
                 if (v != 0) { static int fakePtt = -1; if (fakePtt < 0) { wchar_t e_[4] = {}; fakePtt = GetEnvironmentVariableW(L"COLIBRI_FAKEPTT", e_, 4) > 0 ? 1 : 0; }   // essais : PTT accepte sans poste (aucune commande envoyee)
                   if (fakePtt) { g_srvPttRemote = true; g_srvLastRx = GetTickCount(); srvMicStart(); g_status = L"PTT distant (essai sans poste)"; }
+                  else if (!g_sync) { srvPush('T', "PTT refusé : Sync coupé sur le serveur"); }
                   else if (!g_hrlConn || !g_hrlCtl) { srvPush('T', "PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur"); }
                               else { g_srvPttRemote = true; g_srvLastRx = GetTickCount(); srvMicStart(); g_pttReq = 1; g_pttByBtn = true; g_pttT0 = GetTickCount(); g_status = L"PTT distant : émission"; } }
                 else srvPttOff("PTT distant : retour en réception");
@@ -576,21 +581,161 @@ static void remSrvToggle() {   // Options > « Serveur distant activé » : sans
     if (!remPortCheck(g_srvPort)) return;   // port occupe : proposer un port libre
     g_srvOn = true; remSave(); remInit(); g_status = trw(L"Serveur distant activé") + W(L" (port %.0f)", g_srvPort);
 }
-static void openRemoteServer() {
+// ---------------- 1.44 : recherche des appareils du reseau local (loupe a cote de « Adresse du PC serveur ») ----------------
+// ping (ICMP), ARP (repond meme si le pare-feu bloque le ping), nom (DNS / NetBIOS), port du serveur ouvert ; progression, arret a tout moment
+struct LanHost { uint32_t ip = 0; std::wstring name, detail; };
+struct LanScan {
+    std::atomic<bool> stop{false}; std::atomic<int> next{0}, done{0}, running{0};
+    std::vector<uint32_t> targets; std::vector<uint32_t> own, gw; std::vector<std::pair<uint32_t, uint32_t>> nets;   // adresses en ordre hote ; reseaux (adresse, masque)
+    int port = 7830; std::mutex mu; std::vector<LanHost> found;
+};
+static std::wstring lanIpTxt(uint32_t ip) { return W(L"%u.%u.%u.%u", (ip >> 24) & 255, (ip >> 16) & 255, (ip >> 8) & 255, ip & 255); }
+static std::wstring lanNbName(uint32_t ip, std::wstring& group, std::wstring& mac) {   // nom NetBIOS (PC Windows, NAS...) : requete NBSTAT sur le port UDP 137
+    SOCKET s = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP); if (s == INVALID_SOCKET) return L"";
+    unsigned char q[50] = { 0x12, 0x34, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0x20, 'C', 'K' }; for (int i = 15; i < 45; i++) q[i] = 'A'; q[45] = 0; q[46] = 0; q[47] = 0x21; q[48] = 0; q[49] = 1;
+    sockaddr_in a = {}; a.sin_family = AF_INET; a.sin_port = htons(137); a.sin_addr.s_addr = htonl(ip); sendto(s, (const char*)q, 50, 0, (sockaddr*)&a, sizeof a);
+    fd_set rs; FD_ZERO(&rs); FD_SET(s, &rs); timeval tv = { 0, 600000 }; std::wstring name; unsigned char b[1024];
+    if (select(0, &rs, nullptr, nullptr, &tv) == 1) { int n = recv(s, (char*)b, sizeof b, 0);
+        if (n > 57) { int cnt = b[56], p = 57;
+            for (int i = 0; i < cnt && p + 18 <= n; i++, p += 18) { char nm[16] = {}; memcpy(nm, b + p, 15); for (int k = 14; k >= 0 && nm[k] == ' '; k--) nm[k] = 0; unsigned char suf = b[p + 15]; bool grp = (b[p + 16] & 0x80) != 0;
+                if (suf == 0 && !grp && name.empty()) name = widen(nm); else if (suf == 0 && grp && group.empty()) group = widen(nm); }
+            if (p + 6 <= n) { wchar_t m[32]; swprintf(m, 32, L"%02X-%02X-%02X-%02X-%02X-%02X", b[p], b[p + 1], b[p + 2], b[p + 3], b[p + 4], b[p + 5]); if (wcscmp(m, L"00-00-00-00-00-00")) mac = m; } } }
+    closesocket(s); return name;
+}
+static bool lanPortOpen(uint32_t ip, int port) {   // connexion TCP tentee 0,5 s puis refermee aussitot (rien n'est envoye)
+    SOCKET s = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP); if (s == INVALID_SOCKET) return false; u_long nb = 1; ioctlsocket(s, FIONBIO, &nb);
+    sockaddr_in a = {}; a.sin_family = AF_INET; a.sin_port = htons((u_short)port); a.sin_addr.s_addr = htonl(ip); connect(s, (sockaddr*)&a, sizeof a);
+    fd_set ws, es; FD_ZERO(&ws); FD_SET(s, &ws); FD_ZERO(&es); FD_SET(s, &es); timeval tv = { 0, 500000 }; bool ok = select(0, nullptr, &ws, &es, &tv) == 1 && FD_ISSET(s, &ws);
+    closesocket(s); return ok;
+}
+static DWORD WINAPI lanWorker(LPVOID p) {
+    std::shared_ptr<LanScan>* hold = (std::shared_ptr<LanScan>*)p; std::shared_ptr<LanScan> S = *hold; delete hold;
+    HANDLE ic = IcmpCreateFile();
+    for (;;) { int i = S->next++; if (i >= (int)S->targets.size() || S->stop) break; uint32_t ip = S->targets[i];
+        bool own = std::find(S->own.begin(), S->own.end(), ip) != S->own.end(), isGw = std::find(S->gw.begin(), S->gw.end(), ip) != S->gw.end();
+        bool alive = own; int ms = -1; std::wstring mac;
+        if (!own && ic != INVALID_HANDLE_VALUE) { char data[8] = "colibri"; unsigned char rep[sizeof(ICMP_ECHO_REPLY) + 64]; IPAddr dst = htonl(ip);
+            if (IcmpSendEcho(ic, dst, data, 8, nullptr, rep, sizeof rep, 500) > 0 && ((ICMP_ECHO_REPLY*)rep)->Status == IP_SUCCESS) { alive = true; ms = (int)((ICMP_ECHO_REPLY*)rep)->RoundTripTime; } }
+        if (!own && !S->stop) { ULONG m[2] = {}, len = 6; if (SendARP(htonl(ip), 0, m, &len) == NO_ERROR && len == 6) { unsigned char* c = (unsigned char*)m; wchar_t t[32]; swprintf(t, 32, L"%02X-%02X-%02X-%02X-%02X-%02X", c[0], c[1], c[2], c[3], c[4], c[5]); mac = t; alive = true; } }
+        if (alive && !S->stop) {
+            LanHost h; h.ip = ip; std::wstring grp, nbMac; h.name = lanNbName(ip, grp, nbMac); if (mac.empty()) mac = nbMac;
+            if (h.name.empty() && !S->stop) { sockaddr_in a = {}; a.sin_family = AF_INET; a.sin_addr.s_addr = htonl(ip); wchar_t hn[NI_MAXHOST] = {}; if (GetNameInfoW((sockaddr*)&a, sizeof a, hn, NI_MAXHOST, nullptr, 0, NI_NAMEREQD) == 0) h.name = hn; }
+            bool srv = !S->stop && lanPortOpen(ip, S->port);
+            std::wstring d; auto add = [&](const std::wstring& t) { if (t.empty()) return; if (!d.empty()) d += L"   ·   "; d += t; };
+            if (srv) add(W(trw(L"port %d ouvert : serveur ColibrinanoLink probable").c_str(), S->port));
+            if (own) add(trw(L"ce PC")); if (isGw) add(trw(L"passerelle (box / routeur)"));
+            if (!grp.empty()) add(trw(L"groupe ") + grp); if (ms >= 0) add(W(L"ping %d ms", ms)); else if (!own) add(trw(L"ne répond pas au ping (pare-feu)"));
+            if (!mac.empty()) { add(L"MAC " + mac); unsigned b0 = wcstoul(mac.substr(0, 2).c_str(), nullptr, 16); std::wstring o = mac.substr(0, 8);
+                if (o == L"B8-27-EB" || o == L"DC-A6-32" || o == L"D8-3A-DD" || o == L"E4-5F-01" || o == L"2C-CF-67" || o == L"28-CD-C1") add(L"Raspberry Pi");
+                else if (o == L"00-50-56" || o == L"00-0C-29" || o == L"00-05-69") add(trw(L"VMware (carte réseau virtuelle)"));
+                else if (o == L"00-15-5D") add(trw(L"Hyper-V (carte réseau virtuelle)"));
+                else if (b0 & 2) add(trw(L"adresse MAC privée (smartphone, tablette ?)")); }
+            h.detail = d; std::lock_guard<std::mutex> lk(S->mu); S->found.push_back(h); }
+        S->done++; }
+    if (ic != INVALID_HANDLE_VALUE) IcmpCloseHandle(ic);
+    S->running--; return 0;
+}
+static void lanPrepare(LanScan& S) {   // reseaux IPv4 des cartes actives : on balaie le /24 de chaque adresse (celles qui ont une passerelle d'abord)
+    ULONG sz = 32768; std::vector<unsigned char> buf(sz); IP_ADAPTER_ADDRESSES* aa = (IP_ADAPTER_ADDRESSES*)buf.data();
+    if (GetAdaptersAddresses(AF_INET, GAA_FLAG_INCLUDE_GATEWAYS | GAA_FLAG_SKIP_DNS_SERVER | GAA_FLAG_SKIP_MULTICAST | GAA_FLAG_SKIP_ANYCAST, nullptr, aa, &sz) == ERROR_BUFFER_OVERFLOW) { buf.resize(sz); aa = (IP_ADAPTER_ADDRESSES*)buf.data(); if (GetAdaptersAddresses(AF_INET, GAA_FLAG_INCLUDE_GATEWAYS, nullptr, aa, &sz) != NO_ERROR) return; }
+    std::vector<std::pair<uint32_t, uint32_t>> withGw, noGw;
+    for (IP_ADAPTER_ADDRESSES* a = aa; a; a = a->Next) { if (a->OperStatus != IfOperStatusUp || a->IfType == IF_TYPE_SOFTWARE_LOOPBACK) continue; bool hasGw = false;
+        for (IP_ADAPTER_GATEWAY_ADDRESS_LH* g = a->FirstGatewayAddress; g; g = g->Next) if (g->Address.lpSockaddr->sa_family == AF_INET) { uint32_t v = ntohl(((sockaddr_in*)g->Address.lpSockaddr)->sin_addr.s_addr); if (v) { S.gw.push_back(v); hasGw = true; } }
+        for (IP_ADAPTER_UNICAST_ADDRESS* u = a->FirstUnicastAddress; u; u = u->Next) { if (u->Address.lpSockaddr->sa_family != AF_INET) continue; uint32_t v = ntohl(((sockaddr_in*)u->Address.lpSockaddr)->sin_addr.s_addr);
+            if ((v >> 24) == 127 || (v >> 16) == 0xA9FE) continue; S.own.push_back(v); int pl = std::max(24, (int)u->OnLinkPrefixLength); if (pl > 30) continue; uint32_t mask = 0xFFFFFFFFu << (32 - pl);
+            auto net = std::make_pair(v & mask, mask); auto& L = hasGw ? withGw : noGw; if (std::find(L.begin(), L.end(), net) == L.end()) L.push_back(net); } }
+    for (auto* L : { &withGw, &noGw }) for (auto& n : *L) { if (std::find(S.nets.begin(), S.nets.end(), n) != S.nets.end()) continue; S.nets.push_back(n); for (uint32_t ip = n.first + 1; ip < (n.first | ~n.second); ip++) S.targets.push_back(ip); }
+}
+struct LanUi { std::shared_ptr<LanScan> S; HWND list = nullptr, prog = nullptr, stat = nullptr, bStop = nullptr; size_t shown = 0; bool done = false, ok = false; std::string ip; };
+enum { LAN_LIST = 300, LAN_STOP, LAN_CLOSE };
+static void lanStart(LanUi* u, int port) {
+    u->S = std::make_shared<LanScan>(); u->S->port = port; lanPrepare(*u->S); remWsa(); u->shown = 0; ListView_DeleteAllItems(u->list);
+    SendMessageW(u->prog, PBM_SETRANGE32, 0, std::max(1, (int)u->S->targets.size())); SendMessageW(u->prog, PBM_SETPOS, 0, 0);
+    int n = std::min(160, std::max(1, (int)u->S->targets.size())); u->S->running = n;
+    for (int i = 0; i < n; i++) { HANDLE t = CreateThread(nullptr, 128 * 1024, lanWorker, new std::shared_ptr<LanScan>(u->S), STACK_SIZE_PARAM_IS_A_RESERVATION, nullptr); if (t) CloseHandle(t); else u->S->running--; }
+    SetWindowTextW(u->bStop, trw(L"Arrêter la recherche").c_str()); EnableWindow(u->bStop, TRUE);
+}
+static LRESULT CALLBACK LanProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
+    LanUi* u = (LanUi*)GetWindowLongPtrW(h, GWLP_USERDATA); if (!u) return DefWindowProcW(h, m, wp, lp);
+    switch (m) {
+    case WM_TIMER: {
+        LanScan& S = *u->S; std::vector<LanHost> nw; { std::lock_guard<std::mutex> lk(S.mu); for (size_t i = u->shown; i < S.found.size(); i++) nw.push_back(S.found[i]); u->shown = S.found.size(); }
+        for (auto& x : nw) { int cnt = ListView_GetItemCount(u->list), pos = cnt; for (int i = 0; i < cnt; i++) { LVITEMW it = {}; it.mask = LVIF_PARAM; it.iItem = i; ListView_GetItem(u->list, &it); if ((uint32_t)it.lParam > x.ip) { pos = i; break; } }
+            std::wstring t = lanIpTxt(x.ip); LVITEMW it = {}; it.mask = LVIF_TEXT | LVIF_PARAM; it.iItem = pos; it.pszText = (LPWSTR)t.c_str(); it.lParam = (LPARAM)x.ip; int r = ListView_InsertItem(u->list, &it);
+            std::wstring nm = x.name.empty() ? trw(L"(sans nom)") : x.name; ListView_SetItemText(u->list, r, 1, (LPWSTR)nm.c_str()); ListView_SetItemText(u->list, r, 2, (LPWSTR)x.detail.c_str()); }
+        int tot = (int)S.targets.size(), dn = std::min(tot, S.done.load()); SendMessageW(u->prog, PBM_SETPOS, dn, 0); bool fin = S.running.load() == 0;
+        std::wstring st = tot == 0 ? trw(L"Aucun réseau local trouvé (carte réseau active ?)") : fin ? (S.stop ? W(trw(L"Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.").c_str(), ListView_GetItemCount(u->list), dn) : W(trw(L"Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.").c_str(), ListView_GetItemCount(u->list), tot))
+            : W(trw(L"Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…").c_str(), dn, tot, ListView_GetItemCount(u->list));
+        wchar_t o[256] = {}; GetWindowTextW(u->stat, o, 256); if (st != o) SetWindowTextW(u->stat, st.c_str());
+        if (fin) { std::wstring bt = trw(L"Relancer la recherche"); wchar_t ob[64] = {}; GetWindowTextW(u->bStop, ob, 64); if (bt != ob) { SetWindowTextW(u->bStop, bt.c_str()); EnableWindow(u->bStop, TRUE); } }
+        return 0; }
+    case WM_NOTIFY: { NMHDR* nh = (NMHDR*)lp; if (nh->idFrom == LAN_LIST && (nh->code == NM_CLICK || nh->code == NM_DBLCLK)) { int i = ((NMITEMACTIVATE*)lp)->iItem; if (i >= 0) { LVITEMW it = {}; it.mask = LVIF_PARAM; it.iItem = i; ListView_GetItem(u->list, &it);
+            std::wstring t = lanIpTxt((uint32_t)it.lParam); u->ip.assign(t.begin(), t.end()); u->ok = true; u->done = true; } return 0; } break; }
+    case WM_COMMAND:
+        if (LOWORD(wp) == LAN_STOP) { if (u->S->running.load() > 0) { u->S->stop = true; EnableWindow(u->bStop, FALSE); } else { int port = u->S->port; lanStart(u, port); } return 0; }
+        if (LOWORD(wp) == LAN_CLOSE || LOWORD(wp) == IDCANCEL) { u->done = true; return 0; }
+        break;
+    case WM_CLOSE: u->done = true; return 0;
+    }
+    return DefWindowProcW(h, m, wp, lp);
+}
+static bool remScanLan(HWND parent, int port, std::string& outIp) {   // renvoie vrai si une ligne a ete cliquee (outIp = son adresse)
+    static bool reg = false; if (!reg) { WNDCLASSW wc = {}; wc.lpfnWndProc = LanProc; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"CLLanScan"; wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1); wc.hCursor = LoadCursor(nullptr, IDC_ARROW); RegisterClassW(&wc); reg = true; }
+    INITCOMMONCONTROLSEX ic = { sizeof ic, ICC_LISTVIEW_CLASSES | ICC_PROGRESS_CLASS }; InitCommonControlsEx(&ic);
+    LanUi u; RECT pr = { 0, 0, 800, 600 }; if (parent) GetWindowRect(parent, &pr); RECT wr = { 0, 0, 860, 520 }; AdjustWindowRect(&wr, WS_POPUP | WS_CAPTION | WS_SYSMENU, FALSE);
+    int ww = wr.right - wr.left, wh = wr.bottom - wr.top; RECT wa = monWork(parent); int wx = std::max((int)wa.left, std::min((int)wa.right - ww, (int)(pr.left + 40))), wy = std::max((int)wa.top, std::min((int)wa.bottom - wh, (int)(pr.top + 60)));
+    HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLLanScan", trw(L"Recherche des appareils du réseau local").c_str(), WS_POPUP | WS_CAPTION | WS_SYSMENU, wx, wy, ww, wh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
+    HFONT f = (HFONT)SendMessageW(parent, WM_GETFONT, 0, 0); { LOGFONTW l = {}; l.lfHeight = -15; wcscpy_s(l.lfFaceName, L"Segoe UI"); l.lfQuality = CLEARTYPE_QUALITY; f = CreateFontIndirectW(&l); }
+    auto mk = [&](HWND c) { SendMessageW(c, WM_SETFONT, (WPARAM)f, TRUE); return c; };
+    u.stat = mk(CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_LEFT, 12, 10, 836, 22, h, nullptr, nullptr, nullptr));
+    u.prog = CreateWindowExW(0, PROGRESS_CLASSW, L"", WS_CHILD | WS_VISIBLE | PBS_SMOOTH, 12, 36, 836, 18, h, nullptr, nullptr, nullptr);
+    u.list = mk(CreateWindowExW(WS_EX_CLIENTEDGE, WC_LISTVIEWW, L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS, 12, 62, 836, 346, h, (HMENU)LAN_LIST, nullptr, nullptr));
+    ListView_SetExtendedListViewStyle(u.list, LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES | LVS_EX_LABELTIP | LVS_EX_INFOTIP);
+    { const wchar_t* cn[] = { L"Adresse IP", L"Nom", L"Détail" }; int cw[] = { 120, 200, 490 }; for (int i = 0; i < 3; i++) { std::wstring t = trw(cn[i]); LVCOLUMNW c = {}; c.mask = LVCF_TEXT | LVCF_WIDTH; c.pszText = (LPWSTR)t.c_str(); c.cx = cw[i]; ListView_InsertColumn(u.list, i, &c); } }
+    mk(CreateWindowW(L"STATIC", trw(L"Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.").c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, 12, 414, 560, 66, h, nullptr, nullptr, nullptr));
+    u.bStop = mk(CreateWindowW(L"BUTTON", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 584, 428, 170, 32, h, (HMENU)LAN_STOP, nullptr, nullptr));
+    mk(CreateWindowW(L"BUTTON", trw(L"Fermer").c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 762, 428, 86, 32, h, (HMENU)LAN_CLOSE, nullptr, nullptr));
+    SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&u); lanStart(&u, port);
+    if (parent) EnableWindow(parent, FALSE); ShowWindow(h, SW_SHOW); UpdateWindow(h); SetTimer(h, 1, 150, nullptr); SendMessageW(h, WM_TIMER, 1, 0);
+    MSG msg; bool quit = false; while (!u.done) { BOOL gr = GetMessageW(&msg, nullptr, 0, 0); if (gr <= 0) { quit = gr == 0; break; } if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
+    u.S->stop = true;   // les fils en cours finissent seuls (ils gardent leur copie de l'etat)
+    if (parent && IsWindow(parent)) EnableWindow(parent, TRUE); KillTimer(h, 1); SetWindowLongPtrW(h, GWLP_USERDATA, 0); DestroyWindow(h); DeleteObject(f); if (quit) PostQuitMessage(0); else if (parent && IsWindow(parent)) SetForegroundWindow(parent);
+    if (u.ok) outIp = u.ip; return u.ok;
+}
+static bool startAll();
+static void openRemoteServer() {   // 1.44 : Options > « Choix Serveur distant / Client » : Activation Client en haut (grise la partie serveur), puis le serveur
     bool on = g_srvOn; double port = g_srvPort; std::string pass = g_srvPass;
+    bool cli = g_source == 4 || g_remPreCli; g_remPreCli = false; std::string cHost = g_cliHost, cPass = g_cliPass; double cPort = g_cliPort;   // g_remPreCli : ouverte depuis Source de reception > « ColibrinanoLink distant »
+    auto isCli = [&cli] { return cli; }; auto notCli = [&cli] { return !cli; };
+    auto mics = aiList(); std::vector<std::wstring> micNames = { L"Micro par défaut de Windows (communications)" }; int micSel = 0; for (size_t i = 0; i < mics.size(); i++) { micNames.push_back(mics[i].name); if (mics[i].id == g_cliMicDev) micSel = (int)i + 1; }
+    int cAud = std::max(0, std::min(2, g_cliAudio)), cFps = g_cliFps == 15 ? 1 : g_cliFps == 8 ? 2 : 0;
+    std::vector<std::wstring> audN = { L"Normal (non compressé, environ 400 kbit/s : réseau local)", L"Économe (compressé, environ 100 kbit/s : Internet)", L"Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)" };
+    std::vector<std::wstring> fpsN = { L"Toutes (environ 30)", L"15", L"8 (liaison lente)" };
     auto devs = AudioOut::listDevices(); std::vector<std::wstring> names = { L"(même sortie que le Test Émission de l'IMD3)" }; int sel = 0;
     for (size_t i = 0; i < devs.size(); i++) { names.push_back(devs[i].second); if (devs[i].first == g_srvMicDev) sel = (int)i + 1; }
-    std::vector<FormField> F = { FormField::Section(L"Serveur distant (écran déporté)"),
+    std::vector<FormField> F = { FormField::Section(L"Client (ce PC affiche un ColibrinanoLink distant)"),
+        FormField::Check(L"Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)", &cli),
+        [&] { FormField t = FormField::Text(L"Adresse du PC serveur (IP ou nom)", &cHost); t.sideTip = L"Rechercher les adresses IP du réseau local"; t.side = [&cHost, &cPort] { std::string ip; if (!remScanLan(formTop(g_hwnd), (int)cPort, ip)) return false; cHost = ip; return true; }; return t; }(), FormField::Num(L"Port TCP du serveur", &cPort, 1, 65535), FormField::Password(L"Mot de passe du serveur", &cPass),
+        FormField::Combo(L"Micro de ce PC (envoyé au poste pendant le PTT)", &micSel, micNames), FormField::Combo(L"Son (débit de la liaison)", &cAud, audN), FormField::Combo(L"Spectre et cascade : images par seconde", &cFps, fpsN),
+        FormField::Label(L"Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant »."),
+        FormField::Section(L"Serveur distant (écran déporté)"),
         FormField::Check(L"Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink", &on),
         FormField::Num(L"Port TCP", &port, 1024, 65535),
         FormField::Password(L"Mot de passe (obligatoire)", &pass),
         FormField::Combo(L"Sortie audio vers le poste (micro distant)", &sel, names),
         FormField::Label(trw(L"Adresse(s) IP de ce PC à saisir sur l'autre appareil : ") + remLocalIps()),
         FormField::Live([] { std::wstring t = g_srvOn ? remGetTxt(g_srvInfo) : trw(L"Serveur arrêté"); if (g_srvSession) t += W(L"   —   %.0f ko envoyés, micro reçu %.0f ko", g_srvTx.load() / 1024.0, g_srvMicBytes.load() / 1024.0); return t; }),
-        FormField::Label(L"Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés."),
+        FormField::Label(L"Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés."),
         FormField::Label(L"Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste)."),
         FormField::Label(L"Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».") };
-    if (!runForm(formTop(g_hwnd), L"Serveur distant", F)) return;
+    for (int k = 2; k <= 7; k++) F[k].enabled = isCli; for (int k = 9; k <= 13; k++) F[k].enabled = notCli;
+    if (!runForm(formTop(g_hwnd), L"Choix Serveur distant / Client", F)) return;
+    if (cli && cHost.empty()) { MessageBoxW(g_hwnd, trw(L"Indiquez l'adresse du PC serveur pour activer le client.").c_str(), L"ColibrinanoLink", MB_OK | MB_ICONWARNING); cli = false; }
+    bool remCh = cHost != g_cliHost || cPass != g_cliPass || cPort != g_cliPort; g_cliHost = cHost; g_cliPass = cPass; g_cliPort = cPort; g_cliMicDev = micSel > 0 ? mics[micSel - 1].id : L"";
+    { int nf = cFps == 1 ? 15 : cFps == 2 ? 8 : 0; if (cAud != g_cliAudio || nf != g_cliFps) { g_cliAudio = cAud; g_cliFps = nf; g_cliOptDirty = true; } }
+    if (cli) on = false;   // client : le serveur de ce PC est arrete
+    if (cli != (g_source == 4) || (cli && remCh)) { if (cli && g_source != 4) g_srcPrev = g_source; bool wasCli = g_source == 4; g_source = cli ? 4 : g_srcPrev;
+        g_status = cli ? trw(L"Client activé : affichage du ColibrinanoLink distant") : trw(L"Client désactivé : retour au récepteur local"); saveSettings(); if (cli || wasCli || g_running) startAll(); }
     if (on && !remPortCheck(port)) on = false;
     if (on && pass.empty()) { MessageBoxW(g_hwnd, trw(L"Un mot de passe est obligatoire pour activer le serveur.").c_str(), L"Serveur distant", MB_OK | MB_ICONWARNING); on = false; }
     g_srvOn = on; g_srvPort = port; g_srvPass = pass; g_srvMicDev = sel > 0 ? devs[sel - 1].first : L""; remSave(); remInit();

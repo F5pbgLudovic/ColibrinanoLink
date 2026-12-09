@@ -534,3 +534,145 @@ Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained du
 Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
 Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
+HamRadioLink : %s	HamRadioLink: %s
+Test Réception	Uztveršanas tests
+Test Émission	Raidīšanas tests
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Raidīšanas tests: ColibrinanoLink ģenerē divu toņu signālu, kas tiek sūtīts uz radiostaciju (PTT vai VOX), un ar atslēgu mēra raidītāja IMD3. Ieteicama ekvivalentā slodze un samazināta jauda. Ģenerētajam divu toņu signālam vajadzīgs USB vai LSB režīms. Mērīšanas laikā nemainiet ne frekvenci, ne FFT izmēru.
+Émission	Raidīšana
+Résultat de l'IMD3	IMD3 rezultāts
+Avec le deux tons généré	Ar ģenerētajiem diviem toņiem
+Sur le signal reçu seulement (sans émettre)	Tikai uztvertajā signālā (bez raidīšanas)
+Émission du deux tons	Divu toņu raidīšana
+PTT (HamRadioLink)	PTT (HamRadioLink)
+VOX (le poste décide)	VOX (izlemj radiostacija)
+Sortie audio vers le poste	Audio izeja uz radiostaciju
+(choisir la sortie vers le poste)	(izvēlieties izeju uz radiostaciju)
+Ton 1	Tonis 1
+Ton 2	Tonis 2
+Niveau de chaque ton	Katra toņa līmenis
+Durée maximale d'émission	Maksimālais raidīšanas ilgums
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Atslēga pamatjoslā: raidītāja frekvencē, bez IF nobīdes (atjaunota pēc testa)
+Mesure	Mērīšana
+Générer le deux tons	Ģenerēt divus toņus
+Arrêter le deux tons	Apturēt divus toņus
+Démarrez la réception (Start) avant le test.	Pirms testa sāciet uztveršanu (Start).
+Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Izvēlieties audio izeju, kas savienota ar radiostacijas ieeju (USB, līnija vai mikrofons).
+Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Nepareizi toņi: tonis 1 vismaz 50 Hz, tonis 2 vismaz par 200 Hz augstāks, ne vairāk kā 5000 Hz.
+PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink jābūt pieslēgtam ar ieslēgtu „Vadīt radiostaciju“. Pretējā gadījumā izvēlieties VOX.
+Le poste émet déjà.	Radiostacija jau raida.
+Émission annulée.	Raidīšana atcelta.
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink tūlīt RAIDĪS divu toņu signālu caur radiostaciju (PTT vai VOX).\n\nPārbaudiet: ekvivalentā slodze (vai šai frekvencei piemērota antena), samazināta jauda, audio izeja savienota ar radiostacijas ieeju, piesardzīgs līmenis, USB vai LSB režīms.\n\nRaidīt tagad?
+Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Radiostacija nepāriet raidīšanā (pārbaudiet HamRadioLink un CAT savienojumu).
+Émission arrêtée : durée maximale atteinte.	Raidīšana apturēta: sasniegts maksimālais ilgums.
+Mesure arrêtée (durée maximale d'émission).	Mērīšana apturēta (maksimālais raidīšanas ilgums).
+Le poste est repassé en réception : test arrêté.	Radiostacija atgriezās uztveršanā: tests apturēts.
+Mesure arrêtée (le poste a quitté l'émission).	Mērīšana apturēta (radiostacija beidza raidīt).
+PTT demandé, attente de l'émission du poste…	PTT pieprasīts, gaida, kamēr radiostacija sāks raidīt…
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● RAIDA divus toņus %.0f + %.0f Hz (%s), automātiska apturēšana pēc %d s
+PTT	PTT
+VOX	VOX
+Mesure du signal reçu, clé en bande de base.	Mēra uztverto signālu, atslēga pamatjoslā.
+Pas d'émission.	Neraida.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Atslēga pamatjoslā (bez IF nobīdes), atjaunota testa beigās.
+Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Ģenerētajam divu toņu signālam vajadzīgs USB vai LSB režīms (mainiet radiostacijas vai uztveršanas režīmu).
+Sortie audio vers le poste : 	Audio izeja uz radiostaciju: 
+Bande latérale émise	Raidītā sānjosla
+Automatique (mode du poste)	Automātiski (radiostacijas režīms)
+Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Ģenerētajiem diviem toņiem vajadzīgs USB vai LSB: izvēlieties raidīto sānjoslu (radiostacijas režīms nav ne USB, ne LSB).
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Toņi atrasti pie %.3f un %.3f kHz (gaidīti: %.3f un %.3f kHz): mērījums pielāgots redzamajiem toņiem.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	Divi toņi nav atrasti norādītajās frekvencēs (pārāk zems līmenis). Spēcīgākais maksimums redzams pie %.3f kHz.
+Couple de tons	Toņu pāris
+1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (ieteicams)
+1200 + 1800 Hz	1200 + 1800 Hz
+1500 + 2100 Hz	1500 + 2100 Hz
+1100 + 1900 Hz	1100 + 1900 Hz
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Neatļauts toņu pāris: toņiem un to IM3 produktiem jābūt raidītāja caurlaides joslā (no 300 līdz 2800 Hz).
+Arrêter l'émission	Apturēt raidīšanu
+Serveur distant activé (écran déporté)	Attālais serveris ieslēgts (attālais ekrāns)
+Serveur distant…	Attālais serveris…
+Serveur distant	Attālais serveris
+Serveur distant (écran déporté)	Attālais serveris (attālais ekrāns)
+Activer le serveur : un autre PC ou un smartphone peut afficher et commander ColibrinanoLink	Ieslēgt serveri: cits dators vai viedtālrunis var attēlot un vadīt ColibrinanoLink
+Port TCP	TCP ports
+Mot de passe (obligatoire)	Parole (obligāta)
+Sortie audio vers le poste (micro distant)	Audio izeja uz radiostaciju (attālais mikrofons)
+(même sortie que le Test Émission de l'IMD3)	(tā pati izeja kā IMD3 raidīšanas testā)
+Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Šī datora IP adrese(s), kas jāievada otrā ierīcē: 
+Serveur arrêté	Serveris apturēts
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokālais tīkls: otrā datorā izvēlieties avotu „Attālais ColibrinanoLink“ (SDR-Device > Uztveršanas avots) ar šī datora IP adresi un to pašu paroli. Pirmajā palaišanas reizē Windows lūgs atļaut ColibrinanoLink ugunsmūrī: piekrītiet privātajiem tīkliem.
+Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Attālais PTT darbojas caur HamRadioLink („Vadīt“ ieslēgts); tas tiek atlaists, ja savienojums klusē 1 s. Attālais mikrofons tiek atskaņots iepriekš izvēlētajā audio izejā (radiostacijas USB audio ieejā).
+Un mot de passe est obligatoire pour activer le serveur.	Lai ieslēgtu serveri, nepieciešama parole.
+Serveur distant désactivé	Attālais serveris izslēgts
+Serveur distant activé	Attālais serveris ieslēgts
+ColibrinanoLink distant (écran déporté : un autre PC fait le serveur)	Attālais ColibrinanoLink (attālais ekrāns: serveris ir cits dators)
+ColibrinanoLink distant (écran déporté)	Attālais ColibrinanoLink (attālais ekrāns)
+Adresse du PC serveur (IP ou nom)	Servera datora adrese (IP vai nosaukums)
+Port TCP du serveur	Servera TCP ports
+Mot de passe du serveur	Servera parole
+Micro de ce PC (envoyé au poste pendant le PTT)	Šī datora mikrofons (sūtīts uz radiostaciju PTT laikā)
+Micro par défaut de Windows (communications)	Windows noklusējuma mikrofons (sakari)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés.	Stacijas datorā: Opcijas > Attālais serveris (tas pats ports un tā pati parole). Skaņa, spektrs un S-metrs nāk no servera; šeit mainītie iestatījumi tiek nosūtīti uz to.
+Distant	Attālais
+Serveur	Serveris
+non connecté	nav savienots
+en attente	gaida
+Serveur : 	Serveris: 
+Mot de passe refusé	Parole noraidīta
+Mot de passe non défini sur le serveur	Serverī nav iestatīta parole
+Un autre client est déjà connecté	Cits klients jau ir pieslēgts
+PTT refusé : HamRadioLink non connecté ou « Piloter » coupé sur le serveur	PTT noraidīts: HamRadioLink nav pieslēgts vai serverī izslēgts „Vadīt“
+Serveur : aucune sortie audio vers le poste n'est choisie (Options > Serveur distant), le micro distant n'est pas transmis	Serveris: nav izvēlēta audio izeja uz radiostaciju (Opcijas > Attālais serveris), attālais mikrofons netiek pārraidīts
+Non disponible en mode distant (à faire sur le PC de la station)	Nav pieejams attālajā režīmā (jādara stacijas datorā)
+PTT distant : émission demandée	Attālais PTT: pieprasīta raidīšana
+PTT distant : retour en réception	Attālais PTT: atpakaļ uztveršanā
+Distant : pas de liaison avec le serveur	Attālais: nav savienojuma ar serveri
+Le port %.0f est déjà utilisé par un autre programme.	Portu %.0f jau izmanto cita programma.
+Utiliser le port libre %d ? (à reporter aussi sur l'autre appareil)	Izmantot brīvo portu %d? (iestatiet to arī otrā ierīcē)
+Choisissez un autre port dans la fenêtre Serveur distant.	Izvēlieties citu portu logā Attālais serveris.
+En mode distant, ce réglage se fait sur le PC de la station (serveur).	Attālajā režīmā šo iestatījumu veic stacijas datorā (serverī).
+Affichage essentiel (fenêtre réduite aux commandes)	Būtiskais skats (logs samazināts līdz vadīklām)
+Son (débit de la liaison)	Skaņa (savienojuma bitu ātrums)
+Spectre et cascade : images par seconde	Spektrs un ūdenskritums: kadri sekundē
+Normal (non compressé, environ 400 kbit/s : réseau local)	Normāls (nesaspiests, ap 400 kbit/s: lokālais tīkls)
+Économe (compressé, environ 100 kbit/s : Internet)	Taupīgs (saspiests, ap 100 kbit/s: internets)
+Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Ļoti taupīgs (saspiests, 5 kHz josla, ap 50 kbit/s: lēns savienojums, 4G)
+Toutes (environ 30)	Visi (ap 30)
+8 (liaison lente)	8 (lēns savienojums)
+Sur le PC de la station : Options > Serveur distant (même port et même mot de passe). Le son, le spectre et le S-mètre viennent du serveur ; les réglages faits ici lui sont envoyés. La liaison est toujours chiffrée (AES-256) ; par Internet, choisir « Économe » ou « Très économe ».	Stacijas datorā: Opcijas > Attālais serveris (tas pats ports un tā pati parole). Skaņa, spektrs un S-metrs nāk no servera; šeit veiktie iestatījumi tiek nosūtīti uz to. Savienojums vienmēr ir šifrēts (AES-256); caur internetu izvēlieties „Taupīgs“ vai „Ļoti taupīgs“.
+Par Internet : la liaison est toujours chiffrée (AES-256, clé tirée du mot de passe). Sur la box du PC de la station, rediriger le port TCP ci-dessus vers ce PC ; sur l'autre appareil, saisir l'adresse publique de la box (ou un nom DynDNS / No-IP). Choisir un mot de passe long (12 caractères ou plus) et, côté client, le son « Économe » ou « Très économe ».	Caur internetu: savienojums vienmēr ir šifrēts (AES-256, atslēga atvasināta no paroles). Stacijas datora maršrutētājā pāradresējiet iepriekš norādīto TCP portu uz šo datoru; otrā ierīcē ievadiet maršrutētāja publisko adresi (vai DynDNS / No-IP nosaukumu). Izvēlieties garu paroli (12 rakstzīmes vai vairāk) un klienta pusē skaņu „Taupīgs“ vai „Ļoti taupīgs“.
+Serveur ColibrinanoLink trop ancien ou chiffrement indisponible	ColibrinanoLink serveris ir pārāk vecs vai šifrēšana nav pieejama
+Choix Serveur distant / Client…	Attālā servera / klienta izvēle…
+Choix Serveur distant / Client	Attālā servera / klienta izvēle
+Client (ce PC affiche un ColibrinanoLink distant)	Klients (šis dators rāda attālo ColibrinanoLink)
+Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Klienta aktivizēšana: šis dators rāda un vada cita datora (servera) ColibrinanoLink
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Klienta mikrofons, skaņas ātrums un kadri sekundē: SDR-Device > Uztveršanas avots. Noņemot atzīmi „Klienta aktivizēšana“, tiek atjaunots iepriekš izmantotais lokālais uztvērējs.
+Indiquez l'adresse du PC serveur pour activer le client.	Lai ieslēgtu klientu, norādiet servera datora adresi.
+Client activé : affichage du ColibrinanoLink distant	Klients ieslēgts: tiek rādīts attālais ColibrinanoLink
+Client désactivé : retour au récepteur local	Klients izslēgts: atpakaļ pie lokālā uztvērēja
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokālais tīkls: otrā datorā atzīmējiet „Klienta aktivizēšana“ šajā pašā logā (vai SDR-Device > Uztveršanas avots > „Attālais ColibrinanoLink“) ar šī datora IP adresi un to pašu paroli. Pirmajā palaišanas reizē Windows lūgs atļaut ColibrinanoLink ugunsmūrī: piekrītiet privātajiem tīkliem.
+Rechercher les adresses IP du réseau local	Meklēt lokālā tīkla IP adreses
+port %d ouvert : serveur ColibrinanoLink probable	ports %d atvērts: iespējams, ColibrinanoLink serveris
+ce PC	šis dators
+passerelle (box / routeur)	vārteja (maršrutētājs)
+groupe 	grupa 
+ne répond pas au ping (pare-feu)	neatbild uz ping (ugunsmūris)
+adresse MAC privée (smartphone, tablette ?)	privāta MAC adrese (viedtālrunis, planšetdators?)
+Arrêter la recherche	Apturēt meklēšanu
+Relancer la recherche	Meklēt vēlreiz
+(sans nom)	(bez nosaukuma)
+Aucun réseau local trouvé (carte réseau active ?)	Lokālais tīkls nav atrasts (vai tīkla karte ir ieslēgta?)
+Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.	Meklēšana apturēta: atrasta(s) %d ierīce(s) no %d pārbaudītajām adresēm.
+Recherche terminée : %d appareil(s) trouvé(s) sur %d adresses.	Meklēšana pabeigta: atrasta(s) %d ierīce(s) no %d adresēm.
+Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…	Notiek meklēšana: %d / %d adreses, atrasta(s) %d ierīce(s)…
+Recherche des appareils du réseau local	Lokālā tīkla ierīču meklēšana
+Adresse IP	IP adrese
+Nom	Nosaukums
+Détail	Sīkāk
+Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Noklikšķiniet uz ierīces, lai tās IP adresi ievietotu laukā „Servera datora adrese“. Stacijas datorā servera ports bieži ir atvērts, ja tā attālais serveris ir ieslēgts.
+VMware (carte réseau virtuelle)	VMware (virtuālā tīkla karte)
+Hyper-V (carte réseau virtuelle)	Hyper-V (virtuālā tīkla karte)
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klients ieslēgts: šis dators rāda attālo ColibrinanoLink, uztvērēju šeit nevar mainīt. Lai atgrieztos pie lokālā uztvērēja, noņemiet atzīmi „Klienta aktivizēšana“ sadaļā Opcijas > Attālā servera / klienta izvēle.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Noņemot atzīmi „Klienta aktivizēšana“, tiek atjaunots iepriekš izmantotais lokālais uztvērējs. Tas pats iestatījums kā SDR-Device > Uztveršanas avots > „Attālais ColibrinanoLink“.
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Attālais ColibrinanoLink (attālais ekrāns): izvēloties šo avotu, tiek atvērts Opcijas > Attālā servera / klienta izvēle (servera adrese, parole, mikrofons, skaņa), kur iestata visu klientu.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokālais tīkls: otrā datorā atzīmējiet „Klienta aktivizēšana“ šajā pašā logā ar šī datora IP adresi un to pašu paroli. Pirmajā palaišanas reizē Windows lūgs atļaut ColibrinanoLink ugunsmūrī: piekrītiet privātajiem tīkliem.
