@@ -126,6 +126,7 @@ static std::wstring exportDiag(bool quiet = false) {      // ecrit un fichier te
     o += rx888WideDiag();
     o += W(L"Running %d   IF mode %d   IQ rate code %d (%.0f Hz)   LO %.1f Hz   RX %.1f Hz\r\n", g_running ? 1 : 0, g_ifMode ? 1 : 0, g_rateCode, (double)ColibriDevice::rateHz(g_rateCode), g_lo, g_rxHz);
     o += W(L"ATT %.1f dB (auto %d)   exclusive audio %d   overruns %d   lost base %d\r\n", g_attDb, g_attAuto ? 1 : 0, g_audioExcl ? 1 : 0, (int)devOverruns(), (int)g_lostBase);
+    o += W(L"Audio: rate %d Hz   period %.1f ms   underrun frames %llu   adaptive margin +%d   fill target %d   IQ measured %.0f Hz (expected %d)   longest IQ gap (8 s) %.0f ms   SDRplay margin %.0f %% (auto)\r\n", g_aud.rate, g_aud.periodMs, (unsigned long long)g_aud.underruns, g_rx.audio.extra.load(), g_rx.audioFillTarget.load(), g_iqMeas, ColibriDevice::rateHz(g_rateCode), (double)g_spGapShown, g_spMargin);   // 1.48
     o += W(L"HamRadioLink: enabled %d connected %d control %d   host %hs port %.0f\r\n", g_hrlOn ? 1 : 0, g_hrlConn.load() ? 1 : 0, g_hrlCtl ? 1 : 0, g_hrlHost.c_str(), g_hrlPort);
     o += std::wstring(L"Status: ") + g_status + L"\r\nWindow title: " + [] { wchar_t b[400] = {}; GetWindowTextW(g_hwnd, b, 400); return std::wstring(b); }() + L"\r\n";
     o += L"\r\n--- USB devices present (read only, none opened) ---\r\n";
