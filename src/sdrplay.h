@@ -27,6 +27,9 @@ public:
     // reglages lus par start()
     bool agc = true; int lnaState = 0; int gainReductionDb = 40;
     std::atomic<bool> removed{ false };
+    std::atomic<int> overloads{ 0 };                                     // surcharges signalees par l'API (acquittees aussitot, non affichees ; v1.49)
+    void ackOverload();                                                  // acquittement demande par l'API apres chaque evenement de surcharge
+    static int lnaMax(const std::string& model, double hz);              // dernier etat du LNA (gain RF le plus bas) selon le modele et la bande
     // usage interne par les rappels de l'API
     IQCallback cb_; std::atomic<uint64_t> resets_{ 0 }; std::atomic<bool> running_{ false };
 private:

@@ -51,7 +51,7 @@ typedef const char* (*fnErrStr)(int);
 struct Api { HMODULE h = nullptr; fnVoid Open = nullptr, Close = nullptr, Lock = nullptr, Unlock = nullptr; fnApiVersion ApiVersion = nullptr; fnGetDevices GetDevices = nullptr; fnDev Select = nullptr, Release = nullptr;
     fnGetParams GetParams = nullptr; fnInit Init = nullptr; fnUninit Uninit = nullptr; fnUpdate Update = nullptr; fnErrStr ErrStr = nullptr; } g;
 
-enum { REASON_FS = 0x1, REASON_GR = 0x8000, REASON_FRF = 0x20000, REASON_AGC = 0x1000000, TUNER_A = 1, AGC_DISABLE = 0, AGC_5HZ = 3, IF_ZERO = 0, LO_AUTO = 1 };
+enum { REASON_FS = 0x1, REASON_GR = 0x8000, REASON_FRF = 0x20000, REASON_AGC = 0x1000000, REASON_OVLACK = 0x4000000, TUNER_A = 1, AGC_DISABLE = 0, AGC_5HZ = 3, IF_ZERO = 0, LO_AUTO = 1 };
 
 const char* sehErrStr(fnErrStr f, int e) { __try { return f(e); } __except (EXCEPTION_EXECUTE_HANDLER) { return nullptr; } }
 std::string errName(int e) {
@@ -100,7 +100,8 @@ void streamA(short* xi, short* xq, spStreamCbParams*, unsigned int n, unsigned i
     const float k = 1.0f / 32768.0f; for (unsigned int i = 0; i < n; i++) { buf[2 * (size_t)i] = xi[i] * k; buf[2 * (size_t)i + 1] = xq[i] * k; }
     if (d->cb_) d->cb_(buf.data(), (int)n);
 }
-void eventCb(int eventId, int, void*, void* ctx) { SdrplayDevice* d = (SdrplayDevice*)ctx; if (d && eventId == 2) d->removed = true; }   // 2 = DeviceRemoved
+void eventCb(int eventId, int, void* params, void* ctx) { SdrplayDevice* d = (SdrplayDevice*)ctx; if (!d) return; if (eventId == 2) d->removed = true;   // 2 = DeviceRemoved
+    else if (eventId == 1 && d->running_) { if (params && *(int*)params == 0) d->overloads++; d->ackOverload(); } }   // 1 = PowerOverloadChange (0 = detectee, 1 = corrigee) : l'API attend un acquittement
 int rateOf(int code) { static const int r[] = { 0, 96000, 192000, 384000, 768000, 1536000, 1920000, 2560000 }; return (code >= 1 && code <= 7) ? r[code] : 0; }
 }   // namespace
 
@@ -157,6 +158,14 @@ void SdrplayDevice::close() {
 bool SdrplayDevice::setFrequency(double hz) {
     if (!running_ || !params_) return false; spDeviceParams* P = (spDeviceParams*)params_; P->rxChannelA->tunerParams.rfFreq.rfHz = hz; int r = 0;
     return sehU(g.Update, ((spDevice*)dev_)->dev, TUNER_A, REASON_FRF, 0, r) && r == 0;
+}
+void SdrplayDevice::ackOverload() { if (!dev_ || !running_) return; int r = 0; sehU(g.Update, ((spDevice*)dev_)->dev, TUNER_A, REASON_OVLACK, 0, r); }
+int SdrplayDevice::lnaMax(const std::string& m, double hz) {   // tables de gain de la specification publique de l'API
+    if (m == "RSP1") return 3;
+    if (m == "RSP1A" || m == "RSP1B" || m == "RSPduo") return hz < 60e6 ? 6 : hz < 1000e6 ? 9 : 8;
+    if (m == "RSP2") return hz < 420e6 ? 8 : hz < 1000e6 ? 5 : 4;
+    if (m == "RSPdx" || m == "RSPdx-R2") return hz < 60e6 ? 18 : hz < 420e6 ? 26 : 20;
+    return 6;
 }
 bool SdrplayDevice::setGain(bool a, int lna, int gr) {
     agc = a; lnaState = lna; gainReductionDb = gr; if (!running_ || !params_) return true;
