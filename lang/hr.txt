@@ -706,3 +706,9 @@ Recherche des KiwiSDR du réseau local	Traženje KiwiSDR-a u lokalnoj mreži
 ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	ovaj KiwiSDR ne prihvaća aplikacije: ako je vaš, dopustite ih na njegovoj administratorskoj stranici; inače odaberite drugi KiwiSDR
 Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Kliknite KiwiSDR da biste upisali njegovu adresu. Nije pronađen nijedan KiwiSDR: provjerite je li uključen i spojen Ethernet kabelom na isti usmjerivač (ili preklopnik) kao ovo računalo.
 KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: prijamnik 10 kHz - 30 MHz spojen Ethernet kabelom na usmjerivač (ne USB), prima se preko mreže. Povećalo pronalazi vaš u lokalnoj mreži; gumb otvara javni popis. Pojas od oko 10 kHz (20 kHz s 3 široka kanala), kašnjenje oko 0,3 s. Aplikacije treba dopustiti na administratorskoj stranici KiwiSDR-a. Veza prekinuta: novi pokušaj svakih 15 s.
+Réglage auto Bruit	Automatsko podešavanje šuma
+Réglage auto Bruit : fond de bruit en bas du spectre et de la cascade	Automatsko podešavanje šuma: razina šuma na dnu spektra i vodopada
+Réglage auto Bruit coupé	Automatsko podešavanje šuma isključeno
+Réglage auto Max	Automatsko podešavanje maksimuma
+Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatsko podešavanje maksimuma: najjači signal ostaje u spektru s rezervom
+Réglage auto Max coupé	Automatsko podešavanje maksimuma isključeno

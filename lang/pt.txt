@@ -699,3 +699,9 @@ Recherche des KiwiSDR du réseau local	Pesquisa de KiwiSDR na rede local
 ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	este KiwiSDR não aceita aplicações: se for o seu, autorize-as na página de administração; caso contrário, escolha outro KiwiSDR
 Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Clique num KiwiSDR para colocar o seu endereço. Nenhum KiwiSDR encontrado: verifique se está ligado e conectado por cabo Ethernet ao mesmo router (ou switch) que este PC.
 KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: recetor 10 kHz - 30 MHz ligado por cabo Ethernet ao router (não USB), recebido pela rede. A lupa encontra o seu na rede local; o botão abre a lista pública. Banda de cerca de 10 kHz (20 kHz em 3 canais largos), cerca de 0,3 s de atraso. Aplicações a autorizar na página de administração do KiwiSDR. Ligação cortada: nova tentativa a cada 15 s.
+Réglage auto Bruit	Ajuste automático do ruído
+Réglage auto Bruit : fond de bruit en bas du spectre et de la cascade	Ajuste automático do ruído: ruído de fundo na parte inferior do espectro e da cascata
+Réglage auto Bruit coupé	Ajuste automático do ruído desligado
+Réglage auto Max	Ajuste automático do máximo
+Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Ajuste automático do máximo: o sinal mais forte fica dentro do espectro com uma margem
+Réglage auto Max coupé	Ajuste automático do máximo desligado

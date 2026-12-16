@@ -697,3 +697,9 @@ Recherche des KiwiSDR du réseau local	Søgning efter KiwiSDR på det lokale net
 ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	denne KiwiSDR accepterer ikke programmer: hvis det er din, så tillad dem på dens administrationsside; ellers vælg en anden KiwiSDR
 Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Klik på en KiwiSDR for at indsætte dens adresse. Ingen KiwiSDR fundet: kontrollér, at den er tændt og forbundet med Ethernet-kabel til samme router (eller switch) som denne pc.
 KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: modtager 10 kHz - 30 MHz tilsluttet med Ethernet-kabel til routeren (ikke USB), modtaget via netværket. Luppen finder din på det lokale netværk; knappen åbner den offentlige liste. Bånd på ca. 10 kHz (20 kHz med 3 brede kanaler), ca. 0,3 s forsinkelse. Programmer skal tillades på KiwiSDR'ens administrationsside. Forbindelse afbrudt: nyt forsøg hvert 15. s.
+Réglage auto Bruit	Automatisk støjindstilling
+Réglage auto Bruit : fond de bruit en bas du spectre et de la cascade	Automatisk støjindstilling: støjgulv nederst i spektrum og vandfald
+Réglage auto Bruit coupé	Automatisk støjindstilling slået fra
+Réglage auto Max	Automatisk maksimumindstilling
+Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatisk maksimumindstilling: det stærkeste signal bliver i spektret med en margin
+Réglage auto Max coupé	Automatisk maksimumindstilling slået fra

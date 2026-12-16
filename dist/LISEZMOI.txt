@@ -1,4 +1,4 @@
-ColibrinanoLink 1.50 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
+ColibrinanoLink 1.51 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
 =============================================================================
 
 === FRANCAIS ===
@@ -15,6 +15,8 @@ BOUTONS DE GAUCHE : SDR-Device, Soundcard, Options, Start/Stop.
 - SDR-Device : cadence IQ (96 k a 2,56 M) et ATT / Preamp : menu deroulant +6 dB (preampli), 0 dB, puis -0,5 a -31,5 dB (attenuateur). Case Auto :
   l'attenuation suit le niveau du convertisseur (sature = plus d'attenuation, signal faible = on relache puis preampli) ; la valeur reelle s'affiche en direct dans la fenetre.
 - Soundcard : sortie audio, mode exclusif (latence ≈ 9 ms au total, bloque les autres sons de Windows).
+- REGLAGE AUTO BRUIT (1.51) : clic droit sur le curseur gauche de « Spectrum » (3e curseur apres FreqMgr) > « Reglage auto Bruit ». Le fond de bruit reste juste au-dessus du bas du spectre et sombre mais visible dans la cascade, sur toute la largeur affichee (affichage seulement, aucune latence ajoutee). Bouger ce curseur ou le curseur gauche de « Waterfall » le coupe.
+- REGLAGE AUTO MAX (1.51) : clic droit sur le curseur droit de « Spectrum » > « Reglage auto Max ». Le haut du spectre suit en douceur le plus fort signal affiche avec 6 dB de marge (jamais de depassement ; montee en moins d'une seconde, descente lente). Bouger ce curseur le coupe.
 - SPECTRE ZOOME (1.50) : une bande choisie s'affiche avec au moins 3 kHz de marge de chaque cote (40 m : 6,997 a 7,203 MHz). Il ne se recadre que lorsque la bande passante (zone d'emission) sort du cadre ; avant, il se recentrait des 40 % de la demi-largeur, par exemple au bord d'une bande radioamateur.
 - GAIN SDRPLAY (1.49) : avec le SDRplay, le curseur "Gain" de la fenetre principale (rapproche de EQ) regle maintenant le gain RF : LNA 0 tout a droite = gain maximal, puis LNA -1, -2... (molette = un cran) ; il etait sans effet. Sans cle : lancer avec /demo et choisir la source SDRplay (signal simule) pour voir ces reglages. Son bouton "Auto" baisse le gain RF d'un cran a chaque surcharge (il ne remonte pas seul). Surcharges acquittees aupres de l'API.
 - FENETRE (1.49) : sur un ecran vertical, le redimensionnement garde des proportions paysage (il imposait le format portrait de l'ecran).
@@ -120,6 +122,8 @@ LEFT BUTTONS: SDR-Device, Soundcard, Options, Start/Stop.
 - SDR-Device: IQ rate (96 k to 2.56 M) and ATT / Preamp drop-down: +6 dB (preamp), 0 dB, then -0.5 to -31.5 dB (attenuator). Auto: attenuation follows the converter level
   (clipping = more attenuation, weak signal = release then preamp); the real value is shown live in the window.
 - Soundcard: audio output, exclusive mode (≈ 9 ms total latency, blocks other Windows sounds).
+- AUTO NOISE SETTING (1.51): right-click on the left slider of 'Spectrum' (3rd slider after FreqMgr) > 'Auto noise setting'. The noise floor stays just above the bottom of the spectrum and dark but visible in the waterfall, over the whole displayed width (display only, no added latency). Moving this slider or the left slider of 'Waterfall' turns it off.
+- AUTO MAX SETTING (1.51): right-click on the right slider of 'Spectrum' > 'Auto max setting'. The top of the spectrum smoothly follows the strongest displayed signal with 6 dB of margin (never goes past the frame; rises in under a second, falls slowly). Moving this slider turns it off.
 - ZOOMED SPECTRUM (1.50): a chosen band is shown with at least 3 kHz of margin on each side (40 m: 6.997 to 7.203 MHz). It only re-centres when the passband (transmit area) leaves the frame; it used to re-centre at 40 % of the half width, e.g. at the edge of an amateur band.
 - SDRPLAY GAIN (1.49): with the SDRplay, the main window "Gain" slider (moved next to EQ) now sets the RF gain: LNA 0 at far right = maximum gain, then LNA -1, -2... (wheel = one step); it had no effect. Without the device: start with /demo and choose the SDRplay source (simulated signal) to see these settings. Its "Auto" button lowers the RF gain by one step on each overload (it does not go back up by itself). Overloads are acknowledged to the API.
 - WINDOW (1.49): on a portrait screen, resizing keeps landscape proportions (it forced the screen's portrait shape).

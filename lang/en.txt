@@ -691,3 +691,9 @@ Recherche des KiwiSDR du réseau local	Local network KiwiSDR search
 ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	this KiwiSDR does not accept applications: if it is yours, allow them in its admin page; otherwise, choose another KiwiSDR
 Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Click a KiwiSDR to fill in its address. No KiwiSDR found: check that it is switched on and connected by Ethernet cable to the same router (or switch) as this PC.
 KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: 10 kHz - 30 MHz receiver connected by Ethernet cable to the router (not USB), received over the network. The magnifier finds yours on the local network; the button opens the public list. Band of about 10 kHz (20 kHz in 3 wide channels), about 0.3 s delay. Applications must be allowed in the KiwiSDR admin page. Connection lost: new attempt every 15 s.
+Réglage auto Bruit	Auto noise setting
+Réglage auto Bruit : fond de bruit en bas du spectre et de la cascade	Auto noise setting: noise floor at the bottom of the spectrum and waterfall
+Réglage auto Bruit coupé	Auto noise setting off
+Réglage auto Max	Auto max setting
+Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Auto max setting: the strongest signal stays inside the spectrum with a margin
+Réglage auto Max coupé	Auto max setting off

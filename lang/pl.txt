@@ -702,3 +702,9 @@ Recherche des KiwiSDR du réseau local	Wyszukiwanie KiwiSDR w sieci lokalnej
 ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser dans sa page d'administration ; sinon, choisir un autre KiwiSDR	ten KiwiSDR nie przyjmuje aplikacji: jeśli jest twój, zezwól na nie na jego stronie administracyjnej; w przeciwnym razie wybierz inny KiwiSDR
 Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Kliknij KiwiSDR, aby wpisać jego adres. Nie znaleziono KiwiSDR: sprawdź, czy jest włączony i podłączony kablem Ethernet do tego samego routera (lub switcha) co ten komputer.
 KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: odbiornik 10 kHz - 30 MHz podłączony kablem Ethernet do routera (nie USB), odbierany przez sieć. Lupa znajduje twój w sieci lokalnej; przycisk otwiera listę publiczną. Pasmo około 10 kHz (20 kHz przy 3 szerokich kanałach), opóźnienie około 0,3 s. Aplikacje trzeba zezwolić na stronie administracyjnej KiwiSDR. Połączenie przerwane: nowa próba co 15 s.
+Réglage auto Bruit	Automatyczne ustawienie szumu
+Réglage auto Bruit : fond de bruit en bas du spectre et de la cascade	Automatyczne ustawienie szumu: poziom szumu na dole widma i wodospadu
+Réglage auto Bruit coupé	Automatyczne ustawienie szumu wyłączone
+Réglage auto Max	Automatyczne ustawienie maksimum
+Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatyczne ustawienie maksimum: najsilniejszy sygnał pozostaje w widmie z zapasem
+Réglage auto Max coupé	Automatyczne ustawienie maksimum wyłączone
