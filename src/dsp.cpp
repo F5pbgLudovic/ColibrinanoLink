@@ -153,10 +153,11 @@ void Receiver::demodSample(cd y) {
         { float pd = (float)(10 * log10(sMax_ + 1e-20)); sMax_ = 0; pepDb.store(std::max(pd, pepDb.load() - 1.0f)); }
     }
     // AGC (enveloppe)
-    if (mag < nf_) nf_ += nfDn_ * (mag - nf_); else nf_ += nfUp_ * (mag - nf_);     // fond de bruit : descend vite, remonte lentement
+    const bool hold = agcHold.load();
+    if (!hold) { if (mag < nf_) nf_ += nfDn_ * (mag - nf_); else nf_ += nfUp_ * (mag - nf_); }     // fond de bruit : descend vite, remonte lentement ; fige pendant l emission
     int a = agcMode.load(); double thr = pow(10.0, agcThreshDb.load() / 20.0);
     if (agcAuto.load()) {      // CAG auto : seuil = fond de bruit + rapport S/N
-        if ((++autoCnt_ & 255) == 0) { double tg = std::max(1e-7, nf_ * pow(10.0, agcSnrDb.load() / 20.0)); thrS_ += 0.03 * (tg - thrS_); agcAutoDb.store((float)(20.0 * log10(thrS_ + 1e-12))); }
+        if (!hold && (++autoCnt_ & 255) == 0) { double tg = std::max(1e-7, nf_ * pow(10.0, agcSnrDb.load() / 20.0)); thrS_ += 0.03 * (tg - thrS_); agcAutoDb.store((float)(20.0 * log10(thrS_ + 1e-12))); }
         thr = std::max(thrS_, 1e-7);
     }
     double gain;

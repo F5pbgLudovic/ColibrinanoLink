@@ -226,6 +226,7 @@ public:
     std::atomic<bool> wfm{false};              // FM large (radiodiffusion) : actif seulement avec le mode FM ; chaine a ~192 kHz, passe-bas 15 kHz et desaccentuation 50 us
     std::atomic<float> squelchDb{-200};
     std::atomic<bool> mute{false};
+    std::atomic<bool> agcHold{false};          // emission en cours (+ 1 s) : fond de bruit et seuil de la CAG auto figes (pas de saut de bruit a la reprise)
     std::atomic<bool> txMute{false};           // coupure automatique pendant l'emission du poste
     std::atomic<int> filterOrder{12};
     std::atomic<bool> eqOn{false};             // egaliseur audio 10 bandes
