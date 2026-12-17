@@ -29,6 +29,8 @@ struct FormField {
     std::vector<std::wstring> items;      // COMBO
     double mn = -1e18, mx = 1e18;         // NUM
     std::wstring hint;                    // info a droite
+    bool colBreak = false;                // 1.53 : ce champ commence une nouvelle colonne
+    bool sameRow = false; int px = -1, lw = 0, cw = 0;   // 1.53 : NUM sur la meme ligne que le champ precedent ; px >= 0 : position (px), largeur du libelle (lw) et de la case (cw)
     std::function<std::wstring()> live;   // LABEL : texte rafraichi toutes les 300 ms
     std::function<std::vector<std::wstring>()> itemsFn;   // COMBO : liste dynamique, relue apres chaque changement (ex. modeles d une marque)
     std::function<int()> liveSel;         // COMBO : selection suivie en direct (renvoie -1 = ne pas toucher)

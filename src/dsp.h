@@ -226,7 +226,8 @@ public:
     std::atomic<bool> wfm{false};              // FM large (radiodiffusion) : actif seulement avec le mode FM ; chaine a ~192 kHz, passe-bas 15 kHz et desaccentuation 50 us
     std::atomic<float> squelchDb{-200};
     std::atomic<bool> mute{false};
-    std::atomic<bool> agcHold{false};          // emission en cours (+ 1 s) : fond de bruit et seuil de la CAG auto figes (pas de saut de bruit a la reprise)
+    std::atomic<float> agcAutoSmooth{2.0f};   // 1.53 : lissage du seuil de l AGC Auto (s, 0,2 a 15)
+    std::atomic<bool> agcHold{false};          // emission en cours (+ duree reglee) : fond de bruit, seuil auto et enveloppe de l AGC figes (pas de saut de bruit a la reprise)
     std::atomic<bool> txMute{false};           // coupure automatique pendant l'emission du poste
     std::atomic<int> filterOrder{12};
     std::atomic<bool> eqOn{false};             // egaliseur audio 10 bandes
@@ -257,7 +258,7 @@ private:
     // decimateur FIR polyphase
     std::vector<double> taps_; std::vector<double> dI_, dQ_; int dPos_ = 0, dPhase_ = 0;
     // filtre de canal
-    int lastMode_ = -1; float lastLo_ = -1, lastHi_ = -1, lastShift_ = -9999; int lastOrder_ = -1, lastAgc_ = -1, lastAgcVer_ = -1;
+    int lastMode_ = -1; float lastLo_ = -1, lastHi_ = -1, lastShift_ = -9999; int lastOrder_ = -1, lastAgc_ = -1, lastAgcVer_ = -1; float lastSmooth_ = -1; double autoK_ = 0.03;
     std::vector<Biquad> chan_; std::vector<BiquadState> sI_, sQ_;
     double fcen_ = 0, fout_ = 0; double phC_ = 0, phO_ = 0, wC_ = 0, wO_ = 0;
     bool conj_ = false;

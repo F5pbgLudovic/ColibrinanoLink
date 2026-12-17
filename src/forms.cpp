@@ -215,8 +215,9 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
     std::vector<int> colOf(F.size(), 0), rowOf(F.size(), 0), pageOf(F.size(), 0), span(F.size(), 1); int col = 0, row = 0, pg = 0, npg = 0, maxCol = 0; std::vector<std::wstring> pageNames;
     for (size_t k = 0; k < F.size(); k++) {
         if (F[k].type == FormField::TAB) { maxCol = std::max(maxCol, col); col = 0; row = 0; if (npg > 0 || k > 0) pg++; npg = pg + 1; pageNames.resize(npg); pageNames[pg] = F[k].label; pageOf[k] = pg; continue; }
-        span[k] = fieldRows(F[k], colW, labW, rowH);   // nombre de lignes reellement necessaires : le texte n'est plus coupe
-        if (row + span[k] > rowsPerCol || (F[k].type == FormField::SECTION && row > rowsPerCol - 4 && row > 0)) { col++; row = 0; } colOf[k] = col; rowOf[k] = row; pageOf[k] = pg; row += span[k]; }
+        if (F[k].sameRow && k > 0) { colOf[k] = colOf[k - 1]; rowOf[k] = rowOf[k - 1]; pageOf[k] = pg; span[k] = 1; continue; }   // 1.53 : plusieurs cases sur une ligne
+        span[k] = F[k].px >= 0 ? 1 : fieldRows(F[k], colW, labW, rowH);   // nombre de lignes reellement necessaires : le texte n'est plus coupe
+        if ((F[k].colBreak && row > 0) || row + span[k] > rowsPerCol || (F[k].type == FormField::SECTION && row > rowsPerCol - 4 && row > 0)) { col++; row = 0; } colOf[k] = col; rowOf[k] = row; pageOf[k] = pg; row += span[k]; }
     maxCol = std::max(maxCol, col); ncol = maxCol + 1; int usedRows = 0; for (size_t k = 0; k < F.size(); k++) if (F[k].type != FormField::TAB) usedRows = std::max(usedRows, rowOf[k] + span[k]);
     int cw = ncol * colW + 16, ch = top + usedRows * rowH + 70;
     RECT pr = { 0, 0, 800, 600 }; if (parent) GetWindowRect(parent, &pr);
@@ -237,19 +238,20 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
         if (F[k].type == FormField::TAB) continue; int x = 8 + colOf[k] * colW, y = top + rowOf[k] * rowH; HWND c = nullptr, l = nullptr, ex = nullptr, sb = nullptr;
         switch (F[k].type) {
         case FormField::SECTION: l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, colW - 16, 22, h, nullptr, nullptr, nullptr); { LOGFONTW lf = {}; lf.lfHeight = -16; lf.lfWeight = FW_BOLD; wcscpy_s(lf.lfFaceName, L"Segoe UI"); SendMessageW(l, WM_SETFONT, (WPARAM)CreateFontIndirectW(&lf), TRUE); } ex = l; l = nullptr; break;
-        case FormField::LABEL: l = CreateWindowW(L"STATIC", F[k].live ? F[k].live().c_str() : F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, colW - 16, rowH * span[k] - 6, h, nullptr, nullptr, nullptr); st.lab[k] = l; break;
+        case FormField::LABEL: l = CreateWindowW(L"STATIC", F[k].live ? F[k].live().c_str() : F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, F[k].px >= 0 ? x + F[k].px : x, y + 4, F[k].px >= 0 ? F[k].lw : colW - 16, rowH * span[k] - 6, h, nullptr, nullptr, nullptr); st.lab[k] = l; break;
         case FormField::NUM: case FormField::TEXT: {
             if (F[k].side) { sb = CreateWindowW(L"BUTTON", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW, x + labW + ctlW + 4, y + 1, 24, 24, h, (HMENU)(INT_PTR)(ID_SIDE + (int)k), nullptr, nullptr);
                 if (!F[k].sideTip.empty()) { HWND tt = CreateWindowExW(WS_EX_TOPMOST, TOOLTIPS_CLASSW, nullptr, WS_POPUP | TTS_ALWAYSTIP, 0, 0, 0, 0, h, nullptr, nullptr, nullptr); static std::wstring tip; tip = trw(F[k].sideTip);
                     TOOLINFOW ti = {}; ti.cbSize = TTTOOLINFOW_V1_SIZE; ti.uFlags = TTF_IDISHWND | TTF_SUBCLASS; ti.hwnd = h; ti.uId = (UINT_PTR)sb; ti.lpszText = (LPWSTR)tip.c_str(); SendMessageW(tt, TTM_ADDTOOLW, 0, (LPARAM)&ti); } }
-            l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, labW, rowH * span[k] - 6, h, nullptr, nullptr, nullptr);
+            const bool cus = F[k].px >= 0; const int lx = cus ? x + F[k].px : x, lwd = cus ? F[k].lw : labW, cx = lx + lwd, cwd = cus ? F[k].cw : ctlW;
+            l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, lx, y + 4, lwd, rowH * span[k] - 6, h, nullptr, nullptr, nullptr);
             std::wstring v = F[k].type == FormField::NUM ? (F[k].d ? fmtNum(*F[k].d) : L"") : L"";
             if (F[k].type == FormField::TEXT && F[k].sa) { int n = MultiByteToWideChar(CP_UTF8, 0, F[k].sa->c_str(), -1, nullptr, 0); v.assign(n ? n - 1 : 0, 0); MultiByteToWideChar(CP_UTF8, 0, F[k].sa->c_str(), -1, &v[0], n); }
-            c = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", v.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL | (F[k].password ? ES_PASSWORD : 0), x + labW, y + 1, ctlW, 24, h, nullptr, nullptr, nullptr);
-            if (!F[k].hint.empty()) { HWND hh = CreateWindowW(L"STATIC", F[k].hint.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x + labW + ctlW + 6, y + 4, 90, 22, h, nullptr, nullptr, nullptr); setFont(hh); ex = hh; }
+            c = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", v.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL | (F[k].password ? ES_PASSWORD : 0), cx, y + 1, cwd, 24, h, nullptr, nullptr, nullptr);
+            if (!F[k].hint.empty()) { HWND hh = CreateWindowW(L"STATIC", F[k].hint.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, cx + cwd + 6, y + 4, cus ? 28 : 90, 22, h, nullptr, nullptr, nullptr); setFont(hh); ex = hh; }
             break; }
         case FormField::BUTTON: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_MULTILINE | ((F[k].red || F[k].green) ? BS_OWNERDRAW : BS_PUSHBUTTON), x, y, colW - 16, rowH * span[k] - 3, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); break;
-        case FormField::CHECK: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTOCHECKBOX | BS_MULTILINE, x, y + 2, colW - 16, rowH * span[k] - 4, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); SendMessageW(c, BM_SETCHECK, (F[k].b && *F[k].b) ? BST_CHECKED : BST_UNCHECKED, 0); break;
+        case FormField::CHECK: c = CreateWindowW(L"BUTTON", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTOCHECKBOX | BS_MULTILINE, F[k].px >= 0 ? x + F[k].px : x, y + 2, F[k].px >= 0 ? F[k].cw : colW - 16, rowH * span[k] - 4, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr); SendMessageW(c, BM_SETCHECK, (F[k].b && *F[k].b) ? BST_CHECKED : BST_UNCHECKED, 0); break;
         case FormField::COMBO: {
             { bool stk = comboStacked(F[k]); l = CreateWindowW(L"STATIC", F[k].label.c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, x, y + 4, stk ? colW - 16 : labW, rowH * (stk ? span[k] - 1 : span[k]) - (stk ? 2 : 6), h, nullptr, nullptr, nullptr); }
             c = CreateWindowW(L"COMBOBOX", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | CBS_DROPDOWNLIST | WS_VSCROLL, comboStacked(F[k]) ? x : x + labW, comboStacked(F[k]) ? y + rowH * (span[k] - 1) - 2 : y, comboStacked(F[k]) ? colW - 16 : ctlW + 80, 300, h, (HMENU)(INT_PTR)(ID_BASE + (int)k), nullptr, nullptr);

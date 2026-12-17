@@ -713,3 +713,14 @@ Réglage auto Bruit coupé	Automatické nastavenie šumu vypnuté
 Réglage auto Max	Automatické nastavenie maxima
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatické nastavenie maxima: najsilnejší signál zostáva v spektre s rezervou
 Réglage auto Max coupé	Automatické nastavenie maxima vypnuté
+AGC utilisée	Použité AGC
+Manuelle (bouton Auto éteint)	Ručné (tlačidlo Auto vypnuté)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (tlačidlo Auto zapnuté: prah sleduje úroveň šumu)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	Zmraziť AGC počas vysielania (žiadny skok šumu po návrate na príjem)
+Seuil de l'AGC manuelle	Prah ručného AGC
+Signal/Noise de l'AGC Auto	Signál/Šum AGC Auto
+décroissance	dobeh
+maintien	držanie
+Vitesses de l'AGC	Rýchlosti AGC
+Choix vitesse en fonction du mode	Voľba rýchlosti podľa druhu prevádzky
+Lissage du seuil de l'AGC Auto	Vyhladenie prahu AGC Auto

@@ -705,3 +705,14 @@ Réglage auto Bruit coupé	Reglare automată a zgomotului oprită
 Réglage auto Max	Reglare automată a maximului
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Reglare automată a maximului: cel mai puternic semnal rămâne în spectru cu o rezervă
 Réglage auto Max coupé	Reglare automată a maximului oprită
+AGC utilisée	AGC folosit
+Manuelle (bouton Auto éteint)	Manual (butonul Auto oprit)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (butonul Auto pornit: pragul urmărește zgomotul de fond)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	Îngheață AGC în timpul emisiei (fără salt de zgomot la revenirea pe recepție)
+Seuil de l'AGC manuelle	Pragul AGC manual
+Signal/Noise de l'AGC Auto	Semnal/Zgomot AGC Auto
+décroissance	revenire
+maintien	menținere
+Vitesses de l'AGC	Vitezele AGC
+Choix vitesse en fonction du mode	Alegerea vitezei după mod
+Lissage du seuil de l'AGC Auto	Netezirea pragului AGC Auto

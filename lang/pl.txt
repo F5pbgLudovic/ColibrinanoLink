@@ -708,3 +708,14 @@ Réglage auto Bruit coupé	Automatyczne ustawienie szumu wyłączone
 Réglage auto Max	Automatyczne ustawienie maksimum
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatyczne ustawienie maksimum: najsilniejszy sygnał pozostaje w widmie z zapasem
 Réglage auto Max coupé	Automatyczne ustawienie maksimum wyłączone
+AGC utilisée	Używane AGC
+Manuelle (bouton Auto éteint)	Ręczne (przycisk Auto wyłączony)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (przycisk Auto włączony: próg podąża za szumem tła)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	Zamroź AGC podczas nadawania (bez skoku szumu po powrocie do odbioru)
+Seuil de l'AGC manuelle	Próg ręcznego AGC
+Signal/Noise de l'AGC Auto	Sygnał/Szum AGC Auto
+décroissance	opadanie
+maintien	podtrzymanie
+Vitesses de l'AGC	Szybkości AGC
+Choix vitesse en fonction du mode	Wybór szybkości według emisji
+Lissage du seuil de l'AGC Auto	Wygładzanie progu AGC Auto

@@ -21,7 +21,7 @@ void Receiver::setInputRate(int fs) {
 void Receiver::setupDecim(bool wide) {
     const int fs = fs_; wide_ = wide;
     D_ = std::max(1, (int)std::lround(fs / (wide ? 200000.0 : 48000.0)));
-    Fi_ = (double)fs / D_; an2_.setRate(Fi_); nfDn_ = 1.0 - exp(-1.0 / (0.05 * Fi_)); nfUp_ = 1.0 - exp(-1.0 / (10.0 * Fi_));
+    Fi_ = (double)fs / D_; an2_.setRate(Fi_); nfDn_ = 1.0 - exp(-1.0 / (0.05 * Fi_)); nfUp_ = 1.0 - exp(-1.0 / (10.0 * Fi_)); lastSmooth_ = -1;
     // filtre de decimation : passe-bas 16 kHz, Blackman (WFM : 0,42 x Fi, soit ~80 kHz)
     double cut = wide ? 0.42 * Fi_ : 16000.0, trans = std::max(4000.0, Fi_ - 2 * cut);
     int T = (int)(5.5 * fs / trans) | 1; if (T < 15) T = 15;
@@ -157,13 +157,15 @@ void Receiver::demodSample(cd y) {
     if (!hold) { if (mag < nf_) nf_ += nfDn_ * (mag - nf_); else nf_ += nfUp_ * (mag - nf_); }     // fond de bruit : descend vite, remonte lentement ; fige pendant l emission
     int a = agcMode.load(); double thr = pow(10.0, agcThreshDb.load() / 20.0);
     if (agcAuto.load()) {      // CAG auto : seuil = fond de bruit + rapport S/N
-        if (!hold && (++autoCnt_ & 255) == 0) { double tg = std::max(1e-7, nf_ * pow(10.0, agcSnrDb.load() / 20.0)); thrS_ += 0.03 * (tg - thrS_); agcAutoDb.store((float)(20.0 * log10(thrS_ + 1e-12))); }
+        { float sm = agcAutoSmooth.load(); if (sm != lastSmooth_) { lastSmooth_ = sm; double tau = std::max(0.2, std::min(15.0, (double)sm)); autoK_ = 1.0 - exp(-(256.0 / Fi_) / tau); nfDn_ = 1.0 - exp(-1.0 / (std::max(0.05, tau / 4.0) * Fi_)); } }   // 1.53 : lissage reglable (seuil et descente du fond de bruit)
+        if (!hold && (++autoCnt_ & 255) == 0) { double tg = std::max(1e-7, nf_ * pow(10.0, agcSnrDb.load() / 20.0)); thrS_ += autoK_ * (tg - thrS_); agcAutoDb.store((float)(20.0 * log10(thrS_ + 1e-12))); }
         thr = std::max(thrS_, 1e-7);
     }
     double gain;
     if (a == 0 || md == M_FM) { gain = 0.2 / thr; if (md == M_FM) gain = 1.0 / std::max(mag, thr); }
     else {
-        if (mag > env_) { env_ += atk_ * (mag - env_); hangCnt_ = hangN_; }
+        if (hold) {}                                                   // emission : enveloppe figee (gain garde)
+        else if (mag > env_) { env_ += atk_ * (mag - env_); hangCnt_ = hangN_; }
         else if (hangCnt_ > 0) hangCnt_--; else env_ += dec_ * (mag - env_);
         gain = 0.2 / std::max(env_, thr);
     }

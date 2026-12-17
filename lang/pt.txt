@@ -705,3 +705,14 @@ Réglage auto Bruit coupé	Ajuste automático do ruído desligado
 Réglage auto Max	Ajuste automático do máximo
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Ajuste automático do máximo: o sinal mais forte fica dentro do espectro com uma margem
 Réglage auto Max coupé	Ajuste automático do máximo desligado
+AGC utilisée	AGC usado
+Manuelle (bouton Auto éteint)	Manual (botão Auto desligado)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (botão Auto ligado: o limiar segue o ruído de fundo)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	Congelar o AGC durante a transmissão (sem salto de ruído ao voltar à recepção)
+Seuil de l'AGC manuelle	Limiar do AGC manual
+Signal/Noise de l'AGC Auto	Sinal/Ruído do AGC Auto
+décroissance	decaimento
+maintien	retenção
+Vitesses de l'AGC	Velocidades do AGC
+Choix vitesse en fonction du mode	Velocidade conforme o modo
+Lissage du seuil de l'AGC Auto	Suavização do limiar do AGC Auto

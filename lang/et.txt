@@ -713,3 +713,14 @@ Réglage auto Bruit coupé	Automaatne mürasäte väljas
 Réglage auto Max	Automaatne maksimumisäte
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automaatne maksimumisäte: tugevaim signaal jääb varuga spektrisse
 Réglage auto Max coupé	Automaatne maksimumisäte väljas
+AGC utilisée	Kasutatav AGC
+Manuelle (bouton Auto éteint)	Käsitsi (Auto nupp väljas)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (Auto nupp sees: lävi järgib mürataset)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	Külmuta AGC saate ajaks (müra hüpet vastuvõtule naastes ei ole)
+Seuil de l'AGC manuelle	Käsitsi AGC lävi
+Signal/Noise de l'AGC Auto	AGC Auto signaal/müra
+décroissance	langus
+maintien	hoidmine
+Vitesses de l'AGC	AGC kiirused
+Choix vitesse en fonction du mode	Kiiruse valik režiimi järgi
+Lissage du seuil de l'AGC Auto	AGC Auto läve silumine

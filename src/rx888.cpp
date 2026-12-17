@@ -199,6 +199,11 @@ static bool loadFw(HANDLE h, const std::vector<UCHAR>& raw, std::string& err) {
 }
 
 bool Rx888Device::open(std::string& err) {
+    if (openOnce(err)) return true;
+    std::string e2; Sleep(1500); if (openOnce(e2)) { info += " ; 2e essai OK (" + err + ")"; return true; }
+    err += " ; 2e essai : " + e2; return false;
+}
+bool Rx888Device::openOnce(std::string& err) {
     close(); removed = false; info.clear(); model_.clear();
     std::string path = findPath(0x00F1); bool boot = false;
     if (path.empty()) { path = findPath(0x00F3); boot = !path.empty(); }
@@ -215,6 +220,10 @@ bool Rx888Device::open(std::string& err) {
     }
     h_ = h;
     UCHAR v[4] = {}; DWORD g = 0; if (ctl(0xC0, 0xAC, 0, 0, v, 4, 2000, &g) && g >= 3) { const char* nm = v[0] == 4 ? "RX888 mk2" : v[0] == 7 ? "RX888 mk3" : v[0] == 3 ? "RX888" : "carte FX3 (modele inconnu)"; char b[96]; snprintf(b, sizeof b, "%s, firmware %u.%u", nm, v[1], v[2]); model_ = nm; info += b; }
+    else if (!boot) {   // 1.53 : firmware reste en place mais muet (premier lancement apres demarrage du PC) : RESETFX3, la carte repart en 04B4:00F3, le 2e essai recharge le firmware
+        ctl(0x40, 0xB1, 0, 0, nullptr, 0, 1000); CloseHandle(h_); h_ = INVALID_HANDLE_VALUE;
+        DWORD t0 = GetTickCount(); while (GetTickCount() - t0 < 10000 && findPath(0x00F3).empty()) Sleep(250);
+        err = "RX888 : firmware sans reponse, carte remise a zero"; return false; }
     else { info += "TESTFX3 sans reponse"; }
     return true;
 }

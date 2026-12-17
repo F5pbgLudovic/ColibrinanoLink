@@ -704,3 +704,14 @@ Réglage auto Bruit coupé	Automatisk brusinställning av
 Réglage auto Max	Automatisk maxinställning
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatisk maxinställning: den starkaste signalen stannar i spektrumet med marginal
 Réglage auto Max coupé	Automatisk maxinställning av
+AGC utilisée	Använd AGC
+Manuelle (bouton Auto éteint)	Manuell (knappen Auto av)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (knappen Auto på: tröskeln följer brusgolvet)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	Frys AGC vid sändning (inget brussprång vid återgång till mottagning)
+Seuil de l'AGC manuelle	Tröskel för manuell AGC
+Signal/Noise de l'AGC Auto	Signal/Brus för AGC Auto
+décroissance	avklingning
+maintien	hållning
+Vitesses de l'AGC	AGC-hastigheter
+Choix vitesse en fonction du mode	Hastighet per trafiksätt
+Lissage du seuil de l'AGC Auto	Utjämning av AGC Auto-tröskeln

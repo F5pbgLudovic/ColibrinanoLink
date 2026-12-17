@@ -704,3 +704,14 @@ Réglage auto Bruit coupé	Automatische ruisinstelling uit
 Réglage auto Max	Automatische maximuminstelling
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatische maximuminstelling: het sterkste signaal blijft met marge binnen het spectrum
 Réglage auto Max coupé	Automatische maximuminstelling uit
+AGC utilisée	Gebruikte AGC
+Manuelle (bouton Auto éteint)	Handmatig (knop Auto uit)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (knop Auto aan: de drempel volgt de ruisvloer)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	AGC bevriezen tijdens zenden (geen ruissprong bij terugkeer naar ontvangst)
+Seuil de l'AGC manuelle	Drempel van de handmatige AGC
+Signal/Noise de l'AGC Auto	Signaal/Ruis van de AGC Auto
+décroissance	verval
+maintien	vasthouden
+Vitesses de l'AGC	AGC-snelheden
+Choix vitesse en fonction du mode	Snelheid per modus
+Lissage du seuil de l'AGC Auto	Afvlakking van de AGC Auto-drempel

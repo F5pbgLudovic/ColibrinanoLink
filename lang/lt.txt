@@ -714,3 +714,14 @@ Réglage auto Bruit coupé	Automatinis triukšmo nustatymas išjungtas
 Réglage auto Max	Automatinis maksimumo nustatymas
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatinis maksimumo nustatymas: stipriausias signalas lieka spektre su atsarga
 Réglage auto Max coupé	Automatinis maksimumo nustatymas išjungtas
+AGC utilisée	Naudojamas AGC
+Manuelle (bouton Auto éteint)	Rankinis (mygtukas Auto išjungtas)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (mygtukas Auto įjungtas: slenkstis seka triukšmo lygį)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	Užšaldyti AGC siuntimo metu (jokio triukšmo šuolio grįžus į priėmimą)
+Seuil de l'AGC manuelle	Rankinio AGC slenkstis
+Signal/Noise de l'AGC Auto	AGC Auto signalas/triukšmas
+décroissance	kritimas
+maintien	išlaikymas
+Vitesses de l'AGC	AGC greičiai
+Choix vitesse en fonction du mode	Greičio pasirinkimas pagal režimą
+Lissage du seuil de l'AGC Auto	AGC Auto slenksčio glodinimas

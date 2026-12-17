@@ -713,3 +713,14 @@ Réglage auto Bruit coupé	Automatikus zajbeállítás kikapcsolva
 Réglage auto Max	Automatikus maximumbeállítás
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatikus maximumbeállítás: a legerősebb jel tartalékkal a spektrumon belül marad
 Réglage auto Max coupé	Automatikus maximumbeállítás kikapcsolva
+AGC utilisée	Használt AGC
+Manuelle (bouton Auto éteint)	Kézi (Auto gomb kikapcsolva)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (Auto gomb bekapcsolva: a küszöb követi az alapzajt)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	AGC befagyasztása adás közben (nincs zajugrás vételre visszatéréskor)
+Seuil de l'AGC manuelle	A kézi AGC küszöbe
+Signal/Noise de l'AGC Auto	Az AGC Auto jel/zaj aránya
+décroissance	lecsengés
+maintien	tartás
+Vitesses de l'AGC	AGC sebességek
+Choix vitesse en fonction du mode	Sebesség üzemmódonként
+Lissage du seuil de l'AGC Auto	Az AGC Auto küszöb simítása

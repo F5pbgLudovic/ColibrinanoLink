@@ -704,3 +704,14 @@ Réglage auto Bruit coupé	Automatische Rauscheinstellung aus
 Réglage auto Max	Automatische Maximaleinstellung
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatische Maximaleinstellung: das stärkste Signal bleibt mit Reserve im Spektrum
 Réglage auto Max coupé	Automatische Maximaleinstellung aus
+AGC utilisée	Verwendete AGC
+Manuelle (bouton Auto éteint)	Manuell (Taste Auto aus)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (Taste Auto an: die Schwelle folgt dem Grundrauschen)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	AGC beim Senden einfrieren (kein Rauschsprung beim Zurückschalten auf Empfang)
+Seuil de l'AGC manuelle	Schwelle der manuellen AGC
+Signal/Noise de l'AGC Auto	Signal/Rauschen der AGC Auto
+décroissance	Abfall
+maintien	Halten
+Vitesses de l'AGC	AGC-Geschwindigkeiten
+Choix vitesse en fonction du mode	Geschwindigkeit je Betriebsart
+Lissage du seuil de l'AGC Auto	Glättung der AGC-Auto-Schwelle

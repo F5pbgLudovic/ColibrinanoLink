@@ -43,7 +43,8 @@ public:
     typedef std::function<void(const float* iq, int n)> IQCallback;      // I,Q entrelaces, flottants -1..+1
     Rx888Device();
     ~Rx888Device();
-    bool open(std::string& err);                                         // trouve la carte (04B4:00F3 : charge le firmware ; 04B4:00F1 : deja charge)
+    bool open(std::string& err);                                         // 1.53 : 2 essais ; firmware deja en place mais muet (PC redemarre sans couper le courant USB) : remise a zero de la carte puis rechargement
+    bool openOnce(std::string& err);                                         // trouve la carte (04B4:00F3 : charge le firmware ; 04B4:00F1 : deja charge)
     void close();
     bool isOpen() const { return h_ != INVALID_HANDLE_VALUE; }
     bool start(int rateCode, double freqHz, IQCallback cb, std::string& err);   // codes comme la ColibriNANO : 1=96k ... 7=2560k

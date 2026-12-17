@@ -708,3 +708,14 @@ Réglage auto Bruit coupé	Автоматичната настройка на ш
 Réglage auto Max	Автоматична настройка на максимума
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Автоматична настройка на максимума: най-силният сигнал остава в спектъра с резерв
 Réglage auto Max coupé	Автоматичната настройка на максимума е изключена
+AGC utilisée	Използвано AGC
+Manuelle (bouton Auto éteint)	Ръчно (бутон Auto изключен)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (бутон Auto включен: прагът следва шумовия фон)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	Замразяване на AGC по време на предаване (без скок на шума при връщане към приемане)
+Seuil de l'AGC manuelle	Праг на ръчното AGC
+Signal/Noise de l'AGC Auto	Сигнал/Шум на AGC Auto
+décroissance	спад
+maintien	задържане
+Vitesses de l'AGC	Скорости на AGC
+Choix vitesse en fonction du mode	Избор на скорост според режима
+Lissage du seuil de l'AGC Auto	Изглаждане на прага на AGC Auto

@@ -713,3 +713,14 @@ Réglage auto Bruit coupé	Automātiska trokšņa iestatīšana izslēgta
 Réglage auto Max	Automātiska maksimuma iestatīšana
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automātiska maksimuma iestatīšana: spēcīgākais signāls paliek spektrā ar rezervi
 Réglage auto Max coupé	Automātiska maksimuma iestatīšana izslēgta
+AGC utilisée	Izmantotais AGC
+Manuelle (bouton Auto éteint)	Manuāls (poga Auto izslēgta)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (poga Auto ieslēgta: slieksnis seko trokšņa līmenim)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	Iesaldēt AGC raidīšanas laikā (nav trokšņa lēciena, atgriežoties uztverē)
+Seuil de l'AGC manuelle	Manuālā AGC slieksnis
+Signal/Noise de l'AGC Auto	AGC Auto signāls/troksnis
+décroissance	kritums
+maintien	noturēšana
+Vitesses de l'AGC	AGC ātrumi
+Choix vitesse en fonction du mode	Ātruma izvēle pēc režīma
+Lissage du seuil de l'AGC Auto	AGC Auto sliekšņa izlīdzināšana

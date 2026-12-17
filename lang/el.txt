@@ -708,3 +708,14 @@ Réglage auto Bruit coupé	Αυτόματη ρύθμιση θορύβου ανε
 Réglage auto Max	Αυτόματη ρύθμιση μεγίστου
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Αυτόματη ρύθμιση μεγίστου: το ισχυρότερο σήμα μένει μέσα στο φάσμα με περιθώριο
 Réglage auto Max coupé	Αυτόματη ρύθμιση μεγίστου ανενεργή
+AGC utilisée	AGC σε χρήση
+Manuelle (bouton Auto éteint)	Χειροκίνητο (κουμπί Auto κλειστό)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (κουμπί Auto ανοιχτό: το κατώφλι ακολουθεί τον θόρυβο βάθους)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	Πάγωμα του AGC κατά την εκπομπή (χωρίς άλμα θορύβου στην επιστροφή σε λήψη)
+Seuil de l'AGC manuelle	Κατώφλι χειροκίνητου AGC
+Signal/Noise de l'AGC Auto	Σήμα/Θόρυβος του AGC Auto
+décroissance	αποκατάσταση
+maintien	συγκράτηση
+Vitesses de l'AGC	Ταχύτητες AGC
+Choix vitesse en fonction du mode	Επιλογή ταχύτητας ανά τρόπο
+Lissage du seuil de l'AGC Auto	Εξομάλυνση κατωφλίου AGC Auto

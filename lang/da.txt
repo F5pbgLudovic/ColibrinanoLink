@@ -703,3 +703,14 @@ Réglage auto Bruit coupé	Automatisk støjindstilling slået fra
 Réglage auto Max	Automatisk maksimumindstilling
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatisk maksimumindstilling: det stærkeste signal bliver i spektret med en margin
 Réglage auto Max coupé	Automatisk maksimumindstilling slået fra
+AGC utilisée	Anvendt AGC
+Manuelle (bouton Auto éteint)	Manuel (knappen Auto slukket)
+Auto (bouton Auto allumé : le seuil suit le bruit de fond)	Auto (knappen Auto tændt: tærsklen følger støjgulvet)
+Figer l'AGC pendant l'émission (pas de saut de bruit au retour en réception)	Frys AGC under sending (intet støjspring ved retur til modtagelse)
+Seuil de l'AGC manuelle	Tærskel for manuel AGC
+Signal/Noise de l'AGC Auto	Signal/Støj for AGC Auto
+décroissance	henfald
+maintien	hold
+Vitesses de l'AGC	AGC-hastigheder
+Choix vitesse en fonction du mode	Hastighed efter modulation
+Lissage du seuil de l'AGC Auto	Udjævning af AGC Auto-tærsklen
