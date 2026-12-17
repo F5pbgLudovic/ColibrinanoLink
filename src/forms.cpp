@@ -1,3 +1,4 @@
+#include <map>
 #define NOMINMAX
 #include "forms.h"
 #include <commctrl.h>
@@ -49,6 +50,11 @@ static void setFont(HWND h) { SendMessageW(h, WM_SETFONT, (WPARAM)uiFont(), TRUE
 struct FormState { std::vector<FormField>* f; std::vector<HWND> ctl, lab; std::vector<std::vector<HWND>> parts; bool ok = false, done = false; std::function<void(HWND)> help; std::vector<FormExtra> extra; std::vector<int> excol; std::function<bool()> tick; HWND wnd = nullptr; std::vector<std::vector<HWND>> pages; HWND tabc = nullptr; };
 static std::vector<HWND> g_formStack;
 HWND formTop(HWND def) { return g_formStack.empty() ? def : g_formStack.back(); }
+bool formAnyOpen() { return !g_formStack.empty(); }
+void formCancelAll() { for (HWND w : g_formStack) if (IsWindow(w)) PostMessageW(w, WM_CLOSE, 0, 0); }
+// 1.54 : fenetres non bloquantes. Ouverte depuis la fenetre principale : elle reste utilisable. Ouverte depuis une autre fenetre de reglages (ou pendant qu une est ouverte) : celle-ci est bloquee jusqu a la fermeture (boucles imbriquees)
+static std::map<HWND, std::wstring> g_formTitle;   // titre de chaque fenetre ouverte : la meme fenetre ne s ouvre pas deux fois
+static bool formOwnerFor(HWND& parent) { for (HWND w : g_formStack) if (w == parent) return true; if (!g_formStack.empty()) { parent = g_formStack.back(); return true; } return false; }
 enum { ID_OK = 1, ID_CANCEL = 2, ID_HELP = 3, ID_EXTRA = 10, ID_BASE = 100, ID_SIDE = 3000, ID_TABC = 5000 };
 std::wstring g_formAuditDir;   // essai : si defini (COLIBRI_FORMAUDIT), chaque fenetre de reglages est photographiee (une image par onglet), controlee (texte coupe ?) puis fermee
 static void auditShot(HWND h, const std::wstring& file) {
@@ -202,6 +208,8 @@ static LRESULT CALLBACK FormProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
 
 bool g_formSingleClose = false, g_formModeless = false; std::function<void(HWND)> g_formHelp; std::vector<FormExtra> g_formExtra; std::function<bool()> g_formTick; bool g_formAtOn = false; int g_formAtX = 0, g_formAtY = 0;
 bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) {
+    for (auto& kv : g_formTitle) if (kv.second == title && IsWindow(kv.first)) { if (IsIconic(kv.first)) ShowWindow(kv.first, SW_RESTORE); SetForegroundWindow(kv.first); return false; }   // deja ouverte : on la remontre
+    const bool blockParent = formOwnerFor(parent);
     if (!g_formAuditDir.empty()) { FILE* d = _wfopen((g_formAuditDir + L"\\dbg.txt").c_str(), L"ab"); if (d) { fwprintf(d, L"runForm %s\n", title.c_str()); fclose(d); } }
     static bool reg = false;
     if (!reg) { WNDCLASSW wc = {}; wc.lpfnWndProc = FormProc; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"CLForm"; wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1); wc.hCursor = LoadCursor(nullptr, IDC_ARROW); RegisterClassW(&wc); reg = true; }
@@ -227,7 +235,7 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
     if (g_formAtOn) { g_formAtOn = false; wx = std::max(mx0, std::min(sx - ww, g_formAtX)); wy = std::max(my0, std::min(sy - wh - 4, g_formAtY)); }
     FormState st; st.f = &F; st.ctl.assign(F.size(), nullptr); st.lab.assign(F.size(), nullptr); st.parts.assign(F.size(), {});
     HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLForm", title.c_str(), WS_POPUP | WS_CAPTION | WS_SYSMENU, wx, wy, ww, wh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
-    st.wnd = h; SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st); g_formStack.push_back(h);
+    st.wnd = h; SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st); g_formStack.push_back(h); g_formTitle[h] = title;
     if (tabs) {
         st.pages.assign(npg, {});
         st.tabc = CreateWindowExW(0, WC_TABCONTROLW, L"", WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | TCS_FIXEDWIDTH, 8, 6, cw - 16, 30, h, (HMENU)(INT_PTR)ID_TABC, nullptr, nullptr);
@@ -270,13 +278,13 @@ bool runForm(HWND parent, const std::wstring& title, std::vector<FormField>& F) 
     if (st.help) { HWND bh = CreateWindowW(L"BUTTON", L"Aide", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 10, by, 90, 30, h, (HMENU)ID_HELP, nullptr, nullptr); setFont(bh); }
     HWND bo = CreateWindowW(L"BUTTON", L"OK", (single ? 0 : WS_VISIBLE) | WS_CHILD | WS_TABSTOP | BS_DEFPUSHBUTTON, cw - 200, by, 90, 30, h, (HMENU)ID_OK, nullptr, nullptr); setFont(bo);
     HWND bc = CreateWindowW(L"BUTTON", single ? L"Sortir" : L"Annuler", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, cw - 100, by, 90, 30, h, (HMENU)ID_CANCEL, nullptr, nullptr); setFont(bc);
-    bool modeless = g_formModeless; g_formModeless = false; if (parent && !modeless) EnableWindow(parent, FALSE);   // fenetre non bloquante : la fenetre principale reste utilisable (la boucle de messages sert toutes les fenetres)
+    bool modeless = g_formModeless || !blockParent; g_formModeless = false; if (parent && !modeless) EnableWindow(parent, FALSE);   // fenetre non bloquante : la fenetre principale reste utilisable (la boucle de messages sert toutes les fenetres)
     formApplyEnabled(&st); ShowWindow(h, SW_SHOW); UpdateWindow(h); SetTimer(h, 77, 300, nullptr);
     if (!g_formAuditDir.empty()) { auditForm(st, title, tabs, npg); st.done = true; }
     MSG msg;
     bool quit = false; while (!st.done) { BOOL gr = GetMessageW(&msg, nullptr, 0, 0); if (gr <= 0) { quit = (gr == 0); break; } if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
     if (parent && !modeless && IsWindow(parent)) EnableWindow(parent, TRUE);
-    g_formStack.pop_back(); if (IsWindow(h)) { KillTimer(h, 77); DestroyWindow(h); } if (quit) PostQuitMessage(0); else if (parent && IsWindow(parent)) SetForegroundWindow(parent);
+    g_formStack.pop_back(); g_formTitle.erase(h); if (IsWindow(h)) { KillTimer(h, 77); DestroyWindow(h); } if (quit) PostQuitMessage(0); else if (parent && IsWindow(parent)) SetForegroundWindow(parent);
     return st.ok;
 }
 
@@ -314,11 +322,11 @@ void runMemDialog(HWND parent, std::vector<MemItem>& mems, const std::function<M
     auto btn = [&](const wchar_t* t, int id, int x) { HWND b = CreateWindowW(L"BUTTON", t, WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_MULTILINE, x, 393, 118, 48, h, (HMENU)(INT_PTR)id, nullptr, nullptr); setFont(b); };
     btn(L"Rappeler", M_RECALL, 8); btn(L"Ajouter l'actuelle", M_ADD, 132); btn(L"Supprimer", M_DEL, 256); btn(L"Fermer", M_CLOSE, 394);
     fillList(&st);
-    if (parent) EnableWindow(parent, FALSE);
+    const bool blockParent = formOwnerFor(parent); g_formStack.push_back(h); if (parent && blockParent) EnableWindow(parent, FALSE);   // 1.54 : non bloquante depuis la fenetre principale
     ShowWindow(h, SW_SHOW);
     if (!g_formAuditDir.empty()) { auditWindow(h, L"Memoires"); PostMessageW(h, WM_CLOSE, 0, 0); }
     MSG msg; while (!st.done && GetMessageW(&msg, nullptr, 0, 0)) { if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
-    if (parent) EnableWindow(parent, TRUE);
+    if (parent && blockParent && IsWindow(parent)) EnableWindow(parent, TRUE); if (!g_formStack.empty() && g_formStack.back() == h) g_formStack.pop_back();
     DestroyWindow(h); if (parent) SetForegroundWindow(parent);
 }
 
@@ -369,12 +377,12 @@ bool runEqDialog(HWND parent, bool& on, double gains[10], const wchar_t* const n
     int by = ch - 40;
     HWND bo = CreateWindowW(L"BUTTON", L"OK", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON, cw - 200, by, 90, 30, h, (HMENU)EQ_OK, nullptr, nullptr); setFont(bo);
     HWND bc = CreateWindowW(L"BUTTON", L"Annuler", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, cw - 100, by, 90, 30, h, (HMENU)EQ_CANCEL, nullptr, nullptr); setFont(bc);
-    if (parent) EnableWindow(parent, FALSE);
+    const bool blockParent = formOwnerFor(parent); g_formStack.push_back(h); if (parent && blockParent) EnableWindow(parent, FALSE);   // 1.54 : non bloquante depuis la fenetre principale
     ShowWindow(h, SW_SHOW); UpdateWindow(h);
     if (!g_formAuditDir.empty()) { auditWindow(h, L"Egaliseur"); PostMessageW(h, WM_CLOSE, 0, 0); }
     MSG msg;
     while (!st.done && GetMessageW(&msg, nullptr, 0, 0)) { if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
-    if (parent) EnableWindow(parent, TRUE);
+    if (parent && blockParent && IsWindow(parent)) EnableWindow(parent, TRUE); if (!g_formStack.empty() && g_formStack.back() == h) g_formStack.pop_back();
     DestroyWindow(h); if (parent) SetForegroundWindow(parent);
     if (st.ok) { on = st.on; for (int k = 0; k < 10; k++) gains[k] = st.g[k]; }
     return st.ok;

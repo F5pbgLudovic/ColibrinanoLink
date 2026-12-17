@@ -59,6 +59,8 @@ struct FormField {
 // Position imposee de la prochaine fenetre (ecran) ; remise a zero apres usage
 static inline RECT monWork(HWND p) { MONITORINFO mi = { sizeof mi }; GetMonitorInfoW(MonitorFromWindow(p ? p : GetDesktopWindow(), MONITOR_DEFAULTTONEAREST), &mi); return mi.rcWork; }   // zone de travail de l ecran de la fenetre p
 void auditKeypadList(); void auditWindow(HWND h, const std::wstring& title); extern std::wstring g_formAuditDir; extern int g_formStartTab; extern bool g_formAtOn; extern int g_formAtX, g_formAtY;
+bool formAnyOpen();   // 1.54 : une fenetre de reglages est ouverte
+void formCancelAll();   // 1.54 : ferme (Annuler) toutes les fenetres de reglages ouvertes
 HWND formTop(HWND def);   // fenetre de reglages ouverte en dernier (parent a donner a une fenetre ouverte depuis un bouton d'une fenetre)
 extern std::function<void(HWND)> g_formHelp;   // bouton « Aide » en bas a gauche de la prochaine fenetre (appele avec la fenetre)
 extern bool g_formModeless;   // vrai pour la prochaine fenetre : ne bloque pas la fenetre principale
