@@ -732,3 +732,8 @@ Réactivité (1 % très lente, 100 % rapide)	Reattività (1 % molto lenta, 100 %
 Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Guadagno massimo raggiunto: abbassare l'S/N dell'AGC Auto di 1 dB alla volta
 S/N de l'AGC Auto : non abaissé	S/N dell'AGC Auto: non abbassato
 S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N dell'AGC Auto: %.0f dB (abbassato di %.0f dB)
+La mise à jour automatique vers la version %s n'a pas pu remplacer le programme ; elle ne sera plus retentée automatiquement.	L'aggiornamento automatico alla versione %s non ha potuto sostituire il programma; non verrà più ritentato automaticamente.
+Raison :	Motivo:
+Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Chiudere ColibrinanoLink, scaricare lo zip e sostituire i file della cartella del programma (le impostazioni sono conservate). I dettagli sono nel registro di diagnostica.
+Ouvrir la page de téléchargement ?	Aprire la pagina di download?
+Mise à jour	Aggiornamento

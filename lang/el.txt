@@ -736,3 +736,8 @@ Réactivité (1 % très lente, 100 % rapide)	Απόκριση (1 % πολύ αρ
 Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Μέγιστο κέρδος: μείωση του S/N του AGC Auto ανά 1 dB
 S/N de l'AGC Auto : non abaissé	S/N του AGC Auto: χωρίς μείωση
 S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N του AGC Auto: %.0f dB (μειωμένο κατά %.0f dB)
+La mise à jour automatique vers la version %s n'a pas pu remplacer le programme ; elle ne sera plus retentée automatiquement.	Η αυτόματη ενημέρωση στην έκδοση %s δεν μπόρεσε να αντικαταστήσει το πρόγραμμα· δεν θα επαναληφθεί αυτόματα.
+Raison :	Αιτία:
+Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Κλείστε το ColibrinanoLink, κατεβάστε το zip και αντικαταστήστε τα αρχεία του φακέλου του προγράμματος (οι ρυθμίσεις διατηρούνται). Λεπτομέρειες στο ημερολόγιο διάγνωσης.
+Ouvrir la page de téléchargement ?	Άνοιγμα της σελίδας λήψης;
+Mise à jour	Ενημέρωση

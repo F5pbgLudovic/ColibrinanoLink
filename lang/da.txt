@@ -731,3 +731,8 @@ Réactivité (1 % très lente, 100 % rapide)	Reaktion (1 % meget langsom, 100 % 
 Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Maks. forstærkning nået: sænk AGC Auto S/N 1 dB ad gangen
 S/N de l'AGC Auto : non abaissé	AGC Auto S/N: ikke sænket
 S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	AGC Auto S/N: %.0f dB (sænket %.0f dB)
+La mise à jour automatique vers la version %s n'a pas pu remplacer le programme ; elle ne sera plus retentée automatiquement.	Den automatiske opdatering til version %s kunne ikke erstatte programmet; den forsøges ikke igen automatisk.
+Raison :	Årsag:
+Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Luk ColibrinanoLink, hent zip-filen og erstat filerne i programmappen (dine indstillinger bevares). Detaljer findes i diagnoseloggen.
+Ouvrir la page de téléchargement ?	Åbn downloadsiden?
+Mise à jour	Opdatering
