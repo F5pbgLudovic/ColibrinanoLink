@@ -721,3 +721,18 @@ Choix vitesse en fonction du mode	Wybór szybkości według emisji
 Lissage du seuil de l'AGC Auto	Wygładzanie progu AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows nie widzi RX888. Przy starcie komputera jego połączenie USB czasem się nie udaje (odłączenie i podłączenie kabla przywraca je).\n\nColibrinanoLink może zamiast tego ponownie uruchomić wykrywanie USB. Windows poprosi o uprawnienia administratora.\n\nPonownie uruchomić wykrywanie USB teraz?\n\nAby uniknąć tego błędu: wyłączyć „szybkie uruchamianie” Windows (Opcje zasilania) lub podłączyć RX888 do innego portu USB 3.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 nadal nie jest widoczny: jego układ USB pozostaje zablokowany, dopóki zasilanie nie zostanie odcięte. Odłącz i ponownie podłącz kabel USB, a następnie kliknij Start.\n\nAby uniknąć tego błędu, do wyboru:\n• wyłączyć „szybkie uruchamianie” systemu Windows (Panel sterowania > Opcje zasilania > Wybierz działanie przycisków zasilania);\n• włączyć ErP w BIOS-ie (zasilanie USB jest odcinane przy wyłączonym komputerze);\n• podłączyć RX888 do zasilanego koncentratora USB 3.0 z wyłącznikiem.\n\nJednorazowe pełne zamknięcie: wyłączyć komputer, trzymając wciśnięty klawisz Shift.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Głośność automatyczna: poziom odsłuchu pozostaje stały (prawy klik: poziom docelowy i reakcja)
+Volume manuel	Głośność ręczna
+Volume utilisé	Używana głośność
+Manuel (bouton Auto éteint)	Ręczna (przycisk Auto wyłączony)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (przycisk Auto włączony: stały poziom odsłuchu)
+Niveau d'écoute cible	Docelowy poziom odsłuchu
+Gain maximal du volume auto	Maksymalne wzmocnienie głośności automatycznej
+Niveau d'écoute actuel : %.1f dBFS	Obecny poziom odsłuchu: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Przyjmij obecny poziom odsłuchu jako docelowy
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Obecny poziom odsłuchu: jeszcze nie zmierzony (brak sygnału powyżej szumu)
+Volume auto	Głośność automatyczna
+Réactivité (1 % très lente, 100 % rapide)	Reakcja (1 % bardzo wolna, 100 % szybka)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Osiągnięto maks. wzmocnienie: obniżać S/N AGC Auto o 1 dB
+S/N de l'AGC Auto : non abaissé	S/N AGC Auto: nieobniżony
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N AGC Auto: %.0f dB (obniżony o %.0f dB)

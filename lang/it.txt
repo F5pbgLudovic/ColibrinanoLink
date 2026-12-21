@@ -717,3 +717,18 @@ Choix vitesse en fonction du mode	Scelta velocità in base al modo
 Lissage du seuil de l'AGC Auto	Livellamento della soglia dell'AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows non vede la RX888. All'avvio del PC a volte la sua connessione USB fallisce (scollegare e ricollegare il cavo la ripristina).\n\nColibrinanoLink può invece rilanciare il rilevamento USB. Windows chiederà l'autorizzazione di amministratore.\n\nRilanciare ora il rilevamento USB?\n\nPer evitare questo difetto: disattivare l'«avvio rapido» di Windows (Opzioni risparmio energia) o collegare la RX888 a un'altra porta USB 3.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	La RX888 non è ancora visibile: il suo chip USB resta bloccato finché l'alimentazione non viene tolta. Scollegare e ricollegare il cavo USB, poi fare clic su Start.\n\nPer evitare questo difetto, a scelta:\n• disattivare l'«avvio rapido» di Windows (Pannello di controllo > Opzioni risparmio energia > Specifica comportamento pulsanti di alimentazione);\n• attivare ErP nel BIOS (l'USB viene spento a PC spento);\n• collegare la RX888 a un hub USB 3.0 alimentato con interruttore.\n\nPer un solo arresto completo: spegnere il PC tenendo premuto il tasto Maiusc.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Volume automatico: il livello d'ascolto resta costante (clic destro: livello obiettivo e reattività)
+Volume manuel	Volume manuale
+Volume utilisé	Volume usato
+Manuel (bouton Auto éteint)	Manuale (pulsante Auto spento)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (pulsante Auto acceso: livello d'ascolto costante)
+Niveau d'écoute cible	Livello d'ascolto obiettivo
+Gain maximal du volume auto	Guadagno massimo del volume automatico
+Niveau d'écoute actuel : %.1f dBFS	Livello d'ascolto attuale: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Usare il livello d'ascolto attuale come obiettivo
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Livello d'ascolto attuale: non ancora misurato (nessun segnale sopra il rumore)
+Volume auto	Volume automatico
+Réactivité (1 % très lente, 100 % rapide)	Reattività (1 % molto lenta, 100 % rapida)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Guadagno massimo raggiunto: abbassare l'S/N dell'AGC Auto di 1 dB alla volta
+S/N de l'AGC Auto : non abaissé	S/N dell'AGC Auto: non abbassato
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N dell'AGC Auto: %.0f dB (abbassato di %.0f dB)

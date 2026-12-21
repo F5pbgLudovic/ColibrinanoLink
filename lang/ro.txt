@@ -718,3 +718,18 @@ Choix vitesse en fonction du mode	Alegerea vitezei după mod
 Lissage du seuil de l'AGC Auto	Netezirea pragului AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows nu vede RX888. La pornirea PC-ului, conexiunea sa USB eșuează uneori (deconectarea și reconectarea cablului o readuce).\n\nColibrinanoLink poate relansa în schimb detectarea USB. Windows va cere permisiunea de administrator.\n\nRelansez detectarea USB acum?\n\nPentru a evita acest defect: dezactivați „pornirea rapidă” Windows (Opțiuni de alimentare) sau conectați RX888 la alt port USB 3.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 tot nu este vizibil: cipul său USB rămâne blocat până când alimentarea este întreruptă. Deconectați și reconectați cablul USB, apoi faceți clic pe Start.\n\nPentru a evita acest defect, la alegere:\n• dezactivați „pornirea rapidă” Windows (Panou de control > Opțiuni de alimentare > Alegeți ce fac butoanele de alimentare);\n• activați ErP în BIOS (alimentarea USB este oprită când PC-ul este oprit);\n• conectați RX888 la un hub USB 3.0 alimentat, cu întrerupător.\n\nPentru o singură oprire completă: opriți PC-ul ținând apăsată tasta Shift.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Volum automat: nivelul de ascultare rămâne constant (clic dreapta: nivel țintă și reactivitate)
+Volume manuel	Volum manual
+Volume utilisé	Volum folosit
+Manuel (bouton Auto éteint)	Manual (butonul Auto oprit)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (butonul Auto pornit: nivel de ascultare constant)
+Niveau d'écoute cible	Nivel de ascultare țintă
+Gain maximal du volume auto	Câștigul maxim al volumului automat
+Niveau d'écoute actuel : %.1f dBFS	Nivel de ascultare actual: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Folosește nivelul de ascultare actual ca țintă
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Nivel de ascultare actual: încă nemăsurat (niciun semnal peste zgomot)
+Volume auto	Volum automat
+Réactivité (1 % très lente, 100 % rapide)	Reactivitate (1 % foarte lentă, 100 % rapidă)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Câștig maxim atins: coborâți S/N al AGC Auto câte 1 dB
+S/N de l'AGC Auto : non abaissé	S/N AGC Auto: necoborât
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N AGC Auto: %.0f dB (coborât cu %.0f dB)

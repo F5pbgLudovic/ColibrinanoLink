@@ -726,3 +726,18 @@ Choix vitesse en fonction du mode	Voľba rýchlosti podľa druhu prevádzky
 Lissage du seuil de l'AGC Auto	Vyhladenie prahu AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows nevidí RX888. Pri štarte PC jej pripojenie USB niekedy zlyhá (odpojenie a pripojenie kábla ju obnoví).\n\nColibrinanoLink môže namiesto toho znova spustiť detekciu USB. Windows požiada o oprávnenie správcu.\n\nZnova spustiť detekciu USB teraz?\n\nAko sa vyhnúť tejto chybe: vypnúť „rýchle spustenie“ Windows (Možnosti napájania) alebo pripojiť RX888 do iného portu USB 3.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 stále nie je viditeľný: jeho USB čip zostáva zablokovaný, kým sa nepreruší napájanie. Odpojte a znova pripojte kábel USB a kliknite na Start.\n\nAby sa táto chyba neopakovala, zvoľte:\n• vypnúť „rýchle spustenie“ Windows (Ovládací panel > Možnosti napájania > Vybrať akcie tlačidiel napájania);\n• zapnúť ErP v BIOSe (napájanie USB sa pri vypnutom PC odpojí);\n• pripojiť RX888 k napájanému rozbočovaču USB 3.0 s vypínačom.\n\nPre jedno úplné vypnutie: vypnúť PC so stlačeným klávesom Shift.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automatická hlasitosť: úroveň počúvania zostáva stála (pravé tlačidlo: cieľová úroveň a reakcia)
+Volume manuel	Ručná hlasitosť
+Volume utilisé	Použitá hlasitosť
+Manuel (bouton Auto éteint)	Ručná (tlačidlo Auto vypnuté)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (tlačidlo Auto zapnuté: stála úroveň počúvania)
+Niveau d'écoute cible	Cieľová úroveň počúvania
+Gain maximal du volume auto	Maximálny zisk automatickej hlasitosti
+Niveau d'écoute actuel : %.1f dBFS	Aktuálna úroveň počúvania: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Použiť aktuálnu úroveň počúvania ako cieľ
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Aktuálna úroveň počúvania: zatiaľ nezmeraná (žiadny signál nad šumom)
+Volume auto	Automatická hlasitosť
+Réactivité (1 % très lente, 100 % rapide)	Reakcia (1 % veľmi pomalá, 100 % rýchla)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Dosiahnutý max. zisk: znižovať S/N AGC Auto po 1 dB
+S/N de l'AGC Auto : non abaissé	S/N AGC Auto: neznížené
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N AGC Auto: %.0f dB (znížené o %.0f dB)

@@ -418,7 +418,7 @@ static std::string g_cliNotchLast; static bool g_cliNotchKnown = false;   // not
 static std::map<std::string, double> g_cliLast; static std::map<std::string, DWORD> g_cliHold;
 static RemRs g_cliRs; static double g_cliVolCur = 0; static RemMic g_cliMic; static std::atomic<bool> g_cliPtt{false};
 static RemDecim g_cliMicDec; static int g_cliMicDecRate = 0; static std::vector<float> g_cliMicBuf; static std::mutex g_cliMicMu;
-static double g_cliKbps = 0;
+static double g_cliKbps = 0; static AutoLevel g_cliLev; static bool g_cliLevOn = false;   // 1.61 : volume auto aussi pour le son recu du serveur
 static void cliAudio(const std::string& d, bool adpcm) {   // fil reseau : son recu (PCM ou ADPCM) -> sortie audio locale (volume, Mute, spectre audio, enregistrement)
     if (d.size() < 4) return; int rate = (int)remGet32(d.data()); std::vector<short> dec_; if (adpcm && !remAdpcmDec(d, rate, dec_)) return; if (rate < 4000 || rate > 192000) return; int outRate = std::max(8000, g_aud.rate);
     std::string pcm_; if (adpcm) { pcm_.resize(dec_.size() * 2); if (!pcm_.empty()) memcpy(&pcm_[0], dec_.data(), pcm_.size()); }
@@ -427,8 +427,10 @@ static void cliAudio(const std::string& d, bool adpcm) {   // fil reseau : son r
     double step = (double)rate / outRate * (1.0 + std::max(-0.003, std::min(0.003, err * 2e-6)));
     if (g_rx.audio.fill() > target + outRate * 0.25) return;   // rafale apres un trou : on rattrape le retard en jetant ce paquet
     float v = g_rx.volume.load(); double vol = (double)v * v * 4.0; if (g_rx.mute.load()) vol = 0;
+    { bool au = g_rx.volAuto.load(); if (au != g_cliLevOn) { g_cliLevOn = au; if (au) { g_cliLev.start(g_cliVolCur > 0 ? g_cliVolCur : (double)v * v * 4.0); g_cliVolCur = g_rx.mute.load() ? 0 : 1.0; } else g_cliVolCur = g_cliLev.g * g_cliVolCur; } if (au) vol = g_rx.mute.load() ? 0 : 1.0; }   // 1.61 : volume auto
     for (int i = 0; i < n; i++) { short s16 = (short)(p[2 * i] | (p[2 * i + 1] << 8));
-        g_cliRs.run(s16 / 32768.0, step, [&](double y) { float s = (float)y; g_rx.afFeed(s); if (Recorder* r = g_rx.recAf.load()) r->push(&s, 1); g_cliVolCur += 0.0005 * (vol - g_cliVolCur); g_rx.audio.push((float)tanh(s * g_cliVolCur)); }); }
+        g_cliRs.run(s16 / 32768.0, step, [&](double y) { float s = (float)y; g_rx.afFeed(s); if (Recorder* r = g_rx.recAf.load()) r->push(&s, 1); g_cliVolCur += 0.0005 * (vol - g_cliVolCur); g_rx.audio.push((float)tanh(g_cliLev.run(s, outRate, g_cliLevOn, false, g_rx.volAutoTgt.load(), g_rx.volAutoMax.load(), g_rx.volAutoReact.load()) * g_cliVolCur)); }); }
+    g_rx.volAutoDb = g_cliLev.gainDb; g_rx.volInDb = g_cliLev.inDb;
 }
 static void cliSend(const std::string& cmd) { std::lock_guard<std::mutex> l(g_cliMu); if (g_cliConnP && g_cliConn) g_cliConnP->push('C', cmd); }
 static void cliProc() {

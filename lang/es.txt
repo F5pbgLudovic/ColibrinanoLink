@@ -717,3 +717,18 @@ Choix vitesse en fonction du mode	Velocidad según el modo
 Lissage du seuil de l'AGC Auto	Suavizado del umbral del AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows no ve la RX888. Al arrancar el PC, a veces falla su conexión USB (desconectar y volver a conectar el cable la recupera).\n\nColibrinanoLink puede relanzar la detección USB en su lugar. Windows pedirá permiso de administrador.\n\n¿Relanzar la detección USB ahora?\n\nPara evitar este fallo: desactivar el «inicio rápido» de Windows (Opciones de energía) o conectar la RX888 a otro puerto USB 3.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	La RX888 sigue sin ser visible: su chip USB queda bloqueado mientras no se corte su alimentación. Desconecte y vuelva a conectar su cable USB y pulse Start.\n\nPara evitar este fallo, a elegir:\n• desactivar el «inicio rápido» de Windows (Panel de control > Opciones de energía > Elegir el comportamiento de los botones de inicio/apagado);\n• activar ErP en la BIOS (el USB se apaga con el PC apagado);\n• conectar la RX888 a un hub USB 3.0 alimentado con interruptor.\n\nPara un solo apagado completo: apagar el PC manteniendo pulsada la tecla Mayús.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Volumen automático: el nivel de escucha se mantiene constante (clic derecho: nivel objetivo y reactividad)
+Volume manuel	Volumen manual
+Volume utilisé	Volumen usado
+Manuel (bouton Auto éteint)	Manual (botón Auto apagado)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (botón Auto encendido: nivel de escucha constante)
+Niveau d'écoute cible	Nivel de escucha objetivo
+Gain maximal du volume auto	Ganancia máxima del volumen automático
+Niveau d'écoute actuel : %.1f dBFS	Nivel de escucha actual: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Tomar el nivel de escucha actual como objetivo
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Nivel de escucha actual: aún no medido (ninguna señal por encima del ruido)
+Volume auto	Volumen automático
+Réactivité (1 % très lente, 100 % rapide)	Reactividad (1 % muy lenta, 100 % rápida)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Ganancia máxima alcanzada: bajar el S/N del AGC Auto de 1 dB en 1 dB
+S/N de l'AGC Auto : non abaissé	S/N del AGC Auto: sin bajar
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N del AGC Auto: %.0f dB (bajado %.0f dB)

@@ -725,3 +725,18 @@ Choix vitesse en fonction du mode	Izbor brzine prema načinu
 Lissage du seuil de l'AGC Auto	Izglađivanje praga AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows ne vidi RX888. Pri pokretanju računala njezina USB veza ponekad ne uspije (iskopčavanje i ukopčavanje kabela je vraća).\n\nColibrinanoLink umjesto toga može ponovno pokrenuti USB otkrivanje. Windows će tražiti administratorsko dopuštenje.\n\nPonovno pokrenuti USB otkrivanje sada?\n\nZa izbjegavanje ove greške: isključite „brzo pokretanje” sustava Windows (Mogućnosti napajanja) ili spojite RX888 na drugi USB 3 priključak.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 i dalje nije vidljiv: njegov USB čip ostaje zaglavljen dok se napajanje ne prekine. Iskopčajte i ponovno ukopčajte USB kabel, zatim kliknite Start.\n\nDa se ova greška ne ponavlja, po izboru:\n• isključiti „brzo pokretanje” sustava Windows (Upravljačka ploča > Mogućnosti napajanja > Odaberite ponašanje gumba za uključivanje);\n• uključiti ErP u BIOS-u (napajanje USB-a se isključuje kad je računalo ugašeno);\n• spojiti RX888 na napajani USB 3.0 hub sa sklopkom.\n\nZa jedno potpuno isključivanje: isključite računalo držeći tipku Shift.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automatska glasnoća: razina slušanja ostaje stalna (desni klik: ciljna razina i odziv)
+Volume manuel	Ručna glasnoća
+Volume utilisé	Korištena glasnoća
+Manuel (bouton Auto éteint)	Ručno (tipka Auto isključena)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (tipka Auto uključena: stalna razina slušanja)
+Niveau d'écoute cible	Ciljna razina slušanja
+Gain maximal du volume auto	Najveće pojačanje automatske glasnoće
+Niveau d'écoute actuel : %.1f dBFS	Trenutna razina slušanja: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Uzmi trenutnu razinu slušanja kao cilj
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Trenutna razina slušanja: još nije izmjerena (nema signala iznad šuma)
+Volume auto	Automatska glasnoća
+Réactivité (1 % très lente, 100 % rapide)	Odziv (1 % vrlo spor, 100 % brz)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Postignuto najveće pojačanje: snižavati S/N AGC Auto po 1 dB
+S/N de l'AGC Auto : non abaissé	S/N AGC Auto: nije snižen
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N AGC Auto: %.0f dB (snižen za %.0f dB)

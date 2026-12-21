@@ -726,3 +726,18 @@ Choix vitesse en fonction du mode	Kiiruse valik režiimi järgi
 Lissage du seuil de l'AGC Auto	AGC Auto läve silumine
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows ei näe RX888-t. Arvuti käivitamisel nurjub mõnikord selle USB-ühendus (kaabli lahti- ja uuesti ühendamine taastab selle).\n\nColibrinanoLink saab selle asemel USB-tuvastuse uuesti käivitada. Windows küsib administraatori luba.\n\nKas käivitada USB-tuvastus kohe uuesti?\n\nVea vältimiseks: lülitage Windowsi „kiirkäivitus” välja (Toitesuvandid) või ühendage RX888 teise USB 3 porti.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 pole endiselt nähtav: selle USB-kiip jääb kinni, kuni toide katkestatakse. Ühendage USB-kaabel lahti ja uuesti ning klõpsake Start.\n\nSelle vea vältimiseks valige:\n• lülitage välja Windowsi „kiirkäivitus” (Juhtpaneel > Toitesuvandid > Valige toitenuppude funktsioon);\n• lülitage BIOS-is sisse ErP (USB toide katkeb, kui arvuti on välja lülitatud);\n• ühendage RX888 toitega ja lülitiga USB 3.0 jaoturisse.\n\nÜhekordseks täielikuks väljalülitamiseks: lülitage arvuti välja, hoides all Shift-klahvi.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automaatne helitugevus: kuulamistase püsib ühtlane (paremklõps: sihttase ja reageerimine)
+Volume manuel	Käsitsi helitugevus
+Volume utilisé	Kasutatav helitugevus
+Manuel (bouton Auto éteint)	Käsitsi (Auto-nupp väljas)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (Auto-nupp sees: ühtlane kuulamistase)
+Niveau d'écoute cible	Kuulamise sihttase
+Gain maximal du volume auto	Automaatse helitugevuse suurim võimendus
+Niveau d'écoute actuel : %.1f dBFS	Praegune kuulamistase: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Võta praegune kuulamistase sihiks
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Praegune kuulamistase: veel mõõtmata (müra kohal pole signaali)
+Volume auto	Automaatne helitugevus
+Réactivité (1 % très lente, 100 % rapide)	Reageerimine (1 % väga aeglane, 100 % kiire)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Max võimendus käes: langeta AGC Auto S/N 1 dB kaupa
+S/N de l'AGC Auto : non abaissé	AGC Auto S/N: langetamata
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	AGC Auto S/N: %.0f dB (langetatud %.0f dB)

@@ -717,3 +717,18 @@ Choix vitesse en fonction du mode	Snelheid per modus
 Lissage du seuil de l'AGC Auto	Afvlakking van de AGC Auto-drempel
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows ziet de RX888 niet. Bij het opstarten van de pc mislukt soms de USB-verbinding (de kabel los- en weer aankoppelen herstelt hem).\n\nColibrinanoLink kan in plaats daarvan de USB-detectie opnieuw starten. Windows vraagt om beheerderstoestemming.\n\nUSB-detectie nu opnieuw starten?\n\nOm deze fout te voorkomen: 'snel opstarten' van Windows uitschakelen (Energiebeheer) of de RX888 op een andere USB 3-poort aansluiten.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	De RX888 is nog steeds niet zichtbaar: de USB-chip blijft hangen tot de stroom wordt onderbroken. Koppel de USB-kabel los en weer aan en klik op Start.\n\nOm deze fout te voorkomen, naar keuze:\n• "Snel opstarten" van Windows uitschakelen (Configuratiescherm > Energiebeheer > Het gedrag van de aan/uit-knoppen bepalen);\n• ErP inschakelen in het BIOS (USB-stroom gaat uit als de pc uit staat);\n• de RX888 aansluiten op een gevoede USB 3.0-hub met schakelaar.\n\nVoor één volledige afsluiting: de pc afsluiten met de Shift-toets ingedrukt.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automatisch volume: het luisterniveau blijft constant (rechtsklik: doelniveau en reactie)
+Volume manuel	Handmatig volume
+Volume utilisé	Gebruikt volume
+Manuel (bouton Auto éteint)	Handmatig (Auto-knop uit)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (Auto-knop aan: constant luisterniveau)
+Niveau d'écoute cible	Doel-luisterniveau
+Gain maximal du volume auto	Maximale versterking van het automatisch volume
+Niveau d'écoute actuel : %.1f dBFS	Huidig luisterniveau: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Huidig luisterniveau als doel nemen
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Huidig luisterniveau: nog niet gemeten (geen signaal boven de ruis)
+Volume auto	Automatisch volume
+Réactivité (1 % très lente, 100 % rapide)	Reactie (1 % zeer traag, 100 % snel)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Maximale versterking bereikt: S/N van AGC Auto per 1 dB verlagen
+S/N de l'AGC Auto : non abaissé	S/N van AGC Auto: niet verlaagd
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N van AGC Auto: %.0f dB (%.0f dB verlaagd)

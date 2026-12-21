@@ -158,7 +158,7 @@ void Receiver::demodSample(cd y) {
     int a = agcMode.load(); double thr = pow(10.0, agcThreshDb.load() / 20.0);
     if (agcAuto.load()) {      // CAG auto : seuil = fond de bruit + rapport S/N
         { float sm = agcAutoSmooth.load(); if (sm != lastSmooth_) { lastSmooth_ = sm; double tau = std::max(0.2, std::min(15.0, (double)sm)); autoK_ = 1.0 - exp(-(256.0 / Fi_) / tau); nfDn_ = 1.0 - exp(-1.0 / (std::max(0.05, tau / 4.0) * Fi_)); } }   // 1.53 : lissage reglable (seuil et descente du fond de bruit)
-        if (!hold && (++autoCnt_ & 255) == 0) { double tg = std::max(1e-7, nf_ * pow(10.0, agcSnrDb.load() / 20.0)); thrS_ += autoK_ * (tg - thrS_); agcAutoDb.store((float)(20.0 * log10(thrS_ + 1e-12))); }
+        if (!hold && (++autoCnt_ & 255) == 0) { double tg = std::max(1e-7, nf_ * pow(10.0, (agcSnrDb.load() + agcSnrAdj.load()) / 20.0)); thrS_ += autoK_ * (tg - thrS_); agcAutoDb.store((float)(20.0 * log10(thrS_ + 1e-12))); }
         thr = std::max(thrS_, 1e-7);
     }
     double gain;
@@ -206,6 +206,9 @@ void Receiver::demodSample(cd y) {
     double adj = 1.0 + std::max(-0.01, std::min(0.01, err * 1e-5));
     double ratio = Fi_ / audioRate * adj;
     float v = volume.load(); double vol = (double)v * v * 4.0; if (mute.load()) vol = 0;
+    { bool au = volAuto.load(std::memory_order_relaxed);   // 1.61 : volume auto = gain total ; passage sans saut de niveau
+      if (au != levOn_) { levOn_ = au; if (au) { lev_.start(volCur_ > 0 ? volCur_ : (double)v * v * 4.0); volCur_ = mute.load() ? 0 : 1.0; } else volCur_ = lev_.g * volCur_; }
+      if (au) vol = mute.load() ? 0 : 1.0; }
     if (txMute.load()) { vol = 0; volCur_ = 0; }
     while (rsPos_ < 1.0) {
         double t = rsPos_, xm1 = h_[0], x0 = h_[1], x1 = h_[2], x2 = h_[3];
@@ -215,8 +218,8 @@ void Receiver::demodSample(cd y) {
         if (Recorder* r = recAf.load()) r->push(&s, 1);
         if (AudioRing* nt = netTap.load(std::memory_order_acquire)) nt->push(txMute.load() ? 0.f : s);
         volCur_+= 0.0005 * (vol - volCur_);
-        audio.push((float)tanh(s * volCur_));
+        audio.push((float)tanh(lev_.run(s, audioRate, levOn_, txMute.load(std::memory_order_relaxed) || agcHold.load(std::memory_order_relaxed), volAutoTgt.load(std::memory_order_relaxed), volAutoMax.load(std::memory_order_relaxed), volAutoReact.load(std::memory_order_relaxed)) * volCur_));   // 1.61 : volume auto avant le volume
         rsPos_ += ratio;
     }
-    rsPos_ -= 1.0;
+    rsPos_ -= 1.0; volAutoDb.store(lev_.gainDb, std::memory_order_relaxed); volInDb.store(lev_.inDb, std::memory_order_relaxed);
 }

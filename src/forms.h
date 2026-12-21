@@ -39,6 +39,7 @@ struct FormField {
     bool green = false;                   // BUTTON : bouton vert (choix actif, ex. mode courant)
     bool password = false;                // TEXT : saisie masquee (mot de passe)
     bool red = false;                     // BUTTON : bouton rouge (action destructive, ex. reinitialisation)
+    bool fit = false; unsigned long flashUntil = 0;   // BUTTON : fit = largeur du texte seulement, et vert ~1,2 s apres le clic (commande prise en compte) (1.61)
     std::function<bool()> action;         // BUTTON : appele au clic (les valeurs saisies sont deja lues) ; renvoie true = fermer la fenetre comme OK
     std::function<bool()> side;           // TEXT / NUM : petit bouton carre (loupe) a droite de la case ; appele au clic (valeurs deja lues), vrai = champs reecrits
     std::wstring sideTip;                 // bulle d'aide du petit bouton carre
@@ -79,7 +80,7 @@ void runMemDialog(HWND parent, std::vector<MemItem>& mems, const std::function<M
 bool runEqDialog(HWND parent, bool& on, double gains[10], const wchar_t* const names[10], const std::function<void(bool, const double*)>& live);
 
 // Frequency Manager (tableau des bandes comme HDSDR) : Name / Start / Stop / Tune / Mode / Step
-struct MgrBand { std::wstring name; double start = 0, stop = 0, tune = 0; int mode = 0; int step = 1000; };
+struct MgrBand { std::wstring name; double start = 0, stop = 0, tune = 0; int mode = 0; int step = 1000; double last = 0; int lastMode = -1; };   // last : derniere frequence utilisee sur la bande (1.60)
 void runFreqMgr(HWND parent, std::vector<MgrBand>& bands, const std::vector<std::wstring>& modeNames, const std::function<void(const MgrBand&)>& recall, const std::function<MgrBand()>& current);
 
 // Clavier de frequence (kHz) comme celui de SDRLink, avec la liste « Mem » (20 dernieres frequences), Store et Auto.

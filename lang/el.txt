@@ -721,3 +721,18 @@ Choix vitesse en fonction du mode	Επιλογή ταχύτητας ανά τρ�
 Lissage du seuil de l'AGC Auto	Εξομάλυνση κατωφλίου AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Τα Windows δεν βλέπουν το RX888. Κατά την εκκίνηση του υπολογιστή, η σύνδεσή του USB μερικές φορές αποτυγχάνει (η αποσύνδεση και επανασύνδεση του καλωδίου την επαναφέρει).\n\nΤο ColibrinanoLink μπορεί αντί γι' αυτό να επανεκκινήσει την ανίχνευση USB. Τα Windows θα ζητήσουν άδεια διαχειριστή.\n\nΕπανεκκίνηση της ανίχνευσης USB τώρα;\n\nΓια να αποφύγετε το σφάλμα: απενεργοποιήστε τη «γρήγορη εκκίνηση» των Windows (Επιλογές ενέργειας) ή συνδέστε το RX888 σε άλλη θύρα USB 3.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	Το RX888 εξακολουθεί να μην είναι ορατό: το τσιπ USB του μένει κολλημένο μέχρι να διακοπεί η τροφοδοσία του. Αποσυνδέστε και επανασυνδέστε το καλώδιο USB και πατήστε Start.\n\nΓια να αποφύγετε αυτό το σφάλμα, κατ' επιλογή:\n• απενεργοποιήστε τη «γρήγορη εκκίνηση» των Windows (Πίνακας Ελέγχου > Επιλογές παροχής ενέργειας > Επιλέξτε τι κάνουν τα κουμπιά λειτουργίας);\n• ενεργοποιήστε το ErP στο BIOS (η τροφοδοσία USB κόβεται όταν ο υπολογιστής είναι σβηστός);\n• συνδέστε το RX888 σε τροφοδοτούμενο hub USB 3.0 με διακόπτη.\n\nΓια μία πλήρη τερματισμό: τερματίστε τον υπολογιστή κρατώντας πατημένο το πλήκτρο Shift.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Αυτόματη ένταση: η στάθμη ακρόασης μένει σταθερή (δεξί κλικ: στάθμη-στόχος και απόκριση)
+Volume manuel	Χειροκίνητη ένταση
+Volume utilisé	Ένταση σε χρήση
+Manuel (bouton Auto éteint)	Χειροκίνητη (κουμπί Auto σβηστό)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (κουμπί Auto αναμμένο: σταθερή στάθμη ακρόασης)
+Niveau d'écoute cible	Στάθμη ακρόασης-στόχος
+Gain maximal du volume auto	Μέγιστη ενίσχυση της αυτόματης έντασης
+Niveau d'écoute actuel : %.1f dBFS	Τρέχουσα στάθμη ακρόασης: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Χρήση της τρέχουσας στάθμης ακρόασης ως στόχου
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Τρέχουσα στάθμη ακρόασης: δεν έχει μετρηθεί ακόμη (κανένα σήμα πάνω από τον θόρυβο)
+Volume auto	Αυτόματη ένταση
+Réactivité (1 % très lente, 100 % rapide)	Απόκριση (1 % πολύ αργή, 100 % γρήγορη)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Μέγιστο κέρδος: μείωση του S/N του AGC Auto ανά 1 dB
+S/N de l'AGC Auto : non abaissé	S/N του AGC Auto: χωρίς μείωση
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N του AGC Auto: %.0f dB (μειωμένο κατά %.0f dB)

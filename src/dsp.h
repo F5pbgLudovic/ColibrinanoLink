@@ -10,6 +10,35 @@
 #include <memory>
 #include "dnr.h"
 
+// 1.61 : volume auto. Gain d'ecoute total (volume compris) regle pour garder le niveau cible a la sortie (mesure par fenetres de 50 ms).
+// Seuls les passages au-dessus du fond de bruit (+6 dB) font bouger le niveau : pauses, bruit seul et silence (< -70 dBFS) ne font pas
+// remonter le gain. Aucun saut : le niveau suivi monte et descend a la meme vitesse, reglee par la reactivite (1 % : ~60 s ... 100 % : ~1 s),
+// et le gain applique est encore lisse (0,3 s). Au demarrage, le niveau suivi part du gain en cours. Mesure faite aussi en manuel.
+struct AutoLevel {
+    double g = 1.0, gTgt = 1.0, acc = 0, L = -200, NF = -200; int n = 0, N = 2400, rate = 0; float gainDb = 0, inDb = -200;
+    double react = -1, kL = 0.01, kG = 0.0001, lastTgt = -14;
+    void start(double g0) { g = gTgt = std::max(g0, 1e-3); }   // reprend sans saut : la cible est le niveau d ecoute du moment (ou, sans mesure, le premier niveau suivi part du gain actuel)
+    float run(float s, int fs, bool on, bool freeze, double tgtDb, double maxDb, double pct) {   // pct : reactivite 1 a 100 %0 %
+        if (fs != rate || pct != react) { rate = fs; react = pct; N = std::max(1, fs / 20); acc = 0; n = 0;
+            double tau = 60.0 * pow(1.0 / 60.0, (std::max(1.0, std::min(100.0, pct)) - 1.0) / 99.0);   // 1 % : 60 s ; 30 % : ~18 s ; 50 % : ~8 s ; 100 % : 1 s
+            kL = 1.0 - exp(-0.05 / tau); kG = 1.0 - exp(-1.0 / (fs * 0.3)); }
+        lastTgt = tgtDb;
+        acc += (double)s * s;
+        if (++n >= N) {
+            double r = 10.0 * log10(acc / n + 1e-20); acc = 0; n = 0;
+            if (!freeze && r > -70.0) {
+                if (NF < -150.0) NF = r; else if (r < NF) NF += 0.3 * (r - NF); else NF += 0.001 * (r - NF);   // fond de bruit : descend vite, remonte tres lentement
+                if (r > NF + 6.0) { if (L < -150.0) L = on ? tgtDb - 20.0 * log10(g) : r; else L += kL * (r - L); }   // premier niveau : celui qui donne le gain en cours (pas de saut)
+            }
+            inDb = (float)L;
+            if (on && L > -150.0) gTgt = pow(10.0, std::max(-40.0, std::min(maxDb, tgtDb - L)) / 20.0);
+        }
+        if (!on) return s;
+        g += kG * (gTgt - g); gainDb = (float)(20.0 * log10(g + 1e-9));
+        return (float)(s * g);
+    }
+};
+
 static const double PI = 3.14159265358979323846;
 
 // ---------- FFT radix-2 (float) ----------
@@ -212,8 +241,9 @@ public:
     std::atomic<int> agcVer{0};                // a incrementer apres modification de agcTab
     std::atomic<float> rxGainDb{0};            // gain de reception de la bande en cours (spectre, S-metre et son)
     std::atomic<float> agcThreshDb{-90};
-    std::atomic<bool> agcAuto{false}; std::atomic<float> agcSnrDb{28}, agcAutoDb{-100};   // CAG auto : seuil = fond de bruit + S/N (comme ExpertSDR3)       // seuil (dBFS) : gain maximal limite
+    std::atomic<bool> agcAuto{false}; std::atomic<float> agcSnrDb{28}, agcAutoDb{-100}; std::atomic<float> agcSnrAdj{0}; std::atomic<bool> volAutoSnr{true};   // 1.61 : S/N de l AGC Auto abaisse par pas de 1 dB quand le volume auto est au gain maximal   // CAG auto : seuil = fond de bruit + S/N (comme ExpertSDR3)       // seuil (dBFS) : gain maximal limite
     std::atomic<float> volume{0.7f};
+    std::atomic<bool> volAuto{false}; std::atomic<float> volAutoDb{0}, volInDb{-200}, volAutoTgt{-14}, volAutoMax{30}, volAutoReact{30};   // 1.61 : volume auto : gain total applique (dB), niveau mesure avant volume (dBFS), niveau cible a la sortie (dBFS), gain maximal (dB), reactivite 1 a 100 %
     std::atomic<bool> notchOn{false}; std::atomic<float> notchHz{1000};
     std::atomic<float> notchF[20]; std::atomic<int> notchN{0}; std::atomic<float> notchBw{50};   // jusqu'a 20 notchs manuels
     std::atomic<bool> nbRfOn{false}, nbIfOn{false}; std::atomic<float> nbLevel{6}, nbIfLevel{6};
@@ -284,5 +314,5 @@ private:
     std::vector<std::complex<float>> ring_; std::atomic<uint32_t> ringW_{0};
     std::vector<float> afRing_; std::atomic<uint32_t> afW_{0};
     double sAcc_ = 0, sMax_ = 0; int sCnt_ = 0;
-    double volCur_ = 0, sqGate_ = 1.0;
+    double volCur_ = 0, sqGate_ = 1.0; AutoLevel lev_; bool levOn_ = false;
 };

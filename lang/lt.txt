@@ -727,3 +727,18 @@ Choix vitesse en fonction du mode	Greičio pasirinkimas pagal režimą
 Lissage du seuil de l'AGC Auto	AGC Auto slenksčio glodinimas
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows nemato RX888. Paleidžiant kompiuterį jo USB ryšys kartais nepavyksta (atjungus ir vėl prijungus kabelį jis grįžta).\n\nColibrinanoLink gali vietoj to iš naujo paleisti USB aptikimą. Windows paprašys administratoriaus leidimo.\n\nIš naujo paleisti USB aptikimą dabar?\n\nKad išvengtumėte šios klaidos: išjunkite Windows „sparčiąją paleistį“ (Maitinimo parinktys) arba prijunkite RX888 prie kito USB 3 prievado.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 vis dar nematomas: jo USB lustas lieka užstrigęs, kol nenutraukiamas maitinimas. Atjunkite ir vėl prijunkite USB kabelį, tada spustelėkite Start.\n\nKad išvengtumėte šios klaidos, pasirinkite:\n• išjunkite „Windows“ „sparčiąją paleistį“ (Valdymo skydas > Maitinimo parinktys > Pasirinkti, ką daro maitinimo mygtukai);\n• įjunkite ErP BIOS (USB maitinimas išjungiamas, kai kompiuteris išjungtas);\n• prijunkite RX888 prie maitinamo USB 3.0 šakotuvo su jungikliu.\n\nVienkartiniam visiškam išjungimui: išjunkite kompiuterį laikydami nuspaustą klavišą Shift.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automatinis garsumas: klausymosi lygis išlieka pastovus (dešinysis spustelėjimas: tikslinis lygis ir reakcija)
+Volume manuel	Rankinis garsumas
+Volume utilisé	Naudojamas garsumas
+Manuel (bouton Auto éteint)	Rankinis (mygtukas Auto išjungtas)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (mygtukas Auto įjungtas: pastovus klausymosi lygis)
+Niveau d'écoute cible	Tikslinis klausymosi lygis
+Gain maximal du volume auto	Didžiausias automatinio garsumo stiprinimas
+Niveau d'écoute actuel : %.1f dBFS	Dabartinis klausymosi lygis: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Naudoti dabartinį klausymosi lygį kaip tikslą
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Dabartinis klausymosi lygis: dar neišmatuotas (nėra signalo virš triukšmo)
+Volume auto	Automatinis garsumas
+Réactivité (1 % très lente, 100 % rapide)	Reakcija (1 % labai lėta, 100 % greita)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Pasiektas didž. stiprinimas: mažinti AGC Auto S/N po 1 dB
+S/N de l'AGC Auto : non abaissé	AGC Auto S/N: nesumažintas
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	AGC Auto S/N: %.0f dB (sumažintas %.0f dB)

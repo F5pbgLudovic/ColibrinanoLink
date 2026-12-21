@@ -722,3 +722,18 @@ Choix vitesse en fonction du mode	Nopeus lähetelajin mukaan
 Lissage du seuil de l'AGC Auto	AGC Auton kynnyksen tasoitus
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows ei näe RX888:aa. Tietokoneen käynnistyessä sen USB-yhteys joskus epäonnistuu (kaapelin irrotus ja kytkentä palauttaa sen).\n\nColibrinanoLink voi sen sijaan käynnistää USB-tunnistuksen uudelleen. Windows pyytää järjestelmänvalvojan lupaa.\n\nKäynnistetäänkö USB-tunnistus uudelleen nyt?\n\nVian välttämiseksi: poista Windowsin ”pikakäynnistys” käytöstä (Virranhallinta) tai kytke RX888 toiseen USB 3 -porttiin.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 ei vieläkään näy: sen USB-piiri pysyy jumissa, kunnes virta katkaistaan. Irrota ja kytke USB-kaapeli uudelleen ja napsauta sitten Start.\n\nVian välttämiseksi valitse:\n• poista Windowsin ”nopea käynnistys” käytöstä (Ohjauspaneeli > Virranhallinta-asetukset > Valitse virtapainikkeiden toiminta);\n• ota ErP käyttöön BIOSissa (USB-virta katkeaa, kun tietokone on sammutettu);\n• kytke RX888 virtalähteelliseen USB 3.0 -keskittimeen, jossa on kytkin.\n\nYhtä täydellistä sammutusta varten: sammuta tietokone Vaihto-näppäin pohjassa.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automaattinen äänenvoimakkuus: kuuntelutaso pysyy vakiona (hiiren oikea: tavoitetaso ja reagointi)
+Volume manuel	Käsisäätöinen äänenvoimakkuus
+Volume utilisé	Käytetty äänenvoimakkuus
+Manuel (bouton Auto éteint)	Käsisäätö (Auto-painike pois)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (Auto-painike päällä: vakio kuuntelutaso)
+Niveau d'écoute cible	Kuuntelun tavoitetaso
+Gain maximal du volume auto	Automaattisen äänenvoimakkuuden suurin vahvistus
+Niveau d'écoute actuel : %.1f dBFS	Nykyinen kuuntelutaso: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Käytä nykyistä kuuntelutasoa tavoitteena
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Nykyinen kuuntelutaso: ei vielä mitattu (ei signaalia kohinan yläpuolella)
+Volume auto	Automaattinen äänenvoimakkuus
+Réactivité (1 % très lente, 100 % rapide)	Reagointi (1 % hyvin hidas, 100 % nopea)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Suurin vahvistus saavutettu: laske AGC Auto S/N:ää 1 dB kerrallaan
+S/N de l'AGC Auto : non abaissé	AGC Auto S/N: ei laskettu
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	AGC Auto S/N: %.0f dB (laskettu %.0f dB)

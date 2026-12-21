@@ -721,3 +721,18 @@ Choix vitesse en fonction du mode	Избор на скорост според р
 Lissage du seuil de l'AGC Auto	Изглаждане на прага на AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows не вижда RX888. При стартиране на компютъра USB връзката ѝ понякога се проваля (изваждането и поставянето на кабела я връща).\n\nColibrinanoLink може вместо това да рестартира USB откриването. Windows ще поиска администраторско разрешение.\n\nДа се рестартира ли USB откриването сега?\n\nЗа да избегнете тази грешка: изключете „бързото стартиране“ на Windows (Опции на захранването) или включете RX888 в друг USB 3 порт.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 все още не се вижда: неговият USB чип остава блокиран, докато захранването не бъде прекъснато. Извадете и поставете отново USB кабела, след това натиснете Start.\n\nЗа да избегнете тази неизправност, по избор:\n• изключете „бързото стартиране“ на Windows (Контролен панел > Опции на захранването > Изберете действие на бутоните за захранване);\n• включете ErP в BIOS (захранването на USB се спира, когато компютърът е изключен);\n• свържете RX888 към захранван USB 3.0 хъб с ключ.\n\nЗа еднократно пълно изключване: изключете компютъра, като държите натиснат клавиша Shift.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Автоматична сила на звука: нивото на слушане остава постоянно (десен клик: целево ниво и реакция)
+Volume manuel	Ръчна сила на звука
+Volume utilisé	Използвана сила на звука
+Manuel (bouton Auto éteint)	Ръчно (бутон Auto изключен)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (бутон Auto включен: постоянно ниво на слушане)
+Niveau d'écoute cible	Целево ниво на слушане
+Gain maximal du volume auto	Максимално усилване на автоматичната сила на звука
+Niveau d'écoute actuel : %.1f dBFS	Текущо ниво на слушане: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Вземи текущото ниво на слушане за цел
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Текущо ниво на слушане: още не е измерено (няма сигнал над шума)
+Volume auto	Автоматична сила на звука
+Réactivité (1 % très lente, 100 % rapide)	Реакция (1 % много бавна, 100 % бърза)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Достигнато макс. усилване: S/N на AGC Auto да се намалява с по 1 dB
+S/N de l'AGC Auto : non abaissé	S/N на AGC Auto: не е намален
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N на AGC Auto: %.0f dB (намален с %.0f dB)

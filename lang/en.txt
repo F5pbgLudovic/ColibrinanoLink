@@ -710,3 +710,18 @@ Choix vitesse en fonction du mode	Speed choice per mode
 Lissage du seuil de l'AGC Auto	AGC Auto threshold smoothing
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows cannot see the RX888. When the PC starts, it sometimes fails its USB connection (unplugging and replugging the cable brings it back).\n\nColibrinanoLink can restart USB detection instead. Windows will ask for administrator permission.\n\nRestart USB detection now?\n\nTo avoid this fault: turn off Windows 'fast startup' (Power Options) or plug the RX888 into another USB 3 port.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	The RX888 is still not visible: its USB chip stays stuck until its power is cut. Unplug and replug its USB cable, then click Start.\n\nTo avoid this fault, either:\n• turn off Windows "fast startup" (Control Panel > Power Options > Choose what the power buttons do);\n• enable ErP in the BIOS (USB power is cut when the PC is off);\n• connect the RX888 to a powered USB 3.0 hub with a switch.\n\nFor a single full shutdown: shut down the PC while holding the Shift key.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Auto volume: the listening level stays constant (right-click: target level and response)
+Volume manuel	Manual volume
+Volume utilisé	Volume used
+Manuel (bouton Auto éteint)	Manual (Auto button off)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (Auto button on: constant listening level)
+Niveau d'écoute cible	Target listening level
+Gain maximal du volume auto	Maximum gain of the auto volume
+Niveau d'écoute actuel : %.1f dBFS	Current listening level: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Use the current listening level as the target
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Current listening level: not measured yet (no signal above the noise)
+Volume auto	Auto volume
+Réactivité (1 % très lente, 100 % rapide)	Response (1 % very slow, 100 % fast)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Maximum gain reached: lower the AGC Auto S/N 1 dB at a time
+S/N de l'AGC Auto : non abaissé	AGC Auto S/N: not lowered
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	AGC Auto S/N: %.0f dB (lowered by %.0f dB)

@@ -717,3 +717,18 @@ Choix vitesse en fonction du mode	Geschwindigkeit je Betriebsart
 Lissage du seuil de l'AGC Auto	Glättung der AGC-Auto-Schwelle
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows sieht die RX888 nicht. Beim Start des PCs scheitert manchmal ihre USB-Verbindung (Kabel ab- und wieder anstecken bringt sie zurück).\n\nColibrinanoLink kann stattdessen die USB-Erkennung neu starten. Windows fragt nach der Administratorberechtigung.\n\nUSB-Erkennung jetzt neu starten?\n\nUm diesen Fehler zu vermeiden: den „Schnellstart“ von Windows ausschalten (Energieoptionen) oder die RX888 an einen anderen USB-3-Anschluss stecken.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	Die RX888 ist immer noch nicht sichtbar: ihr USB-Chip bleibt hängen, bis die Stromversorgung unterbrochen wird. USB-Kabel abziehen und wieder anstecken, dann auf Start klicken.\n\nUm diesen Fehler zu vermeiden, wahlweise:\n• den Windows-„Schnellstart“ deaktivieren (Systemsteuerung > Energieoptionen > Auswählen, was beim Drücken von Netzschaltern geschehen soll);\n• ErP im BIOS aktivieren (USB-Strom wird bei ausgeschaltetem PC abgeschaltet);\n• die RX888 an einen USB-3.0-Hub mit Netzteil und Schalter anschließen.\n\nFür ein einmaliges vollständiges Herunterfahren: den PC mit gedrückter Umschalttaste herunterfahren.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Auto-Lautstärke: der Hörpegel bleibt konstant (Rechtsklick: Zielpegel und Reaktion)
+Volume manuel	Manuelle Lautstärke
+Volume utilisé	Verwendete Lautstärke
+Manuel (bouton Auto éteint)	Manuell (Auto-Taste aus)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (Auto-Taste an: konstanter Hörpegel)
+Niveau d'écoute cible	Ziel-Hörpegel
+Gain maximal du volume auto	Maximale Verstärkung der Auto-Lautstärke
+Niveau d'écoute actuel : %.1f dBFS	Aktueller Hörpegel: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Aktuellen Hörpegel als Ziel übernehmen
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Aktueller Hörpegel: noch nicht gemessen (kein Signal über dem Rauschen)
+Volume auto	Auto-Lautstärke
+Réactivité (1 % très lente, 100 % rapide)	Reaktion (1 % sehr langsam, 100 % schnell)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Maximale Verstärkung erreicht: S/N der AGC Auto in 1-dB-Schritten senken
+S/N de l'AGC Auto : non abaissé	S/N der AGC Auto: nicht gesenkt
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N der AGC Auto: %.0f dB (um %.0f dB gesenkt)

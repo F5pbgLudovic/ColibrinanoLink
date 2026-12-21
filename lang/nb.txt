@@ -723,3 +723,18 @@ Choix vitesse en fonction du mode	Hastighet per modus
 Lissage du seuil de l'AGC Auto	Utjevning av AGC Auto-terskelen
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows ser ikke RX888. Ved oppstart av PC-en mislykkes USB-tilkoblingen noen ganger (å koble kabelen ut og inn henter den tilbake).\n\nColibrinanoLink kan i stedet starte USB-gjenkjenningen på nytt. Windows ber om administratortillatelse.\n\nStarte USB-gjenkjenningen på nytt nå?\n\nFor å unngå feilen: slå av Windows «rask oppstart» (Strømalternativer) eller koble RX888 til en annen USB 3-port.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 er fortsatt ikke synlig: USB-brikken forblir låst til strømmen brytes. Koble USB-kabelen ut og inn igjen, og klikk deretter på Start.\n\nFor å unngå denne feilen, velg:\n• slå av Windows «rask oppstart» (Kontrollpanel > Strømalternativer > Velg hva av/på-knappene gjør);\n• slå på ErP i BIOS (USB-strømmen brytes når PC-en er av);\n• koble RX888 til en USB 3.0-hub med egen strøm og bryter.\n\nFor én fullstendig avslutning: slå av PC-en mens Shift-tasten holdes nede.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automatisk volum: lyttenivået holdes konstant (høyreklikk: målnivå og reaksjon)
+Volume manuel	Manuelt volum
+Volume utilisé	Brukt volum
+Manuel (bouton Auto éteint)	Manuelt (Auto-knappen av)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (Auto-knappen på: konstant lyttenivå)
+Niveau d'écoute cible	Mål for lyttenivå
+Gain maximal du volume auto	Største forsterkning for automatisk volum
+Niveau d'écoute actuel : %.1f dBFS	Nåværende lyttenivå: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Bruk nåværende lyttenivå som mål
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Nåværende lyttenivå: ikke målt ennå (ikke noe signal over støyen)
+Volume auto	Automatisk volum
+Réactivité (1 % très lente, 100 % rapide)	Reaksjon (1 % svært langsom, 100 % rask)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Maks. forsterkning nådd: senk AGC Auto S/N 1 dB om gangen
+S/N de l'AGC Auto : non abaissé	AGC Auto S/N: ikke senket
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	AGC Auto S/N: %.0f dB (senket %.0f dB)

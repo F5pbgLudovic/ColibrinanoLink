@@ -718,3 +718,18 @@ Choix vitesse en fonction du mode	Velocidade conforme o modo
 Lissage du seuil de l'AGC Auto	Suavização do limiar do AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	O Windows não vê a RX888. No arranque do PC, a sua ligação USB por vezes falha (desligar e voltar a ligar o cabo recupera-a).\n\nO ColibrinanoLink pode relançar a deteção USB em vez disso. O Windows vai pedir autorização de administrador.\n\nRelançar a deteção USB agora?\n\nPara evitar esta falha: desativar o «arranque rápido» do Windows (Opções de energia) ou ligar a RX888 a outra porta USB 3.
 La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	A RX888 continua invisível: o seu chip USB fica bloqueado enquanto a alimentação não for cortada. Desligue e volte a ligar o cabo USB e clique em Start.\n\nPara evitar este defeito, à escolha:\n• desativar o «arranque rápido» do Windows (Painel de controlo > Opções de energia > Escolher o que fazem os botões de energia);\n• ativar ErP na BIOS (o USB é desligado com o PC desligado);\n• ligar a RX888 a um hub USB 3.0 alimentado com interruptor.\n\nPara um único encerramento completo: encerrar o PC mantendo premida a tecla Shift.
+Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Volume automático: o nível de escuta mantém-se constante (clique direito: nível alvo e reatividade)
+Volume manuel	Volume manual
+Volume utilisé	Volume usado
+Manuel (bouton Auto éteint)	Manual (botão Auto desligado)
+Auto (bouton Auto allumé : niveau d'écoute constant)	Auto (botão Auto ligado: nível de escuta constante)
+Niveau d'écoute cible	Nível de escuta alvo
+Gain maximal du volume auto	Ganho máximo do volume automático
+Niveau d'écoute actuel : %.1f dBFS	Nível de escuta atual: %.1f dBFS
+Prendre le niveau d'écoute actuel comme cible	Usar o nível de escuta atual como alvo
+Niveau d'écoute actuel : pas encore mesuré (aucun signal au-dessus du bruit)	Nível de escuta atual: ainda não medido (nenhum sinal acima do ruído)
+Volume auto	Volume automático
+Réactivité (1 % très lente, 100 % rapide)	Reatividade (1 % muito lenta, 100 % rápida)
+Gain maximal atteint : abaisser le S/N de l'AGC Auto de 1 dB en 1 dB	Ganho máximo atingido: baixar o S/N do AGC Auto de 1 dB em 1 dB
+S/N de l'AGC Auto : non abaissé	S/N do AGC Auto: não baixado
+S/N de l'AGC Auto : %.0f dB (abaissé de %.0f dB)	S/N do AGC Auto: %.0f dB (baixado %.0f dB)
