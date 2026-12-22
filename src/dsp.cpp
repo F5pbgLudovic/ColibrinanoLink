@@ -218,7 +218,7 @@ void Receiver::demodSample(cd y) {
         if (Recorder* r = recAf.load()) r->push(&s, 1);
         if (AudioRing* nt = netTap.load(std::memory_order_acquire)) nt->push(txMute.load() ? 0.f : s);
         volCur_+= 0.0005 * (vol - volCur_);
-        audio.push((float)tanh(lev_.run(s, audioRate, levOn_, txMute.load(std::memory_order_relaxed) || agcHold.load(std::memory_order_relaxed), volAutoTgt.load(std::memory_order_relaxed), volAutoMax.load(std::memory_order_relaxed), volAutoReact.load(std::memory_order_relaxed)) * volCur_));   // 1.61 : volume auto avant le volume
+        audio.push((float)tanh(lev_.run(s, audioRate, levOn_, txMute.load(std::memory_order_relaxed) || agcHold.load(std::memory_order_relaxed), volAutoTgt.load(std::memory_order_relaxed), volAutoMax.load(std::memory_order_relaxed), volAutoReact.load(std::memory_order_relaxed), volGate.load(std::memory_order_relaxed) ? (sigNow.load(std::memory_order_relaxed) ? 1 : 0) : -1) * volCur_));   // 1.61 : volume auto avant le volume
         rsPos_ += ratio;
     }
     rsPos_ -= 1.0; volAutoDb.store(lev_.gainDb, std::memory_order_relaxed); volInDb.store(lev_.inDb, std::memory_order_relaxed);

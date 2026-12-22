@@ -737,3 +737,9 @@ Raison :	Grund:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	ColibrinanoLink schließen, das Zip herunterladen und die Dateien im Programmordner ersetzen (Ihre Einstellungen bleiben erhalten). Details im Diagnoseprotokoll.
 Ouvrir la page de téléchargement ?	Download-Seite öffnen?
 Mise à jour	Aktualisierung
+Bruit seul (aucun signal) : ne pas remonter le volume	Nur Rauschen (kein Signal): Lautstärke nicht anheben
+Signal reconnu au-dessus du bruit moyen de	Signal erkannt oberhalb des mittleren Rauschens um
+Bruit moyen : pas encore mesuré	Mittleres Rauschen: noch nicht gemessen
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Durchlassbereich: %+.1f dB gegenüber dem mittleren Rauschen, Signal %s
+présent	vorhanden
+absent (volume figé)	fehlt (Lautstärke eingefroren)

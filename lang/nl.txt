@@ -737,3 +737,9 @@ Raison :	Reden:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Sluit ColibrinanoLink, download de zip en vervang de bestanden in de programmamap (uw instellingen blijven behouden). Details staan in het diagnoselogboek.
 Ouvrir la page de téléchargement ?	Downloadpagina openen?
 Mise à jour	Update
+Bruit seul (aucun signal) : ne pas remonter le volume	Alleen ruis (geen signaal): volume niet verhogen
+Signal reconnu au-dessus du bruit moyen de	Signaal herkend boven de gemiddelde ruis met
+Bruit moyen : pas encore mesuré	Gemiddelde ruis: nog niet gemeten
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Doorlaatband: %+.1f dB ten opzichte van de gemiddelde ruis, signaal %s
+présent	aanwezig
+absent (volume figé)	afwezig (volume bevroren)

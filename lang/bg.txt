@@ -741,3 +741,9 @@ Raison :	Причина:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Затворете ColibrinanoLink, изтеглете zip файла и заменете файловете в папката на програмата (настройките се запазват). Подробности има в диагностичния дневник.
 Ouvrir la page de téléchargement ?	Да се отвори ли страницата за изтегляне?
 Mise à jour	Обновяване
+Bruit seul (aucun signal) : ne pas remonter le volume	Само шум (няма сигнал): не увеличавай силата на звука
+Signal reconnu au-dessus du bruit moyen de	Сигналът се разпознава над средния шум с
+Bruit moyen : pas encore mesuré	Среден шум: още не е измерен
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Лента на пропускане: %+.1f dB спрямо средния шум, сигнал %s
+présent	има
+absent (volume figé)	няма (силата на звука е замразена)

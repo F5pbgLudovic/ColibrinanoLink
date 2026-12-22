@@ -738,3 +738,9 @@ Raison :	Motiv:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Închideți ColibrinanoLink, descărcați zip-ul și înlocuiți fișierele din dosarul programului (setările se păstrează). Detaliile sunt în jurnalul de diagnostic.
 Ouvrir la page de téléchargement ?	Deschideți pagina de descărcare?
 Mise à jour	Actualizare
+Bruit seul (aucun signal) : ne pas remonter le volume	Doar zgomot (fără semnal): nu crește volumul
+Signal reconnu au-dessus du bruit moyen de	Semnal recunoscut peste zgomotul mediu cu
+Bruit moyen : pas encore mesuré	Zgomot mediu: încă nemăsurat
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Bandă de trecere: %+.1f dB față de zgomotul mediu, semnal %s
+présent	prezent
+absent (volume figé)	absent (volum blocat)

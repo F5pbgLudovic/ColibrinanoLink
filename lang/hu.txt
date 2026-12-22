@@ -746,3 +746,9 @@ Raison :	Ok:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Zárja be a ColibrinanoLinket, töltse le a zipet, és cserélje le a program mappájában lévő fájlokat (a beállítások megmaradnak). A részletek a diagnosztikai naplóban vannak.
 Ouvrir la page de téléchargement ?	Megnyitja a letöltési oldalt?
 Mise à jour	Frissítés
+Bruit seul (aucun signal) : ne pas remonter le volume	Csak zaj (nincs jel): ne emelje a hangerőt
+Signal reconnu au-dessus du bruit moyen de	Jel felismerve az átlagos zaj felett ennyivel:
+Bruit moyen : pas encore mesuré	Átlagos zaj: még nincs mérve
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Áteresztősáv: %+.1f dB az átlagos zajhoz képest, jel %s
+présent	van
+absent (volume figé)	nincs (hangerő rögzítve)

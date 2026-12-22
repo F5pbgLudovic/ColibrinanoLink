@@ -746,3 +746,9 @@ Raison :	Dôvod:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Zatvorte ColibrinanoLink, stiahnite zip a nahraďte súbory v priečinku programu (nastavenia zostanú zachované). Podrobnosti sú v diagnostickom denníku.
 Ouvrir la page de téléchargement ?	Otvoriť stránku na stiahnutie?
 Mise à jour	Aktualizácia
+Bruit seul (aucun signal) : ne pas remonter le volume	Len šum (žiadny signál): nezvyšovať hlasitosť
+Signal reconnu au-dessus du bruit moyen de	Signál rozpoznaný nad priemerným šumom o
+Bruit moyen : pas encore mesuré	Priemerný šum: zatiaľ nemeraný
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Priepustné pásmo: %+.1f dB voči priemernému šumu, signál %s
+présent	prítomný
+absent (volume figé)	neprítomný (hlasitosť zmrazená)

@@ -741,3 +741,9 @@ Raison :	Powód:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Zamknij ColibrinanoLink, pobierz zip i zastąp pliki w folderze programu (ustawienia zostaną zachowane). Szczegóły w dzienniku diagnostycznym.
 Ouvrir la page de téléchargement ?	Otworzyć stronę pobierania?
 Mise à jour	Aktualizacja
+Bruit seul (aucun signal) : ne pas remonter le volume	Sam szum (brak sygnału): nie podnosić głośności
+Signal reconnu au-dessus du bruit moyen de	Sygnał rozpoznany powyżej średniego szumu o
+Bruit moyen : pas encore mesuré	Średni szum: jeszcze niezmierzony
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Pasmo przepustowe: %+.1f dB względem średniego szumu, sygnał %s
+présent	obecny
+absent (volume figé)	nieobecny (głośność zamrożona)

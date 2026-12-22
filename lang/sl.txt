@@ -747,3 +747,9 @@ Raison :	Razlog:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Zaprite ColibrinanoLink, prenesite zip in zamenjajte datoteke v mapi programa (nastavitve se ohranijo). Podrobnosti so v diagnostičnem dnevniku.
 Ouvrir la page de téléchargement ?	Odprem stran za prenos?
 Mise à jour	Posodobitev
+Bruit seul (aucun signal) : ne pas remonter le volume	Samo šum (ni signala): ne zvišuj glasnosti
+Signal reconnu au-dessus du bruit moyen de	Signal prepoznan nad povprečnim šumom za
+Bruit moyen : pas encore mesuré	Povprečni šum: še ni izmerjen
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Prepustni pas: %+.1f dB glede na povprečni šum, signal %s
+présent	prisoten
+absent (volume figé)	odsoten (glasnost zamrznjena)

@@ -742,3 +742,9 @@ Raison :	Syy:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Sulje ColibrinanoLink, lataa zip ja korvaa ohjelmakansion tiedostot (asetukset säilyvät). Tiedot ovat diagnostiikkalokissa.
 Ouvrir la page de téléchargement ?	Avataanko lataussivu?
 Mise à jour	Päivitys
+Bruit seul (aucun signal) : ne pas remonter le volume	Pelkkää kohinaa (ei signaalia): älä nosta äänenvoimakkuutta
+Signal reconnu au-dessus du bruit moyen de	Signaali tunnistetaan keskikohinan yläpuolella, kun ero on
+Bruit moyen : pas encore mesuré	Keskikohina: ei vielä mitattu
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Päästökaista: %+.1f dB keskikohinaan nähden, signaali %s
+présent	on
+absent (volume figé)	puuttuu (äänenvoimakkuus lukittu)

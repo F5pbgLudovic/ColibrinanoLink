@@ -738,3 +738,9 @@ Raison :	Motivo:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Feche o ColibrinanoLink, descarregue o zip e substitua os ficheiros da pasta do programa (as definições são mantidas). O detalhe está no registo de diagnóstico.
 Ouvrir la page de téléchargement ?	Abrir a página de transferência?
 Mise à jour	Atualização
+Bruit seul (aucun signal) : ne pas remonter le volume	Só ruído (sem sinal): não subir o volume
+Signal reconnu au-dessus du bruit moyen de	Sinal reconhecido acima do ruído médio em
+Bruit moyen : pas encore mesuré	Ruído médio: ainda não medido
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Banda passante: %+.1f dB em relação ao ruído médio, sinal %s
+présent	presente
+absent (volume figé)	ausente (volume congelado)

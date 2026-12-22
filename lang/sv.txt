@@ -737,3 +737,9 @@ Raison :	Orsak:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Stäng ColibrinanoLink, ladda ner zip-filen och ersätt filerna i programmappen (dina inställningar behålls). Detaljer finns i diagnosloggen.
 Ouvrir la page de téléchargement ?	Öppna nedladdningssidan?
 Mise à jour	Uppdatering
+Bruit seul (aucun signal) : ne pas remonter le volume	Bara brus (ingen signal): höj inte volymen
+Signal reconnu au-dessus du bruit moyen de	Signal igenkänd över medelbruset med
+Bruit moyen : pas encore mesuré	Medelbrus: ännu inte uppmätt
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Passband: %+.1f dB jämfört med medelbruset, signal %s
+présent	finns
+absent (volume figé)	saknas (volym låst)

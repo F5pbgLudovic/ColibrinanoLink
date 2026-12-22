@@ -743,3 +743,9 @@ Raison :	Årsak:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Lukk ColibrinanoLink, last ned zip-filen og erstatt filene i programmappen (innstillingene beholdes). Detaljer finnes i diagnoseloggen.
 Ouvrir la page de téléchargement ?	Åpne nedlastingssiden?
 Mise à jour	Oppdatering
+Bruit seul (aucun signal) : ne pas remonter le volume	Bare støy (intet signal): ikke øk volumet
+Signal reconnu au-dessus du bruit moyen de	Signal gjenkjent over gjennomsnittsstøyen med
+Bruit moyen : pas encore mesuré	Gjennomsnittsstøy: ikke målt ennå
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Passbånd: %+.1f dB i forhold til gjennomsnittsstøyen, signal %s
+présent	til stede
+absent (volume figé)	fraværende (volum låst)

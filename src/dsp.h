@@ -18,7 +18,7 @@ struct AutoLevel {
     double g = 1.0, gTgt = 1.0, acc = 0, L = -200, NF = -200; int n = 0, N = 2400, rate = 0; float gainDb = 0, inDb = -200;
     double react = -1, kL = 0.01, kG = 0.0001, lastTgt = -14;
     void start(double g0) { g = gTgt = std::max(g0, 1e-3); }   // reprend sans saut : la cible est le niveau d ecoute du moment (ou, sans mesure, le premier niveau suivi part du gain actuel)
-    float run(float s, int fs, bool on, bool freeze, double tgtDb, double maxDb, double pct) {   // pct : reactivite 1 a 100 %0 %
+    float run(float s, int fs, bool on, bool freeze, double tgtDb, double maxDb, double pct, int gate = -1) {   // gate : -1 ancien tri (niveau apres AGC), 0 bruit seul, 1 signal present (1.63 : mesure avant l AGC)   // pct : reactivite 1 a 100 %0 %
         if (fs != rate || pct != react) { rate = fs; react = pct; N = std::max(1, fs / 20); acc = 0; n = 0;
             double tau = 60.0 * pow(1.0 / 60.0, (std::max(1.0, std::min(100.0, pct)) - 1.0) / 99.0);   // 1 % : 60 s ; 30 % : ~18 s ; 50 % : ~8 s ; 100 % : 1 s
             kL = 1.0 - exp(-0.05 / tau); kG = 1.0 - exp(-1.0 / (fs * 0.3)); }
@@ -28,7 +28,7 @@ struct AutoLevel {
             double r = 10.0 * log10(acc / n + 1e-20); acc = 0; n = 0;
             if (!freeze && r > -70.0) {
                 if (NF < -150.0) NF = r; else if (r < NF) NF += 0.3 * (r - NF); else NF += 0.001 * (r - NF);   // fond de bruit : descend vite, remonte tres lentement
-                if (r > NF + 6.0) { if (L < -150.0) L = on ? tgtDb - 20.0 * log10(g) : r; else L += kL * (r - L); }   // premier niveau : celui qui donne le gain en cours (pas de saut)
+                if (gate < 0 ? r > NF + 6.0 : gate > 0) { if (L < -150.0) L = on ? tgtDb - 20.0 * log10(g) : r; else L += kL * (r - L); }   // premier niveau : celui qui donne le gain en cours (pas de saut)
             }
             inDb = (float)L;
             if (on && L > -150.0) gTgt = pow(10.0, std::max(-40.0, std::min(maxDb, tgtDb - L)) / 20.0);
@@ -265,6 +265,7 @@ public:
     // ---- mesures ----
     std::atomic<float> sShownDb{0};            // niveau AFFICHE par le S-metre (condensateur : retenue + retombee) : c est lui que le squelch compare, comme l aiguille
     std::atomic<float> sMeterDb{-140};         // niveau dans la bande passante (dBFS)
+    std::atomic<bool> volGate{true}, sigNow{false}; std::atomic<float> volGateDb{6}, chanNfDb{-200}, sigExcDb{0};   // 1.63 : volume auto : sigNow = signal dans la bande passante au-dessus du bruit moyen du spectre (+-10 kHz) + seuil (calcule par main.cpp) ; sans signal, le gain ne monte pas
     std::atomic<float> peakDb{-140}; std::atomic<float> pepDb{-140};   // pepDb : crete (puissance instantanee maximale sur 20 ms), pour le mode PEP du S-metre
     std::atomic<uint64_t> samplesIn{0};
     std::atomic<int> audioFillTarget{384};

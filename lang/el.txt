@@ -741,3 +741,9 @@ Raison :	Αιτία:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Κλείστε το ColibrinanoLink, κατεβάστε το zip και αντικαταστήστε τα αρχεία του φακέλου του προγράμματος (οι ρυθμίσεις διατηρούνται). Λεπτομέρειες στο ημερολόγιο διάγνωσης.
 Ouvrir la page de téléchargement ?	Άνοιγμα της σελίδας λήψης;
 Mise à jour	Ενημέρωση
+Bruit seul (aucun signal) : ne pas remonter le volume	Μόνο θόρυβος (χωρίς σήμα): μην αυξάνεις την ένταση
+Signal reconnu au-dessus du bruit moyen de	Σήμα αναγνωρίζεται πάνω από τον μέσο θόρυβο κατά
+Bruit moyen : pas encore mesuré	Μέσος θόρυβος: δεν έχει μετρηθεί ακόμη
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Ζώνη διέλευσης: %+.1f dB σε σχέση με τον μέσο θόρυβο, σήμα %s
+présent	παρόν
+absent (volume figé)	απόν (ένταση παγωμένη)

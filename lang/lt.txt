@@ -747,3 +747,9 @@ Raison :	Priežastis:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Uždarykite ColibrinanoLink, atsisiųskite zip ir pakeiskite programos aplanko failus (nustatymai išsaugomi). Išsami informacija – diagnostikos žurnale.
 Ouvrir la page de téléchargement ?	Atidaryti atsisiuntimo puslapį?
 Mise à jour	Atnaujinimas
+Bruit seul (aucun signal) : ne pas remonter le volume	Tik triukšmas (nėra signalo): nedidinti garsumo
+Signal reconnu au-dessus du bruit moyen de	Signalas atpažįstamas virš vidutinio triukšmo
+Bruit moyen : pas encore mesuré	Vidutinis triukšmas: dar neišmatuotas
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Pralaidumo juosta: %+.1f dB vidutinio triukšmo atžvilgiu, signalas %s
+présent	yra
+absent (volume figé)	nėra (garsumas užšaldytas)

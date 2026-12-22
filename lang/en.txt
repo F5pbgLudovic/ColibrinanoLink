@@ -730,3 +730,9 @@ Raison :	Reason:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Close ColibrinanoLink, download the zip and replace the files in the program folder (your settings are kept). Details are in the diagnostic log.
 Ouvrir la page de téléchargement ?	Open the download page?
 Mise à jour	Update
+Bruit seul (aucun signal) : ne pas remonter le volume	Noise only (no signal): do not raise the volume
+Signal reconnu au-dessus du bruit moyen de	Signal recognised above the average noise by
+Bruit moyen : pas encore mesuré	Average noise: not measured yet
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Passband: %+.1f dB relative to the average noise, signal %s
+présent	present
+absent (volume figé)	absent (volume frozen)

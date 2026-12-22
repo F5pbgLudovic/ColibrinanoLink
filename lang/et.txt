@@ -746,3 +746,9 @@ Raison :	Põhjus:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Sulgege ColibrinanoLink, laadige zip alla ja asendage programmi kausta failid (seaded säilivad). Üksikasjad on diagnostikalogis.
 Ouvrir la page de téléchargement ?	Kas avada allalaadimisleht?
 Mise à jour	Uuendus
+Bruit seul (aucun signal) : ne pas remonter le volume	Ainult müra (signaali pole): ära tõsta helitugevust
+Signal reconnu au-dessus du bruit moyen de	Signaal tuvastatakse keskmisest mürast kõrgemal
+Bruit moyen : pas encore mesuré	Keskmine müra: veel mõõtmata
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Pääsuriba: %+.1f dB keskmise müra suhtes, signaal %s
+présent	olemas
+absent (volume figé)	puudub (helitugevus lukus)

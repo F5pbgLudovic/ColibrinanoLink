@@ -746,3 +746,9 @@ Raison :	Iemesls:
 Fermez ColibrinanoLink, téléchargez le zip et remplacez les fichiers du dossier du logiciel (vos réglages sont conservés). Le détail est dans le journal de diagnostic.	Aizveriet ColibrinanoLink, lejupielādējiet zip un aizstājiet failus programmas mapē (iestatījumi saglabājas). Sīkāka informācija ir diagnostikas žurnālā.
 Ouvrir la page de téléchargement ?	Atvērt lejupielādes lapu?
 Mise à jour	Atjaunināšana
+Bruit seul (aucun signal) : ne pas remonter le volume	Tikai troksnis (nav signāla): nepalielināt skaļumu
+Signal reconnu au-dessus du bruit moyen de	Signāls atpazīts virs vidējā trokšņa par
+Bruit moyen : pas encore mesuré	Vidējais troksnis: vēl nav izmērīts
+Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Caurlaides josla: %+.1f dB attiecībā pret vidējo troksni, signāls %s
+présent	ir
+absent (volume figé)	nav (skaļums iesaldēts)
