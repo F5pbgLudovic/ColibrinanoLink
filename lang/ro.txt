@@ -753,3 +753,8 @@ Cadence d'affichage	Rata de afișare
 18 images/s	18 cadre/s
 21 images/s (par défaut)	21 cadre/s (implicit)
 Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Mai puține cadre pe secundă = mai puțin procesor. Sunetul, S-metrul și măsurătorile nu se schimbă.
+S-mètre : temps de retenue du maximum	S-metru: timp de menținere a maximului
+S-mètre : constante de temps de retombée	S-metru: constantă de timp de revenire
+Fenêtre	Fereastră
+Respect des proportions (sinon l'affichage est masqué)	Păstrează proporțiile (altfel afișajul este ascuns)
+Couleurs	Culori

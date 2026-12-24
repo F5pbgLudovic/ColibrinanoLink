@@ -758,3 +758,8 @@ Cadence d'affichage	Visningens bildefrekvens
 18 images/s	18 bilder/s
 21 images/s (par défaut)	21 bilder/s (standard)
 Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Færre bilder per sekund = mindre prosessor. Lyd, S-meter og målinger endres ikke.
+S-mètre : temps de retenue du maximum	S-meter: holdetid for maksimum
+S-mètre : constante de temps de retombée	S-meter: tidskonstant for fall
+Fenêtre	Vindu
+Respect des proportions (sinon l'affichage est masqué)	Behold proporsjonene (ellers skjules visningen)
+Couleurs	Farger

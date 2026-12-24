@@ -756,3 +756,8 @@ Cadence d'affichage	Ρυθμός ανανέωσης οθόνης
 18 images/s	18 καρέ/δ
 21 images/s (par défaut)	21 καρέ/δ (προεπιλογή)
 Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Λιγότερα καρέ ανά δευτερόλεπτο = λιγότερος επεξεργαστής. Ο ήχος, το S-meter και οι μετρήσεις δεν αλλάζουν.
+S-mètre : temps de retenue du maximum	S-meter: χρόνος διατήρησης μεγίστου
+S-mètre : constante de temps de retombée	S-meter: σταθερά χρόνου πτώσης
+Fenêtre	Παράθυρο
+Respect des proportions (sinon l'affichage est masqué)	Διατήρηση αναλογιών (αλλιώς η εμφάνιση κρύβεται)
+Couleurs	Χρώματα

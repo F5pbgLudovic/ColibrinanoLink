@@ -752,3 +752,8 @@ Cadence d'affichage	Cadencia de visualización
 18 images/s	18 imágenes/s
 21 images/s (par défaut)	21 imágenes/s (por defecto)
 Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Menos imágenes por segundo = menos procesador. El sonido, el S-metro y las medidas no cambian.
+S-mètre : temps de retenue du maximum	S-metro: tiempo de retención del máximo
+S-mètre : constante de temps de retombée	S-metro: constante de tiempo de caída
+Fenêtre	Ventana
+Respect des proportions (sinon l'affichage est masqué)	Mantener las proporciones (si no, la visualización se oculta)
+Couleurs	Colores

@@ -752,3 +752,8 @@ Cadence d'affichage	Bildrate der Anzeige
 18 images/s	18 Bilder/s
 21 images/s (par défaut)	21 Bilder/s (Standard)
 Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Weniger Bilder pro Sekunde = weniger Prozessorlast. Ton, S-Meter und Messungen ändern sich nicht.
+S-mètre : temps de retenue du maximum	S-Meter: Haltezeit des Maximums
+S-mètre : constante de temps de retombée	S-Meter: Abfall-Zeitkonstante
+Fenêtre	Fenster
+Respect des proportions (sinon l'affichage est masqué)	Seitenverhältnis beibehalten (sonst wird die Anzeige ausgeblendet)
+Couleurs	Farben

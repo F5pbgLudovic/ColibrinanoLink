@@ -760,3 +760,8 @@ Cadence d'affichage	Brzina osvježavanja prikaza
 18 images/s	18 sličica/s
 21 images/s (par défaut)	21 sličica/s (zadano)
 Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Manje sličica u sekundi = manje procesora. Zvuk, S-metar i mjerenja se ne mijenjaju.
+S-mètre : temps de retenue du maximum	S-metar: vrijeme zadržavanja maksimuma
+S-mètre : constante de temps de retombée	S-metar: vremenska konstanta pada
+Fenêtre	Prozor
+Respect des proportions (sinon l'affichage est masqué)	Zadrži omjere (inače je prikaz skriven)
+Couleurs	Boje
