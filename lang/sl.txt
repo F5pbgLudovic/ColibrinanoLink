@@ -753,3 +753,12 @@ Bruit moyen : pas encore mesuré	Povprečni šum: še ni izmerjen
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Prepustni pas: %+.1f dB glede na povprečni šum, signal %s
 présent	prisoten
 absent (volume figé)	odsoten (glasnost zamrznjena)
+Cadence d'affichage	Hitrost osveževanja prikaza
+5 images/s	5 sličic/s
+8 images/s	8 sličic/s
+10 images/s	10 sličic/s
+12 images/s	12 sličic/s
+15 images/s	15 sličic/s
+18 images/s	18 sličic/s
+21 images/s (par défaut)	21 sličic/s (privzeto)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Manj sličic na sekundo = manj procesorja. Zvok, S-meter in meritve se ne spremenijo.

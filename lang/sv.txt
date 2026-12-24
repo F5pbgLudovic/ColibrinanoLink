@@ -743,3 +743,12 @@ Bruit moyen : pas encore mesuré	Medelbrus: ännu inte uppmätt
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Passband: %+.1f dB jämfört med medelbruset, signal %s
 présent	finns
 absent (volume figé)	saknas (volym låst)
+Cadence d'affichage	Visningens bildfrekvens
+5 images/s	5 bilder/s
+8 images/s	8 bilder/s
+10 images/s	10 bilder/s
+12 images/s	12 bilder/s
+15 images/s	15 bilder/s
+18 images/s	18 bilder/s
+21 images/s (par défaut)	21 bilder/s (standard)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Färre bilder per sekund = mindre processor. Ljud, S-meter och mätningar ändras inte.

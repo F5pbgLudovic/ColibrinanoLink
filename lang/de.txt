@@ -743,3 +743,12 @@ Bruit moyen : pas encore mesuré	Mittleres Rauschen: noch nicht gemessen
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Durchlassbereich: %+.1f dB gegenüber dem mittleren Rauschen, Signal %s
 présent	vorhanden
 absent (volume figé)	fehlt (Lautstärke eingefroren)
+Cadence d'affichage	Bildrate der Anzeige
+5 images/s	5 Bilder/s
+8 images/s	8 Bilder/s
+10 images/s	10 Bilder/s
+12 images/s	12 Bilder/s
+15 images/s	15 Bilder/s
+18 images/s	18 Bilder/s
+21 images/s (par défaut)	21 Bilder/s (Standard)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Weniger Bilder pro Sekunde = weniger Prozessorlast. Ton, S-Meter und Messungen ändern sich nicht.

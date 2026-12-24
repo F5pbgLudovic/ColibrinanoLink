@@ -747,3 +747,12 @@ Bruit moyen : pas encore mesuré	Среден шум: още не е измер�
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Лента на пропускане: %+.1f dB спрямо средния шум, сигнал %s
 présent	има
 absent (volume figé)	няма (силата на звука е замразена)
+Cadence d'affichage	Честота на опресняване
+5 images/s	5 кадъра/с
+8 images/s	8 кадъра/с
+10 images/s	10 кадъра/с
+12 images/s	12 кадъра/с
+15 images/s	15 кадъра/с
+18 images/s	18 кадъра/с
+21 images/s (par défaut)	21 кадъра/с (по подразбиране)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	По-малко кадри в секунда = по-малко процесор. Звукът, S-метърът и измерванията не се променят.

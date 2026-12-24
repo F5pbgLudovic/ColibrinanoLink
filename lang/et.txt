@@ -752,3 +752,12 @@ Bruit moyen : pas encore mesuré	Keskmine müra: veel mõõtmata
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Pääsuriba: %+.1f dB keskmise müra suhtes, signaal %s
 présent	olemas
 absent (volume figé)	puudub (helitugevus lukus)
+Cadence d'affichage	Kuva kaadrisagedus
+5 images/s	5 kaadrit/s
+8 images/s	8 kaadrit/s
+10 images/s	10 kaadrit/s
+12 images/s	12 kaadrit/s
+15 images/s	15 kaadrit/s
+18 images/s	18 kaadrit/s
+21 images/s (par défaut)	21 kaadrit/s (vaikimisi)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Vähem kaadreid sekundis = vähem protsessorit. Heli, S-meeter ja mõõtmised ei muutu.

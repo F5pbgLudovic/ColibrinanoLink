@@ -743,3 +743,12 @@ Bruit moyen : pas encore mesuré	Gemiddelde ruis: nog niet gemeten
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Doorlaatband: %+.1f dB ten opzichte van de gemiddelde ruis, signaal %s
 présent	aanwezig
 absent (volume figé)	afwezig (volume bevroren)
+Cadence d'affichage	Beeldsnelheid van de weergave
+5 images/s	5 beelden/s
+8 images/s	8 beelden/s
+10 images/s	10 beelden/s
+12 images/s	12 beelden/s
+15 images/s	15 beelden/s
+18 images/s	18 beelden/s
+21 images/s (par défaut)	21 beelden/s (standaard)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Minder beelden per seconde = minder processor. Geluid, S-meter en metingen veranderen niet.

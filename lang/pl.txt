@@ -747,3 +747,12 @@ Bruit moyen : pas encore mesuré	Średni szum: jeszcze niezmierzony
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Pasmo przepustowe: %+.1f dB względem średniego szumu, sygnał %s
 présent	obecny
 absent (volume figé)	nieobecny (głośność zamrożona)
+Cadence d'affichage	Częstotliwość odświeżania
+5 images/s	5 klatek/s
+8 images/s	8 klatek/s
+10 images/s	10 klatek/s
+12 images/s	12 klatek/s
+15 images/s	15 klatek/s
+18 images/s	18 klatek/s
+21 images/s (par défaut)	21 klatek/s (domyślnie)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Mniej klatek na sekundę = mniejsze obciążenie procesora. Dźwięk, S-metr i pomiary się nie zmieniają.

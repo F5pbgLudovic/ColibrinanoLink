@@ -743,3 +743,12 @@ Bruit moyen : pas encore mesuré	Ruido medio: aún no medido
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Banda de paso: %+.1f dB respecto al ruido medio, señal %s
 présent	presente
 absent (volume figé)	ausente (volumen congelado)
+Cadence d'affichage	Cadencia de visualización
+5 images/s	5 imágenes/s
+8 images/s	8 imágenes/s
+10 images/s	10 imágenes/s
+12 images/s	12 imágenes/s
+15 images/s	15 imágenes/s
+18 images/s	18 imágenes/s
+21 images/s (par défaut)	21 imágenes/s (por defecto)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Menos imágenes por segundo = menos procesador. El sonido, el S-metro y las medidas no cambian.

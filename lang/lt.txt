@@ -753,3 +753,12 @@ Bruit moyen : pas encore mesuré	Vidutinis triukšmas: dar neišmatuotas
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Pralaidumo juosta: %+.1f dB vidutinio triukšmo atžvilgiu, signalas %s
 présent	yra
 absent (volume figé)	nėra (garsumas užšaldytas)
+Cadence d'affichage	Rodymo kadrų dažnis
+5 images/s	5 kadrai/s
+8 images/s	8 kadrai/s
+10 images/s	10 kadrai/s
+12 images/s	12 kadrai/s
+15 images/s	15 kadrai/s
+18 images/s	18 kadrai/s
+21 images/s (par défaut)	21 kadrai/s (numatytasis)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Mažiau kadrų per sekundę = mažesnė procesoriaus apkrova. Garsas, S-metras ir matavimai nesikeičia.

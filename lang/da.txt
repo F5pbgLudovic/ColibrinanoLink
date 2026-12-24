@@ -742,3 +742,12 @@ Bruit moyen : pas encore mesuré	Gennemsnitsstøj: endnu ikke målt
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Pasbånd: %+.1f dB i forhold til gennemsnitsstøjen, signal %s
 présent	til stede
 absent (volume figé)	fraværende (lydstyrke låst)
+Cadence d'affichage	Visningens billedhastighed
+5 images/s	5 billeder/s
+8 images/s	8 billeder/s
+10 images/s	10 billeder/s
+12 images/s	12 billeder/s
+15 images/s	15 billeder/s
+18 images/s	18 billeder/s
+21 images/s (par défaut)	21 billeder/s (standard)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Færre billeder pr. sekund = mindre processor. Lyd, S-meter og målinger ændres ikke.

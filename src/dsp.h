@@ -240,6 +240,8 @@ public:
     float agcTab[M_COUNT][3][3] = {};          // reglages AGC par mode et par vitesse (rapide, moyen, lent) : attaque, decroissance, maintien en ms ; 0 = valeurs par defaut
     std::atomic<int> agcVer{0};                // a incrementer apres modification de agcTab
     std::atomic<float> rxGainDb{0};            // gain de reception de la bande en cours (spectre, S-metre et son)
+    std::atomic<int> attStepCdb{0};            // 1.64 : pas d ATT auto a absorber (centiemes de dB, cumul) : compense aussitot puis efface en ~3 s
+    double attComp_ = 0, attCompCur_ = 0;
     std::atomic<float> agcThreshDb{-90};
     std::atomic<bool> agcAuto{false}; std::atomic<float> agcSnrDb{28}, agcAutoDb{-100}; std::atomic<float> agcSnrAdj{0}; std::atomic<bool> volAutoSnr{true};   // 1.61 : S/N de l AGC Auto abaisse par pas de 1 dB quand le volume auto est au gain maximal   // CAG auto : seuil = fond de bruit + S/N (comme ExpertSDR3)       // seuil (dBFS) : gain maximal limite
     std::atomic<float> volume{0.7f};

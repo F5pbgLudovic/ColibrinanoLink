@@ -748,3 +748,12 @@ Bruit moyen : pas encore mesuré	Keskikohina: ei vielä mitattu
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Päästökaista: %+.1f dB keskikohinaan nähden, signaali %s
 présent	on
 absent (volume figé)	puuttuu (äänenvoimakkuus lukittu)
+Cadence d'affichage	Näytön kuvanopeus
+5 images/s	5 kuvaa/s
+8 images/s	8 kuvaa/s
+10 images/s	10 kuvaa/s
+12 images/s	12 kuvaa/s
+15 images/s	15 kuvaa/s
+18 images/s	18 kuvaa/s
+21 images/s (par défaut)	21 kuvaa/s (oletus)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Vähemmän kuvia sekunnissa = vähemmän suoritinkuormaa. Ääni, S-mittari ja mittaukset eivät muutu.

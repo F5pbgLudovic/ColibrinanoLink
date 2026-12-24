@@ -752,3 +752,12 @@ Bruit moyen : pas encore mesuré	Átlagos zaj: még nincs mérve
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Áteresztősáv: %+.1f dB az átlagos zajhoz képest, jel %s
 présent	van
 absent (volume figé)	nincs (hangerő rögzítve)
+Cadence d'affichage	Megjelenítés képfrissítése
+5 images/s	5 kép/s
+8 images/s	8 kép/s
+10 images/s	10 kép/s
+12 images/s	12 kép/s
+15 images/s	15 kép/s
+18 images/s	18 kép/s
+21 images/s (par défaut)	21 kép/s (alapértelmezett)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Kevesebb kép másodpercenként = kevesebb processzorterhelés. A hang, az S-mérő és a mérések nem változnak.

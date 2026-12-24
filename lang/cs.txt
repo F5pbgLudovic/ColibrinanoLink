@@ -748,3 +748,12 @@ Bruit moyen : pas encore mesuré	Průměrný šum: zatím neměřen
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Propustné pásmo: %+.1f dB vůči průměrnému šumu, signál %s
 présent	přítomen
 absent (volume figé)	nepřítomen (hlasitost zmrazena)
+Cadence d'affichage	Snímková frekvence zobrazení
+5 images/s	5 snímků/s
+8 images/s	8 snímků/s
+10 images/s	10 snímků/s
+12 images/s	12 snímků/s
+15 images/s	15 snímků/s
+18 images/s	18 snímků/s
+21 images/s (par défaut)	21 snímků/s (výchozí)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Méně snímků za sekundu = méně procesoru. Zvuk, S-metr a měření se nemění.

@@ -86,8 +86,16 @@ void Receiver::process(const float* iq, int n) {
     const int T = (int)taps_.size();
     uint32_t w = ringW_.load(std::memory_order_relaxed); const uint32_t mask = (uint32_t)ring_.size() - 1;
     const float rg = powf(10.0f, rxGainDb.load() / 20.0f);
+    // 1.64 : pas d ATT auto compense par un gain numerique qui s efface progressivement (plus d a-coup dans le son)
+    { int st = attStepCdb.exchange(0); if (st) attComp_ = std::max(-40.0, std::min(40.0, attComp_ + st / 100.0)); }
+    const double c0 = attCompCur_; const double dt = (double)n / std::max(1, fs_);
+    attComp_ *= exp(-dt / 1.2);                                   // efface en ~3 s
+    if (fabs(attComp_) < 0.01) attComp_ = 0;
+    attCompCur_ += (attComp_ - attCompCur_) * (1.0 - exp(-dt / 0.03));   // entree sur ~30 ms (latence USB de la cle)
+    const float cg0 = (float)pow(10.0, c0 / 20.0), cg1 = (float)pow(10.0, attCompCur_ / 20.0), cgk = n > 0 ? (cg1 - cg0) / n : 0.f;
     for (int i = 0; i < n; i++) {
-        float re = iq[2 * i] * rg, im = iq[2 * i + 1] * rg;
+        const float g = rg * (cg0 + cgk * i);
+        float re = iq[2 * i] * g, im = iq[2 * i + 1] * g;
         if (inv) std::swap(re, im);                       // inversion de spectre
         ring_[w & mask] = std::complex<float>(re, im); w++;
         double xr = re, xi = im;

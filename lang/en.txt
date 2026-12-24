@@ -736,3 +736,12 @@ Bruit moyen : pas encore mesuré	Average noise: not measured yet
 Bande passante : %+.1f dB par rapport au bruit moyen, signal %s	Passband: %+.1f dB relative to the average noise, signal %s
 présent	present
 absent (volume figé)	absent (volume frozen)
+Cadence d'affichage	Display rate
+5 images/s	5 frames/s
+8 images/s	8 frames/s
+10 images/s	10 frames/s
+12 images/s	12 frames/s
+15 images/s	15 frames/s
+18 images/s	18 frames/s
+21 images/s (par défaut)	21 frames/s (default)
+Moins d'images par seconde = moins de processeur. Le son, le S-mètre et les mesures ne changent pas.	Fewer frames per second = less CPU. Sound, S-meter and measurements do not change.
