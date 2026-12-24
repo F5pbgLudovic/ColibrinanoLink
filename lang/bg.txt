@@ -761,3 +761,98 @@ S-mètre : constante de temps de retombée	S-метър: времеконста�
 Fenêtre	Прозорец
 Respect des proportions (sinon l'affichage est masqué)	Запазване на пропорциите (иначе изображението се скрива)
 Couleurs	Цветове
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Нулиране на този режим: филтър, 4 бързи филтъра, AGC (стойности по подразбиране)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Да се възстановят стойностите по подразбиране на режим %s (честотна лента, 4 бързи филтъра, скорости на AGC, праг)?
+Autres moyens de piloter le poste (comme SDRLink)	Други начини за управление на радиостанцията (като SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: настройки по-горе. Друг интерфейс: „Свързване“ замества HamRadioLink.
+Interface	Интерфейс
+Marque	Марка
+Port COM (CAT direct) ou rigctld lancé par le logiciel	COM порт (директен CAT) или rigctld, стартиран от програмата
+Port COM	COM порт
+Vitesse	Скорост
+bauds	бода
+Bits d'arrêt (1 ou 2)	Стоп битове (1 или 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	CI-V адрес (Icom / Xiegu, шестнадесетичен)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS активен (FTdx10, FT-2000: необходимо)
+DTR actif	DTR активен
+OmniRig : numéro du poste (1 ou 2)	OmniRig: номер на радиостанцията (1 или 2)
+TCI : adresse	TCI: адрес
+TCI : port	TCI: порт
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: адрес
+Ham Radio Deluxe : port	Ham Radio Deluxe: порт
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: откриване на предаване
+Boutons MOX/TX/PTT	Бутони MOX/TX/PTT
+Boutons MOX/VOX/TX/PTT	Бутони MOX/VOX/TX/PTT
+Hamlib : adresse de rigctld	Hamlib: адрес на rigctld
+Hamlib : port de rigctld	Hamlib: порт на rigctld
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: стартирам rigctld сам (радиостанция, COM порт и скорост по-горе)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (празно = авто)
+Connexion	Връзка
+État : 	Състояние: 
+Connecter	Свързване
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Изберете интерфейс, различен от HamRadioLink (HamRadioLink се настройва по-горе).
+Déconnecter	Прекъсване
+Connexion automatique au démarrage	Автоматично свързване при стартиране
+Couleurs de l'interface	Цветове на интерфейса
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Изберете елемент, после „Избор на цвят…“: палитра от 64 цвята или въвеждане Червено / Зелено / Синьо (0 до 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Цветът се променя навсякъде, където се използва. Цветовете на водопада се настройват чрез палитрите (раздел Дисплей).
+Élément	Елемент
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Текущ цвят: Ч %d, З %d, С %d   (по подразбиране: Ч %d, З %d, С %d)
+Choisir la couleur…	Избор на цвят…
+Remettre cette couleur par défaut	Връщане на този цвят по подразбиране
+Remettre toutes les couleurs par défaut	Връщане на всички цветове по подразбиране
+Mise à jour du logiciel (GitHub)	Актуализация на програмата (GitHub)
+Version installée : 	Инсталирана версия: 
+Rechercher et installer la mise à jour…	Търсене и инсталиране на актуализация…
+Mettre à jour automatiquement au démarrage	Автоматична актуализация при стартиране
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Показва се лента за напредък, след което програмата се рестартира сама.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Настройките, паметите и калибровките се запазват; предишната версия се съхранява (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Не се изпращат лични данни: проверява се само последната публикувана версия.
+Fond (noir, ombres des textes)	Фон (черно, сенки на текстовете)
+Texte et graduations (blanc)	Текст и деления (бяло)
+Fond des spectres	Фон на спектрите
+Grille des spectres	Мрежа на спектрите
+Jaune (bande passante, repères)	Жълто (честотна лента, маркери)
+Jaune de survol (VFO A)	Жълто при посочване (VFO A)
+Curseur de syntonisation (rouge)	Курсор за настройка (червено)
+Rouge vif (graduations, REC)	Ярко червено (деления, REC)
+Orange (valeurs, dBm)	Оранжево (стойности, dBm)
+Orange clair (échelle audio)	Светло оранжево (аудио скала)
+Vert (heure, spectre audio)	Зелено (час, аудио спектър)
+Chiffres de la fréquence	Цифри на честотата
+Fond des chiffres de la fréquence	Фон на цифрите на честотата
+Bouton : fond	Бутон: фон
+Bouton : bord	Бутон: рамка
+Bouton : texte	Бутон: текст
+Bouton : survol	Бутон: посочване
+Bouton actif : fond (vert)	Активен бутон: фон (зелено)
+Bouton actif : bord	Активен бутон: рамка
+Bouton actif : survol	Активен бутон: посочване
+Boutons de gauche : fond	Леви бутони: фон
+Boutons de gauche : bord	Леви бутони: рамка
+Boutons de gauche : texte	Леви бутони: текст
+Boutons de gauche : survol	Леви бутони: посочване
+Start / SDR-Device actif : fond	Активен Start / SDR-Device: фон
+Start / SDR-Device actif : bord	Активен Start / SDR-Device: рамка
+Boutons de mode : fond	Бутони за режим: фон
+Boutons de mode actifs : fond	Активни бутони за режим: фон
+Boutons de mode : texte	Бутони за режим: текст
+Carrés RMS / SQ : fond	Квадрати RMS / SQ: фон
+Carrés RMS / SQ : bord	Квадрати RMS / SQ: рамка
+Carrés RMS / SQ : texte	Квадрати RMS / SQ: текст
+Cadran : arc vert	Скала: зелена дъга
+Cadran : arc rouge	Скала: червена дъга
+Cadran : aiguille de squelch	Скала: стрелка на squelch
+Curseurs : piste	Плъзгачи: релса
+Curseurs : bouton	Плъзгачи: бутон
+Listes déroulantes : fond	Падащи списъци: фон
+Listes déroulantes : bord	Падащи списъци: рамка
+HamRadioLink (réglages ci-dessus)	HamRadioLink (настройки по-горе)
+Port COM (CAT direct)	COM порт (директен CAT)
+Non connecté	Няма връзка
+Connexion…	Свързване…
+Connecté	Свързано
+Le poste ne répond plus (reconnexion…)	Радиостанцията вече не отговаря (повторно свързване…)
+Échec : 	Грешка: 
+Poste ne répond pas : 	Радиостанцията не отговаря: 
+(nouvel essai…)	(нов опит…)

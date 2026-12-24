@@ -762,3 +762,98 @@ S-mètre : constante de temps de retombée	S-mittari: laskun aikavakio
 Fenêtre	Ikkuna
 Respect des proportions (sinon l'affichage est masqué)	Säilytä mittasuhteet (muuten näyttö piilotetaan)
 Couleurs	Värit
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Palauta tämä tila: suodatin, 4 pikasuodatinta, AGC (oletusarvot)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Palautetaanko tilan %s oletusarvot (kaistanleveys, 4 pikasuodatinta, AGC-nopeudet, kynnys)?
+Autres moyens de piloter le poste (comme SDRLink)	Muita tapoja ohjata radiota (kuten SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: asetukset yllä. Muu liitäntä: ”Yhdistä” korvaa HamRadioLinkin.
+Interface	Liitäntä
+Marque	Merkki
+Port COM (CAT direct) ou rigctld lancé par le logiciel	COM-portti (suora CAT) tai ohjelman käynnistämä rigctld
+Port COM	COM-portti
+Vitesse	Nopeus
+bauds	baudia
+Bits d'arrêt (1 ou 2)	Lopetusbitit (1 tai 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	CI-V-osoite (Icom / Xiegu, heksadesimaali)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS päällä (FTdx10, FT-2000: pakollinen)
+DTR actif	DTR päällä
+OmniRig : numéro du poste (1 ou 2)	OmniRig: radion numero (1 tai 2)
+TCI : adresse	TCI: osoite
+TCI : port	TCI: portti
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: osoite
+Ham Radio Deluxe : port	Ham Radio Deluxe: portti
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: lähetyksen tunnistus
+Boutons MOX/TX/PTT	MOX/TX/PTT-painikkeet
+Boutons MOX/VOX/TX/PTT	MOX/VOX/TX/PTT-painikkeet
+Hamlib : adresse de rigctld	Hamlib: rigctld:n osoite
+Hamlib : port de rigctld	Hamlib: rigctld:n portti
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: käynnistä rigctld itse (radio, COM-portti ja nopeus yllä)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (tyhjä = auto)
+Connexion	Yhteys
+État : 	Tila: 
+Connecter	Yhdistä
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Valitse muu liitäntä kuin HamRadioLink (HamRadioLink asetetaan ylempänä).
+Déconnecter	Katkaise yhteys
+Connexion automatique au démarrage	Yhdistä automaattisesti käynnistyksessä
+Couleurs de l'interface	Käyttöliittymän värit
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Valitse elementti ja sitten ”Valitse väri…”: 64 värin paletti tai Punainen / Vihreä / Sininen -arvojen syöttö (0–255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Väri muuttuu kaikkialla, missä sitä käytetään. Vesiputouksen värit asetetaan paleteilla (Näyttö-välilehti).
+Élément	Elementti
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Nykyinen väri: P %d, V %d, S %d   (oletus: P %d, V %d, S %d)
+Choisir la couleur…	Valitse väri…
+Remettre cette couleur par défaut	Palauta tämän värin oletus
+Remettre toutes les couleurs par défaut	Palauta kaikkien värien oletukset
+Mise à jour du logiciel (GitHub)	Ohjelmistopäivitys (GitHub)
+Version installée : 	Asennettu versio: 
+Rechercher et installer la mise à jour…	Etsi ja asenna päivitys…
+Mettre à jour automatiquement au démarrage	Päivitä automaattisesti käynnistyksessä
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Edistymispalkki tulee näkyviin, minkä jälkeen ohjelma käynnistyy itsestään uudelleen.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Asetukset, muistit ja kalibroinnit säilyvät; edellinen versio säilytetään (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Henkilötietoja ei lähetetä: vain viimeisin julkaistu versio tarkistetaan.
+Fond (noir, ombres des textes)	Tausta (musta, tekstien varjot)
+Texte et graduations (blanc)	Teksti ja asteikkomerkit (valkoinen)
+Fond des spectres	Spektrien tausta
+Grille des spectres	Spektrien ruudukko
+Jaune (bande passante, repères)	Keltainen (kaistanleveys, merkit)
+Jaune de survol (VFO A)	Keltainen osoitettaessa (VFO A)
+Curseur de syntonisation (rouge)	Viritysosoitin (punainen)
+Rouge vif (graduations, REC)	Kirkkaanpunainen (asteikkomerkit, REC)
+Orange (valeurs, dBm)	Oranssi (arvot, dBm)
+Orange clair (échelle audio)	Vaaleanoranssi (audioasteikko)
+Vert (heure, spectre audio)	Vihreä (kellonaika, audiospektri)
+Chiffres de la fréquence	Taajuuden numerot
+Fond des chiffres de la fréquence	Taajuuden numeroiden tausta
+Bouton : fond	Painike: tausta
+Bouton : bord	Painike: reuna
+Bouton : texte	Painike: teksti
+Bouton : survol	Painike: osoitettaessa
+Bouton actif : fond (vert)	Aktiivinen painike: tausta (vihreä)
+Bouton actif : bord	Aktiivinen painike: reuna
+Bouton actif : survol	Aktiivinen painike: osoitettaessa
+Boutons de gauche : fond	Vasemmat painikkeet: tausta
+Boutons de gauche : bord	Vasemmat painikkeet: reuna
+Boutons de gauche : texte	Vasemmat painikkeet: teksti
+Boutons de gauche : survol	Vasemmat painikkeet: osoitettaessa
+Start / SDR-Device actif : fond	Start / SDR-Device aktiivinen: tausta
+Start / SDR-Device actif : bord	Start / SDR-Device aktiivinen: reuna
+Boutons de mode : fond	Tilapainikkeet: tausta
+Boutons de mode actifs : fond	Aktiiviset tilapainikkeet: tausta
+Boutons de mode : texte	Tilapainikkeet: teksti
+Carrés RMS / SQ : fond	RMS / SQ -ruudut: tausta
+Carrés RMS / SQ : bord	RMS / SQ -ruudut: reuna
+Carrés RMS / SQ : texte	RMS / SQ -ruudut: teksti
+Cadran : arc vert	Osoitinmittari: vihreä kaari
+Cadran : arc rouge	Osoitinmittari: punainen kaari
+Cadran : aiguille de squelch	Osoitinmittari: squelch-osoitin
+Curseurs : piste	Liukusäätimet: ura
+Curseurs : bouton	Liukusäätimet: nuppi
+Listes déroulantes : fond	Pudotusvalikot: tausta
+Listes déroulantes : bord	Pudotusvalikot: reuna
+HamRadioLink (réglages ci-dessus)	HamRadioLink (asetukset yllä)
+Port COM (CAT direct)	COM-portti (suora CAT)
+Non connecté	Ei yhdistetty
+Connexion…	Yhdistetään…
+Connecté	Yhdistetty
+Le poste ne répond plus (reconnexion…)	Radio ei enää vastaa (yhdistetään uudelleen…)
+Échec : 	Epäonnistui: 
+Poste ne répond pas : 	Radio ei vastaa: 
+(nouvel essai…)	(yritetään uudelleen…)

@@ -766,3 +766,98 @@ S-mètre : constante de temps de retombée	S-meter: časová konštanta poklesu
 Fenêtre	Okno
 Respect des proportions (sinon l'affichage est masqué)	Zachovať proporcie (inak je zobrazenie skryté)
 Couleurs	Farby
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Obnoviť tento režim: filter, 4 rýchle filtre, AGC (predvolené hodnoty)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Obnoviť predvolené hodnoty režimu %s (šírka pásma, 4 rýchle filtre, rýchlosti AGC, prah)?
+Autres moyens de piloter le poste (comme SDRLink)	Ďalšie spôsoby ovládania transceivera (ako SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: nastavenia vyššie. Iné rozhranie: „Pripojiť“ nahradí HamRadioLink.
+Interface	Rozhranie
+Marque	Značka
+Port COM (CAT direct) ou rigctld lancé par le logiciel	Port COM (priamy CAT) alebo rigctld spustený programom
+Port COM	Port COM
+Vitesse	Rýchlosť
+bauds	baudov
+Bits d'arrêt (1 ou 2)	Stop bity (1 alebo 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	Adresa CI-V (Icom / Xiegu, šestnástkovo)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS aktívne (FTdx10, FT-2000: nutné)
+DTR actif	DTR aktívne
+OmniRig : numéro du poste (1 ou 2)	OmniRig: číslo transceivera (1 alebo 2)
+TCI : adresse	TCI: adresa
+TCI : port	TCI: port
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: adresa
+Ham Radio Deluxe : port	Ham Radio Deluxe: port
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: detekcia vysielania
+Boutons MOX/TX/PTT	Tlačidlá MOX/TX/PTT
+Boutons MOX/VOX/TX/PTT	Tlačidlá MOX/VOX/TX/PTT
+Hamlib : adresse de rigctld	Hamlib: adresa rigctld
+Hamlib : port de rigctld	Hamlib: port rigctld
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: spúšťať rigctld sám (transceiver, port COM a rýchlosť vyššie)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (prázdne = auto)
+Connexion	Pripojenie
+État : 	Stav: 
+Connecter	Pripojiť
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Zvoľte iné rozhranie ako HamRadioLink (HamRadioLink sa nastavuje vyššie).
+Déconnecter	Odpojiť
+Connexion automatique au démarrage	Automatické pripojenie pri spustení
+Couleurs de l'interface	Farby rozhrania
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Zvoľte prvok a potom „Zvoliť farbu…“: paleta 64 farieb alebo zadanie Červená / Zelená / Modrá (0 až 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Farba sa zmení všade, kde sa používa. Farby vodopádu sa nastavujú paletami (karta Zobrazenie).
+Élément	Prvok
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Aktuálna farba: Č %d, Z %d, M %d   (predvolené: Č %d, Z %d, M %d)
+Choisir la couleur…	Zvoliť farbu…
+Remettre cette couleur par défaut	Obnoviť predvolenú hodnotu tejto farby
+Remettre toutes les couleurs par défaut	Obnoviť predvolené hodnoty všetkých farieb
+Mise à jour du logiciel (GitHub)	Aktualizácia programu (GitHub)
+Version installée : 	Nainštalovaná verzia: 
+Rechercher et installer la mise à jour…	Vyhľadať a nainštalovať aktualizáciu…
+Mettre à jour automatiquement au démarrage	Automaticky aktualizovať pri spustení
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Zobrazí sa indikátor priebehu a program sa sám reštartuje.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Nastavenia, pamäte a kalibrácie zostanú zachované; predchádzajúca verzia sa uchová (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Neodosielajú sa žiadne osobné údaje: zisťuje sa len posledná vydaná verzia.
+Fond (noir, ombres des textes)	Pozadie (čierna, tiene textov)
+Texte et graduations (blanc)	Text a stupnice (biela)
+Fond des spectres	Pozadie spektier
+Grille des spectres	Mriežka spektier
+Jaune (bande passante, repères)	Žltá (šírka pásma, značky)
+Jaune de survol (VFO A)	Žltá pri prejdení myšou (VFO A)
+Curseur de syntonisation (rouge)	Ladiaci kurzor (červená)
+Rouge vif (graduations, REC)	Jasne červená (stupnice, REC)
+Orange (valeurs, dBm)	Oranžová (hodnoty, dBm)
+Orange clair (échelle audio)	Svetlo oranžová (audio stupnica)
+Vert (heure, spectre audio)	Zelená (čas, audio spektrum)
+Chiffres de la fréquence	Číslice frekvencie
+Fond des chiffres de la fréquence	Pozadie číslic frekvencie
+Bouton : fond	Tlačidlo: pozadie
+Bouton : bord	Tlačidlo: okraj
+Bouton : texte	Tlačidlo: text
+Bouton : survol	Tlačidlo: prejdenie myšou
+Bouton actif : fond (vert)	Aktívne tlačidlo: pozadie (zelená)
+Bouton actif : bord	Aktívne tlačidlo: okraj
+Bouton actif : survol	Aktívne tlačidlo: prejdenie myšou
+Boutons de gauche : fond	Ľavé tlačidlá: pozadie
+Boutons de gauche : bord	Ľavé tlačidlá: okraj
+Boutons de gauche : texte	Ľavé tlačidlá: text
+Boutons de gauche : survol	Ľavé tlačidlá: prejdenie myšou
+Start / SDR-Device actif : fond	Start / SDR-Device aktívne: pozadie
+Start / SDR-Device actif : bord	Start / SDR-Device aktívne: okraj
+Boutons de mode : fond	Tlačidlá režimov: pozadie
+Boutons de mode actifs : fond	Aktívne tlačidlá režimov: pozadie
+Boutons de mode : texte	Tlačidlá režimov: text
+Carrés RMS / SQ : fond	Štvorce RMS / SQ: pozadie
+Carrés RMS / SQ : bord	Štvorce RMS / SQ: okraj
+Carrés RMS / SQ : texte	Štvorce RMS / SQ: text
+Cadran : arc vert	Ciferník: zelený oblúk
+Cadran : arc rouge	Ciferník: červený oblúk
+Cadran : aiguille de squelch	Ciferník: ručička squelchu
+Curseurs : piste	Posuvníky: dráha
+Curseurs : bouton	Posuvníky: jazdec
+Listes déroulantes : fond	Rozbaľovacie zoznamy: pozadie
+Listes déroulantes : bord	Rozbaľovacie zoznamy: okraj
+HamRadioLink (réglages ci-dessus)	HamRadioLink (nastavenia vyššie)
+Port COM (CAT direct)	Port COM (priamy CAT)
+Non connecté	Nepripojené
+Connexion…	Pripájanie…
+Connecté	Pripojené
+Le poste ne répond plus (reconnexion…)	Transceiver už neodpovedá (opätovné pripojenie…)
+Échec : 	Chyba: 
+Poste ne répond pas : 	Transceiver neodpovedá: 
+(nouvel essai…)	(nový pokus…)

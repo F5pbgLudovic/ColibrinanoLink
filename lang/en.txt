@@ -750,3 +750,98 @@ S-mètre : constante de temps de retombée	S-meter: decay time constant
 Fenêtre	Window
 Respect des proportions (sinon l'affichage est masqué)	Keep proportions (otherwise the display is hidden)
 Couleurs	Colours
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Reset this mode: filter, 4 quick filters, AGC (default values)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Restore the default values for mode %s (bandwidth, 4 quick filters, AGC speeds, threshold)?
+Autres moyens de piloter le poste (comme SDRLink)	Other ways to control the transceiver (as in SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: settings above. Other interface: “Connect” replaces HamRadioLink.
+Interface	Interface
+Marque	Manufacturer
+Port COM (CAT direct) ou rigctld lancé par le logiciel	COM port (direct CAT) or rigctld started by the software
+Port COM	COM port
+Vitesse	Speed
+bauds	baud
+Bits d'arrêt (1 ou 2)	Stop bits (1 or 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	CI-V address (Icom / Xiegu, hexadecimal)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS on (FTdx10, FT-2000: required)
+DTR actif	DTR on
+OmniRig : numéro du poste (1 ou 2)	OmniRig: rig number (1 or 2)
+TCI : adresse	TCI: address
+TCI : port	TCI: port
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: address
+Ham Radio Deluxe : port	Ham Radio Deluxe: port
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: transmit detection
+Boutons MOX/TX/PTT	MOX/TX/PTT buttons
+Boutons MOX/VOX/TX/PTT	MOX/VOX/TX/PTT buttons
+Hamlib : adresse de rigctld	Hamlib: rigctld address
+Hamlib : port de rigctld	Hamlib: rigctld port
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: start rigctld myself (rig, COM port and speed above)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (empty = auto)
+Connexion	Connection
+État : 	Status: 
+Connecter	Connect
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Choose an interface other than HamRadioLink (HamRadioLink is set up above).
+Déconnecter	Disconnect
+Connexion automatique au démarrage	Connect automatically at startup
+Couleurs de l'interface	Interface colours
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Choose an element, then “Choose colour…”: 64-colour palette or Red / Green / Blue entry (0 to 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	A colour changes everywhere it is used. Waterfall colours are set with the palettes (Display tab).
+Élément	Element
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Current colour: R %d, G %d, B %d   (default: R %d, G %d, B %d)
+Choisir la couleur…	Choose colour…
+Remettre cette couleur par défaut	Reset this colour to default
+Remettre toutes les couleurs par défaut	Reset all colours to default
+Mise à jour du logiciel (GitHub)	Software update (GitHub)
+Version installée : 	Installed version: 
+Rechercher et installer la mise à jour…	Check for and install the update…
+Mettre à jour automatiquement au démarrage	Update automatically at startup
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	A progress bar appears, then the software restarts by itself.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Settings, memories and calibrations are kept; the previous version is saved (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	No personal data is sent: only the latest published version is checked.
+Fond (noir, ombres des textes)	Background (black, text shadows)
+Texte et graduations (blanc)	Text and scales (white)
+Fond des spectres	Spectrum background
+Grille des spectres	Spectrum grid
+Jaune (bande passante, repères)	Yellow (bandwidth, markers)
+Jaune de survol (VFO A)	Hover yellow (VFO A)
+Curseur de syntonisation (rouge)	Tuning cursor (red)
+Rouge vif (graduations, REC)	Bright red (scales, REC)
+Orange (valeurs, dBm)	Orange (values, dBm)
+Orange clair (échelle audio)	Light orange (audio scale)
+Vert (heure, spectre audio)	Green (time, audio spectrum)
+Chiffres de la fréquence	Frequency digits
+Fond des chiffres de la fréquence	Frequency digits background
+Bouton : fond	Button: background
+Bouton : bord	Button: border
+Bouton : texte	Button: text
+Bouton : survol	Button: hover
+Bouton actif : fond (vert)	Active button: background (green)
+Bouton actif : bord	Active button: border
+Bouton actif : survol	Active button: hover
+Boutons de gauche : fond	Left buttons: background
+Boutons de gauche : bord	Left buttons: border
+Boutons de gauche : texte	Left buttons: text
+Boutons de gauche : survol	Left buttons: hover
+Start / SDR-Device actif : fond	Start / SDR-Device active: background
+Start / SDR-Device actif : bord	Start / SDR-Device active: border
+Boutons de mode : fond	Mode buttons: background
+Boutons de mode actifs : fond	Active mode buttons: background
+Boutons de mode : texte	Mode buttons: text
+Carrés RMS / SQ : fond	RMS / SQ boxes: background
+Carrés RMS / SQ : bord	RMS / SQ boxes: border
+Carrés RMS / SQ : texte	RMS / SQ boxes: text
+Cadran : arc vert	Dial: green arc
+Cadran : arc rouge	Dial: red arc
+Cadran : aiguille de squelch	Dial: squelch needle
+Curseurs : piste	Sliders: track
+Curseurs : bouton	Sliders: thumb
+Listes déroulantes : fond	Drop-down lists: background
+Listes déroulantes : bord	Drop-down lists: border
+HamRadioLink (réglages ci-dessus)	HamRadioLink (settings above)
+Port COM (CAT direct)	COM port (direct CAT)
+Non connecté	Not connected
+Connexion…	Connecting…
+Connecté	Connected
+Le poste ne répond plus (reconnexion…)	The transceiver no longer responds (reconnecting…)
+Échec : 	Failed: 
+Poste ne répond pas : 	Transceiver not responding: 
+(nouvel essai…)	(retrying…)

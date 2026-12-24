@@ -767,3 +767,98 @@ S-mètre : constante de temps de retombée	S-metras: kritimo laiko konstanta
 Fenêtre	Langas
 Respect des proportions (sinon l'affichage est masqué)	Išlaikyti proporcijas (kitaip vaizdas paslepiamas)
 Couleurs	Spalvos
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Atkurti šį režimą: filtras, 4 greitieji filtrai, AGC (numatytosios vertės)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Atkurti režimo %s numatytąsias vertes (pralaidumo juosta, 4 greitieji filtrai, AGC greičiai, slenkstis)?
+Autres moyens de piloter le poste (comme SDRLink)	Kiti būdai valdyti radijo stotį (kaip SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: nustatymai aukščiau. Kita sąsaja: „Prisijungti“ pakeičia HamRadioLink.
+Interface	Sąsaja
+Marque	Gamintojas
+Port COM (CAT direct) ou rigctld lancé par le logiciel	COM prievadas (tiesioginis CAT) arba programos paleistas rigctld
+Port COM	COM prievadas
+Vitesse	Greitis
+bauds	bodai
+Bits d'arrêt (1 ou 2)	Stabdos bitai (1 arba 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	CI-V adresas (Icom / Xiegu, šešioliktainis)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS įjungtas (FTdx10, FT-2000: būtina)
+DTR actif	DTR įjungtas
+OmniRig : numéro du poste (1 ou 2)	OmniRig: stoties numeris (1 arba 2)
+TCI : adresse	TCI: adresas
+TCI : port	TCI: prievadas
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: adresas
+Ham Radio Deluxe : port	Ham Radio Deluxe: prievadas
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: siuntimo aptikimas
+Boutons MOX/TX/PTT	MOX/TX/PTT mygtukai
+Boutons MOX/VOX/TX/PTT	MOX/VOX/TX/PTT mygtukai
+Hamlib : adresse de rigctld	Hamlib: rigctld adresas
+Hamlib : port de rigctld	Hamlib: rigctld prievadas
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: paleisti rigctld pačiam (stotis, COM prievadas ir greitis aukščiau)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (tuščia = auto)
+Connexion	Ryšys
+État : 	Būsena: 
+Connecter	Prisijungti
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Pasirinkite kitą sąsają nei HamRadioLink (HamRadioLink nustatomas aukščiau).
+Déconnecter	Atsijungti
+Connexion automatique au démarrage	Automatiškai prisijungti paleidžiant
+Couleurs de l'interface	Sąsajos spalvos
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Pasirinkite elementą, tada „Pasirinkti spalvą…“: 64 spalvų paletė arba Raudona / Žalia / Mėlyna įvedimas (nuo 0 iki 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Spalva pasikeičia visur, kur ji naudojama. Krioklio spalvos nustatomos paletėmis (skirtukas Rodymas).
+Élément	Elementas
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Dabartinė spalva: R %d, Ž %d, M %d   (numatytoji: R %d, Ž %d, M %d)
+Choisir la couleur…	Pasirinkti spalvą…
+Remettre cette couleur par défaut	Atkurti šios spalvos numatytąją
+Remettre toutes les couleurs par défaut	Atkurti visų spalvų numatytąsias
+Mise à jour du logiciel (GitHub)	Programos atnaujinimas (GitHub)
+Version installée : 	Įdiegta versija: 
+Rechercher et installer la mise à jour…	Ieškoti ir įdiegti naujinimą…
+Mettre à jour automatiquement au démarrage	Automatiškai atnaujinti paleidžiant
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Parodoma eigos juosta, tada programa pati pasileidžia iš naujo.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Nustatymai, atmintys ir kalibravimai išsaugomi; ankstesnė versija paliekama (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Jokie asmens duomenys nesiunčiami: tikrinama tik naujausia paskelbta versija.
+Fond (noir, ombres des textes)	Fonas (juodas, tekstų šešėliai)
+Texte et graduations (blanc)	Tekstas ir skalės padalos (balta)
+Fond des spectres	Spektrų fonas
+Grille des spectres	Spektrų tinklelis
+Jaune (bande passante, repères)	Geltona (pralaidumo juosta, žymės)
+Jaune de survol (VFO A)	Geltona užvedus (VFO A)
+Curseur de syntonisation (rouge)	Derinimo žymeklis (raudonas)
+Rouge vif (graduations, REC)	Ryškiai raudona (skalės padalos, REC)
+Orange (valeurs, dBm)	Oranžinė (vertės, dBm)
+Orange clair (échelle audio)	Šviesiai oranžinė (garso skalė)
+Vert (heure, spectre audio)	Žalia (laikas, garso spektras)
+Chiffres de la fréquence	Dažnio skaitmenys
+Fond des chiffres de la fréquence	Dažnio skaitmenų fonas
+Bouton : fond	Mygtukas: fonas
+Bouton : bord	Mygtukas: kraštas
+Bouton : texte	Mygtukas: tekstas
+Bouton : survol	Mygtukas: užvedus
+Bouton actif : fond (vert)	Aktyvus mygtukas: fonas (žalias)
+Bouton actif : bord	Aktyvus mygtukas: kraštas
+Bouton actif : survol	Aktyvus mygtukas: užvedus
+Boutons de gauche : fond	Kairieji mygtukai: fonas
+Boutons de gauche : bord	Kairieji mygtukai: kraštas
+Boutons de gauche : texte	Kairieji mygtukai: tekstas
+Boutons de gauche : survol	Kairieji mygtukai: užvedus
+Start / SDR-Device actif : fond	Start / SDR-Device aktyvus: fonas
+Start / SDR-Device actif : bord	Start / SDR-Device aktyvus: kraštas
+Boutons de mode : fond	Režimų mygtukai: fonas
+Boutons de mode actifs : fond	Aktyvūs režimų mygtukai: fonas
+Boutons de mode : texte	Režimų mygtukai: tekstas
+Carrés RMS / SQ : fond	RMS / SQ langeliai: fonas
+Carrés RMS / SQ : bord	RMS / SQ langeliai: kraštas
+Carrés RMS / SQ : texte	RMS / SQ langeliai: tekstas
+Cadran : arc vert	Rodyklinė skalė: žalias lankas
+Cadran : arc rouge	Rodyklinė skalė: raudonas lankas
+Cadran : aiguille de squelch	Rodyklinė skalė: squelch rodyklė
+Curseurs : piste	Slankikliai: takelis
+Curseurs : bouton	Slankikliai: rankenėlė
+Listes déroulantes : fond	Išskleidžiamieji sąrašai: fonas
+Listes déroulantes : bord	Išskleidžiamieji sąrašai: kraštas
+HamRadioLink (réglages ci-dessus)	HamRadioLink (nustatymai aukščiau)
+Port COM (CAT direct)	COM prievadas (tiesioginis CAT)
+Non connecté	Neprisijungta
+Connexion…	Jungiamasi…
+Connecté	Prisijungta
+Le poste ne répond plus (reconnexion…)	Radijo stotis nebeatsako (jungiamasi iš naujo…)
+Échec : 	Nepavyko: 
+Poste ne répond pas : 	Radijo stotis neatsako: 
+(nouvel essai…)	(bandoma dar kartą…)

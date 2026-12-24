@@ -762,3 +762,98 @@ S-mètre : constante de temps de retombée	S-metr: časová konstanta poklesu
 Fenêtre	Okno
 Respect des proportions (sinon l'affichage est masqué)	Zachovat proporce (jinak je zobrazení skryto)
 Couleurs	Barvy
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Obnovit tento režim: filtr, 4 rychlé filtry, AGC (výchozí hodnoty)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Obnovit výchozí hodnoty režimu %s (šířka pásma, 4 rychlé filtry, rychlosti AGC, práh)?
+Autres moyens de piloter le poste (comme SDRLink)	Další způsoby ovládání transceiveru (jako SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: nastavení výše. Jiné rozhraní: „Připojit“ nahradí HamRadioLink.
+Interface	Rozhraní
+Marque	Značka
+Port COM (CAT direct) ou rigctld lancé par le logiciel	Port COM (přímý CAT) nebo rigctld spuštěný programem
+Port COM	Port COM
+Vitesse	Rychlost
+bauds	baudů
+Bits d'arrêt (1 ou 2)	Stop bity (1 nebo 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	Adresa CI-V (Icom / Xiegu, šestnáctkově)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS aktivní (FTdx10, FT-2000: nutné)
+DTR actif	DTR aktivní
+OmniRig : numéro du poste (1 ou 2)	OmniRig: číslo transceiveru (1 nebo 2)
+TCI : adresse	TCI: adresa
+TCI : port	TCI: port
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: adresa
+Ham Radio Deluxe : port	Ham Radio Deluxe: port
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: detekce vysílání
+Boutons MOX/TX/PTT	Tlačítka MOX/TX/PTT
+Boutons MOX/VOX/TX/PTT	Tlačítka MOX/VOX/TX/PTT
+Hamlib : adresse de rigctld	Hamlib: adresa rigctld
+Hamlib : port de rigctld	Hamlib: port rigctld
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: spouštět rigctld sám (transceiver, port COM a rychlost výše)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (prázdné = auto)
+Connexion	Připojení
+État : 	Stav: 
+Connecter	Připojit
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Zvolte jiné rozhraní než HamRadioLink (HamRadioLink se nastavuje výše).
+Déconnecter	Odpojit
+Connexion automatique au démarrage	Automatické připojení při spuštění
+Couleurs de l'interface	Barvy rozhraní
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Zvolte prvek a pak „Zvolit barvu…“: paleta 64 barev nebo zadání Červená / Zelená / Modrá (0 až 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Barva se změní všude, kde je použita. Barvy vodopádu se nastavují paletami (karta Zobrazení).
+Élément	Prvek
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Aktuální barva: Č %d, Z %d, M %d   (výchozí: Č %d, Z %d, M %d)
+Choisir la couleur…	Zvolit barvu…
+Remettre cette couleur par défaut	Obnovit výchozí hodnotu této barvy
+Remettre toutes les couleurs par défaut	Obnovit výchozí hodnoty všech barev
+Mise à jour du logiciel (GitHub)	Aktualizace programu (GitHub)
+Version installée : 	Nainstalovaná verze: 
+Rechercher et installer la mise à jour…	Vyhledat a nainstalovat aktualizaci…
+Mettre à jour automatiquement au démarrage	Automaticky aktualizovat při spuštění
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Zobrazí se ukazatel průběhu a program se sám restartuje.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Nastavení, paměti a kalibrace zůstanou zachovány; předchozí verze se uchová (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Neodesílají se žádné osobní údaje: zjišťuje se jen poslední vydaná verze.
+Fond (noir, ombres des textes)	Pozadí (černá, stíny textů)
+Texte et graduations (blanc)	Text a stupnice (bílá)
+Fond des spectres	Pozadí spekter
+Grille des spectres	Mřížka spekter
+Jaune (bande passante, repères)	Žlutá (šířka pásma, značky)
+Jaune de survol (VFO A)	Žlutá při najetí (VFO A)
+Curseur de syntonisation (rouge)	Ladicí kurzor (červená)
+Rouge vif (graduations, REC)	Jasně červená (stupnice, REC)
+Orange (valeurs, dBm)	Oranžová (hodnoty, dBm)
+Orange clair (échelle audio)	Světle oranžová (audio stupnice)
+Vert (heure, spectre audio)	Zelená (čas, audio spektrum)
+Chiffres de la fréquence	Číslice frekvence
+Fond des chiffres de la fréquence	Pozadí číslic frekvence
+Bouton : fond	Tlačítko: pozadí
+Bouton : bord	Tlačítko: okraj
+Bouton : texte	Tlačítko: text
+Bouton : survol	Tlačítko: najetí
+Bouton actif : fond (vert)	Aktivní tlačítko: pozadí (zelená)
+Bouton actif : bord	Aktivní tlačítko: okraj
+Bouton actif : survol	Aktivní tlačítko: najetí
+Boutons de gauche : fond	Levá tlačítka: pozadí
+Boutons de gauche : bord	Levá tlačítka: okraj
+Boutons de gauche : texte	Levá tlačítka: text
+Boutons de gauche : survol	Levá tlačítka: najetí
+Start / SDR-Device actif : fond	Start / SDR-Device aktivní: pozadí
+Start / SDR-Device actif : bord	Start / SDR-Device aktivní: okraj
+Boutons de mode : fond	Tlačítka režimů: pozadí
+Boutons de mode actifs : fond	Aktivní tlačítka režimů: pozadí
+Boutons de mode : texte	Tlačítka režimů: text
+Carrés RMS / SQ : fond	Čtverce RMS / SQ: pozadí
+Carrés RMS / SQ : bord	Čtverce RMS / SQ: okraj
+Carrés RMS / SQ : texte	Čtverce RMS / SQ: text
+Cadran : arc vert	Ciferník: zelený oblouk
+Cadran : arc rouge	Ciferník: červený oblouk
+Cadran : aiguille de squelch	Ciferník: ručička squelche
+Curseurs : piste	Posuvníky: dráha
+Curseurs : bouton	Posuvníky: jezdec
+Listes déroulantes : fond	Rozbalovací seznamy: pozadí
+Listes déroulantes : bord	Rozbalovací seznamy: okraj
+HamRadioLink (réglages ci-dessus)	HamRadioLink (nastavení výše)
+Port COM (CAT direct)	Port COM (přímý CAT)
+Non connecté	Nepřipojeno
+Connexion…	Připojování…
+Connecté	Připojeno
+Le poste ne répond plus (reconnexion…)	Transceiver již neodpovídá (opětovné připojení…)
+Échec : 	Chyba: 
+Poste ne répond pas : 	Transceiver neodpovídá: 
+(nouvel essai…)	(nový pokus…)

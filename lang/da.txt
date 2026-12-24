@@ -756,3 +756,98 @@ S-mètre : constante de temps de retombée	S-meter: tidskonstant for henfald
 Fenêtre	Vindue
 Respect des proportions (sinon l'affichage est masqué)	Bevar proportionerne (ellers skjules visningen)
 Couleurs	Farver
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Nulstil denne tilstand: filter, 4 hurtigfiltre, AGC (standardværdier)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Gendan standardværdierne for tilstanden %s (båndbredde, 4 hurtigfiltre, AGC-hastigheder, tærskel)?
+Autres moyens de piloter le poste (comme SDRLink)	Andre måder at styre radioen på (som SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: indstillinger ovenfor. Anden grænseflade: »Forbind« erstatter HamRadioLink.
+Interface	Grænseflade
+Marque	Mærke
+Port COM (CAT direct) ou rigctld lancé par le logiciel	COM-port (direkte CAT) eller rigctld startet af programmet
+Port COM	COM-port
+Vitesse	Hastighed
+bauds	baud
+Bits d'arrêt (1 ou 2)	Stopbit (1 eller 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	CI-V-adresse (Icom / Xiegu, hexadecimal)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS aktiv (FTdx10, FT-2000: påkrævet)
+DTR actif	DTR aktiv
+OmniRig : numéro du poste (1 ou 2)	OmniRig: radionummer (1 eller 2)
+TCI : adresse	TCI: adresse
+TCI : port	TCI: port
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: adresse
+Ham Radio Deluxe : port	Ham Radio Deluxe: port
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: registrering af sending
+Boutons MOX/TX/PTT	MOX/TX/PTT-knapper
+Boutons MOX/VOX/TX/PTT	MOX/VOX/TX/PTT-knapper
+Hamlib : adresse de rigctld	Hamlib: rigctld-adresse
+Hamlib : port de rigctld	Hamlib: rigctld-port
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: start rigctld selv (radio, COM-port og hastighed ovenfor)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (tom = auto)
+Connexion	Forbindelse
+État : 	Status: 
+Connecter	Forbind
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Vælg en anden grænseflade end HamRadioLink (HamRadioLink indstilles længere oppe).
+Déconnecter	Afbryd
+Connexion automatique au démarrage	Forbind automatisk ved opstart
+Couleurs de l'interface	Grænsefladens farver
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Vælg et element og derefter »Vælg farve…«: palet med 64 farver eller indtastning af Rød / Grøn / Blå (0 til 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	En farve ændres overalt, hvor den bruges. Vandfaldets farver indstilles med paletterne (fanen Visning).
+Élément	Element
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Aktuel farve: R %d, G %d, B %d   (standard: R %d, G %d, B %d)
+Choisir la couleur…	Vælg farve…
+Remettre cette couleur par défaut	Nulstil denne farve
+Remettre toutes les couleurs par défaut	Nulstil alle farver
+Mise à jour du logiciel (GitHub)	Programopdatering (GitHub)
+Version installée : 	Installeret version: 
+Rechercher et installer la mise à jour…	Søg efter og installer opdatering…
+Mettre à jour automatiquement au démarrage	Opdater automatisk ved opstart
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	En statuslinje vises, hvorefter programmet genstarter af sig selv.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Indstillinger, hukommelser og kalibreringer bevares; den forrige version gemmes (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Ingen personlige data sendes: kun den senest udgivne version tjekkes.
+Fond (noir, ombres des textes)	Baggrund (sort, tekstskygger)
+Texte et graduations (blanc)	Tekst og skalastreger (hvid)
+Fond des spectres	Spektrumbaggrund
+Grille des spectres	Spektrumgitter
+Jaune (bande passante, repères)	Gul (båndbredde, mærker)
+Jaune de survol (VFO A)	Gul ved mus over (VFO A)
+Curseur de syntonisation (rouge)	Afstemningsmarkør (rød)
+Rouge vif (graduations, REC)	Klar rød (skalastreger, REC)
+Orange (valeurs, dBm)	Orange (værdier, dBm)
+Orange clair (échelle audio)	Lys orange (lydskala)
+Vert (heure, spectre audio)	Grøn (klokkeslæt, lydspektrum)
+Chiffres de la fréquence	Frekvenscifre
+Fond des chiffres de la fréquence	Baggrund for frekvenscifre
+Bouton : fond	Knap: baggrund
+Bouton : bord	Knap: kant
+Bouton : texte	Knap: tekst
+Bouton : survol	Knap: mus over
+Bouton actif : fond (vert)	Aktiv knap: baggrund (grøn)
+Bouton actif : bord	Aktiv knap: kant
+Bouton actif : survol	Aktiv knap: mus over
+Boutons de gauche : fond	Venstre knapper: baggrund
+Boutons de gauche : bord	Venstre knapper: kant
+Boutons de gauche : texte	Venstre knapper: tekst
+Boutons de gauche : survol	Venstre knapper: mus over
+Start / SDR-Device actif : fond	Start / SDR-Device aktiv: baggrund
+Start / SDR-Device actif : bord	Start / SDR-Device aktiv: kant
+Boutons de mode : fond	Tilstandsknapper: baggrund
+Boutons de mode actifs : fond	Aktive tilstandsknapper: baggrund
+Boutons de mode : texte	Tilstandsknapper: tekst
+Carrés RMS / SQ : fond	RMS / SQ-felter: baggrund
+Carrés RMS / SQ : bord	RMS / SQ-felter: kant
+Carrés RMS / SQ : texte	RMS / SQ-felter: tekst
+Cadran : arc vert	Viserinstrument: grøn bue
+Cadran : arc rouge	Viserinstrument: rød bue
+Cadran : aiguille de squelch	Viserinstrument: squelch-viser
+Curseurs : piste	Skydere: spor
+Curseurs : bouton	Skydere: greb
+Listes déroulantes : fond	Rullelister: baggrund
+Listes déroulantes : bord	Rullelister: kant
+HamRadioLink (réglages ci-dessus)	HamRadioLink (indstillinger ovenfor)
+Port COM (CAT direct)	COM-port (direkte CAT)
+Non connecté	Ikke forbundet
+Connexion…	Forbinder…
+Connecté	Forbundet
+Le poste ne répond plus (reconnexion…)	Radioen svarer ikke længere (genforbinder…)
+Échec : 	Fejl: 
+Poste ne répond pas : 	Radioen svarer ikke: 
+(nouvel essai…)	(prøver igen…)

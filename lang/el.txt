@@ -761,3 +761,98 @@ S-mètre : constante de temps de retombée	S-meter: σταθερά χρόνου 
 Fenêtre	Παράθυρο
 Respect des proportions (sinon l'affichage est masqué)	Διατήρηση αναλογιών (αλλιώς η εμφάνιση κρύβεται)
 Couleurs	Χρώματα
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Επαναφορά αυτής της λειτουργίας: φίλτρο, 4 γρήγορα φίλτρα, AGC (προεπιλογές)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Επαναφορά προεπιλογών της λειτουργίας %s (εύρος ζώνης, 4 γρήγορα φίλτρα, ταχύτητες AGC, κατώφλι);
+Autres moyens de piloter le poste (comme SDRLink)	Άλλοι τρόποι ελέγχου του πομποδέκτη (όπως το SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: ρυθμίσεις παραπάνω. Άλλη διασύνδεση: το «Σύνδεση» αντικαθιστά το HamRadioLink.
+Interface	Διασύνδεση
+Marque	Μάρκα
+Port COM (CAT direct) ou rigctld lancé par le logiciel	Θύρα COM (άμεσο CAT) ή rigctld που εκκινεί το πρόγραμμα
+Port COM	Θύρα COM
+Vitesse	Ταχύτητα
+bauds	baud
+Bits d'arrêt (1 ou 2)	Bit διακοπής (1 ή 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	Διεύθυνση CI-V (Icom / Xiegu, δεκαεξαδική)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS ενεργό (FTdx10, FT-2000: απαραίτητο)
+DTR actif	DTR ενεργό
+OmniRig : numéro du poste (1 ou 2)	OmniRig: αριθμός πομποδέκτη (1 ή 2)
+TCI : adresse	TCI: διεύθυνση
+TCI : port	TCI: θύρα
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: διεύθυνση
+Ham Radio Deluxe : port	Ham Radio Deluxe: θύρα
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: ανίχνευση εκπομπής
+Boutons MOX/TX/PTT	Κουμπιά MOX/TX/PTT
+Boutons MOX/VOX/TX/PTT	Κουμπιά MOX/VOX/TX/PTT
+Hamlib : adresse de rigctld	Hamlib: διεύθυνση rigctld
+Hamlib : port de rigctld	Hamlib: θύρα rigctld
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: εκκίνηση rigctld από εμένα (πομποδέκτης, θύρα COM και ταχύτητα παραπάνω)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (κενό = αυτόματο)
+Connexion	Σύνδεση
+État : 	Κατάσταση: 
+Connecter	Σύνδεση
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Επιλέξτε διασύνδεση διαφορετική από το HamRadioLink (το HamRadioLink ρυθμίζεται παραπάνω).
+Déconnecter	Αποσύνδεση
+Connexion automatique au démarrage	Αυτόματη σύνδεση κατά την εκκίνηση
+Couleurs de l'interface	Χρώματα διεπαφής
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Επιλέξτε ένα στοιχείο και μετά «Επιλογή χρώματος…»: παλέτα 64 χρωμάτων ή εισαγωγή Κόκκινο / Πράσινο / Μπλε (0 έως 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Ένα χρώμα αλλάζει παντού όπου χρησιμοποιείται. Τα χρώματα του καταρράκτη ρυθμίζονται από τις παλέτες (καρτέλα Εμφάνιση).
+Élément	Στοιχείο
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Τρέχον χρώμα: Κ %d, Π %d, Μ %d   (προεπιλογή: Κ %d, Π %d, Μ %d)
+Choisir la couleur…	Επιλογή χρώματος…
+Remettre cette couleur par défaut	Επαναφορά προεπιλογής αυτού του χρώματος
+Remettre toutes les couleurs par défaut	Επαναφορά προεπιλογής όλων των χρωμάτων
+Mise à jour du logiciel (GitHub)	Ενημέρωση λογισμικού (GitHub)
+Version installée : 	Εγκατεστημένη έκδοση: 
+Rechercher et installer la mise à jour…	Αναζήτηση και εγκατάσταση ενημέρωσης…
+Mettre à jour automatiquement au démarrage	Αυτόματη ενημέρωση κατά την εκκίνηση
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Εμφανίζεται μια γραμμή προόδου και μετά το πρόγραμμα επανεκκινείται μόνο του.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Οι ρυθμίσεις, οι μνήμες και οι βαθμονομήσεις διατηρούνται· η προηγούμενη έκδοση φυλάσσεται (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Δεν αποστέλλονται προσωπικά δεδομένα: ελέγχεται μόνο η τελευταία δημοσιευμένη έκδοση.
+Fond (noir, ombres des textes)	Φόντο (μαύρο, σκιές κειμένων)
+Texte et graduations (blanc)	Κείμενο και διαβαθμίσεις (λευκό)
+Fond des spectres	Φόντο φασμάτων
+Grille des spectres	Πλέγμα φασμάτων
+Jaune (bande passante, repères)	Κίτρινο (εύρος ζώνης, σημάδια)
+Jaune de survol (VFO A)	Κίτρινο κατά την κατάδειξη (VFO A)
+Curseur de syntonisation (rouge)	Δρομέας συντονισμού (κόκκινο)
+Rouge vif (graduations, REC)	Έντονο κόκκινο (διαβαθμίσεις, REC)
+Orange (valeurs, dBm)	Πορτοκαλί (τιμές, dBm)
+Orange clair (échelle audio)	Ανοιχτό πορτοκαλί (κλίμακα ήχου)
+Vert (heure, spectre audio)	Πράσινο (ώρα, φάσμα ήχου)
+Chiffres de la fréquence	Ψηφία συχνότητας
+Fond des chiffres de la fréquence	Φόντο ψηφίων συχνότητας
+Bouton : fond	Κουμπί: φόντο
+Bouton : bord	Κουμπί: περίγραμμα
+Bouton : texte	Κουμπί: κείμενο
+Bouton : survol	Κουμπί: κατάδειξη
+Bouton actif : fond (vert)	Ενεργό κουμπί: φόντο (πράσινο)
+Bouton actif : bord	Ενεργό κουμπί: περίγραμμα
+Bouton actif : survol	Ενεργό κουμπί: κατάδειξη
+Boutons de gauche : fond	Αριστερά κουμπιά: φόντο
+Boutons de gauche : bord	Αριστερά κουμπιά: περίγραμμα
+Boutons de gauche : texte	Αριστερά κουμπιά: κείμενο
+Boutons de gauche : survol	Αριστερά κουμπιά: κατάδειξη
+Start / SDR-Device actif : fond	Ενεργό Start / SDR-Device: φόντο
+Start / SDR-Device actif : bord	Ενεργό Start / SDR-Device: περίγραμμα
+Boutons de mode : fond	Κουμπιά λειτουργίας: φόντο
+Boutons de mode actifs : fond	Ενεργά κουμπιά λειτουργίας: φόντο
+Boutons de mode : texte	Κουμπιά λειτουργίας: κείμενο
+Carrés RMS / SQ : fond	Τετράγωνα RMS / SQ: φόντο
+Carrés RMS / SQ : bord	Τετράγωνα RMS / SQ: περίγραμμα
+Carrés RMS / SQ : texte	Τετράγωνα RMS / SQ: κείμενο
+Cadran : arc vert	Όργανο: πράσινο τόξο
+Cadran : arc rouge	Όργανο: κόκκινο τόξο
+Cadran : aiguille de squelch	Όργανο: βελόνα squelch
+Curseurs : piste	Ρυθμιστικά: τροχιά
+Curseurs : bouton	Ρυθμιστικά: λαβή
+Listes déroulantes : fond	Αναπτυσσόμενες λίστες: φόντο
+Listes déroulantes : bord	Αναπτυσσόμενες λίστες: περίγραμμα
+HamRadioLink (réglages ci-dessus)	HamRadioLink (ρυθμίσεις παραπάνω)
+Port COM (CAT direct)	Θύρα COM (άμεσο CAT)
+Non connecté	Μη συνδεδεμένο
+Connexion…	Σύνδεση…
+Connecté	Συνδέθηκε
+Le poste ne répond plus (reconnexion…)	Ο πομποδέκτης δεν αποκρίνεται πια (επανασύνδεση…)
+Échec : 	Αποτυχία: 
+Poste ne répond pas : 	Ο πομποδέκτης δεν αποκρίνεται: 
+(nouvel essai…)	(νέα προσπάθεια…)

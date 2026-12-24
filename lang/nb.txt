@@ -763,3 +763,98 @@ S-mètre : constante de temps de retombée	S-meter: tidskonstant for fall
 Fenêtre	Vindu
 Respect des proportions (sinon l'affichage est masqué)	Behold proporsjonene (ellers skjules visningen)
 Couleurs	Farger
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Tilbakestill denne modusen: filter, 4 hurtigfiltre, AGC (standardverdier)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Gjenopprette standardverdiene for modusen %s (båndbredde, 4 hurtigfiltre, AGC-hastigheter, terskel)?
+Autres moyens de piloter le poste (comme SDRLink)	Andre måter å styre radioen på (som SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: innstillinger ovenfor. Annet grensesnitt: «Koble til» erstatter HamRadioLink.
+Interface	Grensesnitt
+Marque	Merke
+Port COM (CAT direct) ou rigctld lancé par le logiciel	COM-port (direkte CAT) eller rigctld startet av programmet
+Port COM	COM-port
+Vitesse	Hastighet
+bauds	baud
+Bits d'arrêt (1 ou 2)	Stoppbiter (1 eller 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	CI-V-adresse (Icom / Xiegu, heksadesimal)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS aktiv (FTdx10, FT-2000: påkrevd)
+DTR actif	DTR aktiv
+OmniRig : numéro du poste (1 ou 2)	OmniRig: radionummer (1 eller 2)
+TCI : adresse	TCI: adresse
+TCI : port	TCI: port
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: adresse
+Ham Radio Deluxe : port	Ham Radio Deluxe: port
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: registrering av sending
+Boutons MOX/TX/PTT	MOX/TX/PTT-knapper
+Boutons MOX/VOX/TX/PTT	MOX/VOX/TX/PTT-knapper
+Hamlib : adresse de rigctld	Hamlib: rigctld-adresse
+Hamlib : port de rigctld	Hamlib: rigctld-port
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: start rigctld selv (radio, COM-port og hastighet ovenfor)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (tom = auto)
+Connexion	Tilkobling
+État : 	Status: 
+Connecter	Koble til
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Velg et annet grensesnitt enn HamRadioLink (HamRadioLink stilles inn lenger opp).
+Déconnecter	Koble fra
+Connexion automatique au démarrage	Koble til automatisk ved oppstart
+Couleurs de l'interface	Grensesnittfarger
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Velg et element, deretter «Velg farge…»: palett med 64 farger eller inntasting av Rød / Grønn / Blå (0 til 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	En farge endres overalt der den brukes. Fossefallets farger stilles inn med palettene (fanen Visning).
+Élément	Element
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Gjeldende farge: R %d, G %d, B %d   (standard: R %d, G %d, B %d)
+Choisir la couleur…	Velg farge…
+Remettre cette couleur par défaut	Tilbakestill denne fargen
+Remettre toutes les couleurs par défaut	Tilbakestill alle farger
+Mise à jour du logiciel (GitHub)	Programoppdatering (GitHub)
+Version installée : 	Installert versjon: 
+Rechercher et installer la mise à jour…	Søk etter og installer oppdatering…
+Mettre à jour automatiquement au démarrage	Oppdater automatisk ved oppstart
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	En fremdriftslinje vises, deretter starter programmet på nytt av seg selv.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Innstillinger, minner og kalibreringer beholdes; forrige versjon tas vare på (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Ingen personopplysninger sendes: bare den sist publiserte versjonen sjekkes.
+Fond (noir, ombres des textes)	Bakgrunn (svart, tekstskygger)
+Texte et graduations (blanc)	Tekst og skalamerker (hvit)
+Fond des spectres	Spektrumbakgrunn
+Grille des spectres	Spektrumrutenett
+Jaune (bande passante, repères)	Gul (båndbredde, merker)
+Jaune de survol (VFO A)	Gul ved peking (VFO A)
+Curseur de syntonisation (rouge)	Innstillingsmarkør (rød)
+Rouge vif (graduations, REC)	Knallrød (skalamerker, REC)
+Orange (valeurs, dBm)	Oransje (verdier, dBm)
+Orange clair (échelle audio)	Lys oransje (lydskala)
+Vert (heure, spectre audio)	Grønn (klokke, lydspektrum)
+Chiffres de la fréquence	Frekvenssifre
+Fond des chiffres de la fréquence	Bakgrunn for frekvenssifre
+Bouton : fond	Knapp: bakgrunn
+Bouton : bord	Knapp: kant
+Bouton : texte	Knapp: tekst
+Bouton : survol	Knapp: peking
+Bouton actif : fond (vert)	Aktiv knapp: bakgrunn (grønn)
+Bouton actif : bord	Aktiv knapp: kant
+Bouton actif : survol	Aktiv knapp: peking
+Boutons de gauche : fond	Venstre knapper: bakgrunn
+Boutons de gauche : bord	Venstre knapper: kant
+Boutons de gauche : texte	Venstre knapper: tekst
+Boutons de gauche : survol	Venstre knapper: peking
+Start / SDR-Device actif : fond	Start / SDR-Device aktiv: bakgrunn
+Start / SDR-Device actif : bord	Start / SDR-Device aktiv: kant
+Boutons de mode : fond	Modusknapper: bakgrunn
+Boutons de mode actifs : fond	Aktive modusknapper: bakgrunn
+Boutons de mode : texte	Modusknapper: tekst
+Carrés RMS / SQ : fond	RMS / SQ-ruter: bakgrunn
+Carrés RMS / SQ : bord	RMS / SQ-ruter: kant
+Carrés RMS / SQ : texte	RMS / SQ-ruter: tekst
+Cadran : arc vert	Viserinstrument: grønn bue
+Cadran : arc rouge	Viserinstrument: rød bue
+Cadran : aiguille de squelch	Viserinstrument: squelch-viser
+Curseurs : piste	Glidebrytere: spor
+Curseurs : bouton	Glidebrytere: knott
+Listes déroulantes : fond	Nedtrekkslister: bakgrunn
+Listes déroulantes : bord	Nedtrekkslister: kant
+HamRadioLink (réglages ci-dessus)	HamRadioLink (innstillinger ovenfor)
+Port COM (CAT direct)	COM-port (direkte CAT)
+Non connecté	Ikke tilkoblet
+Connexion…	Kobler til…
+Connecté	Tilkoblet
+Le poste ne répond plus (reconnexion…)	Riggen svarer ikke lenger (kobler til på nytt…)
+Échec : 	Feil: 
+Poste ne répond pas : 	Riggen svarer ikke: 
+(nouvel essai…)	(prøver igjen…)

@@ -761,3 +761,98 @@ S-mètre : constante de temps de retombée	S-metr: stała czasowa opadania
 Fenêtre	Okno
 Respect des proportions (sinon l'affichage est masqué)	Zachowaj proporcje (w przeciwnym razie widok jest ukryty)
 Couleurs	Kolory
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Resetuj ten tryb: filtr, 4 szybkie filtry, AGC (wartości domyślne)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Przywrócić wartości domyślne trybu %s (pasmo przenoszenia, 4 szybkie filtry, szybkości AGC, próg)?
+Autres moyens de piloter le poste (comme SDRLink)	Inne sposoby sterowania radiostacją (jak SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: ustawienia powyżej. Inny interfejs: „Połącz” zastępuje HamRadioLink.
+Interface	Interfejs
+Marque	Producent
+Port COM (CAT direct) ou rigctld lancé par le logiciel	Port COM (bezpośredni CAT) lub rigctld uruchamiany przez program
+Port COM	Port COM
+Vitesse	Prędkość
+bauds	bodów
+Bits d'arrêt (1 ou 2)	Bity stopu (1 lub 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	Adres CI-V (Icom / Xiegu, szesnastkowo)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS aktywny (FTdx10, FT-2000: wymagany)
+DTR actif	DTR aktywny
+OmniRig : numéro du poste (1 ou 2)	OmniRig: numer radiostacji (1 lub 2)
+TCI : adresse	TCI: adres
+TCI : port	TCI: port
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: adres
+Ham Radio Deluxe : port	Ham Radio Deluxe: port
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: wykrywanie nadawania
+Boutons MOX/TX/PTT	Przyciski MOX/TX/PTT
+Boutons MOX/VOX/TX/PTT	Przyciski MOX/VOX/TX/PTT
+Hamlib : adresse de rigctld	Hamlib: adres rigctld
+Hamlib : port de rigctld	Hamlib: port rigctld
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: uruchamiaj rigctld samodzielnie (radiostacja, port COM i prędkość powyżej)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (puste = auto)
+Connexion	Połączenie
+État : 	Stan: 
+Connecter	Połącz
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Wybierz interfejs inny niż HamRadioLink (HamRadioLink ustawia się wyżej).
+Déconnecter	Rozłącz
+Connexion automatique au démarrage	Łącz automatycznie przy starcie
+Couleurs de l'interface	Kolory interfejsu
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Wybierz element, a następnie „Wybierz kolor…”: paleta 64 kolorów lub wpisanie wartości Czerwony / Zielony / Niebieski (0 do 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Kolor zmienia się wszędzie tam, gdzie jest używany. Kolory wodospadu ustawia się paletami (karta Wyświetlanie).
+Élément	Element
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Bieżący kolor: C %d, Z %d, N %d   (domyślnie: C %d, Z %d, N %d)
+Choisir la couleur…	Wybierz kolor…
+Remettre cette couleur par défaut	Przywróć domyślną wartość tego koloru
+Remettre toutes les couleurs par défaut	Przywróć domyślne wartości wszystkich kolorów
+Mise à jour du logiciel (GitHub)	Aktualizacja programu (GitHub)
+Version installée : 	Zainstalowana wersja: 
+Rechercher et installer la mise à jour…	Wyszukaj i zainstaluj aktualizację…
+Mettre à jour automatiquement au démarrage	Aktualizuj automatycznie przy starcie
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Pojawi się pasek postępu, a następnie program sam uruchomi się ponownie.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Ustawienia, pamięci i kalibracje są zachowywane; poprzednia wersja zostaje zachowana (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Żadne dane osobowe nie są wysyłane: sprawdzana jest tylko najnowsza opublikowana wersja.
+Fond (noir, ombres des textes)	Tło (czarne, cienie tekstów)
+Texte et graduations (blanc)	Tekst i podziałki (białe)
+Fond des spectres	Tło widm
+Grille des spectres	Siatka widm
+Jaune (bande passante, repères)	Żółty (pasmo przenoszenia, znaczniki)
+Jaune de survol (VFO A)	Żółty po najechaniu (VFO A)
+Curseur de syntonisation (rouge)	Kursor strojenia (czerwony)
+Rouge vif (graduations, REC)	Jaskrawoczerwony (podziałki, REC)
+Orange (valeurs, dBm)	Pomarańczowy (wartości, dBm)
+Orange clair (échelle audio)	Jasnopomarańczowy (skala audio)
+Vert (heure, spectre audio)	Zielony (godzina, widmo audio)
+Chiffres de la fréquence	Cyfry częstotliwości
+Fond des chiffres de la fréquence	Tło cyfr częstotliwości
+Bouton : fond	Przycisk: tło
+Bouton : bord	Przycisk: obramowanie
+Bouton : texte	Przycisk: tekst
+Bouton : survol	Przycisk: najechanie
+Bouton actif : fond (vert)	Aktywny przycisk: tło (zielone)
+Bouton actif : bord	Aktywny przycisk: obramowanie
+Bouton actif : survol	Aktywny przycisk: najechanie
+Boutons de gauche : fond	Lewe przyciski: tło
+Boutons de gauche : bord	Lewe przyciski: obramowanie
+Boutons de gauche : texte	Lewe przyciski: tekst
+Boutons de gauche : survol	Lewe przyciski: najechanie
+Start / SDR-Device actif : fond	Start / SDR-Device aktywny: tło
+Start / SDR-Device actif : bord	Start / SDR-Device aktywny: obramowanie
+Boutons de mode : fond	Przyciski trybów: tło
+Boutons de mode actifs : fond	Aktywne przyciski trybów: tło
+Boutons de mode : texte	Przyciski trybów: tekst
+Carrés RMS / SQ : fond	Kwadraty RMS / SQ: tło
+Carrés RMS / SQ : bord	Kwadraty RMS / SQ: obramowanie
+Carrés RMS / SQ : texte	Kwadraty RMS / SQ: tekst
+Cadran : arc vert	Tarcza: zielony łuk
+Cadran : arc rouge	Tarcza: czerwony łuk
+Cadran : aiguille de squelch	Tarcza: wskazówka squelch
+Curseurs : piste	Suwaki: ścieżka
+Curseurs : bouton	Suwaki: uchwyt
+Listes déroulantes : fond	Listy rozwijane: tło
+Listes déroulantes : bord	Listy rozwijane: obramowanie
+HamRadioLink (réglages ci-dessus)	HamRadioLink (ustawienia powyżej)
+Port COM (CAT direct)	Port COM (bezpośredni CAT)
+Non connecté	Nie połączono
+Connexion…	Łączenie…
+Connecté	Połączono
+Le poste ne répond plus (reconnexion…)	Radiostacja już nie odpowiada (ponowne łączenie…)
+Échec : 	Błąd: 
+Poste ne répond pas : 	Radiostacja nie odpowiada: 
+(nouvel essai…)	(ponowna próba…)

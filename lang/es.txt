@@ -757,3 +757,98 @@ S-mètre : constante de temps de retombée	S-metro: constante de tiempo de caíd
 Fenêtre	Ventana
 Respect des proportions (sinon l'affichage est masqué)	Mantener las proporciones (si no, la visualización se oculta)
 Couleurs	Colores
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Restablecer este modo: filtro, 4 filtros rápidos, AGC (valores por defecto)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	¿Restablecer los valores por defecto del modo %s (ancho de banda, 4 filtros rápidos, velocidades del AGC, umbral)?
+Autres moyens de piloter le poste (comme SDRLink)	Otras formas de controlar el equipo (como en SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: ajustes arriba. Otra interfaz: «Conectar» sustituye a HamRadioLink.
+Interface	Interfaz
+Marque	Marca
+Port COM (CAT direct) ou rigctld lancé par le logiciel	Puerto COM (CAT directo) o rigctld iniciado por el programa
+Port COM	Puerto COM
+Vitesse	Velocidad
+bauds	baudios
+Bits d'arrêt (1 ou 2)	Bits de parada (1 o 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	Dirección CI-V (Icom / Xiegu, hexadecimal)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS activo (FTdx10, FT-2000: necesario)
+DTR actif	DTR activo
+OmniRig : numéro du poste (1 ou 2)	OmniRig: número de equipo (1 o 2)
+TCI : adresse	TCI: dirección
+TCI : port	TCI: puerto
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: dirección
+Ham Radio Deluxe : port	Ham Radio Deluxe: puerto
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: detección de la transmisión
+Boutons MOX/TX/PTT	Botones MOX/TX/PTT
+Boutons MOX/VOX/TX/PTT	Botones MOX/VOX/TX/PTT
+Hamlib : adresse de rigctld	Hamlib: dirección de rigctld
+Hamlib : port de rigctld	Hamlib: puerto de rigctld
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: iniciar rigctld yo mismo (equipo, puerto COM y velocidad de arriba)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (vacío = auto)
+Connexion	Conexión
+État : 	Estado: 
+Connecter	Conectar
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Elija una interfaz distinta de HamRadioLink (HamRadioLink se ajusta más arriba).
+Déconnecter	Desconectar
+Connexion automatique au démarrage	Conexión automática al iniciar
+Couleurs de l'interface	Colores de la interfaz
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Elija un elemento y luego «Elegir el color…»: paleta de 64 colores o entrada Rojo / Verde / Azul (0 a 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Un color cambia en todos los lugares donde se usa. Los colores de la cascada se ajustan con las paletas (pestaña Visualización).
+Élément	Elemento
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Color actual: R %d, V %d, A %d   (por defecto: R %d, V %d, A %d)
+Choisir la couleur…	Elegir el color…
+Remettre cette couleur par défaut	Restablecer este color por defecto
+Remettre toutes les couleurs par défaut	Restablecer todos los colores por defecto
+Mise à jour du logiciel (GitHub)	Actualización del programa (GitHub)
+Version installée : 	Versión instalada: 
+Rechercher et installer la mise à jour…	Buscar e instalar la actualización…
+Mettre à jour automatiquement au démarrage	Actualizar automáticamente al iniciar
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Aparece una barra de progreso y luego el programa se reinicia solo.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Se conservan ajustes, memorias y calibraciones; se guarda la versión anterior (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	No se envía ningún dato personal: solo se consulta la última versión publicada.
+Fond (noir, ombres des textes)	Fondo (negro, sombras de los textos)
+Texte et graduations (blanc)	Texto y graduaciones (blanco)
+Fond des spectres	Fondo de los espectros
+Grille des spectres	Cuadrícula de los espectros
+Jaune (bande passante, repères)	Amarillo (ancho de banda, marcas)
+Jaune de survol (VFO A)	Amarillo al pasar (VFO A)
+Curseur de syntonisation (rouge)	Cursor de sintonía (rojo)
+Rouge vif (graduations, REC)	Rojo vivo (graduaciones, REC)
+Orange (valeurs, dBm)	Naranja (valores, dBm)
+Orange clair (échelle audio)	Naranja claro (escala de audio)
+Vert (heure, spectre audio)	Verde (hora, espectro de audio)
+Chiffres de la fréquence	Cifras de la frecuencia
+Fond des chiffres de la fréquence	Fondo de las cifras de la frecuencia
+Bouton : fond	Botón: fondo
+Bouton : bord	Botón: borde
+Bouton : texte	Botón: texto
+Bouton : survol	Botón: al pasar
+Bouton actif : fond (vert)	Botón activo: fondo (verde)
+Bouton actif : bord	Botón activo: borde
+Bouton actif : survol	Botón activo: al pasar
+Boutons de gauche : fond	Botones de la izquierda: fondo
+Boutons de gauche : bord	Botones de la izquierda: borde
+Boutons de gauche : texte	Botones de la izquierda: texto
+Boutons de gauche : survol	Botones de la izquierda: al pasar
+Start / SDR-Device actif : fond	Start / SDR-Device activo: fondo
+Start / SDR-Device actif : bord	Start / SDR-Device activo: borde
+Boutons de mode : fond	Botones de modo: fondo
+Boutons de mode actifs : fond	Botones de modo activos: fondo
+Boutons de mode : texte	Botones de modo: texto
+Carrés RMS / SQ : fond	Recuadros RMS / SQ: fondo
+Carrés RMS / SQ : bord	Recuadros RMS / SQ: borde
+Carrés RMS / SQ : texte	Recuadros RMS / SQ: texto
+Cadran : arc vert	Dial: arco verde
+Cadran : arc rouge	Dial: arco rojo
+Cadran : aiguille de squelch	Dial: aguja de squelch
+Curseurs : piste	Deslizadores: pista
+Curseurs : bouton	Deslizadores: botón
+Listes déroulantes : fond	Listas desplegables: fondo
+Listes déroulantes : bord	Listas desplegables: borde
+HamRadioLink (réglages ci-dessus)	HamRadioLink (ajustes de arriba)
+Port COM (CAT direct)	Puerto COM (CAT directo)
+Non connecté	No conectado
+Connexion…	Conectando…
+Connecté	Conectado
+Le poste ne répond plus (reconnexion…)	El equipo ya no responde (reconectando…)
+Échec : 	Error: 
+Poste ne répond pas : 	El equipo no responde: 
+(nouvel essai…)	(reintentando…)

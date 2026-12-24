@@ -757,3 +757,98 @@ S-mètre : constante de temps de retombée	S-meter: tidskonstant för avklingnin
 Fenêtre	Fönster
 Respect des proportions (sinon l'affichage est masqué)	Behåll proportionerna (annars döljs visningen)
 Couleurs	Färger
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Återställ detta läge: filter, 4 snabbfilter, AGC (standardvärden)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Återställa standardvärdena för läget %s (bandbredd, 4 snabbfilter, AGC-hastigheter, tröskel)?
+Autres moyens de piloter le poste (comme SDRLink)	Andra sätt att styra radion (som SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: inställningar ovan. Annat gränssnitt: ”Anslut” ersätter HamRadioLink.
+Interface	Gränssnitt
+Marque	Märke
+Port COM (CAT direct) ou rigctld lancé par le logiciel	COM-port (direkt CAT) eller rigctld startad av programmet
+Port COM	COM-port
+Vitesse	Hastighet
+bauds	baud
+Bits d'arrêt (1 ou 2)	Stoppbitar (1 eller 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	CI-V-adress (Icom / Xiegu, hexadecimal)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS aktiv (FTdx10, FT-2000: krävs)
+DTR actif	DTR aktiv
+OmniRig : numéro du poste (1 ou 2)	OmniRig: radionummer (1 eller 2)
+TCI : adresse	TCI: adress
+TCI : port	TCI: port
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: adress
+Ham Radio Deluxe : port	Ham Radio Deluxe: port
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: avkänning av sändning
+Boutons MOX/TX/PTT	MOX/TX/PTT-knappar
+Boutons MOX/VOX/TX/PTT	MOX/VOX/TX/PTT-knappar
+Hamlib : adresse de rigctld	Hamlib: rigctld-adress
+Hamlib : port de rigctld	Hamlib: rigctld-port
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: starta rigctld själv (radio, COM-port och hastighet ovan)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (tomt = auto)
+Connexion	Anslutning
+État : 	Status: 
+Connecter	Anslut
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Välj ett annat gränssnitt än HamRadioLink (HamRadioLink ställs in längre upp).
+Déconnecter	Koppla från
+Connexion automatique au démarrage	Anslut automatiskt vid start
+Couleurs de l'interface	Gränssnittets färger
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Välj ett element och sedan ”Välj färg…”: palett med 64 färger eller inmatning av Röd / Grön / Blå (0 till 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	En färg ändras överallt där den används. Vattenfallets färger ställs in med paletterna (fliken Visning).
+Élément	Element
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Aktuell färg: R %d, G %d, B %d   (standard: R %d, G %d, B %d)
+Choisir la couleur…	Välj färg…
+Remettre cette couleur par défaut	Återställ denna färg
+Remettre toutes les couleurs par défaut	Återställ alla färger
+Mise à jour du logiciel (GitHub)	Programuppdatering (GitHub)
+Version installée : 	Installerad version: 
+Rechercher et installer la mise à jour…	Sök efter och installera uppdatering…
+Mettre à jour automatiquement au démarrage	Uppdatera automatiskt vid start
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	En förloppsindikator visas och sedan startar programmet om av sig självt.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Inställningar, minnen och kalibreringar behålls; föregående version sparas (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Inga personuppgifter skickas: endast den senast publicerade versionen kontrolleras.
+Fond (noir, ombres des textes)	Bakgrund (svart, textskuggor)
+Texte et graduations (blanc)	Text och skalstreck (vit)
+Fond des spectres	Spektrumbakgrund
+Grille des spectres	Spektrumrutnät
+Jaune (bande passante, repères)	Gul (bandbredd, markeringar)
+Jaune de survol (VFO A)	Gul vid hovring (VFO A)
+Curseur de syntonisation (rouge)	Avstämningsmarkör (röd)
+Rouge vif (graduations, REC)	Klarröd (skalstreck, REC)
+Orange (valeurs, dBm)	Orange (värden, dBm)
+Orange clair (échelle audio)	Ljusorange (ljudskala)
+Vert (heure, spectre audio)	Grön (tid, ljudspektrum)
+Chiffres de la fréquence	Frekvenssiffror
+Fond des chiffres de la fréquence	Bakgrund för frekvenssiffror
+Bouton : fond	Knapp: bakgrund
+Bouton : bord	Knapp: kant
+Bouton : texte	Knapp: text
+Bouton : survol	Knapp: hovring
+Bouton actif : fond (vert)	Aktiv knapp: bakgrund (grön)
+Bouton actif : bord	Aktiv knapp: kant
+Bouton actif : survol	Aktiv knapp: hovring
+Boutons de gauche : fond	Vänsterknappar: bakgrund
+Boutons de gauche : bord	Vänsterknappar: kant
+Boutons de gauche : texte	Vänsterknappar: text
+Boutons de gauche : survol	Vänsterknappar: hovring
+Start / SDR-Device actif : fond	Start / SDR-Device aktiv: bakgrund
+Start / SDR-Device actif : bord	Start / SDR-Device aktiv: kant
+Boutons de mode : fond	Lägesknappar: bakgrund
+Boutons de mode actifs : fond	Aktiva lägesknappar: bakgrund
+Boutons de mode : texte	Lägesknappar: text
+Carrés RMS / SQ : fond	RMS / SQ-rutor: bakgrund
+Carrés RMS / SQ : bord	RMS / SQ-rutor: kant
+Carrés RMS / SQ : texte	RMS / SQ-rutor: text
+Cadran : arc vert	Visarinstrument: grön båge
+Cadran : arc rouge	Visarinstrument: röd båge
+Cadran : aiguille de squelch	Visarinstrument: squelchnål
+Curseurs : piste	Reglage: spår
+Curseurs : bouton	Reglage: knopp
+Listes déroulantes : fond	Listrutor: bakgrund
+Listes déroulantes : bord	Listrutor: kant
+HamRadioLink (réglages ci-dessus)	HamRadioLink (inställningar ovan)
+Port COM (CAT direct)	COM-port (direkt CAT)
+Non connecté	Inte ansluten
+Connexion…	Ansluter…
+Connecté	Ansluten
+Le poste ne répond plus (reconnexion…)	Riggen svarar inte längre (återansluter…)
+Échec : 	Misslyckades: 
+Poste ne répond pas : 	Riggen svarar inte: 
+(nouvel essai…)	(försöker igen…)

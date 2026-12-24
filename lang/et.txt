@@ -766,3 +766,98 @@ S-mètre : constante de temps de retombée	S-meeter: languse ajakonstant
 Fenêtre	Aken
 Respect des proportions (sinon l'affichage est masqué)	Säilita proportsioonid (muidu kuva peidetakse)
 Couleurs	Värvid
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Lähtesta see režiim: filter, 4 kiirfiltrit, AGC (vaikeväärtused)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Kas taastada režiimi %s vaikeväärtused (ribalaius, 4 kiirfiltrit, AGC kiirused, lävi)?
+Autres moyens de piloter le poste (comme SDRLink)	Muud võimalused raadiojaama juhtimiseks (nagu SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: seaded ülal. Muu liides: „Ühenda” asendab HamRadioLinki.
+Interface	Liides
+Marque	Mark
+Port COM (CAT direct) ou rigctld lancé par le logiciel	COM-port (otse CAT) või programmi käivitatud rigctld
+Port COM	COM-port
+Vitesse	Kiirus
+bauds	bodi
+Bits d'arrêt (1 ou 2)	Stoppbitid (1 või 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	CI-V aadress (Icom / Xiegu, kuueteistkümnendsüsteemis)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS aktiivne (FTdx10, FT-2000: vajalik)
+DTR actif	DTR aktiivne
+OmniRig : numéro du poste (1 ou 2)	OmniRig: raadiojaama number (1 või 2)
+TCI : adresse	TCI: aadress
+TCI : port	TCI: port
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: aadress
+Ham Radio Deluxe : port	Ham Radio Deluxe: port
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: saate tuvastamine
+Boutons MOX/TX/PTT	MOX/TX/PTT nupud
+Boutons MOX/VOX/TX/PTT	MOX/VOX/TX/PTT nupud
+Hamlib : adresse de rigctld	Hamlib: rigctld aadress
+Hamlib : port de rigctld	Hamlib: rigctld port
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: käivita rigctld ise (raadiojaam, COM-port ja kiirus ülal)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (tühi = auto)
+Connexion	Ühendus
+État : 	Olek: 
+Connecter	Ühenda
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Valige muu liides kui HamRadioLink (HamRadioLink seadistatakse ülal).
+Déconnecter	Katkesta ühendus
+Connexion automatique au démarrage	Ühenda käivitamisel automaatselt
+Couleurs de l'interface	Liidese värvid
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Valige element, seejärel „Vali värv…”: 64 värvi palett või Punane / Roheline / Sinine sisestamine (0 kuni 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Värv muutub kõikjal, kus seda kasutatakse. Kose värvid määratakse palettidega (vahekaart Kuva).
+Élément	Element
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Praegune värv: P %d, R %d, S %d   (vaikimisi: P %d, R %d, S %d)
+Choisir la couleur…	Vali värv…
+Remettre cette couleur par défaut	Taasta selle värvi vaikeväärtus
+Remettre toutes les couleurs par défaut	Taasta kõigi värvide vaikeväärtused
+Mise à jour du logiciel (GitHub)	Tarkvara uuendamine (GitHub)
+Version installée : 	Paigaldatud versioon: 
+Rechercher et installer la mise à jour…	Otsi ja paigalda uuendus…
+Mettre à jour automatiquement au démarrage	Uuenda käivitamisel automaatselt
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Kuvatakse edenemisriba, seejärel taaskäivitub programm ise.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Seaded, mälud ja kalibreeringud säilivad; eelmine versioon jäetakse alles (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Isikuandmeid ei saadeta: kontrollitakse ainult viimast avaldatud versiooni.
+Fond (noir, ombres des textes)	Taust (must, tekstide varjud)
+Texte et graduations (blanc)	Tekst ja skaalajaotised (valge)
+Fond des spectres	Spektrite taust
+Grille des spectres	Spektrite ruudustik
+Jaune (bande passante, repères)	Kollane (ribalaius, märgised)
+Jaune de survol (VFO A)	Kollane hõljumisel (VFO A)
+Curseur de syntonisation (rouge)	Häälestuskursor (punane)
+Rouge vif (graduations, REC)	Erkpunane (skaalajaotised, REC)
+Orange (valeurs, dBm)	Oranž (väärtused, dBm)
+Orange clair (échelle audio)	Heleoranž (heliskaala)
+Vert (heure, spectre audio)	Roheline (kellaaeg, helispekter)
+Chiffres de la fréquence	Sageduse numbrid
+Fond des chiffres de la fréquence	Sageduse numbrite taust
+Bouton : fond	Nupp: taust
+Bouton : bord	Nupp: ääris
+Bouton : texte	Nupp: tekst
+Bouton : survol	Nupp: hõljumine
+Bouton actif : fond (vert)	Aktiivne nupp: taust (roheline)
+Bouton actif : bord	Aktiivne nupp: ääris
+Bouton actif : survol	Aktiivne nupp: hõljumine
+Boutons de gauche : fond	Vasakpoolsed nupud: taust
+Boutons de gauche : bord	Vasakpoolsed nupud: ääris
+Boutons de gauche : texte	Vasakpoolsed nupud: tekst
+Boutons de gauche : survol	Vasakpoolsed nupud: hõljumine
+Start / SDR-Device actif : fond	Start / SDR-Device aktiivne: taust
+Start / SDR-Device actif : bord	Start / SDR-Device aktiivne: ääris
+Boutons de mode : fond	Režiiminupud: taust
+Boutons de mode actifs : fond	Aktiivsed režiiminupud: taust
+Boutons de mode : texte	Režiiminupud: tekst
+Carrés RMS / SQ : fond	RMS / SQ ruudud: taust
+Carrés RMS / SQ : bord	RMS / SQ ruudud: ääris
+Carrés RMS / SQ : texte	RMS / SQ ruudud: tekst
+Cadran : arc vert	Osutinäidik: roheline kaar
+Cadran : arc rouge	Osutinäidik: punane kaar
+Cadran : aiguille de squelch	Osutinäidik: mürasummuti osuti
+Curseurs : piste	Liugurid: rada
+Curseurs : bouton	Liugurid: nupp
+Listes déroulantes : fond	Ripploendid: taust
+Listes déroulantes : bord	Ripploendid: ääris
+HamRadioLink (réglages ci-dessus)	HamRadioLink (seaded ülal)
+Port COM (CAT direct)	COM-port (otsene CAT)
+Non connecté	Ühendamata
+Connexion…	Ühendamine…
+Connecté	Ühendatud
+Le poste ne répond plus (reconnexion…)	Raadio ei vasta enam (uuesti ühendamine…)
+Échec : 	Nurjus: 
+Poste ne répond pas : 	Raadio ei vasta: 
+(nouvel essai…)	(uus katse…)

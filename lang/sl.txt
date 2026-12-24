@@ -767,3 +767,98 @@ S-mètre : constante de temps de retombée	S-meter: časovna konstanta upadanja
 Fenêtre	Okno
 Respect des proportions (sinon l'affichage est masqué)	Ohrani razmerja (sicer je prikaz skrit)
 Couleurs	Barve
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Ponastavi ta način: filter, 4 hitri filtri, AGC (privzete vrednosti)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Ponastavim privzete vrednosti načina %s (pasovna širina, 4 hitri filtri, hitrosti AGC, prag)?
+Autres moyens de piloter le poste (comme SDRLink)	Drugi načini upravljanja radijske postaje (kot SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: nastavitve zgoraj. Drug vmesnik: „Poveži“ nadomesti HamRadioLink.
+Interface	Vmesnik
+Marque	Znamka
+Port COM (CAT direct) ou rigctld lancé par le logiciel	Vrata COM (neposredni CAT) ali rigctld, ki ga zažene program
+Port COM	Vrata COM
+Vitesse	Hitrost
+bauds	baud
+Bits d'arrêt (1 ou 2)	Stop biti (1 ali 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	Naslov CI-V (Icom / Xiegu, šestnajstiško)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS vklopljen (FTdx10, FT-2000: potrebno)
+DTR actif	DTR vklopljen
+OmniRig : numéro du poste (1 ou 2)	OmniRig: številka postaje (1 ali 2)
+TCI : adresse	TCI: naslov
+TCI : port	TCI: vrata
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: naslov
+Ham Radio Deluxe : port	Ham Radio Deluxe: vrata
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: zaznavanje oddaje
+Boutons MOX/TX/PTT	Gumbi MOX/TX/PTT
+Boutons MOX/VOX/TX/PTT	Gumbi MOX/VOX/TX/PTT
+Hamlib : adresse de rigctld	Hamlib: naslov rigctld
+Hamlib : port de rigctld	Hamlib: vrata rigctld
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: sam zaženi rigctld (postaja, vrata COM in hitrost zgoraj)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (prazno = samodejno)
+Connexion	Povezava
+État : 	Stanje: 
+Connecter	Poveži
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Izberite vmesnik, ki ni HamRadioLink (HamRadioLink se nastavi zgoraj).
+Déconnecter	Prekini povezavo
+Connexion automatique au démarrage	Samodejna povezava ob zagonu
+Couleurs de l'interface	Barve vmesnika
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Izberite element, nato „Izberi barvo…“: paleta 64 barv ali vnos Rdeča / Zelena / Modra (0 do 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Barva se spremeni povsod, kjer je uporabljena. Barve slapa se nastavijo s paletami (zavihek Prikaz).
+Élément	Element
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Trenutna barva: R %d, Z %d, M %d   (privzeto: R %d, Z %d, M %d)
+Choisir la couleur…	Izberi barvo…
+Remettre cette couleur par défaut	Ponastavi to barvo na privzeto
+Remettre toutes les couleurs par défaut	Ponastavi vse barve na privzeto
+Mise à jour du logiciel (GitHub)	Posodobitev programa (GitHub)
+Version installée : 	Nameščena različica: 
+Rechercher et installer la mise à jour…	Poišči in namesti posodobitev…
+Mettre à jour automatiquement au démarrage	Samodejno posodobi ob zagonu
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Prikaže se vrstica napredka, nato se program sam znova zažene.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Nastavitve, pomnilniki in umerjanja se ohranijo; prejšnja različica se shrani (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Ne pošiljajo se nobeni osebni podatki: preveri se le zadnja objavljena različica.
+Fond (noir, ombres des textes)	Ozadje (črna, sence besedil)
+Texte et graduations (blanc)	Besedilo in oznake lestvic (bela)
+Fond des spectres	Ozadje spektrov
+Grille des spectres	Mreža spektrov
+Jaune (bande passante, repères)	Rumena (pasovna širina, oznake)
+Jaune de survol (VFO A)	Rumena ob prehodu miške (VFO A)
+Curseur de syntonisation (rouge)	Kazalec uglaševanja (rdeča)
+Rouge vif (graduations, REC)	Živo rdeča (oznake lestvic, REC)
+Orange (valeurs, dBm)	Oranžna (vrednosti, dBm)
+Orange clair (échelle audio)	Svetlo oranžna (zvočna lestvica)
+Vert (heure, spectre audio)	Zelena (ura, zvočni spekter)
+Chiffres de la fréquence	Številke frekvence
+Fond des chiffres de la fréquence	Ozadje številk frekvence
+Bouton : fond	Gumb: ozadje
+Bouton : bord	Gumb: rob
+Bouton : texte	Gumb: besedilo
+Bouton : survol	Gumb: prehod miške
+Bouton actif : fond (vert)	Aktivni gumb: ozadje (zelena)
+Bouton actif : bord	Aktivni gumb: rob
+Bouton actif : survol	Aktivni gumb: prehod miške
+Boutons de gauche : fond	Levi gumbi: ozadje
+Boutons de gauche : bord	Levi gumbi: rob
+Boutons de gauche : texte	Levi gumbi: besedilo
+Boutons de gauche : survol	Levi gumbi: prehod miške
+Start / SDR-Device actif : fond	Start / SDR-Device aktiven: ozadje
+Start / SDR-Device actif : bord	Start / SDR-Device aktiven: rob
+Boutons de mode : fond	Gumbi načinov: ozadje
+Boutons de mode actifs : fond	Aktivni gumbi načinov: ozadje
+Boutons de mode : texte	Gumbi načinov: besedilo
+Carrés RMS / SQ : fond	Kvadrati RMS / SQ: ozadje
+Carrés RMS / SQ : bord	Kvadrati RMS / SQ: rob
+Carrés RMS / SQ : texte	Kvadrati RMS / SQ: besedilo
+Cadran : arc vert	Številčnica: zeleni lok
+Cadran : arc rouge	Številčnica: rdeči lok
+Cadran : aiguille de squelch	Številčnica: kazalec squelcha
+Curseurs : piste	Drsniki: tir
+Curseurs : bouton	Drsniki: gumb
+Listes déroulantes : fond	Spustni seznami: ozadje
+Listes déroulantes : bord	Spustni seznami: rob
+HamRadioLink (réglages ci-dessus)	HamRadioLink (nastavitve zgoraj)
+Port COM (CAT direct)	Vrata COM (neposredni CAT)
+Non connecté	Ni povezano
+Connexion…	Povezovanje…
+Connecté	Povezano
+Le poste ne répond plus (reconnexion…)	Postaja se ne odziva več (ponovno povezovanje…)
+Échec : 	Napaka: 
+Poste ne répond pas : 	Postaja se ne odziva: 
+(nouvel essai…)	(nov poskus…)

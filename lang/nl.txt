@@ -757,3 +757,98 @@ S-mètre : constante de temps de retombée	S-meter: tijdconstante van het terugv
 Fenêtre	Venster
 Respect des proportions (sinon l'affichage est masqué)	Verhoudingen behouden (anders wordt de weergave verborgen)
 Couleurs	Kleuren
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Deze modus resetten: filter, 4 snelfilters, AGC (standaardwaarden)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Standaardwaarden van modus %s herstellen (bandbreedte, 4 snelfilters, AGC-snelheden, drempel)?
+Autres moyens de piloter le poste (comme SDRLink)	Andere manieren om de transceiver te bedienen (zoals in SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: instellingen hierboven. Andere interface: “Verbinden” vervangt HamRadioLink.
+Interface	Interface
+Marque	Merk
+Port COM (CAT direct) ou rigctld lancé par le logiciel	COM-poort (direct CAT) of rigctld gestart door het programma
+Port COM	COM-poort
+Vitesse	Snelheid
+bauds	baud
+Bits d'arrêt (1 ou 2)	Stopbits (1 of 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	CI-V-adres (Icom / Xiegu, hexadecimaal)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS actief (FTdx10, FT-2000: vereist)
+DTR actif	DTR actief
+OmniRig : numéro du poste (1 ou 2)	OmniRig: transceivernummer (1 of 2)
+TCI : adresse	TCI: adres
+TCI : port	TCI: poort
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: adres
+Ham Radio Deluxe : port	Ham Radio Deluxe: poort
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: zenddetectie
+Boutons MOX/TX/PTT	MOX/TX/PTT-knoppen
+Boutons MOX/VOX/TX/PTT	MOX/VOX/TX/PTT-knoppen
+Hamlib : adresse de rigctld	Hamlib: adres van rigctld
+Hamlib : port de rigctld	Hamlib: poort van rigctld
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: rigctld zelf starten (transceiver, COM-poort en snelheid hierboven)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (leeg = auto)
+Connexion	Verbinding
+État : 	Status: 
+Connecter	Verbinden
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Kies een andere interface dan HamRadioLink (HamRadioLink stel je hierboven in).
+Déconnecter	Verbreken
+Connexion automatique au démarrage	Automatisch verbinden bij opstarten
+Couleurs de l'interface	Kleuren van de interface
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Kies een element en daarna “Kleur kiezen…”: palet van 64 kleuren of invoer Rood / Groen / Blauw (0 tot 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Een kleur verandert overal waar ze wordt gebruikt. De kleuren van de waterval stel je in via de paletten (tabblad Weergave).
+Élément	Element
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Huidige kleur: R %d, G %d, B %d   (standaard: R %d, G %d, B %d)
+Choisir la couleur…	Kleur kiezen…
+Remettre cette couleur par défaut	Deze kleur terugzetten naar standaard
+Remettre toutes les couleurs par défaut	Alle kleuren terugzetten naar standaard
+Mise à jour du logiciel (GitHub)	Software-update (GitHub)
+Version installée : 	Geïnstalleerde versie: 
+Rechercher et installer la mise à jour…	Update zoeken en installeren…
+Mettre à jour automatiquement au démarrage	Automatisch bijwerken bij opstarten
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Er verschijnt een voortgangsbalk, daarna herstart het programma vanzelf.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Instellingen, geheugens en kalibraties blijven behouden; de vorige versie wordt bewaard (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Er worden geen persoonlijke gegevens verzonden: alleen de laatst gepubliceerde versie wordt opgevraagd.
+Fond (noir, ombres des textes)	Achtergrond (zwart, tekstschaduwen)
+Texte et graduations (blanc)	Tekst en schaalverdelingen (wit)
+Fond des spectres	Achtergrond van de spectra
+Grille des spectres	Raster van de spectra
+Jaune (bande passante, repères)	Geel (bandbreedte, markeringen)
+Jaune de survol (VFO A)	Geel bij aanwijzen (VFO A)
+Curseur de syntonisation (rouge)	Afstemcursor (rood)
+Rouge vif (graduations, REC)	Felrood (schaalverdelingen, REC)
+Orange (valeurs, dBm)	Oranje (waarden, dBm)
+Orange clair (échelle audio)	Lichtoranje (audioschaal)
+Vert (heure, spectre audio)	Groen (tijd, audiospectrum)
+Chiffres de la fréquence	Frequentiecijfers
+Fond des chiffres de la fréquence	Achtergrond van de frequentiecijfers
+Bouton : fond	Knop: achtergrond
+Bouton : bord	Knop: rand
+Bouton : texte	Knop: tekst
+Bouton : survol	Knop: aanwijzen
+Bouton actif : fond (vert)	Actieve knop: achtergrond (groen)
+Bouton actif : bord	Actieve knop: rand
+Bouton actif : survol	Actieve knop: aanwijzen
+Boutons de gauche : fond	Linkerknoppen: achtergrond
+Boutons de gauche : bord	Linkerknoppen: rand
+Boutons de gauche : texte	Linkerknoppen: tekst
+Boutons de gauche : survol	Linkerknoppen: aanwijzen
+Start / SDR-Device actif : fond	Start / SDR-Device actief: achtergrond
+Start / SDR-Device actif : bord	Start / SDR-Device actief: rand
+Boutons de mode : fond	Modusknoppen: achtergrond
+Boutons de mode actifs : fond	Actieve modusknoppen: achtergrond
+Boutons de mode : texte	Modusknoppen: tekst
+Carrés RMS / SQ : fond	RMS / SQ-vakjes: achtergrond
+Carrés RMS / SQ : bord	RMS / SQ-vakjes: rand
+Carrés RMS / SQ : texte	RMS / SQ-vakjes: tekst
+Cadran : arc vert	Wijzerplaat: groene boog
+Cadran : arc rouge	Wijzerplaat: rode boog
+Cadran : aiguille de squelch	Wijzerplaat: squelchnaald
+Curseurs : piste	Schuifregelaars: baan
+Curseurs : bouton	Schuifregelaars: knop
+Listes déroulantes : fond	Keuzelijsten: achtergrond
+Listes déroulantes : bord	Keuzelijsten: rand
+HamRadioLink (réglages ci-dessus)	HamRadioLink (instellingen hierboven)
+Port COM (CAT direct)	COM-poort (direct CAT)
+Non connecté	Niet verbonden
+Connexion…	Verbinden…
+Connecté	Verbonden
+Le poste ne répond plus (reconnexion…)	De transceiver reageert niet meer (opnieuw verbinden…)
+Échec : 	Mislukt: 
+Poste ne répond pas : 	Transceiver reageert niet: 
+(nouvel essai…)	(nieuwe poging…)

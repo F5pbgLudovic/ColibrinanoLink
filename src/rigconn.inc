@@ -5,7 +5,7 @@
 static std::atomic<int> g_rigGen{0};
 static std::mutex g_rigMu; static std::wstring g_rigStatus = L"Non connecté";
 static void rigSetStatus(const std::wstring& s) { std::lock_guard<std::mutex> l(g_rigMu); g_rigStatus = s; }
-static std::wstring rigGetStatus() { std::lock_guard<std::mutex> l(g_rigMu); return g_rigStatus; }
+static std::wstring rigGetStatus() { std::lock_guard<std::mutex> l(g_rigMu); return trw(g_rigStatus); }   // 1.64 : etats simples traduits ici
 static const wchar_t* RIG_IF_NAMES[] = { L"HamRadioLink (réglages ci-dessus)", L"Port COM (CAT direct)", L"OmniRig", L"TCI", L"Ham Radio Deluxe", L"Hamlib (rigctld)" };
 
 // modes : noms du programme (LSB, CW-R, DATA-U...) <-> modes normalises des interfaces (LSB USB CW CWR AM FM RTTY RTTYR DATAL DATAU)
@@ -56,8 +56,8 @@ static DWORD WINAPI rigProc(LPVOID) {
         if (!g_rigWant) { Sleep(150); continue; }
         for (int i = 0; i < 40 && g_hrlBusy && g_hrlRun; i++) Sleep(50);   // HamRadioLink lache d'abord la liaison
         int gen = g_rigGen; std::string err; rigSetStatus(L"Connexion…"); std::unique_ptr<rigs::IRig> r = rigCreate(err);
-        if (!r) { rigSetStatus(L"Échec : " + widen(err)); g_rigWant = false; continue; }
-        if (!r->open(err)) { r.reset(); rigs::rigctldStop(); rigSetStatus(L"Poste ne répond pas : " + widen(err) + L" (nouvel essai…)"); for (int i = 0; i < 30 && g_hrlRun && g_rigWant && gen == g_rigGen; i++) Sleep(100); continue; }
+        if (!r) { rigSetStatus(trw(L"Échec : ") + widen(err)); g_rigWant = false; continue; }
+        if (!r->open(err)) { r.reset(); rigs::rigctldStop(); rigSetStatus(trw(L"Poste ne répond pas : ") + widen(err) + L" " + trw(L"(nouvel essai…)")); for (int i = 0; i < 30 && g_hrlRun && g_rigWant && gen == g_rigGen; i++) Sleep(100); continue; }
         { std::lock_guard<std::mutex> l(g_hrlMu); g_modeList = { "LSB", "USB", "CW", "CW-R", "AM", "FM", "DATA-U", "DATA-L" }; }
         g_hrlConn = true; g_radioHzB = 0; rigSetStatus(L"Connecté"); int fails = 0, tick = 0; std::string lastMode;
         while (g_hrlRun && g_rigWant && gen == g_rigGen) {

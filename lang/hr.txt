@@ -765,3 +765,98 @@ S-mètre : constante de temps de retombée	S-metar: vremenska konstanta pada
 Fenêtre	Prozor
 Respect des proportions (sinon l'affichage est masqué)	Zadrži omjere (inače je prikaz skriven)
 Couleurs	Boje
+Réinitialiser ce mode : filtre, 4 filtres rapides, AGC (valeurs par défaut)	Vrati ovaj način: filtar, 4 brza filtra, AGC (zadane vrijednosti)
+Remettre les valeurs par défaut du mode %s (bande passante, 4 filtres rapides, vitesses de l'AGC, seuil) ?	Vratiti zadane vrijednosti načina %s (širina pojasa, 4 brza filtra, brzine AGC-a, prag)?
+Autres moyens de piloter le poste (comme SDRLink)	Drugi načini upravljanja primopredajnikom (kao SDRLink)
+HamRadioLink : réglages ci-dessus. Autre interface : « Connecter » remplace HamRadioLink.	HamRadioLink: postavke iznad. Drugo sučelje: „Poveži“ zamjenjuje HamRadioLink.
+Interface	Sučelje
+Marque	Proizvođač
+Port COM (CAT direct) ou rigctld lancé par le logiciel	COM priključak (izravni CAT) ili rigctld koji pokreće program
+Port COM	COM priključak
+Vitesse	Brzina
+bauds	bauda
+Bits d'arrêt (1 ou 2)	Stop bitovi (1 ili 2)
+Adresse CI-V (Icom / Xiegu, hexadécimal)	CI-V adresa (Icom / Xiegu, heksadecimalno)
+RTS actif (FTdx10, FT-2000 : nécessaire)	RTS aktivan (FTdx10, FT-2000: potrebno)
+DTR actif	DTR aktivan
+OmniRig : numéro du poste (1 ou 2)	OmniRig: broj primopredajnika (1 ili 2)
+TCI : adresse	TCI: adresa
+TCI : port	TCI: port
+Ham Radio Deluxe : adresse	Ham Radio Deluxe: adresa
+Ham Radio Deluxe : port	Ham Radio Deluxe: port
+Ham Radio Deluxe : détection de l'émission	Ham Radio Deluxe: otkrivanje odašiljanja
+Boutons MOX/TX/PTT	Tipke MOX/TX/PTT
+Boutons MOX/VOX/TX/PTT	Tipke MOX/VOX/TX/PTT
+Hamlib : adresse de rigctld	Hamlib: adresa rigctld-a
+Hamlib : port de rigctld	Hamlib: port rigctld-a
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: sam pokreni rigctld (primopredajnik, COM priključak i brzina iznad)
+Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (prazno = automatski)
+Connexion	Veza
+État : 	Stanje: 
+Connecter	Poveži
+Choisissez une interface autre que HamRadioLink (HamRadioLink se règle plus haut).	Odaberite sučelje koje nije HamRadioLink (HamRadioLink se postavlja iznad).
+Déconnecter	Prekini vezu
+Connexion automatique au démarrage	Automatsko povezivanje pri pokretanju
+Couleurs de l'interface	Boje sučelja
+Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Odaberite element, zatim „Odaberi boju…“: paleta od 64 boje ili unos Crvena / Zelena / Plava (0 do 255).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Boja se mijenja svugdje gdje se koristi. Boje vodopada postavljaju se paletama (kartica Prikaz).
+Élément	Element
+Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Trenutna boja: C %d, Z %d, P %d   (zadano: C %d, Z %d, P %d)
+Choisir la couleur…	Odaberi boju…
+Remettre cette couleur par défaut	Vrati zadanu vrijednost ove boje
+Remettre toutes les couleurs par défaut	Vrati zadane vrijednosti svih boja
+Mise à jour du logiciel (GitHub)	Ažuriranje programa (GitHub)
+Version installée : 	Instalirana verzija: 
+Rechercher et installer la mise à jour…	Potraži i instaliraj ažuriranje…
+Mettre à jour automatiquement au démarrage	Automatski ažuriraj pri pokretanju
+Une barre de progression s'affiche, puis le logiciel se relance tout seul.	Prikazuje se traka napretka, zatim se program sam ponovno pokreće.
+Réglages, mémoires et calibrations sont conservés ; la version précédente est gardée (ColibrinanoLink-prev.exe).	Postavke, memorije i kalibracije se čuvaju; prethodna verzija se zadržava (ColibrinanoLink-prev.exe).
+Aucune donnée personnelle n'est envoyée : seule la dernière version publiée est consultée.	Ne šalju se nikakvi osobni podaci: provjerava se samo posljednja objavljena verzija.
+Fond (noir, ombres des textes)	Pozadina (crna, sjene tekstova)
+Texte et graduations (blanc)	Tekst i podjele ljestvice (bijela)
+Fond des spectres	Pozadina spektara
+Grille des spectres	Mreža spektara
+Jaune (bande passante, repères)	Žuta (širina pojasa, oznake)
+Jaune de survol (VFO A)	Žuta pri prelasku mišem (VFO A)
+Curseur de syntonisation (rouge)	Kursor ugađanja (crvena)
+Rouge vif (graduations, REC)	Jarko crvena (podjele ljestvice, REC)
+Orange (valeurs, dBm)	Narančasta (vrijednosti, dBm)
+Orange clair (échelle audio)	Svijetlo narančasta (audio ljestvica)
+Vert (heure, spectre audio)	Zelena (vrijeme, audio spektar)
+Chiffres de la fréquence	Znamenke frekvencije
+Fond des chiffres de la fréquence	Pozadina znamenki frekvencije
+Bouton : fond	Tipka: pozadina
+Bouton : bord	Tipka: rub
+Bouton : texte	Tipka: tekst
+Bouton : survol	Tipka: prelazak mišem
+Bouton actif : fond (vert)	Aktivna tipka: pozadina (zelena)
+Bouton actif : bord	Aktivna tipka: rub
+Bouton actif : survol	Aktivna tipka: prelazak mišem
+Boutons de gauche : fond	Lijeve tipke: pozadina
+Boutons de gauche : bord	Lijeve tipke: rub
+Boutons de gauche : texte	Lijeve tipke: tekst
+Boutons de gauche : survol	Lijeve tipke: prelazak mišem
+Start / SDR-Device actif : fond	Start / SDR-Device aktivan: pozadina
+Start / SDR-Device actif : bord	Start / SDR-Device aktivan: rub
+Boutons de mode : fond	Tipke načina: pozadina
+Boutons de mode actifs : fond	Aktivne tipke načina: pozadina
+Boutons de mode : texte	Tipke načina: tekst
+Carrés RMS / SQ : fond	Kvadrati RMS / SQ: pozadina
+Carrés RMS / SQ : bord	Kvadrati RMS / SQ: rub
+Carrés RMS / SQ : texte	Kvadrati RMS / SQ: tekst
+Cadran : arc vert	Brojčanik: zeleni luk
+Cadran : arc rouge	Brojčanik: crveni luk
+Cadran : aiguille de squelch	Brojčanik: kazaljka squelcha
+Curseurs : piste	Klizači: staza
+Curseurs : bouton	Klizači: ručica
+Listes déroulantes : fond	Padajući popisi: pozadina
+Listes déroulantes : bord	Padajući popisi: rub
+HamRadioLink (réglages ci-dessus)	HamRadioLink (postavke iznad)
+Port COM (CAT direct)	COM priključak (izravni CAT)
+Non connecté	Nije povezano
+Connexion…	Povezivanje…
+Connecté	Povezano
+Le poste ne répond plus (reconnexion…)	Primopredajnik više ne odgovara (ponovno povezivanje…)
+Échec : 	Greška: 
+Poste ne répond pas : 	Primopredajnik ne odgovara: 
+(nouvel essai…)	(novi pokušaj…)
