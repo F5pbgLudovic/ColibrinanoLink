@@ -856,3 +856,8 @@ Le poste ne répond plus (reconnexion…)	Radiostacja już nie odpowiada (ponown
 Échec : 	Błąd: 
 Poste ne répond pas : 	Radiostacja nie odpowiada: 
 (nouvel essai…)	(ponowna próba…)
+, trous audio : %llu (marge +%d)	, przerwy w dźwięku: %llu (zapas +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, maks. seria IQ %.0f ms, zapas %.0f %%
+Poste (%s) : %lld Hz %s	Radio (%s): %lld Hz %s
+Poste (%s) : %s	Radio (%s): %s
+ (PTT distant, micro %.0f ko)	 (zdalny PTT, mikrofon %.0f KB)

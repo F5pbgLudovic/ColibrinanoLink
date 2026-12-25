@@ -862,3 +862,8 @@ Le poste ne répond plus (reconnexion…)	Radijo stotis nebeatsako (jungiamasi i
 Échec : 	Nepavyko: 
 Poste ne répond pas : 	Radijo stotis neatsako: 
 (nouvel essai…)	(bandoma dar kartą…)
+, trous audio : %llu (marge +%d)	, garso spragos: %llu (atsarga +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, didžiausias IQ pliūpsnis %.0f ms, atsarga %.0f %%
+Poste (%s) : %lld Hz %s	Radijas (%s): %lld Hz %s
+Poste (%s) : %s	Radijas (%s): %s
+ (PTT distant, micro %.0f ko)	 (nuotolinis PTT, mikrofonas %.0f KB)

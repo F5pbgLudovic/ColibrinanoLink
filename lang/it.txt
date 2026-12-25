@@ -852,3 +852,8 @@ Le poste ne répond plus (reconnexion…)	Il ricetrasmettitore non risponde più
 Échec : 	Errore: 
 Poste ne répond pas : 	Il ricetrasmettitore non risponde: 
 (nouvel essai…)	(nuovo tentativo…)
+, trous audio : %llu (marge +%d)	, buchi audio: %llu (margine +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, raffica IQ max %.0f ms, margine %.0f %%
+Poste (%s) : %lld Hz %s	Ricetrasmettitore (%s): %lld Hz %s
+Poste (%s) : %s	Ricetrasmettitore (%s): %s
+ (PTT distant, micro %.0f ko)	 (PTT remoto, microfono %.0f KB)

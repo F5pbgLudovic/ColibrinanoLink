@@ -852,3 +852,8 @@ Le poste ne répond plus (reconnexion…)	El equipo ya no responde (reconectando
 Échec : 	Error: 
 Poste ne répond pas : 	El equipo no responde: 
 (nouvel essai…)	(reintentando…)
+, trous audio : %llu (marge +%d)	, huecos de audio: %llu (margen +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, ráfaga IQ máx. %.0f ms, margen %.0f %%
+Poste (%s) : %lld Hz %s	Equipo (%s): %lld Hz %s
+Poste (%s) : %s	Equipo (%s): %s
+ (PTT distant, micro %.0f ko)	 (PTT remoto, micro %.0f KB)

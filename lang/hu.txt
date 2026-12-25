@@ -861,3 +861,8 @@ Le poste ne répond plus (reconnexion…)	A rádió már nem válaszol (újracsa
 Échec : 	Hiba: 
 Poste ne répond pas : 	A rádió nem válaszol: 
 (nouvel essai…)	(újrapróbálkozás…)
+, trous audio : %llu (marge +%d)	, hangkimaradások: %llu (tartalék +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, max. IQ-löket %.0f ms, tartalék %.0f %%
+Poste (%s) : %lld Hz %s	Adóvevő (%s): %lld Hz %s
+Poste (%s) : %s	Adóvevő (%s): %s
+ (PTT distant, micro %.0f ko)	 (távoli PTT, mikrofon %.0f kB)

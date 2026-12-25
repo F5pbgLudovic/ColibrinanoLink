@@ -853,3 +853,8 @@ Le poste ne répond plus (reconnexion…)	O transceptor não responde mais (reco
 Échec : 	Falha: 
 Poste ne répond pas : 	O transceptor não responde: 
 (nouvel essai…)	(nova tentativa…)
+, trous audio : %llu (marge +%d)	, falhas de áudio: %llu (margem +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, rajada IQ máx. %.0f ms, margem %.0f %%
+Poste (%s) : %lld Hz %s	Rádio (%s): %lld Hz %s
+Poste (%s) : %s	Rádio (%s): %s
+ (PTT distant, micro %.0f ko)	 (PTT remoto, microfone %.0f KB)

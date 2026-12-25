@@ -852,3 +852,8 @@ Le poste ne répond plus (reconnexion…)	De transceiver reageert niet meer (opn
 Échec : 	Mislukt: 
 Poste ne répond pas : 	Transceiver reageert niet: 
 (nouvel essai…)	(nieuwe poging…)
+, trous audio : %llu (marge +%d)	, audiogaten: %llu (marge +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, max. IQ-burst %.0f ms, marge %.0f %%
+Poste (%s) : %lld Hz %s	Transceiver (%s): %lld Hz %s
+Poste (%s) : %s	Transceiver (%s): %s
+ (PTT distant, micro %.0f ko)	 (PTT op afstand, microfoon %.0f KB)

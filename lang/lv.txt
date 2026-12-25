@@ -861,3 +861,8 @@ Le poste ne répond plus (reconnexion…)	Raidītājs vairs neatbild (atkārtota
 Échec : 	Kļūda: 
 Poste ne répond pas : 	Raidītājs neatbild: 
 (nouvel essai…)	(atkārtots mēģinājums…)
+, trous audio : %llu (marge +%d)	, skaņas pārtraukumi: %llu (rezerve +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, maks. IQ uzliesmojums %.0f ms, rezerve %.0f %%
+Poste (%s) : %lld Hz %s	Radiostacija (%s): %lld Hz %s
+Poste (%s) : %s	Radiostacija (%s): %s
+ (PTT distant, micro %.0f ko)	 (attālais PTT, mikrofons %.0f KB)

@@ -856,3 +856,8 @@ Le poste ne répond plus (reconnexion…)	Ο πομποδέκτης δεν απ�
 Échec : 	Αποτυχία: 
 Poste ne répond pas : 	Ο πομποδέκτης δεν αποκρίνεται: 
 (nouvel essai…)	(νέα προσπάθεια…)
+, trous audio : %llu (marge +%d)	, κενά ήχου: %llu (περιθώριο +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, μέγ. ριπή IQ %.0f ms, περιθώριο %.0f %%
+Poste (%s) : %lld Hz %s	Πομποδέκτης (%s): %lld Hz %s
+Poste (%s) : %s	Πομποδέκτης (%s): %s
+ (PTT distant, micro %.0f ko)	 (απομακρυσμένο PTT, μικρόφωνο %.0f KB)

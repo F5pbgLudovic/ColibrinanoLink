@@ -860,3 +860,8 @@ Le poste ne répond plus (reconnexion…)	Primopredajnik više ne odgovara (pono
 Échec : 	Greška: 
 Poste ne répond pas : 	Primopredajnik ne odgovara: 
 (nouvel essai…)	(novi pokušaj…)
+, trous audio : %llu (marge +%d)	, prekidi zvuka: %llu (rezerva +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, najveći nalet IQ %.0f ms, rezerva %.0f %%
+Poste (%s) : %lld Hz %s	Radio (%s): %lld Hz %s
+Poste (%s) : %s	Radio (%s): %s
+ (PTT distant, micro %.0f ko)	 (udaljeni PTT, mikrofon %.0f kB)

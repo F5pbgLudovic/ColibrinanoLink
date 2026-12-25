@@ -853,3 +853,8 @@ Le poste ne répond plus (reconnexion…)	Stația nu mai răspunde (reconectare�
 Échec : 	Eșec: 
 Poste ne répond pas : 	Stația nu răspunde: 
 (nouvel essai…)	(nouă încercare…)
+, trous audio : %llu (marge +%d)	, goluri audio: %llu (marjă +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, rafală IQ max. %.0f ms, marjă %.0f %%
+Poste (%s) : %lld Hz %s	Stație (%s): %lld Hz %s
+Poste (%s) : %s	Stație (%s): %s
+ (PTT distant, micro %.0f ko)	 (PTT la distanță, microfon %.0f KB)

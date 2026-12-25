@@ -845,3 +845,8 @@ Le poste ne répond plus (reconnexion…)	The transceiver no longer responds (re
 Échec : 	Failed: 
 Poste ne répond pas : 	Transceiver not responding: 
 (nouvel essai…)	(retrying…)
+, trous audio : %llu (marge +%d)	, audio gaps: %llu (margin +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, max IQ burst %.0f ms, margin %.0f %%
+Poste (%s) : %lld Hz %s	Transceiver (%s): %lld Hz %s
+Poste (%s) : %s	Transceiver (%s): %s
+ (PTT distant, micro %.0f ko)	 (remote PTT, mic %.0f KB)

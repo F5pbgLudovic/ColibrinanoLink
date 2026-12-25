@@ -542,7 +542,7 @@ static void cliTick() {
 }
 static std::wstring remTitle() {
     if (g_source == 4) return L"  |  " + trw(L"Distant") + L" : " + (g_cliConn ? widen(g_cliHost) : trw(L"non connecté"));
-    if (g_srvOn) return L"  |  " + trw(L"Serveur") + L" : " + (g_srvSession ? remGetTxt(g_srvPeer) : trw(L"en attente")) + (g_srvPttRemote ? W(L" (PTT distant, micro %.0f ko)", g_srvMicBytes.load() / 1024.0) : L"");
+    if (g_srvOn) return L"  |  " + trw(L"Serveur") + L" : " + (g_srvSession ? remGetTxt(g_srvPeer) : trw(L"en attente")) + (g_srvPttRemote ? W(trw(L" (PTT distant, micro %.0f ko)").c_str(), g_srvMicBytes.load() / 1024.0) : L"");
     return L"";
 }
 static void remSrvToggle(); static void essSet(bool on, int ex, int ey);

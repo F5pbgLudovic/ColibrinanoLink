@@ -852,3 +852,8 @@ Le poste ne répond plus (reconnexion…)	Das Funkgerät antwortet nicht mehr (N
 Échec : 	Fehler: 
 Poste ne répond pas : 	Funkgerät antwortet nicht: 
 (nouvel essai…)	(neuer Versuch…)
+, trous audio : %llu (marge +%d)	, Audiolücken: %llu (Reserve +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, max. IQ-Burst %.0f ms, Reserve %.0f %%
+Poste (%s) : %lld Hz %s	Transceiver (%s): %lld Hz %s
+Poste (%s) : %s	Transceiver (%s): %s
+ (PTT distant, micro %.0f ko)	 (Fern-PTT, Mikro %.0f KB)

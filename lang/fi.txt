@@ -857,3 +857,8 @@ Le poste ne répond plus (reconnexion…)	Radio ei enää vastaa (yhdistetään 
 Échec : 	Epäonnistui: 
 Poste ne répond pas : 	Radio ei vastaa: 
 (nouvel essai…)	(yritetään uudelleen…)
+, trous audio : %llu (marge +%d)	, äänikatkoja: %llu (marginaali +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, suurin IQ-purske %.0f ms, marginaali %.0f %%
+Poste (%s) : %lld Hz %s	Radio (%s): %lld Hz %s
+Poste (%s) : %s	Radio (%s): %s
+ (PTT distant, micro %.0f ko)	 (etä-PTT, mikrofoni %.0f kt)

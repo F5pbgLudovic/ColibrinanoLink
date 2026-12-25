@@ -851,3 +851,8 @@ Le poste ne répond plus (reconnexion…)	Radioen svarer ikke længere (genforbi
 Échec : 	Fejl: 
 Poste ne répond pas : 	Radioen svarer ikke: 
 (nouvel essai…)	(prøver igen…)
+, trous audio : %llu (marge +%d)	, lydhuller: %llu (margen +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, maks. IQ-burst %.0f ms, margen %.0f %%
+Poste (%s) : %lld Hz %s	Transceiver (%s): %lld Hz %s
+Poste (%s) : %s	Transceiver (%s): %s
+ (PTT distant, micro %.0f ko)	 (fjern-PTT, mikrofon %.0f KB)

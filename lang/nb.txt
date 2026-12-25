@@ -858,3 +858,8 @@ Le poste ne répond plus (reconnexion…)	Riggen svarer ikke lenger (kobler til 
 Échec : 	Feil: 
 Poste ne répond pas : 	Riggen svarer ikke: 
 (nouvel essai…)	(prøver igjen…)
+, trous audio : %llu (marge +%d)	, lydhull: %llu (margin +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, maks. IQ-støt %.0f ms, margin %.0f %%
+Poste (%s) : %lld Hz %s	Radio (%s): %lld Hz %s
+Poste (%s) : %s	Radio (%s): %s
+ (PTT distant, micro %.0f ko)	 (fjern-PTT, mikrofon %.0f KB)

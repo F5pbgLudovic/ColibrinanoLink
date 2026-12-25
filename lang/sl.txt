@@ -862,3 +862,8 @@ Le poste ne répond plus (reconnexion…)	Postaja se ne odziva več (ponovno pov
 Échec : 	Napaka: 
 Poste ne répond pas : 	Postaja se ne odziva: 
 (nouvel essai…)	(nov poskus…)
+, trous audio : %llu (marge +%d)	, izpadi zvoka: %llu (rezerva +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, največji izbruh IQ %.0f ms, rezerva %.0f %%
+Poste (%s) : %lld Hz %s	Postaja (%s): %lld Hz %s
+Poste (%s) : %s	Postaja (%s): %s
+ (PTT distant, micro %.0f ko)	 (oddaljeni PTT, mikrofon %.0f kB)

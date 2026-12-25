@@ -861,3 +861,8 @@ Le poste ne répond plus (reconnexion…)	Raadio ei vasta enam (uuesti ühendami
 Échec : 	Nurjus: 
 Poste ne répond pas : 	Raadio ei vasta: 
 (nouvel essai…)	(uus katse…)
+, trous audio : %llu (marge +%d)	, helikatkestused: %llu (varu +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, suurim IQ-purse %.0f ms, varu %.0f %%
+Poste (%s) : %lld Hz %s	Transiiver (%s): %lld Hz %s
+Poste (%s) : %s	Transiiver (%s): %s
+ (PTT distant, micro %.0f ko)	 (kaug-PTT, mikrofon %.0f kB)

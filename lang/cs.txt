@@ -857,3 +857,8 @@ Le poste ne répond plus (reconnexion…)	Transceiver již neodpovídá (opětov
 Échec : 	Chyba: 
 Poste ne répond pas : 	Transceiver neodpovídá: 
 (nouvel essai…)	(nový pokus…)
+, trous audio : %llu (marge +%d)	, výpadky zvuku: %llu (rezerva +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, max. dávka IQ %.0f ms, rezerva %.0f %%
+Poste (%s) : %lld Hz %s	Transceiver (%s): %lld Hz %s
+Poste (%s) : %s	Transceiver (%s): %s
+ (PTT distant, micro %.0f ko)	 (vzdálené PTT, mikrofon %.0f kB)

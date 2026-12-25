@@ -856,3 +856,8 @@ Le poste ne répond plus (reconnexion…)	Радиостанцията вече 
 Échec : 	Грешка: 
 Poste ne répond pas : 	Радиостанцията не отговаря: 
 (nouvel essai…)	(нов опит…)
+, trous audio : %llu (marge +%d)	, прекъсвания на звука: %llu (резерв +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, макс. IQ пакет %.0f ms, резерв %.0f %%
+Poste (%s) : %lld Hz %s	Трансивър (%s): %lld Hz %s
+Poste (%s) : %s	Трансивър (%s): %s
+ (PTT distant, micro %.0f ko)	 (дистанционен PTT, микрофон %.0f KB)

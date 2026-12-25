@@ -852,3 +852,8 @@ Le poste ne répond plus (reconnexion…)	Riggen svarar inte längre (återanslu
 Échec : 	Misslyckades: 
 Poste ne répond pas : 	Riggen svarar inte: 
 (nouvel essai…)	(försöker igen…)
+, trous audio : %llu (marge +%d)	, ljudavbrott: %llu (marginal +%d)
+, rafale IQ max %.0f ms, marge %.0f %%	, max IQ-skur %.0f ms, marginal %.0f %%
+Poste (%s) : %lld Hz %s	Transceiver (%s): %lld Hz %s
+Poste (%s) : %s	Transceiver (%s): %s
+ (PTT distant, micro %.0f ko)	 (fjärr-PTT, mikrofon %.0f KB)
