@@ -17,7 +17,14 @@ static inline BOOL AppendMenuTr(HMENU m, UINT fl, UINT_PTR id, LPCWSTR t) {
     if (t && !(fl & (MF_BITMAP | MF_OWNERDRAW | MF_SEPARATOR))) { std::wstring s = trw(t); return AppendMenuW(m, fl, id, s.c_str()); }
     return AppendMenuW(m, fl, id, t);
 }
-static inline int MessageBoxTr(HWND h, LPCWSTR t, LPCWSTR c, UINT fl) { std::wstring a = trw(t ? t : L""), b = trw(c ? c : L""); return MessageBoxW(h, a.c_str(), b.c_str(), fl); }
+HWND formTop(HWND def);   // derniere fenetre de reglages ouverte, sinon def
+// 1.67 : tous les messages s ouvrent devant. Message de la fenetre principale alors qu une fenetre de reglages est ouverte : c est celle-ci qui le porte (elle pouvait le recouvrir) ; la fenetre principale reste bloquee pendant la question, comme avant
+static inline int MessageBoxTr(HWND h, LPCWSTR t, LPCWSTR c, UINT fl) {
+    std::wstring a = trw(t ? t : L""), b = trw(c ? c : L""); HWND ow = h;
+    if (h && !GetWindow(h, GW_OWNER) && GetWindowThreadProcessId(h, nullptr) == GetCurrentThreadId()) ow = formTop(h);
+    const bool block = ow != h && IsWindowEnabled(h); if (block) EnableWindow(h, FALSE);
+    int r = MessageBoxW(ow, a.c_str(), b.c_str(), fl | MB_SETFOREGROUND); if (block) EnableWindow(h, TRUE); return r;
+}
 #define CreateWindowExW CreateWindowExTr
 #define AppendMenuW AppendMenuTr
 #define MessageBoxW MessageBoxTr
@@ -62,6 +69,7 @@ static inline RECT monWork(HWND p) { MONITORINFO mi = { sizeof mi }; GetMonitorI
 void auditKeypadList(); void auditWindow(HWND h, const std::wstring& title); extern std::wstring g_formAuditDir; extern int g_formStartTab; extern bool g_formAtOn; extern int g_formAtX, g_formAtY;
 bool formAnyOpen();   // 1.54 : une fenetre de reglages est ouverte
 void formCancelAll();   // 1.54 : ferme (Annuler) toutes les fenetres de reglages ouvertes
+void helpWindow(HWND parent, const wchar_t* text, const wchar_t* title);   // 1.67 : texte long, fenetre a ascenseur non bloquante
 HWND formTop(HWND def);   // fenetre de reglages ouverte en dernier (parent a donner a une fenetre ouverte depuis un bouton d'une fenetre)
 extern std::function<void(HWND)> g_formHelp;   // bouton « Aide » en bas a gauche de la prochaine fenetre (appele avec la fenetre)
 extern bool g_formModeless;   // vrai pour la prochaine fenetre : ne bloque pas la fenetre principale

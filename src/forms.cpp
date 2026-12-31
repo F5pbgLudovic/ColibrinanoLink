@@ -56,6 +56,37 @@ void formCancelAll() { for (HWND w : g_formStack) if (IsWindow(w)) PostMessageW(
 static std::map<HWND, std::wstring> g_formTitle;   // titre de chaque fenetre ouverte : la meme fenetre ne s ouvre pas deux fois
 static bool formOwnerFor(HWND& parent) { for (HWND w : g_formStack) if (w == parent) return true; if (!g_formStack.empty()) { parent = g_formStack.back(); return true; } return false; }
 enum { ID_OK = 1, ID_CANCEL = 2, ID_HELP = 3, ID_EXTRA = 10, ID_BASE = 100, ID_SIDE = 3000, ID_TABC = 5000 };
+// 1.67 : texte long (aide) dans une fenetre a ascenseur, redimensionnable et non bloquante. L ancien message Windows depassait l ecran : fin du texte et bouton OK invisibles
+static std::map<std::wstring, HWND> g_helpWnds; static WNDPROC g_helpEditOld = nullptr; enum { ID_HTEXT = 10 };
+static LRESULT CALLBACK HelpEditProc(HWND h, UINT m, WPARAM w, LPARAM l) {   // Echap ou Entree : fermer
+    if (m == WM_KEYDOWN && (w == VK_ESCAPE || w == VK_RETURN)) { PostMessageW(GetParent(h), WM_CLOSE, 0, 0); return 0; }
+    return CallWindowProcW(g_helpEditOld, h, m, w, l);
+}
+static LRESULT CALLBACK HelpProc(HWND h, UINT m, WPARAM w, LPARAM l) {
+    switch (m) {
+    case WM_SIZE: { RECT r; GetClientRect(h, &r); MoveWindow(GetDlgItem(h, ID_HTEXT), 10, 10, r.right - 20, r.bottom - 60, TRUE); MoveWindow(GetDlgItem(h, ID_OK), r.right - 110, r.bottom - 40, 100, 30, TRUE); return 0; }
+    case WM_GETMINMAXINFO: ((MINMAXINFO*)l)->ptMinTrackSize = { 420, 300 }; return 0;
+    case WM_CTLCOLORSTATIC: SetBkColor((HDC)w, GetSysColor(COLOR_WINDOW)); SetTextColor((HDC)w, GetSysColor(COLOR_WINDOWTEXT)); return (LRESULT)GetSysColorBrush(COLOR_WINDOW);   // texte en lecture seule : fond blanc
+    case WM_SETFOCUS: SetFocus(GetDlgItem(h, ID_HTEXT)); return 0;   // molette et fleches sans cliquer
+    case WM_COMMAND: if (LOWORD(w) == ID_OK) { DestroyWindow(h); return 0; } break;
+    case WM_DESTROY: for (auto it = g_helpWnds.begin(); it != g_helpWnds.end(); ++it) if (it->second == h) { g_helpWnds.erase(it); break; } return 0;
+    }
+    return DefWindowProcW(h, m, w, l);
+}
+void helpWindow(HWND parent, const wchar_t* text, const wchar_t* title) {
+    auto old = g_helpWnds.find(title); if (old != g_helpWnds.end()) { SetForegroundWindow(old->second); return; }   // deja ouverte : elle revient devant
+    HINSTANCE hi = GetModuleHandleW(nullptr); static bool reg = false;
+    if (!reg) { WNDCLASSW wc = {}; wc.lpfnWndProc = HelpProc; wc.hInstance = hi; wc.lpszClassName = L"CLHelp"; wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1); wc.hCursor = LoadCursor(nullptr, IDC_ARROW); wc.hIcon = LoadIconW(hi, MAKEINTRESOURCEW(1)); RegisterClassW(&wc); reg = true; }
+    std::wstring t; for (const wchar_t* c = text; *c; c++) { if (*c != L'\n') { t += *c; continue; } t += L"\r\n"; if (c[1] == 0x2022 && c > text && c[-1] != L'\n') t += L"\r\n"; }   // une ligne vide entre les sujets
+    MONITORINFO mi = { sizeof mi }; GetMonitorInfoW(MonitorFromWindow(parent, MONITOR_DEFAULTTONEAREST), &mi); const RECT& wa = mi.rcWork;
+    const int W = std::min<int>(980, wa.right - wa.left - 40), H = std::min<int>(780, wa.bottom - wa.top - 40);
+    HWND h = CreateWindowExW(0, L"CLHelp", title, WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME, (wa.left + wa.right - W) / 2, (wa.top + wa.bottom - H) / 2, W, H, parent, nullptr, hi, nullptr); if (!h) return;
+    HWND e = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", nullptr, WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_MULTILINE | ES_READONLY, 0, 0, 10, 10, h, (HMENU)(INT_PTR)ID_HTEXT, hi, nullptr);
+    HWND b = CreateWindowExW(0, L"BUTTON", L"OK", WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 0, 10, 10, h, (HMENU)(INT_PTR)ID_OK, hi, nullptr);
+    SendMessageW(e, WM_SETFONT, (WPARAM)uiFont(), TRUE); SendMessageW(b, WM_SETFONT, (WPARAM)uiFont(), TRUE); SendMessageW(e, EM_SETMARGINS, EC_LEFTMARGIN | EC_RIGHTMARGIN, MAKELPARAM(10, 10));
+    g_helpEditOld = (WNDPROC)SetWindowLongPtrW(e, GWLP_WNDPROC, (LONG_PTR)HelpEditProc); SetWindowTextW(e, t.c_str());
+    g_helpWnds[title] = h; RECT r; GetClientRect(h, &r); SendMessageW(h, WM_SIZE, 0, MAKELPARAM(r.right, r.bottom)); ShowWindow(h, SW_SHOW); SetForegroundWindow(h); SetFocus(e);
+}
 std::wstring g_formAuditDir;   // essai : si defini (COLIBRI_FORMAUDIT), chaque fenetre de reglages est photographiee (une image par onglet), controlee (texte coupe ?) puis fermee
 static void auditShot(HWND h, const std::wstring& file) {
     RECT r; GetWindowRect(h, &r); int w = r.right - r.left, hh = r.bottom - r.top; HDC sd = GetDC(nullptr); HDC md = CreateCompatibleDC(sd);
