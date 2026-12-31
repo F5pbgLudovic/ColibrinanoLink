@@ -9,7 +9,7 @@
   - *WFM* : voile de la bande passante écrit directement dans l'image (`blendFast`) ; dessin 67 % -> 21 % d'un coeur, image identique au pixel près.
   - *Tous les messages* passent par `MessageBoxTr` (forms.h) : premier plan, portés par la fenêtre de réglages ouverte, fenêtre principale bloquée pendant la question.
   - *Aide « ? » et aide IMD3* : `helpWindow` (forms.cpp), fenêtre à ascenseur non bloquante. L'ancien message faisait 1388 px de haut : fin du texte et bouton OK hors de l'écran.
-- **Retour attendu** : le testeur doit confirmer sur son PC (WFM + messages). S'il reste un défaut : lui demander le diagnostic exporté en WFM, sa cadence d'affichage et la taille de son écran ; ici, le reproduire avec `COLIBRI_SLOWPAINT=60`.
+- **Retour attendu** : le testeur doit confirmer sur son PC (WFM + messages). Passage automatique 1.66 -> 1.67 essayé en vrai le 2026-12-31 : bon (16 s). S'il reste un défaut : lui demander le diagnostic exporté en WFM, sa cadence d'affichage et la taille de son écran ; ici, le reproduire avec `essai.ps1 -Coeur 3 -Charge` (PC deux fois plus lent, fenêtre agrandie, WFM : 1.66 publiée = spectres presque arrêtés, 1.67 = 21 images/s) ou `COLIBRI_SLOWPAINT=60`.
 - **Jamais vérifié en vrai** : gain auto sans à-coup sur une vraie ColibriNANO (1.64 ; effacement 1,2 s dans `Receiver::process`, à ajuster à l'oreille) ; « Poste (…) » du titre avec un vrai poste (1.66) ; bandes larges en mode FI (1.63).
 
 ## 2. Règles
