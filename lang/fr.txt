@@ -1,0 +1,70 @@
+SDR-Device	Récepteur
+Soundcard	Carte son
+Start	Démarrer
+Stop	Arrêter
+FreqMgr	Bandes
+AGC Thresh.	Seuil AGC
+Mute	Muet
+Mute PTT	Muet PTT
+USER	Perso
+Waterfall	Cascade
+Spectrum	Spectre
+Avg	Moy.
+Speed	Vitesse
+ATT / Preamp	ATT / Préampli
+audio libéré (Mute)	audio libéré (Muet)
+SDR-Device : cadence IQ, ATT / Preamp…	Récepteur : cadence IQ, ATT / Préampli…
+Gestionnaire de bandes (FreqMgr)…	Gestionnaire de bandes…
+SDR-Device : clé ColibriNANO	Récepteur : clé ColibriNANO
+Soundcard : sortie audio	Carte son : sortie audio
+disponible en essai (Options > SDR-Device > Source de réception)	disponible en essai (Récepteur > Source de réception)
+Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copiée dans Options > « Mémoires de fréquences… » (et non dans Bandes).
+Démarrez la réception (Start) avant la mesure.	Démarrez la réception (bouton Démarrer) avant la mesure.
+Démarrez la réception (Start) avant le test.	Démarrez la réception (bouton Démarrer) avant le test.
+Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.	Démarrez la réception (bouton Démarrer) avec un signal stable lu sur le S-mètre du poste.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que Récepteur > Source de réception > « ColibrinanoLink distant ».
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	adresse du KiwiSDR non renseignée (Récepteur > Source de réception)
+Start / SDR-Device actif : fond	Démarrer / Récepteur actif : fond
+Start / SDR-Device actif : bord	Démarrer / Récepteur actif : bord
+CAG manuel (curseur AGC Thresh.)	CAG manuel (curseur Seuil AGC)
+Signal/Noise de l'AGC Auto	Rapport signal/bruit de l'AGC Auto
+Pas de serveur TCI sur %s (poignee de main refusee)	Pas de serveur TCI sur %s (poignée de main refusée)
+Connexion HRD fermee	Connexion HRD fermée
+Connexion HRD fermee ou sans reponse	Connexion HRD fermée ou sans réponse
+Reponse HRD invalide	Réponse HRD invalide
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld").	Pas de rigctld sur %s (lancez rigctld, ou cochez « Hamlib : lancer rigctld moi-même »).
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld"). rigctld : %s	Pas de rigctld sur %s (lancez rigctld, ou cochez « Hamlib : lancer rigctld moi-même »). rigctld : %s
+Connexion rigctld fermee ou sans reponse	Connexion rigctld fermée ou sans réponse
+Connexion rigctld fermee	Connexion rigctld fermée
+OmniRig n'est pas installe (OmniRig.OmniRigX introuvable).	OmniRig n'est pas installé (OmniRig.OmniRigX introuvable).
+Impossible de lancer OmniRig (verifiez qu'il est bien installe).	Impossible de lancer OmniRig (vérifiez qu'il est bien installé).
+OmniRig : acces au poste Rig%s impossible.	OmniRig : accès au poste Rig%s impossible.
+Port COM occupe par un autre programme	Port COM occupé par un autre programme
+Reglage du port COM impossible (vitesse ?)	Réglage du port COM impossible (vitesse ?)
+image tronquee	image tronquée
+somme de controle absente	somme de contrôle absente
+somme de controle fausse	somme de contrôle fausse
+telechargement impossible (pas de connexion ?)	téléchargement impossible (pas de connexion ?)
+fichier recu invalide : %s	fichier reçu invalide : %s
+le fichier du depot n'est plus celui qui a ete verifie (empreinte differente) : copiez SDDC_FX3.img a la main	le fichier du dépôt n'est plus celui qui a été vérifié (empreinte différente) : copiez SDDC_FX3.img à la main
+ecriture impossible dans le dossier de donnees	écriture impossible dans le dossier de données
+ecriture incomplete	écriture incomplète
+ecriture en memoire de la carte refusee (adresse %s, erreur %s)	écriture en mémoire de la carte refusée (adresse %s, erreur %s)
+verification du firmware charge : difference	vérification du firmware chargé : différence
+RX888 : firmware sans reponse, carte remise a zero	RX888 : firmware sans réponse, carte remise à zéro
+sdrplay_api.dll incomplete (fonctions manquantes)	sdrplay_api.dll incomplète (fonctions manquantes)
+sdrplay_api_Open : %s (service SDRplay absent ou arrete : service sdrplay_api)	sdrplay_api_Open : %s (service SDRplay absent ou arrêté : service sdrplay_api)
+parametres absents	paramètres absents
+aucun SDRplay libre (utilise par un autre logiciel ?)	aucun SDRplay libre (utilisé par un autre logiciel ?)
+aucun SDRplay detecte (branche ? pilote installe ?)	aucun SDRplay détecté (branché ? pilote installé ?)
+debit invalide	débit invalide
+sdrplay_api_Init (fs %s Hz, decimation %s, bande %s kHz) : %s	sdrplay_api_Init (fs %s Hz, décimation %s, bande %s kHz) : %s
+device not found%s	périphérique introuvable%s
+enumerator%s	liste des périphériques audio indisponible%s
+activate refused%s	activation refusée%s
+mix format%s	format audio illisible%s
+initialize refused%s	initialisation refusée%s
+capture service%s	service de capture indisponible%s
+start refused%s	démarrage refusé%s
+not enough samples captured	pas assez d'échantillons reçus
+La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Démarrer.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.

@@ -13,7 +13,7 @@ Blanc	Alb
 Accord verrouillé (Maj+T pour déverrouiller)	Acord blocat (Shift+T pentru deblocare)
 Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Acord blocat pe stație: activați „Control” pentru a acorda stația de aici
 Arrêtée	Oprit
-Erreur clé : 	Eroare cheie SDR : 
+Erreur clé : 	Eroare stick SDR: 
 Erreur audio : 	Eroare audio : 
 Erreur démarrage : 	Eroare la pornire : 
 En marche	În funcțiune
@@ -46,7 +46,7 @@ Fort (1 s)	Puternică (1 s)
 Très fort (2 s)	Foarte puternică (2 s)
 TX — son coupé	TX — sunet oprit
 AGC moy.	AGC med.
-audio libéré (Mute)	audio eliberat (Mute)
+audio libéré (Mute)	audio eliberat (Mut)
 audio %s %.1f ms, latence ≈ %.0f ms	audio %s %.1f ms, latență ≈ %.0f ms
 partagé	partajat
  (FI)	 (IF)
@@ -140,8 +140,8 @@ HamRadioLink (fréquence et mode du poste)	HamRadioLink (frecvența și modul st
 Se connecter à HamRadioLink pour suivre le poste	Conectare la HamRadioLink pentru a urmări stația
 Piloter le poste (envoyer fréquence et mode)	Controlează stația (trimite frecvența și modul)
 Adresse du serveur	Adresa serverului
-Clé	Cheie SDR
-SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device : rată IQ, ATT / Preamp…
+Clé	Stick SDR
+SDR-Device : cadence IQ, ATT / Preamp…	Receptor: rată IQ, ATT / Preamp…
 Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Calibrare (IF, decalaje, oglindă, realiniere)… (închide această fereastră)
 La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Calibrarea se modifică doar aici (sau în Opțiuni > Calibrare).
 Gain de réception par bande (spectre, S-mètre et son)	Câștig de recepție pe bandă (spectru, S-metru și sunet)
@@ -164,10 +164,10 @@ Récepteurs SDR connus et état de prise en charge…	Receptoare SDR cunoscute �
 Mémoires	Memorii
 Fréquences et bandes	Frecvențe și benzi
 Mémoires de fréquences…	Memorii de frecvențe…
-Gestionnaire de bandes (FreqMgr)…	Manager de benzi (FreqMgr)…
+Gestionnaire de bandes (FreqMgr)…	Manager de benzi (Benzi)…
 Réglages ColibrinanoLink	Setări ColibrinanoLink
 Calibration de la ColibriNANO	Calibrarea ColibriNANO
-La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Cheia SDR este pe ieșirea IF a stației (afișaj = frecvența stației)
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Stick-ul este pe ieșirea IF a stației (afișaj = frecvența stației)
 Fréquence FI	Frecvență IF
 Décalage global	Decalaj global
 Décalages par mode (Hz) :	Decalaje pe mod (Hz) :
@@ -179,10 +179,10 @@ Inverser le signe des décalages de mode	Inversează semnul decalajelor de mod
 Miroir du spectre RF en général (inversion de spectre)	Oglindirea spectrului RF în general (inversarea spectrului)
 Miroir seulement à partir d'une fréquence :	Oglindire doar de la o anumită frecvență :
 … fréquence limite	… frecvența limită
-Horloge du convertisseur de la clé	Ceasul convertorului cheii
+Horloge du convertisseur de la clé	Ceasul convertorului stick-ului
 Niveau correspondant à S9	Nivelul corespunzător S9
 Valeurs d'origine et alignement	Valori inițiale și aliniere
-Réinit : valeurs d'origine de cette clé	Reset : valorile inițiale ale acestei chei
+Réinit : valeurs d'origine de cette clé	Resetare: valorile inițiale ale acestui stick
 Réalignement automatique (tous les modes, commande le poste)	Realiniere automată (toate modurile, comandă stația)
 Réalignement rapide (mode en cours seulement)	Realiniere rapidă (doar modul curent)
 Calibration	Calibrare
@@ -193,15 +193,15 @@ Bord haut	Margine înaltă
 Largeur totale du filtre	Lățimea totală a filtrului
 Ordre du filtre (4 à 16)	Ordinul filtrului (4 la 16)
 Bande passante et AGC	Bandă de trecere și AGC
-ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — recepție ColibriNANO cu latență mică\n\n• Clic în waterfall sau în spectru : acord. Rotița : acord (Shift = ×10, Ctrl = zoom).\n• Trageți liniile galbene ale spectrului : banda de trecere. Clic dreapta + tragere : zoom. Clic mijloc : anulează decalajul.\n• Cifrele frecvenței : clic sus = +, clic jos = −, sau rotița.\n• Fără scurtături de tastatură : totul se comandă cu mouse-ul.\n• SDR-Device : rată IQ și ATT/Preamp (−31,5 la +6 dB, mod Auto). Opțiuni > Calibrare : setările cheii (singurul loc).\n• IF radio : cheia este pe ieșirea IF a stației ; HamRadioLink urmărește frecvența și modul stației (Control : le trimite și pe ele).\n• REC : înregistrează audio în MP3 în Documents\\ColibrinanoLink. Închiderea în timpul unui REC întreabă dacă se salvează QSO-ul.\n\nToate setările se fac pe ecran și sunt memorate automat.
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — recepție ColibriNANO cu latență mică\n\n• Clic în waterfall sau în spectru : acord. Rotița : acord (Shift = ×10, Ctrl = zoom).\n• Trageți liniile galbene ale spectrului : banda de trecere. Clic dreapta + tragere : zoom. Clic mijloc : anulează decalajul.\n• Cifrele frecvenței : clic sus = +, clic jos = −, sau rotița.\n• Fără scurtături de tastatură : totul se comandă cu mouse-ul.\n• Receptor : rată IQ și ATT/Preamp (−31,5 la +6 dB, mod Auto). Opțiuni > Calibrare : setările cheii (singurul loc).\n• IF radio : cheia este pe ieșirea IF a stației ; HamRadioLink urmărește frecvența și modul stației (Control : le trimite și pe ele).\n• REC : înregistrează audio în MP3 în Documents\\ColibrinanoLink. Închiderea în timpul unui REC întreabă dacă se salvează QSO-ul.\n\nToate setările se fac pe ecran și sunt memorate automat.
 Aide	Ajutor
 +6 dB (préampli)	+6 dB (preamp)
-SDR-Device : clé ColibriNANO	SDR-Device : cheie ColibriNANO
+SDR-Device : clé ColibriNANO	Receptor: stick ColibriNANO
 Cadence d'échantillonnage IQ	Rata de eșantionare IQ
 Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto : atenuarea urmărește nivelul convertorului (saturație = mai multă atenuare)
-Valeur actuelle de la clé : 	Valoarea curentă a cheii : 
+Valeur actuelle de la clé : 	Valoarea curentă a stick-ului: 
 Autres récepteurs SDR : liste et état de prise en charge…	Alte receptoare SDR : listă și starea suportului…
-Soundcard : sortie audio	Soundcard : ieșire audio
+Soundcard : sortie audio	Placă de sunet: ieșire audio
 Réglages…  (onglets)	Setări…  (file)
 Calibration…	Calibrare…
 Maintien des crêtes (Peak hold)	Menținerea vârfurilor (Peak hold)
@@ -223,7 +223,7 @@ PTT : émission	PTT : emisie
  (délai de sécurité, clic droit sur PTT pour le changer)	 (timp de siguranță, clic dreapta pe PTT pentru a-l schimba)
 Délai de sécurité TX (bouton PTT)	Timp de siguranță TX (butonul PTT)
 Délai de sécurité TX : 	Timp de siguranță TX : 
-Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Lățime personalizată : trageți liniile galbene ale spectrului sau Opțiuni > Setări > Recepție
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Lățime personalizată: trageți liniile galbene ale spectrului sau Opțiuni > Setări > Recepție
 Filtre 	Filtru 
 Latence mini : mode exclusif activé (bloque les autres sons)	Latență min. : mod exclusiv activat (blochează celelalte sunete)
 Latence mini désactivée : mode partagé	Latență min. dezactivată : mod partajat
@@ -264,7 +264,6 @@ Tout supprimer	Șterge tot
 Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Frecvență invalidă : introduceți o valoare în kHz, de ex. 7074 sau 14074.5
 Mémorisée dans les mémoires de fréquences.	Memorat în memoriile de frecvențe.
 Mem — 20 dernières fréquences	Mem — ultimele 20 de frecvențe
-Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Listă goală : „Store” sau înregistrarea automată o alimentează.
 Double-clic : rappeler la fréquence et le mode.	Dublu clic : apelează frecvența și modul.
 Mémoriser	Memorează
 Fréquence (kHz)	Frecvență (kHz)
@@ -316,9 +315,9 @@ aucun peripherique FTDI	niciun dispozitiv FTDI
 la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	ColibriNANO este deja deschis de alt program (ExpertSDR3, HDSDR...)
 ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO negăsit (verificați cablul USB)
 ouverture de la ColibriNANO impossible	deschiderea ColibriNANO este imposibilă
-clé non ouverte	cheia nu este deschisă
+clé non ouverte	stick-ul nu este deschis
 débit invalide	rată de eșantionare invalidă
-échec d'envoi des commandes à la clé	trimiterea comenzilor către cheie a eșuat
+échec d'envoi des commandes à la clé	trimiterea comenzilor către stick a eșuat
 WASAPI : énumérateur indisponible	WASAPI : enumerator indisponibil
 aucune sortie audio par défaut	nicio ieșire audio implicită
 sortie audio inaccessible	ieșire audio inaccesibilă
@@ -406,7 +405,7 @@ RTL-SDR non ouvert	RTL-SDR nedeschis
 RTL-SDR : cadence refusee	RTL-SDR: viteză refuzată
 RTL-SDR : frequence refusee	RTL-SDR: frecvență refuzată
 cadence non realisable	viteză nerealizabilă
-disponible en essai (Options > SDR-Device > Source de réception)	disponibil ca test (Opțiuni > SDR-Device > Sursă de recepție)
+disponible en essai (Options > SDR-Device > Source de réception)	disponibil ca test (Receptor > Sursă de recepție)
 Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Firmware-ul SDDC_FX3.img (MIT) trebuie plasat lângă program sau descărcat cu acordul dvs. Testat cu un RX888 mk2; de validat cu o antenă.
 8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 biți, 2,4 MS/s, USB 0BDA:2832 sau 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
 24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24 la 1766 MHz (R820T). Folosește rtlsdr.dll pe 32 de biți + libusb-1.0.dll (osmocom), încărcate la execuție, nefurnizate (GPL).
@@ -424,8 +423,8 @@ mode du poste non suivi	modul stației nu este urmărit
 Largeur personnalisée créée : ajustez-la en glissant les traits jaunes du spectre	Lățime personalizată creată: reglați-o trăgând liniile galbene din spectru
 FM large (WFM) : bande 180 kHz, audio 15 kHz, désaccentuation 50 µs (réception à 192 kHz ou plus conseillée) ; un clic sur FM revient à la FM étroite	FM larg (WFM): bandă 180 kHz, audio 15 kHz, deaccentuare 50 µs (se recomandă 192 kHz sau mai mult); un clic pe FM revine la FM îngust
 FM étroite	FM îngust
-Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	Oversampling ColibriNANO (test): acordarea cheii până la 500 MHz
-Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: acord direct (modul FI oprit în timpul sesiunii), zone Nyquist peste 61,44 MHz: sensibilitate redusă, aliasing dacă antena nu este filtrată (se recomandă un filtru trece-bandă extern). Opriți Sync pentru a asculta în afara gamei stației. Debifat = cheia funcționează ca înainte.
+Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	Oversampling ColibriNANO (test): acordarea stick-ului până la 500 MHz
+Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: acord direct (modul IF oprit în timpul sesiunii), zone Nyquist peste 61,44 MHz: sensibilitate redusă, aliasing dacă antena nu este filtrată (se recomandă un filtru trece-bandă extern). Opriți Sync pentru a asculta în afara gamei stației. Debifat = stick-ul funcționează ca înainte.
 SDRplay RSP (essai, nécessite le pilote officiel « SDRplay API » 3.14 ou 3.15)	SDRplay RSP (test, necesită driverul oficial «SDRplay API» 3.14 sau 3.15)
 SDRplay : gain par la CAG de l'API	SDRplay: câștig prin AGC-ul API-ului
 SDRplay : échanger USB et LSB (à cocher si l'USB s'entend en LSB)	SDRplay: inversează USB și LSB (bifați dacă USB se aude ca LSB)
@@ -450,76 +449,76 @@ Inverser le fonctionnement de la molette de la souris	Inversează funcționarea 
 Mode large bande RX888 (spectre complet de la carte)	Mod bandă largă RX888 (spectrul complet al plăcii)
 RX888 : mode large bande (spectre complet du convertisseur)	RX888: mod bandă largă (spectrul complet al convertorului)
 RX888 : mode large bande coupé	RX888: mod bandă largă oprit
-Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Mod bandă largă: activ imediat ce sursa de recepție este RX888 (Opțiuni > Setări > Cheie)
-Charge du processeur RX888…	RX888 CPU load…
-Charge du processeur (RX888)	CPU load (RX888)
-Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Key)
-Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economy (61.44 MHz clock below 28 MHz and on VHF/UHF)
-Adaptative (selon la charge visée)	Adaptive (according to the target load)
-Charge visée du cœur de réception (%)	Target load of the receiving core (%)
-Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptive: when the load exceeds this value, the clock drops to 61.44 MHz, then the wide-band waterfall is refreshed less often; 100 % = real-time limit
-Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Current load: %.0f %%   converter clock: %.2f MHz   wide-band waterfall: 1 frame out of %d
-Charge RX888	RX888 load
-Copier vers Mémoires	Copy to Memories
-Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copied to Options > "Frequency memories..." (not to FreqMgr).
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Mod bandă largă: activ imediat ce sursa de recepție este RX888 (Opțiuni > Setări > Stick SDR)
+Charge du processeur RX888…	Încărcare procesor RX888…
+Charge du processeur (RX888)	Încărcare procesor (RX888)
+Pleine charge (horloge choisie dans Réglages > Clé)	Încărcare maximă (ceasul ales în Setări > Stick SDR)
+Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economic (ceas de 61,44 MHz sub 28 MHz și în VHF/UHF)
+Adaptative (selon la charge visée)	Adaptiv (în funcție de încărcarea țintă)
+Charge visée du cœur de réception (%)	Încărcarea țintă a nucleului de recepție (%)
+Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptiv: dacă încărcarea depășește această valoare, ceasul trece la 61,44 MHz, apoi waterfall-ul de bandă largă este reîmprospătat mai rar; 100 % = limita de timp real
+Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Încărcare curentă: %.0f %%   ceasul convertorului: %.2f MHz   waterfall de bandă largă: 1 cadru din %d
+Charge RX888	Încărcare RX888
+Copier vers Mémoires	Copiază în Memorii
+Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copiată în Opțiuni > „Memorii de frecvențe…” (nu în „Benzi”).
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni le gain, ni la taille de la FFT.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency, the gain or the FFT size.
-Type de signal	Signal type
-Signal à bande (BLU, voix)	Band signal (SSB, voice)
-Deux tons	Two tones
-Fréquence mini (kHz)	Minimum frequency (kHz)
-Fréquence maxi (kHz)	Maximum frequency (kHz)
-Lancer la mesure	Start measurement
-Arrêter la mesure	Stop measurement
-Mesure de l'IMD3	IMD3 measurement
-Mesure arrêtée.	Measurement stopped.
-ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	WARNING: converter close to saturation (%.1f dBFS), add attenuation (Gain).
-Zone hors de la bande reçue.	Zone outside the received band.
+Type de signal	Tip de semnal
+Signal à bande (BLU, voix)	Semnal de bandă (SSB, voce)
+Deux tons	Două tonuri
+Fréquence mini (kHz)	Frecvență minimă (kHz)
+Fréquence maxi (kHz)	Frecvență maximă (kHz)
+Lancer la mesure	Pornește măsurarea
+Arrêter la mesure	Oprește măsurarea
+Mesure de l'IMD3	Măsurarea IMD3
+Mesure arrêtée.	Măsurare oprită.
+ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	ATENȚIE: convertorul este aproape de saturație (%.1f dBFS), adăugați atenuare (Gain).
+Zone hors de la bande reçue.	Zonă în afara benzii recepționate.
 Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible).	The two tones were not found at the given frequencies (level too low).
-mieux que -%.1f dB	better than -%.1f dB
-Tons : %.1f et %.1f dB (pleine échelle)	Tones: %.1f and %.1f dB (full scale)
-IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 low (%.3f kHz): %ls    IM3 high (%.3f kHz): %ls
-IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (worst side)
-Tons déséquilibrés de plus de 3 dB.	Tones unbalanced by more than 3 dB.
-Pics voisins hors de ± %.0f Hz ignorés.	Neighbouring peaks outside ± %.0f Hz are ignored.
-Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signal too weak or absent (less than 15 dB above the noise floor).
--%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signal too steady, neighbours not separated)
-Signal crête : %.1f dB (pleine échelle)	Peak signal: %.1f dB (full scale)
-IM3 bas : %ls    IM3 haut : %ls	IM3 low: %ls    IM3 high: %ls
+mieux que -%.1f dB	mai bun decât -%.1f dB
+Tons : %.1f et %.1f dB (pleine échelle)	Tonuri: %.1f și %.1f dB (scală completă)
+IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 inferior (%.3f kHz): %ls    IM3 superior (%.3f kHz): %ls
+IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (partea cea mai defavorabilă)
+Tons déséquilibrés de plus de 3 dB.	Tonuri dezechilibrate cu mai mult de 3 dB.
+Pics voisins hors de ± %.0f Hz ignorés.	Vârfurile vecine din afara ± %.0f Hz sunt ignorate.
+Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Semnal prea slab sau absent (la mai puțin de 15 dB peste zgomotul de fond).
+-%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (semnal prea constant, semnalele vecine nu au fost separate)
+Signal crête : %.1f dB (pleine échelle)	Vârful semnalului: %.1f dB (scală completă)
+IM3 bas : %ls    IM3 haut : %ls	IM3 inferior: %ls    IM3 superior: %ls
 Brut, voisins inclus : -%.1f / -%.1f dB   Confiance : %.2f / %.2f	Raw, neighbours included: -%.1f / -%.1f dB   Confidence: %.2f / %.2f
-Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Mostly linear broadening (filter, phase noise): not pure IMD3.
-Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Measurement cancelled: a setting was changed during the test (frequency, FFT size, gain or stop).
+Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Lărgire mai degrabă liniară (filtru, zgomot de fază): nu este IMD3 pur.
+Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Măsurare anulată: o setare a fost modificată în timpul testului (frecvență, dimensiune FFT, câștig sau oprire).
 Mesure en cours : %.0f s (maximum 50 s)…	Measuring: %.0f s (maximum 50 s)…
-Mesure terminée en %.0f s (résultat stabilisé).	Measurement finished in %.0f s (result stabilised).
+Mesure terminée en %.0f s (résultat stabilisé).	Măsurare terminată în %.0f s (rezultat stabilizat).
 Mesure terminée en %.0f s (durée maximale atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration reached, less reliable result).
-Démarrez la réception (Start) avant la mesure.	Start reception (Start) before measuring.
+Démarrez la réception (Start) avant la mesure.	Porniți recepția (Pornire) înainte de măsurare.
 Désactivez le bouton Auto du gain : la mesure exige un gain fixe.	Turn off the gain Auto button: the measurement needs a fixed gain.
-Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Spacing too small for the spectrum resolution (%.1f Hz per bin): increase the FFT size.
-Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	The signal and its IM3 zones must fit in the received band.
+Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Distanță prea mică pentru rezoluția spectrului (%.1f Hz pe punct): măriți dimensiunea FFT.
+Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	Semnalul și zonele sale IM3 trebuie să încapă în banda recepționată.
 Mesure en cours…	Measuring…
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Gain d'origine rétabli.	Original gain restored.
-Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Setting the gain: %+.1f dB (peak %.1f dBFS)…
-Réglage du gain…	Setting the gain…
-Un réglage automatique du gain est en cours : attendez sa fin.	An automatic gain adjustment is in progress: wait for it to finish.
+Gain d'origine rétabli.	Câștigul inițial a fost restabilit.
+Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Reglarea câștigului: %+.1f dB (vârf %.1f dBFS)…
+Réglage du gain…	Reglarea câștigului…
+Un réglage automatique du gain est en cours : attendez sa fin.	Un reglaj automat al câștigului este în curs: așteptați să se termine.
 Mesure arrêtée (résultat partiel).	Measurement stopped (partial result).
 Mesure en cours : %.0f s (maximum 50 s, arrêt anticipé si le résultat est stable)…	Measuring: %.0f s (maximum 50 s, stops early when the result is stable)…
-Sortir	Close
-Brut, voisins inclus : -%.1f / -%.1f dB	Raw, neighbours included: -%.1f / -%.1f dB
-Confiance : %.2f / %.2f (%ls)	Confidence: %.2f / %.2f (%ls)
-non évaluable (signal trop constant)	not assessable (signal too steady)
-bonne	good
-moyenne	fair
-faible	low
+Sortir	Închide
+Brut, voisins inclus : -%.1f / -%.1f dB	Brut, cu semnalele vecine: -%.1f / -%.1f dB
+Confiance : %.2f / %.2f (%ls)	Încredere: %.2f / %.2f (%ls)
+non évaluable (signal trop constant)	neevaluabilă (semnal prea constant)
+bonne	bună
+moyenne	medie
+faible	scăzută
 nulle : borne seulement	none: bound only
-non mesurable précisément	cannot be measured precisely
+non mesurable précisément	nu se poate măsura precis
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le résultat actuel)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the current result)…
-Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration of 5 min reached, less reliable result).
-Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement, do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Mesure en cours	Measuring
-Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained during the measurement (at %.0f s).
-Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
-Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
-Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Măsurare terminată în %.0f s (durata maximă de 5 min atinsă, rezultat mai puțin sigur).
+Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	Măsurarea IMD3 pe semnalul recepționat (spectrul afișat). Indicați frecvențele minimă și maximă ale semnalului. Semnal de bandă: marginile benzii. Două tonuri: frecvența fiecărui ton. În timpul măsurării, nu schimbați nici frecvența, nici dimensiunea FFT. Câștigul este reglat automat (Auto al câștigului este oprit) și restabilit la sfârșit.
+Mesure en cours	Măsurare în curs
+Meilleur résultat obtenu pendant la mesure (à %.0f s).	Cel mai bun rezultat obținut în timpul măsurării (la %.0f s).
+Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Convertor aproape de saturație: câștig redus la %+.1f dB, măsurarea reia de la început.
+Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Măsurare în curs: %.0f s (se oprește singură când rezultatul este stabil și fiabil; „Oprește” păstrează cel mai bun rezultat)…
+Mesure arrêtée (meilleur résultat conservé).	Măsurare oprită (cel mai bun rezultat păstrat).
 CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
 Mem : 	Mem.: 
 HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
@@ -540,11 +539,11 @@ Ton 1	Ton 1
 Ton 2	Ton 2
 Niveau de chaque ton	Nivelul fiecărui ton
 Durée maximale d'émission	Durata maximă de emisie
-Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Cheia SDR în banda de bază: pe frecvența emițătorului, fără decalaj IF (restabilit după test)
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Stick-ul în banda de bază: pe frecvența emițătorului, fără decalaj IF (restabilit după test)
 Mesure	Măsurare
 Générer le deux tons	Generează cele două tonuri
 Arrêter le deux tons	Oprește cele două tonuri
-Démarrez la réception (Start) avant le test.	Porniți recepția (Start) înainte de test.
+Démarrez la réception (Start) avant le test.	Porniți recepția (Pornire) înainte de test.
 Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Alegeți ieșirea audio conectată la intrarea stației (USB, linie sau microfon).
 Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Tonuri incorecte: tonul 1 de cel puțin 50 Hz, tonul 2 mai mare cu cel puțin 200 Hz, cel mult 5000 Hz.
 PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink trebuie să fie conectat cu „Controlează stația” activ. Altfel alegeți VOX.
@@ -560,9 +559,9 @@ PTT demandé, attente de l'émission du poste…	PTT cerut, se așteaptă emisia
 ● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● EMISIE două tonuri %.0f + %.0f Hz (%s), oprire automată în %d s
 PTT	PTT
 VOX	VOX
-Mesure du signal reçu, clé en bande de base.	Măsurarea semnalului recepționat, cheia SDR în banda de bază.
+Mesure du signal reçu, clé en bande de base.	Măsurarea semnalului recepționat, stick-ul în banda de bază.
 Pas d'émission.	Nicio emisie.
-Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Cheia SDR în banda de bază (fără decalaj IF), restabilit la sfârșitul testului.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Stick-ul în banda de bază (fără decalaj IF), restabilit la sfârșitul testului.
 Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Semnalul cu două tonuri generat necesită modul USB sau LSB (schimbați modul stației sau al recepției).
 Sortie audio vers le poste : 	Ieșire audio spre stație: 
 Bande latérale émise	Banda laterală emisă
@@ -588,7 +587,7 @@ Sortie audio vers le poste (micro distant)	Ieșire audio spre stație (microfon 
 (même sortie que le Test Émission de l'IMD3)	(aceeași ieșire ca la Test emisie IMD3)
 Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Adresa (adresele) IP a acestui PC de introdus pe celălalt aparat: 
 Serveur arrêté	Server oprit
-Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Rețea locală: pe celălalt PC, alegeți sursa „ColibrinanoLink la distanță” (SDR-Device > Sursă de recepție) cu adresa IP a acestui PC și aceeași parolă. La prima pornire, Windows cere să permiteți ColibrinanoLink în firewall: acceptați pentru rețelele private.
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Rețea locală: pe celălalt PC, alegeți sursa „ColibrinanoLink la distanță” (Receptor > Sursă de recepție) cu adresa IP a acestui PC și aceeași parolă. La prima pornire, Windows cere să permiteți ColibrinanoLink în firewall: acceptați pentru rețelele private.
 Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	PTT la distanță trece prin HamRadioLink („Control” activ); este eliberat dacă legătura tace timp de 1 s. Microfonul la distanță este redat pe ieșirea audio aleasă mai sus (intrarea audio USB a stației).
 Un mot de passe est obligatoire pour activer le serveur.	Este necesară o parolă pentru a activa serverul.
 Serveur distant désactivé	Server la distanță dezactivat
@@ -634,11 +633,11 @@ Choix Serveur distant / Client…	Alegere Server la distanță / Client…
 Choix Serveur distant / Client	Alegere Server la distanță / Client
 Client (ce PC affiche un ColibrinanoLink distant)	Client (acest PC afișează un ColibrinanoLink la distanță)
 Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Activare client: acest PC afișează și comandă ColibrinanoLink-ul altui PC (serverul)
-Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Microfonul, debitul sunetului și imaginile pe secundă ale clientului: SDR-Device > Sursă de recepție. Debifarea „Activare client” reia receptorul local folosit înainte.
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Microfonul, debitul sunetului și imaginile pe secundă ale clientului: Receptor > Sursă de recepție. Debifarea „Activare client” reia receptorul local folosit înainte.
 Indiquez l'adresse du PC serveur pour activer le client.	Indicați adresa PC-ului server pentru a activa clientul.
 Client activé : affichage du ColibrinanoLink distant	Client activat: afișarea ColibrinanoLink-ului la distanță
 Client désactivé : retour au récepteur local	Client dezactivat: revenire la receptorul local
-Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Rețea locală: pe celălalt PC, bifați „Activare client” în aceeași fereastră (sau SDR-Device > Sursă de recepție > „ColibrinanoLink la distanță”) cu adresa IP a acestui PC și aceeași parolă. La prima pornire, Windows cere să permiteți ColibrinanoLink în firewall: acceptați pentru rețelele private.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Rețea locală: pe celălalt PC, bifați „Activare client” în aceeași fereastră (sau Receptor > Sursă de recepție > „ColibrinanoLink la distanță”) cu adresa IP a acestui PC și aceeași parolă. La prima pornire, Windows cere să permiteți ColibrinanoLink în firewall: acceptați pentru rețelele private.
 Rechercher les adresses IP du réseau local	Caută adresele IP din rețeaua locală
 port %d ouvert : serveur ColibrinanoLink probable	port %d deschis: probabil server ColibrinanoLink
 ce PC	acest PC
@@ -661,7 +660,7 @@ Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC
 VMware (carte réseau virtuelle)	VMware (placă de rețea virtuală)
 Hyper-V (carte réseau virtuelle)	Hyper-V (placă de rețea virtuală)
 Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Client activat: acest PC afișează ColibrinanoLink-ul la distanță, receptorul nu se schimbă aici. Pentru a reveni la un receptor local, debifați „Activare client” în Opțiuni > Alegere Server la distanță / Client.
-Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Debifarea „Activare client” reia receptorul local folosit înainte. Aceeași setare ca SDR-Device > Sursă de recepție > „ColibrinanoLink la distanță”.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Debifarea „Activare client” reia receptorul local folosit înainte. Aceeași setare ca Receptor > Sursă de recepție > „ColibrinanoLink la distanță”.
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	ColibrinanoLink la distanță (ecran la distanță): alegerea acestei surse deschide Opțiuni > Alegere Server la distanță / Client (adresa serverului, parolă, microfon, sunet), unde se reglează tot clientul.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Rețea locală: pe celălalt PC, bifați „Activare client” în aceeași fereastră cu adresa IP a acestui PC și aceeași parolă. La prima pornire, Windows cere să permiteți ColibrinanoLink în firewall: acceptați pentru rețelele private.
 Violet	Violet
@@ -675,7 +674,7 @@ KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1 în modul 3 can
 KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2 în modul 3 canale largi (rx3: IQ 20,25 kHz)
 pas de réponse de 	niciun răspuns de la 
 adresse introuvable : 	adresă negăsită: 
-adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	adresa KiwiSDR necompletată (SDR-Device > Sursă de recepție)
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	adresa KiwiSDR necompletată (Receptor > Sursă de recepție)
 KiwiSDR hors service (page d'état : offline)	KiwiSDR scos din funcțiune (pagina de stare: offline)
 KiwiSDR complet (	KiwiSDR plin (
 réessayer plus tard ou choisir un autre KiwiSDR	reîncercați mai târziu sau alegeți alt KiwiSDR
@@ -717,7 +716,7 @@ Vitesses de l'AGC	Vitezele AGC
 Choix vitesse en fonction du mode	Alegerea vitezei după mod
 Lissage du seuil de l'AGC Auto	Netezirea pragului AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows nu vede RX888. La pornirea PC-ului, conexiunea sa USB eșuează uneori (deconectarea și reconectarea cablului o readuce).\n\nColibrinanoLink poate relansa în schimb detectarea USB. Windows va cere permisiunea de administrator.\n\nRelansez detectarea USB acum?\n\nPentru a evita acest defect: dezactivați „pornirea rapidă” Windows (Opțiuni de alimentare) sau conectați RX888 la alt port USB 3.
-La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 tot nu este vizibil: cipul său USB rămâne blocat până când alimentarea este întreruptă. Deconectați și reconectați cablul USB, apoi faceți clic pe Start.\n\nPentru a evita acest defect, la alegere:\n• dezactivați „pornirea rapidă” Windows (Panou de control > Opțiuni de alimentare > Alegeți ce fac butoanele de alimentare);\n• activați ErP în BIOS (alimentarea USB este oprită când PC-ul este oprit);\n• conectați RX888 la un hub USB 3.0 alimentat, cu întrerupător.\n\nPentru o singură oprire completă: opriți PC-ul ținând apăsată tasta Shift.
+La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 tot nu este vizibil: cipul său USB rămâne blocat până când i se întrerupe alimentarea. Deconectați și reconectați cablul USB, apoi faceți clic pe Pornire.\n\nPentru a evita acest defect, la alegere:\n• dezactivați „pornirea rapidă” din Windows (Panou de control > Opțiuni de alimentare > Alegeți ce fac butoanele de alimentare);\n• activați ErP în BIOS (alimentarea USB este întreruptă când PC-ul este oprit);\n• conectați RX888 la un hub USB 3.0 alimentat, cu întrerupător.\n\nPentru o singură oprire completă: opriți PC-ul ținând apăsată tasta Shift.
 Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Volum automat: nivelul de ascultare rămâne constant (clic dreapta: nivel țintă și reactivitate)
 Volume manuel	Volum manual
 Volume utilisé	Volum folosit
@@ -829,8 +828,8 @@ Boutons de gauche : fond	Butoanele din stânga: fundal
 Boutons de gauche : bord	Butoanele din stânga: contur
 Boutons de gauche : texte	Butoanele din stânga: text
 Boutons de gauche : survol	Butoanele din stânga: survolare
-Start / SDR-Device actif : fond	Start / SDR-Device activ: fundal
-Start / SDR-Device actif : bord	Start / SDR-Device activ: contur
+Start / SDR-Device actif : fond	Pornire / Receptor activ: fundal
+Start / SDR-Device actif : bord	Pornire / Receptor activ: contur
 Boutons de mode : fond	Butoane de mod: fundal
 Boutons de mode actifs : fond	Butoane de mod active: fundal
 Boutons de mode : texte	Butoane de mod: text
@@ -858,3 +857,165 @@ Poste ne répond pas : 	Stația nu răspunde:
 Poste (%s) : %lld Hz %s	Stație (%s): %lld Hz %s
 Poste (%s) : %s	Stație (%s): %s
  (PTT distant, micro %.0f ko)	 (PTT la distanță, microfon %.0f KB)
+SDR-Device	Receptor
+Soundcard	Placă de sunet
+Start	Pornire
+Stop	Oprire
+FreqMgr	Benzi
+AGC Thresh.	Prag AGC
+Mute	Mut
+Mute PTT	Mut PTT
+USER	Propriu
+Spectrum	Spectru
+Avg	Medie
+Speed	Viteză
+L'entrée audio « %s » n'a pas répondu en 15 secondes (périphérique ou câble audio virtuel bloqué). L'essai est abandonné.	Intrarea audio „%s” nu a răspuns în 15 secunde (dispozitiv sau cablu audio virtual blocat). Testul este abandonat.
+Liste vide : « Mémoriser » ou l'enregistrement automatique l'alimentent.	Listă goală: o completează „Memorează” sau memorarea automată.
+Fin	Sfârșit
+Clé / récepteur absent ou arrêté (pas de réception) : la télécommande du poste reste active	Stick / receptor absent sau oprit (fără recepție): controlul de la distanță al stației rămâne activ
+, débit IQ mesuré : %.0f Hz	, rată IQ măsurată: %.0f Hz
+SANS RÉCEPTION	FĂRĂ RECEPȚIE
+Clé / récepteur absent ou arrêté (la télécommande du poste reste active)	Stick / receptor absent sau oprit (controlul de la distanță al stației rămâne activ)
+Durée %02d:%02d:%02d   Taille %.2f Mo   Libre %.2f Go	Durată %02d:%02d:%02d   Mărime %.2f MB   Liber %.2f GB
+écart %+.1f Hz → %+.1f Hz (%d porteuses) ; %s = %.1f.	abatere %+.1f Hz → %+.1f Hz (%d purtătoare); %s = %.1f.
+\n\nLe réglage s'est arrêté avant la bande %s.\nReprendre à cette bande ?	\n\nReglajul s-a oprit înainte de banda %s.\nReluați de la această bandă?
+Le réglage précédent s'est arrêté avant la bande %s.\n\nOui = reprendre à cette bande\nNon = recommencer depuis 160 m\nAnnuler = ne rien faire	Reglajul anterior s-a oprit înainte de banda %s.\n\nDa = reia de la această bandă\nNu = reîncepe de la 160 m\nAnulare = nu face nimic
+Bande %s : accordez d'abord l'émetteur-récepteur (boîte de couplage, antenne) sur cette bande.\n\nCliquez sur OK seulement quand l'accord est terminé ; le bruit sera alors mesuré (6 s). Le programme n'émet jamais.	Banda %s: acordați mai întâi stația (transmatch, antenă) pe această bandă.\n\nFaceți clic pe OK numai după ce acordul este terminat; apoi va fi măsurat zgomotul (6 s). Programul nu emite niciodată.
+Bande %s : le poste est placé sur %.3f MHz.\n\nAccordez maintenant l'émetteur-récepteur sur cette bande (boîte de couplage, antenne) AVANT de cliquer sur Oui. C'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande (une fois l'accord terminé)\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Banda %s: stația este pusă pe %.3f MHz.\n\nAcordați acum stația pe această bandă (transmatch, antenă) ÎNAINTE de a face clic pe Da. Trebuie să o faceți dumneavoastră, programul nu emite niciodată.\n\nDa = măsoară zgomotul acestei benzi (după terminarea acordului)\nNu = sari peste această bandă\nAnulare = oprește și readu stația ca înainte
+Gain de la bande %s réglé à %+.1f dB.	Câștigul benzii %s reglat la %+.1f dB.
+Mise à jour de ColibrinanoLink	Actualizare ColibrinanoLink
+Téléchargement de la version %s…	Se descarcă versiunea %s…
+Installation puis relance du logiciel…	Instalare, apoi repornirea programului…
+La mise à jour n'a pas pu être téléchargée ou installée. Le logiciel reste inchangé.	Actualizarea nu a putut fi descărcată sau instalată. Programul rămâne neschimbat.
+Arrêtez l'émission et l'enregistrement avant de mettre à jour.	Opriți emisia și înregistrarea înainte de actualizare.
+Impossible de joindre GitHub (connexion Internet ?).	GitHub nu poate fi accesat (conexiune la Internet?).
+Le logiciel est à jour (version %s).	Programul este la zi (versiunea %s).
+La version %s est disponible (vous avez la %s).\n\nInstaller maintenant ? Le logiciel va se relancer ; vos réglages sont conservés.	Versiunea %s este disponibilă (aveți %s).\n\nInstalați acum? Programul va reporni; setările dumneavoastră se păstrează.
+Rouge	Roșu
+Vert	Verde
+Bleu	Albast.
+Couleur RVB (0 à 255) :	Culoare RGB (0–255):
+Par défaut	Implicit
+Nouvelle	Nouă
+Actuelle	Curentă
+Étalonnage du S-mètre (par rapport au poste)	Calibrarea S-metrului (față de stație)
+Signal stable : lisez le S-mètre du poste, entrez la valeur, cliquez Étalonner.	Semnal stabil: citiți S-metrul stației, introduceți valoarea, apăsați „Calibrează acum”.
+S-mètre du poste : S (0 à 9)	S-metrul stației: S (de la 0 la 9)
+… plus dB au-dessus de S9	… plus dB peste S9
+Étalonner maintenant (mesure du signal reçu)	Calibrează acum (măsoară semnalul recepționat)
+Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.	Porniți recepția (Pornire) cu un semnal stabil, citit pe S-metrul stației.
+Étalonnage du S-mètre	Calibrarea S-metrului
+Offset calculé : %+.1f dB. Il sera appliqué en permanence en validant la fenêtre.	Corecție calculată: %+.1f dB. Va fi aplicată permanent la confirmarea ferestrei.
+Offset du S-mètre appliqué : %+.1f dB	Corecția aplicată S-metrului: %+.1f dB
+Remettre l'offset à 0	Readu corecția la 0
+AGC, squelch, notch	AGC, squelch și notch
+Le test se fait en USB : passez le poste en USB (et la réception en USB si le poste n'est pas piloté).	Testul se face în USB: treceți stația pe USB (și recepția pe USB, dacă stația nu este controlată de program).
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le test se fait en USB : le poste doit être en USB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Test emisie: ColibrinanoLink generează un semnal cu două tonuri trimis stației (PTT sau VOX) și măsoară IMD3 al emițătorului cu stick-ul SDR. Se recomandă sarcină artificială și putere redusă. Testul se face în USB: stația trebuie să fie pe USB. În timpul măsurării, nu schimbați nici frecvența, nici dimensiunea FFT.
+Négatif = atténuateur (pas de 0,5 dB) ; +6 dB = préampli.	Negativ = atenuator (pas de 0,5 dB); +6 dB = preamp.
+Désactivé	Dezactivat
+PTT indisponible : Sync coupé (activer Sync pour émettre)	PTT indisponibil: Sync oprit (activați Sync pentru a emite)
+Largeur personnalisée retrouvée	Lățime personalizată restabilită
+CAG automatique : seuil = fond de bruit + rapport S/N	AGC automat: prag = zgomot de fond + raport S/N
+CAG manuel (curseur AGC Thresh.)	AGC manual (cursorul „Prag AGC”)
+Gain RF SDRplay automatique : il baisse d'un cran en cas de surcharge	Câștig RF SDRplay automat: scade cu o treaptă la suprasarcină
+Gain RF SDRplay manuel (curseur ou molette, un cran du LNA)	Câștig RF SDRplay manual (cursor sau rotiță, o treaptă a LNA)
+ATT automatique : l'atténuation suit le niveau du convertisseur	ATT automat: atenuarea urmărește nivelul convertorului
+ATT manuel (curseur ou molette, pas de 0,5 dB)	ATT manual (cursor sau rotiță, pas de 0,5 dB)
+Essai VHF/UHF de la RX888 : le rapport a été enregistré automatiquement.\n\nOui = ouvrir un mail déjà adressé (il suffit de joindre le fichier, déjà sélectionné dans l'explorateur, puis d'envoyer)\nNon = rien d'autre	Test VHF/UHF cu RX888: raportul a fost salvat automat.\n\nDa = deschide un e-mail deja adresat (atașați doar fișierul, deja selectat în Explorer, apoi trimiteți)\nNu = nimic altceva
+Zoom : clic droit + glisser, ou molette + Maj, pour pouvoir déplacer le spectre	Zoom: clic dreapta + tragere sau rotiță + Shift, pentru a putea deplasa spectrul
+Hauteur du son CW (tonalité)	Tonul CW (înălțimea sunetului)
+Hauteur du son CW : %.0f Hz	Tonul CW: %.0f Hz
+micro indisponible (0x%08X)	microfon indisponibil (0x%08X)
+Port %d indisponible (déjà utilisé ?)	Portul %d este indisponibil (deja folosit?)
+En attente d'un client sur le port %d	Se așteaptă un client pe portul %d
+Client connecté : %s	Client conectat: %s
+PTT distant : émission	PTT la distanță: emisie
+%s:%.0f : connexion…	%s:%.0f: conectare…
+%s:%.0f : serveur injoignable (nouvel essai dans 3 s)	%s:%.0f: server inaccesibil (nouă încercare peste 3 s)
+%s : pas de réponse du serveur ColibrinanoLink	%s: niciun răspuns de la serverul ColibrinanoLink
+Connecté à %s (chiffré)	Conectat la %s (criptat)
+%s : liaison perdue, reconnexion…	%s: legătură pierdută, reconectare…
+connexion au serveur %s	conectare la serverul %s
+connecté à %s  (%.0f kbit/s)	conectat la %s  (%.0f kbit/s)
+   —   %.0f ko envoyés, micro reçu %.0f ko	   —   trimis %.0f KB, primit de la microfon %.0f KB
+fonction FTDI manquante : %s	funcție FTDI lipsă: %s
+mot de passe refusé par le KiwiSDR	parolă refuzată de KiwiSDR
+Pas de serveur TCI sur %s	Niciun server TCI la %s
+Pas de serveur TCI sur %s (poignee de main refusee)	Niciun server TCI la %s (handshake refuzat)
+Pas de serveur HRD sur %s (activez le serveur IP dans HRD Rig Control).	Niciun server HRD la %s (activați serverul IP în HRD Rig Control).
+Connexion HRD fermee	Conexiune HRD închisă
+Connexion HRD fermee ou sans reponse	Conexiune HRD închisă sau fără răspuns
+Reponse HRD invalide	Răspuns HRD invalid
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld").	Niciun rigctld la %s (porniți rigctld sau bifați „Hamlib: pornesc eu rigctld”).
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld"). rigctld : %s	Niciun rigctld la %s (porniți rigctld sau bifați „Hamlib: pornesc eu rigctld”). rigctld: %s
+Connexion rigctld fermee ou sans reponse	Conexiune rigctld închisă sau fără răspuns
+Connexion rigctld fermee	Conexiune rigctld închisă
+Impossible de lancer rigctld (tube)	Imposibil de pornit rigctld (pipe)
+Impossible de lancer rigctld (erreur %s)	Imposibil de pornit rigctld (eroare %s)
+Impossible de lancer rigctld : %s	Imposibil de pornit rigctld: %s
+OmniRig n'est pas installe (OmniRig.OmniRigX introuvable).	OmniRig nu este instalat (OmniRig.OmniRigX negăsit).
+Impossible de lancer OmniRig (verifiez qu'il est bien installe).	Imposibil de pornit OmniRig (verificați dacă este instalat corect).
+OmniRig : acces au poste Rig%s impossible.	OmniRig: acces imposibil la stația Rig%s.
+Port série impossible à ouvrir	Portul serial nu poate fi deschis
+Modèle Yaesu inconnu : %s	Model Yaesu necunoscut: %s
+Choisissez un modèle de poste	Alegeți un model de stație
+Adresse CI-V invalide (ex. 70 pour l'IC-7000)	Adresă CI-V invalidă (ex. 70 pentru IC-7000)
+rigctld.exe (Hamlib) introuvable : indiquez son emplacement ou installez Hamlib	rigctld.exe (Hamlib) negăsit: indicați locația sau instalați Hamlib
+Choisissez un modèle de poste (Marque / Modèle)	Alegeți un model de stație (Marcă / Model)
+Interface non prise en charge	Interfața nu este acceptată
+Port COM occupe par un autre programme	Port COM ocupat de alt program
+Port COM introuvable	Port COM negăsit
+Ouverture du port COM impossible (erreur %s)	Portul COM nu poate fi deschis (eroare %s)
+Reglage du port COM impossible (vitesse ?)	Portul COM nu poate fi configurat (viteza?)
+cadence inconnue	rată de eșantionare necunoscută
+RTL-SDR : fil de lecture impossible	RTL-SDR: firul de execuție pentru citire nu poate fi creat
+signature CY absente	semnătura CY lipsește
+type d'image inattendu	tip de imagine neașteptat
+image tronquee	imagine trunchiată
+section trop longue	secțiune prea lungă
+somme de controle absente	suma de control lipsește
+somme de controle fausse	sumă de control greșită
+dossier de destination inconnu	folder de destinație necunoscut
+telechargement impossible (pas de connexion ?)	descărcare eșuată (fără conexiune?)
+fichier recu invalide : %s	fișier primit invalid: %s
+le fichier du depot n'est plus celui qui a ete verifie (empreinte differente) : copiez SDDC_FX3.img a la main	fișierul din depozit nu mai este cel verificat (amprentă diferită): copiați manual SDDC_FX3.img
+ecriture impossible dans le dossier de donnees	scriere imposibilă în folderul de date
+ecriture incomplete	scriere incompletă
+firmware invalide (%s)	firmware invalid (%s)
+ecriture en memoire de la carte refusee (adresse %s, erreur %s)	scrierea în memoria plăcii a fost refuzată (adresa %s, eroarea %s)
+verification du firmware charge : difference	verificarea firmware-ului încărcat: diferență
+%s ; 2e essai : %s	%s; a 2-a încercare: %s
+RX888 : ouverture impossible (erreur %s) ; un autre logiciel utilise-t-il la carte ?	RX888: deschidere imposibilă (eroare %s); placa este folosită de alt program?
+RX888 : firmware sans reponse, carte remise a zero	RX888: firmware-ul nu răspunde, placa a fost resetată
+RX888 : fil de lecture impossible	RX888: firul de execuție pentru citire nu poate fi creat
+code inconnu (%s)	cod necunoscut (%s)
+sdrplay_api.dll introuvable : installez l'API SDRplay (sdrplay.com, "Hardware API") puis relancez	sdrplay_api.dll negăsit: instalați SDRplay API (sdrplay.com, "Hardware API"), apoi reporniți
+sdrplay_api.dll incomplete (fonctions manquantes)	sdrplay_api.dll incomplet (funcții lipsă)
+sdrplay_api_Open : faute interne de l'API	sdrplay_api_Open: eroare internă a API-ului
+sdrplay_api_Open : %s (service SDRplay absent ou arrete : service sdrplay_api)	sdrplay_api_Open: %s (serviciul SDRplay lipsește sau este oprit: serviciul sdrplay_api)
+version de l'API SDRplay non prise en charge : %s (3.14 ou 3.15 requise)	versiunea SDRplay API nu este acceptată: %s (este necesară 3.14 sau 3.15)
+faute interne	eroare internă
+parametres absents	parametri lipsă
+aucun SDRplay libre (utilise par un autre logiciel ?)	niciun SDRplay liber (folosit de alt program?)
+aucun SDRplay detecte (branche ? pilote installe ?)	niciun SDRplay detectat (conectat? driver instalat?)
+SDRplay non ouvert	SDRplay nu este deschis
+debit invalide	rată de eșantionare invalidă
+sdrplay_api_Init : faute interne de l'API	sdrplay_api_Init: eroare internă a API-ului
+sdrplay_api_Init (fs %s Hz, decimation %s, bande %s kHz) : %s	sdrplay_api_Init (fs %s Hz, decimare %s, lățime de bandă %s kHz): %s
+Serveur : sortie audio vers le poste impossible à ouvrir (%s)	Server: ieșirea audio spre stație nu poate fi deschisă (%s)
+Distant : liaison perdue, PTT relâché	La distanță: legătură pierdută, PTT eliberat
+PTT refusé : Sync coupé sur le serveur	PTT refuzat: Sync oprit pe server
+Distant : plus rien du client depuis 1 s, PTT relâché par sécurité	La distanță: nimic de la client de 1 s, PTT eliberat din motive de siguranță
+PTT distant : émission terminée (délai de sécurité ou poste)	PTT la distanță: emisie terminată (timp de siguranță sau stație)
+Sync coupé : PTT relâché	Sync oprit: PTT eliberat
+device not found%s	dispozitiv negăsit%s
+enumerator%s	lista dispozitivelor audio indisponibilă%s
+activate refused%s	activare refuzată%s
+mix format%s	formatul audio nu poate fi citit%s
+initialize refused%s	inițializare refuzată%s
+capture service%s	serviciul de captură audio indisponibil%s
+start refused%s	pornire refuzată%s
+not enough samples captured	nu s-au primit destule eșantioane
+sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
+sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
+sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s

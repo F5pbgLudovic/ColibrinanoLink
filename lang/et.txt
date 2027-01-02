@@ -14,7 +14,7 @@ Violet	Lilla
 Accord verrouillé (Maj+T pour déverrouiller)	Häälestus lukus (Shift+T avamiseks)
 Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Häälestus transiiveril lukus: aktiveerige „Juhi“, et transiiverit siit häälestada
 Arrêtée	Peatatud
-Erreur clé : 	Võtme viga: 
+Erreur clé : 	USB-pulga viga: 
 Erreur audio : 	Heliviga: 
 Erreur démarrage : 	Käivitusviga: 
 En marche	Töötab
@@ -42,7 +42,7 @@ AGC Thresh.	AGC lävi
 Mute PTT	Vaigista PTT
 Latence mini	Min. latentsus
 Mute	Vaigista
-Waterfall	Joonvoog
+Waterfall	Kosk
 Spectrum	Spekter
 Zoom	Suum
 Speed	Kiirus
@@ -55,7 +55,7 @@ Fort (1 s)	Tugev (1 s)
 Très fort (2 s)	Väga tugev (2 s)
 TX — son coupé	TX — heli vaigistatud
 AGC moy.	AGC kesk.
-audio libéré (Mute)	heli vabastatud (Mute)
+audio libéré (Mute)	heli vabastatud (Vaigista)
 audio %s %.1f ms, latence ≈ %.0f ms	heli %s %.1f ms, latentsus ≈ %.0f ms
 partagé	jagatud
  (FI)	 (IF)
@@ -106,13 +106,13 @@ Gain par bande : retour à la fréquence d'origine…	Võimendus ribade kaupa: n
 Terminé. Poste remis sur %.3f kHz.	Lõpetatud. Transiiver taastatud sagedusele %.3f kHz.
 Sortie par défaut de Windows	Windowsi vaikeväljund
 Affichage	Kuva
-Spectre et cascade	Spekter ja joonvoog
-Inverser la position spectre / cascade	Vaheta spektri / joonvoo asukohta
-Cascade : défilement vers le haut	Joonvoog: kerimine ülespoole
+Spectre et cascade	Spekter ja koskdiagramm
+Inverser la position spectre / cascade	Vaheta spektri / koskdiagrammi asukohta
+Cascade : défilement vers le haut	Koskdiagramm: kerimine ülespoole
 Spectre fixe (la fréquence se balade dessus)	Fikseeritud spekter (sagedus liigub selle peal)
 Maintien des crêtes (peak hold)	Tippude hoidmine (peak hold)
 Fenêtre du spectre (FFT)	Spektri aken (FFT)
-Palette de la cascade	Joonvoo palett
+Palette de la cascade	Koskdiagrammi palett
 Style du spectre	Spektri stiil
 Lissage du S-mètre	S-meetri silumine
 Afficher l'heure en UTC (décoché : heure locale)	Kuva aega UTC-s (märkimata: kohalik aeg)
@@ -152,8 +152,8 @@ HamRadioLink (fréquence et mode du poste)	HamRadioLink (transiiveri sagedus ja 
 Se connecter à HamRadioLink pour suivre le poste	Ühendu HamRadioLinkiga transiiveri jälgimiseks
 Piloter le poste (envoyer fréquence et mode)	Juhi transiiverit (saada sagedus ja režiim)
 Adresse du serveur	Serveri aadress
-Clé	Võti
-SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: IQ kiirus, ATT / Preamp…
+Clé	USB-pulk
+SDR-Device : cadence IQ, ATT / Preamp…	Vastuvõtja: IQ kiirus, ATT / Preamp…
 Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibreerimine (IF, nihked, peegel, uuestijoondus)… (sulgeb selle akna)
 La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Kalibreerimist saab muuta ainult siin (või menüüs Valikud > Kalibreerimine).
 Gain de réception par bande (spectre, S-mètre et son)	Vastuvõtu võimendus ribade kaupa (spekter, S-meeter ja heli)
@@ -177,10 +177,10 @@ Récepteurs SDR connus et état de prise en charge…	Tuntud SDR-vastuvõtjad ja
 Mémoires	Mälud
 Fréquences et bandes	Sagedused ja ribad
 Mémoires de fréquences…	Sageduste mälud…
-Gestionnaire de bandes (FreqMgr)…	Ribahaldur (FreqMgr)…
+Gestionnaire de bandes (FreqMgr)…	Ribahaldur (Ribad)…
 Réglages ColibrinanoLink	ColibrinanoLinki seaded
 Calibration de la ColibriNANO	ColibriNANO kalibreerimine
-La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Võti on transiiveri IF-väljundil (kuva = transiiveri sagedus)
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	USB-pulk on ühendatud transiiveri IF-väljundisse (kuva = transiiveri sagedus)
 Fréquence FI	IF sagedus
 Décalage global	Üldnihe
 Décalages par mode (Hz) :	Režiiminihked (Hz):
@@ -192,10 +192,10 @@ Inverser le signe des décalages de mode	Pööra režiiminihete märk
 Miroir du spectre RF en général (inversion de spectre)	RF-spektri peegeldus üldiselt (spektri inversioon)
 Miroir seulement à partir d'une fréquence :	Peegel ainult alates sagedusest:
 … fréquence limite	… piirsagedus
-Horloge du convertisseur de la clé	Võtme muunduri kell
+Horloge du convertisseur de la clé	USB-pulga muunduri taktsagedus
 Niveau correspondant à S9	S9-le vastav tase
 Valeurs d'origine et alignement	Algväärtused ja joondus
-Réinit : valeurs d'origine de cette clé	Lähtesta: selle võtme algväärtused
+Réinit : valeurs d'origine de cette clé	Lähtesta: selle USB-pulga algväärtused
 Réalignement automatique (tous les modes, commande le poste)	Automaatne uuestijoondus (kõik režiimid, juhib transiiverit)
 Réalignement rapide (mode en cours seulement)	Kiire uuestijoondus (ainult praegune režiim)
 Calibration	Kalibreerimine
@@ -206,15 +206,15 @@ Bord haut	Ülemine serv
 Largeur totale du filtre	Filtri kogulaius
 Ordre du filtre (4 à 16)	Filtri järk (4 kuni 16)
 Bande passante et AGC	Läbilaskeriba ja AGC
-ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO vastuvõtt madala latentsusega\n\n• Klõps joonvoos või spektris: häälestus. Hiirerullik: häälestus (Shift = ×10, Ctrl = suum).\n• Lohistage spektri kollaseid jooni: läbilaskeriba. Paremklõps + lohistamine: suum. Keskklõps: nullib nihke.\n• Sageduse numbrid: klõps ülal = +, klõps all = −, või hiirerullik.\n• Klaviatuuri kiirklahve pole: kõike juhitakse hiirega.\n• SDR-Device: IQ kiirus ja ATT/Preamp (−31,5 kuni +6 dB, Auto režiim). Valikud > Kalibreerimine: võtme seaded (ainus koht).\n• IF raadio: võti on transiiveri IF-väljundil; HamRadioLink jälgib transiiveri sagedust ja režiimi (Juhi: saadab neid ka).\n• REC: salvestab heli MP3-na kausta Documents\\ColibrinanoLink. Sulgemisel REC ajal küsitakse, kas QSO salvestada.\n\nKõik seaded tehakse ekraanil ja jäävad automaatselt meelde.
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO vastuvõtt madala latentsusega\n\n• Klõps joonvoos või spektris: häälestus. Hiirerullik: häälestus (Shift = ×10, Ctrl = suum).\n• Lohistage spektri kollaseid jooni: läbilaskeriba. Paremklõps + lohistamine: suum. Keskklõps: nullib nihke.\n• Sageduse numbrid: klõps ülal = +, klõps all = −, või hiirerullik.\n• Klaviatuuri kiirklahve pole: kõike juhitakse hiirega.\n• Vastuvõtja: IQ kiirus ja ATT/Preamp (−31,5 kuni +6 dB, Auto režiim). Valikud > Kalibreerimine: võtme seaded (ainus koht).\n• IF raadio: võti on transiiveri IF-väljundil; HamRadioLink jälgib transiiveri sagedust ja režiimi (Juhi: saadab neid ka).\n• REC: salvestab heli MP3-na kausta Documents\\ColibrinanoLink. Sulgemisel REC ajal küsitakse, kas QSO salvestada.\n\nKõik seaded tehakse ekraanil ja jäävad automaatselt meelde.
 Aide	Abi
 +6 dB (préampli)	+6 dB (preamp)
-SDR-Device : clé ColibriNANO	SDR-Device: ColibriNANO võti
+SDR-Device : clé ColibriNANO	Vastuvõtja: ColibriNANO USB-pulk
 Cadence d'échantillonnage IQ	IQ diskreetimissagedus
 Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: sumbuvus järgib muunduri taset (küllastumisel rohkem sumbuvust)
-Valeur actuelle de la clé : 	Võtme praegune väärtus: 
+Valeur actuelle de la clé : 	USB-pulga praegune väärtus: 
 Autres récepteurs SDR : liste et état de prise en charge…	Muud SDR-vastuvõtjad: loend ja toe olek…
-Soundcard : sortie audio	Soundcard: heliväljund
+Soundcard : sortie audio	Helikaart: heliväljund
 Réglages…  (onglets)	Seaded…  (sakid)
 Calibration…	Kalibreerimine…
 Maintien des crêtes (Peak hold)	Tippude hoidmine (Peak hold)
@@ -237,7 +237,7 @@ PTT : émission	PTT: saatmine
  (délai de sécurité, clic droit sur PTT pour le changer)	 (ohutusviivitus, muutmiseks tehke PTT-l paremklõps)
 Délai de sécurité TX (bouton PTT)	TX ohutusviivitus (PTT nupp)
 Délai de sécurité TX : 	TX ohutusviivitus: 
-Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Kohandatud laius: lohistage spektri kollaseid jooni või Valikud > Seaded > Vastuvõtt
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Oma laius: lohistage spektri kollaseid jooni või Valikud > Seaded > Vastuvõtt
 Filtre 	Filter 
 Latence mini : mode exclusif activé (bloque les autres sons)	Min. latentsus: ainukasutusrežiim sees (blokeerib muud helid)
 Latence mini désactivée : mode partagé	Min. latentsus väljas: jagatud režiim
@@ -278,7 +278,6 @@ Tout supprimer	Kustuta kõik
 Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Vigane sagedus: sisestage väärtus kHz-des, nt 7074 või 14074.5
 Mémorisée dans les mémoires de fréquences.	Salvestatud sageduste mällu.
 Mem — 20 dernières fréquences	Mem — 20 viimast sagedust
-Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Loend on tühi: „Store“ või automaatsalvestus täidavad seda.
 Double-clic : rappeler la fréquence et le mode.	Topeltklõps: kutsu sagedus ja režiim.
 Mémoriser	Salvesta
 Fréquence (kHz)	Sagedus (kHz)
@@ -330,9 +329,9 @@ aucun peripherique FTDI	FTDI seadet pole
 la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	ColibriNANO on juba teise programmi poolt avatud (ExpertSDR3, HDSDR...)
 ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO ei leitud (kontrolli USB-kaablit)
 ouverture de la ColibriNANO impossible	ColibriNANO avamine ebaõnnestus
-clé non ouverte	võti pole avatud
+clé non ouverte	USB-pulk pole avatud
 débit invalide	vigane diskreetimissagedus
-échec d'envoi des commandes à la clé	käskude saatmine võtmele ebaõnnestus
+échec d'envoi des commandes à la clé	käskude saatmine USB-pulgale ebaõnnestus
 WASAPI : énumérateur indisponible	WASAPI : loendur pole saadaval
 aucune sortie audio par défaut	vaikimisi heliväljundit pole
 sortie audio inaccessible	heliväljund pole kättesaadav
@@ -399,10 +398,10 @@ RX888 : horloge du convertisseur	RX888: muunduri taktsagedus
 61,44 MHz (par défaut : 0 à 30 MHz, mêmes cadences IQ)	61,44 MHz (vaikimisi: 0 kuni 30 MHz, samad IQ-kiirused)
 122,88 MHz (couvre aussi les 50 MHz, processeur plus chargé)	122,88 MHz (katab ka 50 MHz, protsessori koormus suurem)
 RX888 : réception directe des ondes courtes (pas de mode FI) ; l'accord suit la Sync. Le firmware SDDC_FX3.img (projet ExtIO_sddc, MIT) est chargé en mémoire de la carte à chaque démarrage ; s'il manque, le logiciel propose de le télécharger.	RX888: lühilainete otsediskreetimine (IF-režiimi pole); häälestus järgib Synci. Püsivara SDDC_FX3.img (projekt ExtIO_sddc, MIT) laaditakse plaadi mällu igal käivitamisel; kui see puudub, pakub tarkvara selle allalaadimist.
-RTL-SDR : 24 à 1766 MHz (VHF, UHF), accord direct sans mode FI ; nécessite rtlsdr.dll 32 bits + libusb-1.0.dll à côté du programme (non fournis) et le pilote WinUSB du dongle (Zadig). Gain : curseur Gain du logiciel (36 dB + valeur).	RTL-SDR: 24 kuni 1766 MHz (VHF, UHF), otsene häälestus ilma IF-režiimita; vajab rtlsdr.dll (32-bitine) + libusb-1.0.dll programmi kõrval (ei kuulu komplekti) ja USB-võtme WinUSB-draiverit (Zadig). Gain: tarkvara Gain-liugur (36 dB + väärtus).
+RTL-SDR : 24 à 1766 MHz (VHF, UHF), accord direct sans mode FI ; nécessite rtlsdr.dll 32 bits + libusb-1.0.dll à côté du programme (non fournis) et le pilote WinUSB du dongle (Zadig). Gain : curseur Gain du logiciel (36 dB + valeur).	RTL-SDR: 24 kuni 1766 MHz (VHF, UHF), otsene häälestus ilma IF-režiimita; vajab rtlsdr.dll (32-bitine) + libusb-1.0.dll programmi kõrval (ei kuulu komplekti) ja USB-pulga WinUSB-draiverit (Zadig). Gain: tarkvara Gain-liugur (36 dB + väärtus).
 Le changement de source redémarre la réception.	Allika vahetamine taaskäivitab vastuvõtu.
 La carte RX888 attend son firmware (fichier SDDC_FX3.img), qui n'est pas fourni avec ColibrinanoLink.\n\nLe télécharger maintenant depuis le dépôt public de son auteur (github.com/ik1xpv/ExtIO_sddc, licence MIT) ?\nIl sera enregistré dans le dossier Documents\\ColibrinanoLink, vérifié, puis chargé seulement en mémoire de la carte (rien n'est écrit dedans).\n\nSinon, copiez vous-même SDDC_FX3.img à côté du programme.	RX888 plaat ootab oma püsivara (fail SDDC_FX3.img), mis ei kuulu ColibrinanoLinki komplekti.\n\nKas laadida see nüüd alla autori avalikust hoidlast (github.com/ik1xpv/ExtIO_sddc, MIT-litsents)?\nSee salvestatakse kausta Documents\\ColibrinanoLink, kontrollitakse ja laaditakse ainult plaadi mällu (sinna ei kirjutata midagi).\n\nMuidu kopeerige SDDC_FX3.img ise programmi kõrvale.
-La source RTL-SDR a besoin de la bibliothèque rtlsdr.dll (version 32 bits, avec libusb-1.0.dll), qui n'est pas fournie avec ColibrinanoLink.\n\nCopiez ces deux fichiers à côté de ColibrinanoLink.exe (binaires osmocom « rtl-sdr », dossier x32). Le dongle doit avoir le pilote WinUSB (Zadig), comme pour SDR#.\n\nOuvrir la page des binaires osmocom dans le navigateur ?	RTL-SDR allikas vajab teeki rtlsdr.dll (32-bitine versioon koos libusb-1.0.dll-iga), mis ei kuulu ColibrinanoLinki komplekti.\n\nKopeerige need kaks faili ColibrinanoLink.exe kõrvale (osmocomi « rtl-sdr » binaarfailid, kaust x32). USB-võtmel peab olema WinUSB-draiver (Zadig), nagu SDR#-il.\n\nKas avada osmocomi binaarfailide leht brauseris?
+La source RTL-SDR a besoin de la bibliothèque rtlsdr.dll (version 32 bits, avec libusb-1.0.dll), qui n'est pas fournie avec ColibrinanoLink.\n\nCopiez ces deux fichiers à côté de ColibrinanoLink.exe (binaires osmocom « rtl-sdr », dossier x32). Le dongle doit avoir le pilote WinUSB (Zadig), comme pour SDR#.\n\nOuvrir la page des binaires osmocom dans le navigateur ?	RTL-SDR allikas vajab teeki rtlsdr.dll (32-bitine versioon koos libusb-1.0.dll-iga), mis ei kuulu ColibrinanoLinki komplekti.\n\nKopeerige need kaks faili ColibrinanoLink.exe kõrvale (osmocomi « rtl-sdr » binaarfailid, kaust x32). USB-pulgal peab olema WinUSB-draiver (Zadig), nagu SDR#-il.\n\nKas avada osmocomi binaarfailide leht brauseris?
 Essai d'entrée I/Q abandonné : pas de réponse du périphérique	I/Q-sisendi katse katkestatud: seade ei vasta
 RX888 introuvable (ni 04B4:00F3 ni 04B4:00F1) : carte non branchee en USB 3 ou pilote Cypress CYUSB3 absent	RX888 ei leitud (ei 04B4:00F3 ega 04B4:00F1): plaat pole ühendatud USB 3 porti või Cypressi draiver CYUSB3 puudub
 RX888 : firmware SDDC_FX3.img introuvable	RX888: püsivara SDDC_FX3.img ei leitud
@@ -414,18 +413,18 @@ RX888 : reglage de l'horloge du convertisseur refuse	RX888: muunduri taktsagedus
 RX888 : demarrage du flux refuse	RX888: voo käivitus tagasi lükatud
 cadence non realisable avec cette horloge	kiirus pole selle taktsagedusega teostatav
 rtlsdr.dll introuvable (32 bits, avec libusb-1.0.dll) : a placer a cote du programme	rtlsdr.dll ei leitud (32-bitine, koos libusb-1.0.dll-iga): paigutada programmi kõrvale
-RTL-SDR introuvable : dongle non branche, ou pilote WinUSB absent (a installer avec Zadig, comme pour SDR#)	RTL-SDR-i ei leitud: USB-võti pole ühendatud või WinUSB-draiver puudub (paigaldage Zadigiga, nagu SDR#-i jaoks)
-RTL-SDR : ouverture impossible (un autre logiciel utilise-t-il le dongle ?)	RTL-SDR: avamine ebaõnnestus (kas mõni teine programm kasutab USB-võtit?)
+RTL-SDR introuvable : dongle non branche, ou pilote WinUSB absent (a installer avec Zadig, comme pour SDR#)	RTL-SDR-i ei leitud: USB-pulk pole ühendatud või WinUSB-draiver puudub (paigaldage Zadigiga, nagu SDR#-i jaoks)
+RTL-SDR : ouverture impossible (un autre logiciel utilise-t-il le dongle ?)	RTL-SDR: avamine ebaõnnestus (kas mõni teine programm kasutab USB-pulka?)
 RTL-SDR non ouvert	RTL-SDR pole avatud
 RTL-SDR : cadence refusee	RTL-SDR: kiirus tagasi lükatud
 RTL-SDR : frequence refusee	RTL-SDR: sagedus tagasi lükatud
 cadence non realisable	kiirus pole teostatav
-disponible en essai (Options > SDR-Device > Source de réception)	saadaval katsena (Valikud > SDR-Device > Vastuvõtuallikas)
+disponible en essai (Options > SDR-Device > Source de réception)	saadaval katsena (Vastuvõtja > Vastuvõtuallikas)
 Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Püsivara SDDC_FX3.img (MIT) tuleb paigutada programmi kõrvale või alla laadida teie nõusolekul. Katsetatud RX888 mk2-ga; kinnitada antenniga.
 8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 bitti, 2,4 MS/s, USB 0BDA:2832 või 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
 24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24 kuni 1766 MHz (R820T). Kasutab rtlsdr.dll (32-bitine) + libusb-1.0.dll (osmocom), laaditakse töö ajal, ei kuulu komplekti (GPL).
-Pilote WinUSB du dongle (Zadig) requis, comme pour SDR#.	Vajalik on USB-võtme WinUSB-draiver (Zadig), nagu SDR#-il.
-Testé hors ligne avec une fausse DLL ; à valider avec un vrai dongle.	Testitud ilma ühenduseta võlts-DLL-iga; kinnitada päris USB-võtmega.
+Pilote WinUSB du dongle (Zadig) requis, comme pour SDR#.	Vajalik on USB-pulga WinUSB-draiver (Zadig), nagu SDR#-il.
+Testé hors ligne avec une fausse DLL ; à valider avec un vrai dongle.	Testitud ilma ühenduseta võlts-DLL-iga; kinnitada päris USB-pulgaga.
 Sync : que suit la réception ?	Sync: mida vastuvõtt jälgib?
 Normal : fréquence et mode du poste, en tout temps	Tavaline: saatja-vastuvõtja sagedus ja režiim, alati
 Ignorer l'émission : garder la fréquence de réception (relais, split)	Eira saatmist: säilita vastuvõtusagedus (repiiter, split)
@@ -438,8 +437,8 @@ mode du poste non suivi	saatja-vastuvõtja režiimi ei jälgita
 Largeur personnalisée créée : ajustez-la en glissant les traits jaunes du spectre	Oma ribalaius loodud: kohanda seda spektri kollaseid jooni lohistades
 FM large (WFM) : bande 180 kHz, audio 15 kHz, désaccentuation 50 µs (réception à 192 kHz ou plus conseillée) ; un clic sur FM revient à la FM étroite	Lai FM (WFM): 180 kHz riba, 15 kHz heli, 50 µs deemfaas (soovitatav 192 kHz või rohkem); FM-i klõpsamine toob tagasi kitsa FM-i
 FM étroite	Kitsas FM
-Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO ülediskreetimine (katse): võtme häälestamine kuni 500 MHz-ni
-Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Ülediskreetimine: otsene häälestus (IF-režiim sessiooni ajal väljas), Nyquisti tsoonid üle 61,44 MHz: väiksem tundlikkus, aliasing filtreerimata antenni korral (soovitatav väline ribapääsfilter). Lülita Sync välja, et kuulata saatja-vastuvõtja vahemikust väljas. Märkimata = võti töötab nagu varem.
+Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO ülediskreetimine (katse): USB-pulga häälestamine kuni 500 MHz-ni
+Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Ülediskreetimine: otsene häälestus (IF-režiim seansi ajal väljas), Nyquisti tsoonid üle 61,44 MHz: väiksem tundlikkus, aliasing filtreerimata antenni korral (soovitatav väline ribapääsfilter). Lülitage Sync välja, et kuulata väljaspool transiiveri sagedusala. Märkimata = USB-pulk töötab nagu varem.
 SDRplay RSP (essai, nécessite le pilote officiel « SDRplay API » 3.14 ou 3.15)	SDRplay RSP (katsetus, vajab ametlikku draiverit „SDRplay API“ 3.14 või 3.15)
 SDRplay : gain par la CAG de l'API	SDRplay: võimenduse reguleerib API AGC
 SDRplay : échanger USB et LSB (à cocher si l'USB s'entend en LSB)	SDRplay: USB ja LSB vahetamine (märkige, kui USB kõlab LSB-na)
@@ -464,76 +463,76 @@ Inverser le fonctionnement de la molette de la souris	Pööra hiirerulli toimimi
 Mode large bande RX888 (spectre complet de la carte)	RX888 lairiba režiim (kaardi täielik spekter)
 RX888 : mode large bande (spectre complet du convertisseur)	RX888: lairiba režiim (muunduri täielik spekter)
 RX888 : mode large bande coupé	RX888: lairiba režiim välja lülitatud
-Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Lairiba režiim: aktiivne niipea kui vastuvõtu allikas on RX888 (Valikud > Seaded > Võti)
-Charge du processeur RX888…	RX888 CPU load…
-Charge du processeur (RX888)	CPU load (RX888)
-Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Key)
-Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economy (61.44 MHz clock below 28 MHz and on VHF/UHF)
-Adaptative (selon la charge visée)	Adaptive (according to the target load)
-Charge visée du cœur de réception (%)	Target load of the receiving core (%)
-Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptive: when the load exceeds this value, the clock drops to 61.44 MHz, then the wide-band waterfall is refreshed less often; 100 % = real-time limit
-Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Current load: %.0f %%   converter clock: %.2f MHz   wide-band waterfall: 1 frame out of %d
-Charge RX888	RX888 load
-Copier vers Mémoires	Copy to Memories
-Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copied to Options > "Frequency memories..." (not to FreqMgr).
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Lairiba režiim: aktiivne niipea, kui vastuvõtuallikas on RX888 (Valikud > Seaded > USB-pulk)
+Charge du processeur RX888…	Protsessori koormus RX888-ga…
+Charge du processeur (RX888)	Protsessori koormus (RX888)
+Pleine charge (horloge choisie dans Réglages > Clé)	Täiskoormus (taktsagedus valitud menüüs Seaded > USB-pulk)
+Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Säästlik (taktsagedus 61,44 MHz alla 28 MHz ja VHF/UHF-il)
+Adaptative (selon la charge visée)	Adaptiivne (sihtkoormuse järgi)
+Charge visée du cœur de réception (%)	Vastuvõtu protsessorituuma sihtkoormus (%)
+Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptiivne: kui koormus ületab selle väärtuse, langeb taktsagedus 61,44 MHz-ni, seejärel uuendatakse lairiba koskdiagrammi harvemini; 100 % = reaalaja piir
+Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Praegune koormus: %.0f %%   muunduri taktsagedus: %.2f MHz   lairiba koskdiagramm: 1 kaader %d-st
+Charge RX888	RX888 koormus
+Copier vers Mémoires	Kopeeri mäludesse
+Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Kopeeritud: Valikud > „Sageduste mälud…“ (mitte Ribad).
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni le gain, ni la taille de la FFT.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency, the gain or the FFT size.
-Type de signal	Signal type
-Signal à bande (BLU, voix)	Band signal (SSB, voice)
-Deux tons	Two tones
-Fréquence mini (kHz)	Minimum frequency (kHz)
-Fréquence maxi (kHz)	Maximum frequency (kHz)
-Lancer la mesure	Start measurement
-Arrêter la mesure	Stop measurement
-Mesure de l'IMD3	IMD3 measurement
-Mesure arrêtée.	Measurement stopped.
-ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	WARNING: converter close to saturation (%.1f dBFS), add attenuation (Gain).
-Zone hors de la bande reçue.	Zone outside the received band.
+Type de signal	Signaali tüüp
+Signal à bande (BLU, voix)	Ribasignaal (SSB, kõne)
+Deux tons	Kaks tooni
+Fréquence mini (kHz)	Madalaim sagedus (kHz)
+Fréquence maxi (kHz)	Kõrgeim sagedus (kHz)
+Lancer la mesure	Alusta mõõtmist
+Arrêter la mesure	Peata mõõtmine
+Mesure de l'IMD3	IMD3 mõõtmine
+Mesure arrêtée.	Mõõtmine peatatud.
+ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	HOIATUS: muundur on küllastumise lähedal (%.1f dBFS), suurendage sumbuvust (Gain).
+Zone hors de la bande reçue.	Ala jääb vastuvõetavast ribast välja.
 Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible).	The two tones were not found at the given frequencies (level too low).
-mieux que -%.1f dB	better than -%.1f dB
-Tons : %.1f et %.1f dB (pleine échelle)	Tones: %.1f and %.1f dB (full scale)
-IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 low (%.3f kHz): %ls    IM3 high (%.3f kHz): %ls
-IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (worst side)
-Tons déséquilibrés de plus de 3 dB.	Tones unbalanced by more than 3 dB.
-Pics voisins hors de ± %.0f Hz ignorés.	Neighbouring peaks outside ± %.0f Hz are ignored.
-Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signal too weak or absent (less than 15 dB above the noise floor).
--%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signal too steady, neighbours not separated)
-Signal crête : %.1f dB (pleine échelle)	Peak signal: %.1f dB (full scale)
-IM3 bas : %ls    IM3 haut : %ls	IM3 low: %ls    IM3 high: %ls
+mieux que -%.1f dB	parem kui -%.1f dB
+Tons : %.1f et %.1f dB (pleine échelle)	Toonid: %.1f ja %.1f dB (täisskaala)
+IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	Alumine IM3 (%.3f kHz): %ls    Ülemine IM3 (%.3f kHz): %ls
+IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (halvem pool)
+Tons déséquilibrés de plus de 3 dB.	Toonide tasemed erinevad rohkem kui 3 dB.
+Pics voisins hors de ± %.0f Hz ignorés.	Naabertippe väljaspool ± %.0f Hz eiratakse.
+Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signaal on liiga nõrk või puudub (vähem kui 15 dB üle mürapõranda).
+-%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signaal on liiga ühtlane, naabersignaale ei eraldatud)
+Signal crête : %.1f dB (pleine échelle)	Signaali tipp: %.1f dB (täisskaala)
+IM3 bas : %ls    IM3 haut : %ls	Alumine IM3: %ls    Ülemine IM3: %ls
 Brut, voisins inclus : -%.1f / -%.1f dB   Confiance : %.2f / %.2f	Raw, neighbours included: -%.1f / -%.1f dB   Confidence: %.2f / %.2f
-Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Mostly linear broadening (filter, phase noise): not pure IMD3.
-Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Measurement cancelled: a setting was changed during the test (frequency, FFT size, gain or stop).
+Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Peamiselt lineaarne laienemine (filter, faasimüra): pole puhas IMD3.
+Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Mõõtmine katkestatud: testi ajal muudeti seadistust (sagedus, FFT suurus, võimendus või peatamine).
 Mesure en cours : %.0f s (maximum 50 s)…	Measuring: %.0f s (maximum 50 s)…
-Mesure terminée en %.0f s (résultat stabilisé).	Measurement finished in %.0f s (result stabilised).
+Mesure terminée en %.0f s (résultat stabilisé).	Mõõtmine valmis %.0f s-ga (tulemus on stabiilne).
 Mesure terminée en %.0f s (durée maximale atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration reached, less reliable result).
-Démarrez la réception (Start) avant la mesure.	Start reception (Start) before measuring.
+Démarrez la réception (Start) avant la mesure.	Käivitage vastuvõtt (nupp Käivita) enne mõõtmist.
 Désactivez le bouton Auto du gain : la mesure exige un gain fixe.	Turn off the gain Auto button: the measurement needs a fixed gain.
-Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Spacing too small for the spectrum resolution (%.1f Hz per bin): increase the FFT size.
-Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	The signal and its IM3 zones must fit in the received band.
+Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Vahe on spektri lahutusvõime jaoks liiga väike (%.1f Hz FFT-punkti kohta): suurendage FFT suurust.
+Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	Signaal ja selle IM3-alad peavad mahtuma vastuvõetavasse ribasse.
 Mesure en cours…	Measuring…
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Gain d'origine rétabli.	Original gain restored.
-Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Setting the gain: %+.1f dB (peak %.1f dBFS)…
-Réglage du gain…	Setting the gain…
-Un réglage automatique du gain est en cours : attendez sa fin.	An automatic gain adjustment is in progress: wait for it to finish.
+Gain d'origine rétabli.	Algne võimendus taastatud.
+Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Võimenduse seadistamine: %+.1f dB (tipp %.1f dBFS)…
+Réglage du gain…	Võimenduse seadistamine…
+Un réglage automatique du gain est en cours : attendez sa fin.	Automaatne võimenduse seadistamine on käimas: oodake, kuni see lõpeb.
 Mesure arrêtée (résultat partiel).	Measurement stopped (partial result).
 Mesure en cours : %.0f s (maximum 50 s, arrêt anticipé si le résultat est stable)…	Measuring: %.0f s (maximum 50 s, stops early when the result is stable)…
-Sortir	Close
-Brut, voisins inclus : -%.1f / -%.1f dB	Raw, neighbours included: -%.1f / -%.1f dB
-Confiance : %.2f / %.2f (%ls)	Confidence: %.2f / %.2f (%ls)
-non évaluable (signal trop constant)	not assessable (signal too steady)
-bonne	good
-moyenne	fair
-faible	low
+Sortir	Sulge
+Brut, voisins inclus : -%.1f / -%.1f dB	Toorväärtus koos naabersignaalidega: -%.1f / -%.1f dB
+Confiance : %.2f / %.2f (%ls)	Usaldusväärsus: %.2f / %.2f (%ls)
+non évaluable (signal trop constant)	pole hinnatav (signaal on liiga ühtlane)
+bonne	hea
+moyenne	keskmine
+faible	madal
 nulle : borne seulement	none: bound only
-non mesurable précisément	cannot be measured precisely
+non mesurable précisément	pole täpselt mõõdetav
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le résultat actuel)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the current result)…
-Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration of 5 min reached, less reliable result).
-Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement, do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Mesure en cours	Measuring
-Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained during the measurement (at %.0f s).
-Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
-Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
-Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Mõõtmine valmis %.0f s-ga (5 min maksimaalne kestus saavutatud, tulemus on vähem kindel).
+Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 mõõtmine vastuvõetud signaalil (kuvatav spekter). Sisestage signaali madalaim ja kõrgeim sagedus. Ribasignaal: riba servad. Kaks tooni: iga tooni sagedus. Mõõtmise ajal ärge muutke sagedust ega FFT suurust. Võimendus seatakse automaatselt (Gain Auto lülitatakse välja) ja taastatakse lõpus.
+Mesure en cours	Mõõtmine käib
+Meilleur résultat obtenu pendant la mesure (à %.0f s).	Mõõtmise ajal saadud parim tulemus (%.0f s juures).
+Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Muundur on küllastumise lähedal: võimendus vähendatud väärtusele %+.1f dB, mõõtmine alustatud uuesti.
+Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Mõõtmine: %.0f s (peatub ise, kui tulemus on stabiilne ja usaldusväärne; Peata säilitab parima tulemuse)…
+Mesure arrêtée (meilleur résultat conservé).	Mõõtmine peatatud (parim tulemus säilitatud).
 HamRadioLink : %s %lld Hz %s	HamRadioLink: %s %lld Hz %s
 HamRadioLink : %s	HamRadioLink: %s
 Test Réception	Vastuvõtutest
@@ -552,11 +551,11 @@ Ton 1	Toon 1
 Ton 2	Toon 2
 Niveau de chaque ton	Iga tooni tase
 Durée maximale d'émission	Maksimaalne saateaeg
-Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Võti põhiribas: saatja sagedusel, ilma vahesageduse nihketa (taastatakse pärast testi)
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	USB-pulk põhiribas: saatja sagedusel, ilma IF-nihketa (taastatakse pärast testi)
 Mesure	Mõõtmine
 Générer le deux tons	Genereeri kaks tooni
 Arrêter le deux tons	Peata kaks tooni
-Démarrez la réception (Start) avant le test.	Käivitage vastuvõtt (Start) enne testi.
+Démarrez la réception (Start) avant le test.	Käivitage vastuvõtt (nupp Käivita) enne testi.
 Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Valige heliväljund, mis on ühendatud transiiveri sisendiga (USB, liin või mikrofon).
 Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Valed toonid: toon 1 vähemalt 50 Hz, toon 2 vähemalt 200 Hz kõrgem, kuni 5000 Hz.
 PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink peab olema ühendatud ja „Juhi transiiverit“ sees. Muidu valige VOX.
@@ -572,9 +571,9 @@ PTT demandé, attente de l'émission du poste…	PTT nõutud, ootan transiiveri 
 ● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● SAADE kaks tooni %.0f + %.0f Hz (%s), automaatne peatus %d s pärast
 PTT	PTT
 VOX	VOX
-Mesure du signal reçu, clé en bande de base.	Vastuvõetud signaali mõõtmine, võti põhiribas.
+Mesure du signal reçu, clé en bande de base.	Vastuvõetud signaali mõõtmine, USB-pulk põhiribas.
 Pas d'émission.	Saade puudub.
-Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Võti põhiribas (ilma vahesageduse nihketa), taastatakse testi lõpus.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	USB-pulk põhiribas (ilma IF-nihketa), taastatakse testi lõpus.
 Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Genereeritud kahetoonsignaal vajab USB või LSB režiimi (muutke transiiveri või vastuvõtu režiimi).
 Sortie audio vers le poste : 	Heliväljund transiiverisse:
 Bande latérale émise	Saadetav külgriba
@@ -600,7 +599,7 @@ Sortie audio vers le poste (micro distant)	Heliväljund transiiverisse (kaugmikr
 (même sortie que le Test Émission de l'IMD3)	(sama väljund mis IMD3 saatetestil)
 Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Selle PC IP-aadress(id), mis tuleb sisestada teises seadmes:
 Serveur arrêté	Server peatatud
-Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Kohtvõrk: teises PC-s valige allikas „Kaug-ColibrinanoLink“ (SDR-Device > Vastuvõtuallikas) selle PC IP-aadressi ja sama parooliga. Esimesel käivitamisel küsib Windows luba ColibrinanoLinkile tulemüüris: lubage privaatvõrkude jaoks.
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Kohtvõrk: teises PC-s valige allikas „Kaug-ColibrinanoLink“ (Vastuvõtja > Vastuvõtuallikas) selle PC IP-aadressi ja sama parooliga. Esimesel käivitamisel küsib Windows luba ColibrinanoLinkile tulemüüris: lubage privaatvõrkude jaoks.
 Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Kaug-PTT käib läbi HamRadioLinki („Juhi“ sees); see vabastatakse, kui ühendus vaikib 1 s. Kaugmikrofoni esitatakse ülal valitud heliväljundisse (transiiveri USB-helisisend).
 Un mot de passe est obligatoire pour activer le serveur.	Serveri lubamiseks on parool kohustuslik.
 Serveur distant désactivé	Kaugserver keelatud
@@ -633,7 +632,7 @@ Choisissez un autre port dans la fenêtre Serveur distant.	Valige kaugserveri ak
 En mode distant, ce réglage se fait sur le PC de la station (serveur).	Kaugrežiimis tehakse see seadistus jaama PC-s (serveris).
 Affichage essentiel (fenêtre réduite aux commandes)	Põhivaade (aken vähendatud juhtnuppudeni)
 Son (débit de la liaison)	Heli (ühenduse bitikiirus)
-Spectre et cascade : images par seconde	Spekter ja joonvoog: kaadrit sekundis
+Spectre et cascade : images par seconde	Spekter ja koskdiagramm: kaadrit sekundis
 Normal (non compressé, environ 400 kbit/s : réseau local)	Tavaline (pakkimata, umbes 400 kbit/s: kohtvõrk)
 Économe (compressé, environ 100 kbit/s : Internet)	Säästlik (pakitud, umbes 100 kbit/s: Internet)
 Très économe (compressé, bande 5 kHz, environ 50 kbit/s : liaison lente, 4G)	Väga säästlik (pakitud, riba 5 kHz, umbes 50 kbit/s: aeglane ühendus, 4G)
@@ -646,11 +645,11 @@ Choix Serveur distant / Client…	Kaugserveri / kliendi valik…
 Choix Serveur distant / Client	Kaugserveri / kliendi valik
 Client (ce PC affiche un ColibrinanoLink distant)	Klient (see PC kuvab kaug-ColibrinanoLinki)
 Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Kliendi aktiveerimine: see PC kuvab ja juhib teise PC (serveri) ColibrinanoLinki
-Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Kliendi mikrofon, heli kiirus ja kaadrit sekundis: SDR-Device > Vastuvõtuallikas. „Kliendi aktiveerimine“ märke eemaldamine taastab varem kasutatud kohaliku vastuvõtja.
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Kliendi mikrofon, heli kiirus ja kaadrit sekundis: Vastuvõtja > Vastuvõtuallikas. „Kliendi aktiveerimine“ märke eemaldamine taastab varem kasutatud kohaliku vastuvõtja.
 Indiquez l'adresse du PC serveur pour activer le client.	Kliendi lubamiseks sisestage serveri-PC aadress.
 Client activé : affichage du ColibrinanoLink distant	Klient lubatud: kaug-ColibrinanoLinki kuvamine
 Client désactivé : retour au récepteur local	Klient keelatud: tagasi kohaliku vastuvõtja juurde
-Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Kohtvõrk: teises PC-s märkige „Kliendi aktiveerimine“ samas aknas (või SDR-Device > Vastuvõtuallikas > „Kaug-ColibrinanoLink“) selle PC IP-aadressi ja sama parooliga. Esimesel käivitamisel küsib Windows luba ColibrinanoLinkile tulemüüris: lubage privaatvõrkude jaoks.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Kohtvõrk: teises PC-s märkige „Kliendi aktiveerimine“ samas aknas (või Vastuvõtja > Vastuvõtuallikas > „Kaug-ColibrinanoLink“) selle PC IP-aadressi ja sama parooliga. Esimesel käivitamisel küsib Windows luba ColibrinanoLinkile tulemüüris: lubage privaatvõrkude jaoks.
 Rechercher les adresses IP du réseau local	Otsi kohtvõrgu IP-aadresse
 port %d ouvert : serveur ColibrinanoLink probable	port %d avatud: tõenäoliselt ColibrinanoLinki server
 ce PC	see PC
@@ -672,8 +671,8 @@ Détail	Üksikasjad
 Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Klõpsake seadmel, et panna selle IP-aadress lahtrisse „Serveri-PC aadress“. Jaama PC-l on serveri port tavaliselt avatud, kui selle kaugserver on lubatud.
 VMware (carte réseau virtuelle)	VMware (virtuaalne võrgukaart)
 Hyper-V (carte réseau virtuelle)	Hyper-V (virtuaalne võrgukaart)
-Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klient lubatud: see PC kuvab kaug-ColibrinanoLinki, vastuvõtjat siin ei muudeta. Kohaliku vastuvõtja juurde naasmiseks eemaldage märge „Kliendi aktiveerimine“ menüüs Valikud > Kaugserveri / kliendi valik.
-Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	„Kliendi aktiveerimine“ märke eemaldamine taastab varem kasutatud kohaliku vastuvõtja. Sama seadistus mis SDR-Device > Vastuvõtuallikas > „Kaug-ColibrinanoLink“.
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klient lubatud: see PC kuvab kaug-ColibrinanoLinki, vastuvõtjat ei saa siin muuta. Kohaliku vastuvõtja juurde naasmiseks eemaldage märge „Kliendi aktiveerimine“ menüüs Valikud > Kaugserveri / kliendi valik.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	„Kliendi aktiveerimine“ märke eemaldamine taastab varem kasutatud kohaliku vastuvõtja. Sama seadistus mis Vastuvõtja > Vastuvõtuallikas > „Kaug-ColibrinanoLink“.
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Kaug-ColibrinanoLink (kaugekraan): selle allika valimine avab Valikud > Kaugserveri / kliendi valik (serveri aadress, parool, mikrofon, heli), kus kogu klient seadistatakse.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Kohtvõrk: teises PC-s märkige „Kliendi aktiveerimine“ samas aknas selle PC IP-aadressi ja sama parooliga. Esimesel käivitamisel küsib Windows luba ColibrinanoLinkile tulemüüris: lubage privaatvõrkude jaoks.
 Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Automaatne tuvastus (mudel loetud KiwiSDR-i olekulehelt)
@@ -683,7 +682,7 @@ KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1, 3 laia kanali 
 KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2, 3 laia kanali režiim (rx3: IQ 20,25 kHz)
 pas de réponse de 	vastus puudub: 
 adresse introuvable : 	aadressi ei leitud: 
-adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	KiwiSDR-i aadress puudub (SDR-Device > Vastuvõtuallikas)
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	KiwiSDR-i aadress puudub (Vastuvõtja > Vastuvõtuallikas)
 KiwiSDR hors service (page d'état : offline)	KiwiSDR ei tööta (oleku leht: offline)
 KiwiSDR complet (	KiwiSDR on täis (
 réessayer plus tard ou choisir un autre KiwiSDR	proovige hiljem või valige teine KiwiSDR
@@ -725,7 +724,7 @@ Vitesses de l'AGC	AGC kiirused
 Choix vitesse en fonction du mode	Kiiruse valik režiimi järgi
 Lissage du seuil de l'AGC Auto	AGC Auto läve silumine
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows ei näe RX888-t. Arvuti käivitamisel nurjub mõnikord selle USB-ühendus (kaabli lahti- ja uuesti ühendamine taastab selle).\n\nColibrinanoLink saab selle asemel USB-tuvastuse uuesti käivitada. Windows küsib administraatori luba.\n\nKas käivitada USB-tuvastus kohe uuesti?\n\nVea vältimiseks: lülitage Windowsi „kiirkäivitus” välja (Toitesuvandid) või ühendage RX888 teise USB 3 porti.
-La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 pole endiselt nähtav: selle USB-kiip jääb kinni, kuni toide katkestatakse. Ühendage USB-kaabel lahti ja uuesti ning klõpsake Start.\n\nSelle vea vältimiseks valige:\n• lülitage välja Windowsi „kiirkäivitus” (Juhtpaneel > Toitesuvandid > Valige toitenuppude funktsioon);\n• lülitage BIOS-is sisse ErP (USB toide katkeb, kui arvuti on välja lülitatud);\n• ühendage RX888 toitega ja lülitiga USB 3.0 jaoturisse.\n\nÜhekordseks täielikuks väljalülitamiseks: lülitage arvuti välja, hoides all Shift-klahvi.
+La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 pole endiselt nähtav: selle USB-kiip jääb kinni, kuni toide katkestatakse. Ühendage USB-kaabel lahti ja uuesti ning klõpsake nuppu Käivita.\n\nSelle vea vältimiseks valige üks järgmistest:\n• lülitage välja Windowsi „kiirkäivitus“ (Juhtpaneel > Toitesuvandid > Valige toitenuppude funktsioon);\n• lülitage BIOS-is sisse ErP (USB toide katkeb, kui arvuti on välja lülitatud);\n• ühendage RX888 toitega ja lülitiga USB 3.0 jaoturisse.\n\nÜhekordseks täielikuks väljalülitamiseks: lülitage arvuti välja, hoides all Shift-klahvi.
 Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automaatne helitugevus: kuulamistase püsib ühtlane (paremklõps: sihttase ja reageerimine)
 Volume manuel	Käsitsi helitugevus
 Volume utilisé	Kasutatav helitugevus
@@ -837,8 +836,8 @@ Boutons de gauche : fond	Vasakpoolsed nupud: taust
 Boutons de gauche : bord	Vasakpoolsed nupud: ääris
 Boutons de gauche : texte	Vasakpoolsed nupud: tekst
 Boutons de gauche : survol	Vasakpoolsed nupud: hõljumine
-Start / SDR-Device actif : fond	Start / SDR-Device aktiivne: taust
-Start / SDR-Device actif : bord	Start / SDR-Device aktiivne: ääris
+Start / SDR-Device actif : fond	Käivita / Vastuvõtja aktiivne: taust
+Start / SDR-Device actif : bord	Käivita / Vastuvõtja aktiivne: ääris
 Boutons de mode : fond	Režiiminupud: taust
 Boutons de mode actifs : fond	Aktiivsed režiiminupud: taust
 Boutons de mode : texte	Režiiminupud: tekst
@@ -866,3 +865,161 @@ Poste ne répond pas : 	Raadio ei vasta:
 Poste (%s) : %lld Hz %s	Transiiver (%s): %lld Hz %s
 Poste (%s) : %s	Transiiver (%s): %s
  (PTT distant, micro %.0f ko)	 (kaug-PTT, mikrofon %.0f kB)
+SDR-Device	Vastuvõtja
+Soundcard	Helikaart
+Start	Käivita
+Stop	Peata
+FreqMgr	Ribad
+USER	Oma
+Avg	Kesk.
+L'entrée audio « %s » n'a pas répondu en 15 secondes (périphérique ou câble audio virtuel bloqué). L'essai est abandonné.	Helisisend „%s“ ei vastanud 15 sekundi jooksul (seade või virtuaalne helikaabel on hangunud). Katse katkestatud.
+Liste vide : « Mémoriser » ou l'enregistrement automatique l'alimentent.	Loend on tühi: seda täidab „Salvesta“ või automaatsalvestus.
+Fin	Lõpp
+Pas	Samm
+Clé / récepteur absent ou arrêté (pas de réception) : la télécommande du poste reste active	USB-pulk / vastuvõtja puudub või on peatatud (vastuvõttu pole): transiiveri kaugjuhtimine jääb aktiivseks
+, débit IQ mesuré : %.0f Hz	, mõõdetud IQ kiirus: %.0f Hz
+SANS RÉCEPTION	VASTUVÕTT PUUDUB
+Clé / récepteur absent ou arrêté (la télécommande du poste reste active)	USB-pulk / vastuvõtja puudub või on peatatud (transiiveri kaugjuhtimine jääb aktiivseks)
+Durée %02d:%02d:%02d   Taille %.2f Mo   Libre %.2f Go	Kestus %02d:%02d:%02d   Suurus %.2f MB   Vaba %.2f GB
+écart %+.1f Hz → %+.1f Hz (%d porteuses) ; %s = %.1f.	hälve %+.1f Hz → %+.1f Hz (%d kandjat); %s = %.1f.
+\n\nLe réglage s'est arrêté avant la bande %s.\nReprendre à cette bande ?	\n\nSeadistamine peatus enne %s riba.\nKas jätkata sellest ribast?
+Le réglage précédent s'est arrêté avant la bande %s.\n\nOui = reprendre à cette bande\nNon = recommencer depuis 160 m\nAnnuler = ne rien faire	Eelmine seadistamine peatus enne %s riba.\n\nJah = jätka sellest ribast\nEi = alusta uuesti 160 m ribast\nTühista = ära tee midagi
+Bande %s : accordez d'abord l'émetteur-récepteur (boîte de couplage, antenne) sur cette bande.\n\nCliquez sur OK seulement quand l'accord est terminé ; le bruit sera alors mesuré (6 s). Le programme n'émet jamais.	Riba %s: häälestage kõigepealt transiiver (antennituuner, antenn) sellel ribal.\n\nKlõpsake nuppu OK alles siis, kui häälestus on lõpetatud; seejärel mõõdetakse müra (6 s). Programm ei saada kunagi.
+Bande %s : le poste est placé sur %.3f MHz.\n\nAccordez maintenant l'émetteur-récepteur sur cette bande (boîte de couplage, antenne) AVANT de cliquer sur Oui. C'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande (une fois l'accord terminé)\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Riba %s: transiiver on seatud sagedusele %.3f MHz.\n\nHäälestage nüüd transiiver sellel ribal (antennituuner, antenn) ENNE nupu Jah klõpsamist. Seda peate tegema ise, programm ei saada kunagi.\n\nJah = mõõda selle riba müra (kui häälestus on lõpetatud)\nEi = jäta see riba vahele\nTühista = peata ja taasta transiiveri varasem olek
+Gain de la bande %s réglé à %+.1f dB.	%s riba võimenduseks on seatud %+.1f dB.
+Mise à jour de ColibrinanoLink	ColibrinanoLinki uuendamine
+Téléchargement de la version %s…	Versiooni %s allalaadimine…
+Installation puis relance du logiciel…	Paigaldamine, seejärel programmi taaskäivitamine…
+La mise à jour n'a pas pu être téléchargée ou installée. Le logiciel reste inchangé.	Uuendust ei õnnestunud alla laadida ega paigaldada. Programm jäi muutmata.
+Arrêtez l'émission et l'enregistrement avant de mettre à jour.	Enne uuendamist peatage saatmine ja salvestamine.
+Impossible de joindre GitHub (connexion Internet ?).	GitHubiga ei saa ühendust (kas internetiühendus on olemas?).
+Le logiciel est à jour (version %s).	Programm on ajakohane (versioon %s).
+La version %s est disponible (vous avez la %s).\n\nInstaller maintenant ? Le logiciel va se relancer ; vos réglages sont conservés.	Versioon %s on saadaval (teil on %s).\n\nKas paigaldada kohe? Programm taaskäivitub; teie seaded säilivad.
+Rouge	Punane
+Vert	Rohel.
+Bleu	Sinine
+Couleur RVB (0 à 255) :	RGB-värv (0 kuni 255):
+Par défaut	Vaikimisi
+Nouvelle	Uus
+Actuelle	Praegu
+Étalonnage du S-mètre (par rapport au poste)	S-meetri kalibreerimine (transiiveri järgi)
+Signal stable : lisez le S-mètre du poste, entrez la valeur, cliquez Étalonner.	Stabiilne signaal: lugege transiiveri S-meetri näitu, sisestage väärtus ja klõpsake Kalibreeri.
+S-mètre du poste : S (0 à 9)	Transiiveri S-meeter: S (0 kuni 9)
+… plus dB au-dessus de S9	… pluss dB üle S9
+Étalonner maintenant (mesure du signal reçu)	Kalibreeri kohe (mõõdab vastuvõetud signaali)
+Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.	Käivitage vastuvõtt (nupp Käivita) stabiilse signaaliga, mille näitu saab lugeda transiiveri S-meetrilt.
+Étalonnage du S-mètre	S-meetri kalibreerimine
+Offset calculé : %+.1f dB. Il sera appliqué en permanence en validant la fenêtre.	Arvutatud nihe: %+.1f dB. See rakendub püsivalt, kui kinnitate akna.
+Offset du S-mètre appliqué : %+.1f dB	Rakendatud S-meetri nihe: %+.1f dB
+Remettre l'offset à 0	Nulli nihe
+AGC, squelch, notch	AGC, squelch ja notch
+Le test se fait en USB : passez le poste en USB (et la réception en USB si le poste n'est pas piloté).	Test tehakse USB-režiimis: lülitage transiiver USB-režiimi (ja ka vastuvõtt USB-režiimi, kui transiiverit ei juhita).
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le test se fait en USB : le poste doit être en USB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Saatetest: ColibrinanoLink genereerib kahetoonsignaali, mis saadetakse transiiverile (PTT või VOX), ja mõõdab saatja IMD3 USB-pulgaga. Soovitatav on fiktiivkoormus (dummy load) ja vähendatud võimsus. Test tehakse USB-režiimis: transiiver peab olema USB-režiimis. Mõõtmise ajal ärge muutke sagedust ega FFT suurust.
+Négatif = atténuateur (pas de 0,5 dB) ; +6 dB = préampli.	Negatiivne = sumbuti (samm 0,5 dB); +6 dB = eelvõimendi (preamp).
+Désactivé	Väljas
+PTT indisponible : Sync coupé (activer Sync pour émettre)	PTT pole saadaval: Sync on väljas (saatmiseks lülitage Sync sisse)
+Largeur personnalisée retrouvée	Oma laius taastatud
+CAG automatique : seuil = fond de bruit + rapport S/N	Automaatne AGC: lävi = mürapõrand + S/N suhe
+CAG manuel (curseur AGC Thresh.)	Käsitsi AGC (liugur AGC lävi)
+Gain RF SDRplay automatique : il baisse d'un cran en cas de surcharge	SDRplay automaatne RF-võimendus: ülekoormuse korral väheneb see ühe astme võrra
+Gain RF SDRplay manuel (curseur ou molette, un cran du LNA)	SDRplay käsitsi RF-võimendus (liugur või hiirerullik, üks LNA aste korraga)
+ATT automatique : l'atténuation suit le niveau du convertisseur	Automaatne ATT: sumbuvus järgib muunduri taset
+ATT manuel (curseur ou molette, pas de 0,5 dB)	Käsitsi ATT (liugur või hiirerullik, samm 0,5 dB)
+Essai VHF/UHF de la RX888 : le rapport a été enregistré automatiquement.\n\nOui = ouvrir un mail déjà adressé (il suffit de joindre le fichier, déjà sélectionné dans l'explorateur, puis d'envoyer)\nNon = rien d'autre	RX888 VHF/UHF katse: aruanne salvestati automaatselt.\n\nJah = ava juba adresseeritud e-kiri (lisage ainult fail, mis on Failihalduris juba valitud, ja saatke)\nEi = ei midagi muud
+Zoom : clic droit + glisser, ou molette + Maj, pour pouvoir déplacer le spectre	Suum: paremklõps + lohistamine või hiirerullik + Shift, et spektrit saaks liigutada
+Hauteur du son CW (tonalité)	CW helikõrgus (toon)
+Hauteur du son CW : %.0f Hz	CW helikõrgus: %.0f Hz
+micro indisponible (0x%08X)	mikrofon pole saadaval (0x%08X)
+Port %d indisponible (déjà utilisé ?)	Port %d pole saadaval (juba kasutusel?)
+En attente d'un client sur le port %d	Kliendi ootamine pordil %d
+Client connecté : %s	Klient ühendatud: %s
+PTT distant : émission	Kaug-PTT: saatmine
+%s:%.0f : connexion…	%s:%.0f: ühendamine…
+%s:%.0f : serveur injoignable (nouvel essai dans 3 s)	%s:%.0f: server pole kättesaadav (uus katse 3 s pärast)
+%s : pas de réponse du serveur ColibrinanoLink	%s: ColibrinanoLinki server ei vasta
+Connecté à %s (chiffré)	Ühendatud: %s (krüpteeritud)
+%s : liaison perdue, reconnexion…	%s: ühendus katkes, uuesti ühendamine…
+connexion au serveur %s	ühendamine serveriga %s
+connecté à %s  (%.0f kbit/s)	ühendatud: %s  (%.0f kbit/s)
+   —   %.0f ko envoyés, micro reçu %.0f ko	   —   %.0f kB saadetud, mikrofon vastu võetud %.0f kB
+fonction FTDI manquante : %s	FTDI funktsioon puudub: %s
+mot de passe refusé par le KiwiSDR	KiwiSDR lükkas parooli tagasi
+Pas de serveur TCI sur %s	TCI-serverit pole aadressil %s
+Pas de serveur TCI sur %s (poignee de main refusee)	TCI-serverit pole aadressil %s (kätlus tagasi lükatud)
+Pas de serveur HRD sur %s (activez le serveur IP dans HRD Rig Control).	HRD-serverit pole aadressil %s (lubage IP-server HRD Rig Controlis).
+Connexion HRD fermee	HRD-ühendus suletud
+Connexion HRD fermee ou sans reponse	HRD-ühendus on suletud või ei vasta
+Reponse HRD invalide	Vigane vastus HRD-lt
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld").	rigctld puudub aadressil %s (käivitage rigctld või märkige „Hamlib: käivita rigctld ise“).
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld"). rigctld : %s	rigctld puudub aadressil %s (käivitage rigctld või märkige „Hamlib: käivita rigctld ise“). rigctld: %s
+Connexion rigctld fermee ou sans reponse	rigctld ühendus on suletud või ei vasta
+Connexion rigctld fermee	rigctld ühendus suletud
+Impossible de lancer rigctld (tube)	rigctld käivitamine ebaõnnestus (toru)
+Impossible de lancer rigctld (erreur %s)	rigctld käivitamine ebaõnnestus (viga %s)
+Impossible de lancer rigctld : %s	rigctld käivitamine ebaõnnestus: %s
+OmniRig n'est pas installe (OmniRig.OmniRigX introuvable).	OmniRig pole paigaldatud (OmniRig.OmniRigX ei leitud).
+Impossible de lancer OmniRig (verifiez qu'il est bien installe).	OmniRigi käivitamine ebaõnnestus (kontrollige, et see on õigesti paigaldatud).
+OmniRig : acces au poste Rig%s impossible.	OmniRig: raadiojaamale Rig%s puudub juurdepääs.
+Port série impossible à ouvrir	Jadaporti ei saa avada
+Modèle Yaesu inconnu : %s	Tundmatu Yaesu mudel: %s
+Choisissez un modèle de poste	Valige raadiojaama mudel
+Adresse CI-V invalide (ex. 70 pour l'IC-7000)	Vigane CI-V aadress (nt 70 IC-7000 jaoks)
+rigctld.exe (Hamlib) introuvable : indiquez son emplacement ou installez Hamlib	rigctld.exe (Hamlib) ei leitud: määrake selle asukoht või paigaldage Hamlib
+Choisissez un modèle de poste (Marque / Modèle)	Valige raadiojaama mudel (Mark / Mudel)
+Interface non prise en charge	Liidest ei toetata
+Port COM occupe par un autre programme	COM-port on teise programmi kasutuses
+Port COM introuvable	COM-porti ei leitud
+Ouverture du port COM impossible (erreur %s)	COM-porti ei saa avada (viga %s)
+Reglage du port COM impossible (vitesse ?)	COM-porti ei saa seadistada (kiirus?)
+cadence inconnue	tundmatu diskreetimissagedus
+RTL-SDR : fil de lecture impossible	RTL-SDR: lugemislõime ei saa luua
+signature CY absente	CY-signatuur puudub
+type d'image inattendu	ootamatu tõmmise tüüp
+image tronquee	kärbitud tõmmis
+section trop longue	sektsioon on liiga pikk
+somme de controle absente	kontrollsumma puudub
+somme de controle fausse	vale kontrollsumma
+dossier de destination inconnu	tundmatu sihtkaust
+telechargement impossible (pas de connexion ?)	allalaadimine ebaõnnestus (ühendus puudub?)
+fichier recu invalide : %s	saadud fail on vigane: %s
+le fichier du depot n'est plus celui qui a ete verifie (empreinte differente) : copiez SDDC_FX3.img a la main	hoidlas olev fail pole enam see, mida kontrolliti (sõrmejälg erineb): kopeerige SDDC_FX3.img käsitsi
+ecriture impossible dans le dossier de donnees	andmekausta ei saa kirjutada
+ecriture incomplete	kirjutamine jäi pooleli
+firmware invalide (%s)	vigane püsivara (%s)
+ecriture en memoire de la carte refusee (adresse %s, erreur %s)	plaadi mällu kirjutamine tagasi lükatud (aadress %s, viga %s)
+verification du firmware charge : difference	laaditud püsivara kontroll: erinevus
+%s ; 2e essai : %s	%s; 2. katse: %s
+RX888 : ouverture impossible (erreur %s) ; un autre logiciel utilise-t-il la carte ?	RX888: avamine ebaõnnestus (viga %s); kas mõni teine programm kasutab plaati?
+RX888 : firmware sans reponse, carte remise a zero	RX888: püsivara ei vasta, plaat lähtestati
+RX888 : fil de lecture impossible	RX888: lugemislõime ei saa luua
+code inconnu (%s)	tundmatu kood (%s)
+sdrplay_api.dll introuvable : installez l'API SDRplay (sdrplay.com, "Hardware API") puis relancez	sdrplay_api.dll ei leitud: paigaldage SDRplay API (sdrplay.com, „Hardware API“) ja käivitage uuesti
+sdrplay_api.dll incomplete (fonctions manquantes)	sdrplay_api.dll on puudulik (funktsioonid puuduvad)
+sdrplay_api_Open : faute interne de l'API	sdrplay_api_Open: API sisemine viga
+sdrplay_api_Open : %s (service SDRplay absent ou arrete : service sdrplay_api)	sdrplay_api_Open: %s (SDRplay teenus puudub või on peatatud: teenus sdrplay_api)
+version de l'API SDRplay non prise en charge : %s (3.14 ou 3.15 requise)	SDRplay API versiooni ei toetata: %s (vaja on 3.14 või 3.15)
+faute interne	sisemine viga
+parametres absents	parameetrid puuduvad
+aucun SDRplay libre (utilise par un autre logiciel ?)	vaba SDRplay seadet pole (kas mõni teine programm kasutab seda?)
+aucun SDRplay detecte (branche ? pilote installe ?)	SDRplay seadet ei leitud (ühendatud? draiver paigaldatud?)
+SDRplay non ouvert	SDRplay pole avatud
+debit invalide	vigane diskreetimissagedus
+sdrplay_api_Init : faute interne de l'API	sdrplay_api_Init: API sisemine viga
+sdrplay_api_Init (fs %s Hz, decimation %s, bande %s kHz) : %s	sdrplay_api_Init (fs %s Hz, detsimeerimine %s, ribalaius %s kHz): %s
+Serveur : sortie audio vers le poste impossible à ouvrir (%s)	Server: heliväljundit transiiverisse ei saa avada (%s)
+Distant : liaison perdue, PTT relâché	Kaugühendus katkes, PTT vabastatud
+PTT refusé : Sync coupé sur le serveur	PTT keelatud: Sync on serveris väljas
+Distant : plus rien du client depuis 1 s, PTT relâché par sécurité	Kaugkliendilt pole 1 s jooksul midagi tulnud, PTT ohutuse huvides vabastatud
+PTT distant : émission terminée (délai de sécurité ou poste)	Kaug-PTT: saatmine lõppes (ohutusviivitus või transiiver)
+Sync coupé : PTT relâché	Sync väljas: PTT vabastatud
+device not found%s	seadet ei leitud%s
+enumerator%s	heliseadmete loend pole saadaval%s
+activate refused%s	aktiveerimine tagasi lükatud%s
+mix format%s	helivormingut ei saa lugeda%s
+initialize refused%s	lähtestamine tagasi lükatud%s
+capture service%s	helisalvestuse teenus pole saadaval%s
+start refused%s	käivitamine tagasi lükatud%s
+not enough samples captured	vastu võeti liiga vähe diskreete
+sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
+sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
+sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s

@@ -14,7 +14,7 @@ Violet	Violeta
 Accord verrouillé (Maj+T pour déverrouiller)	Sintonía bloqueada (Mayús+T para desbloquear)
 Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Sintonía bloqueada en el equipo: active «Controlar» para sintonizar el equipo desde aquí
 Arrêtée	Detenido
-Erreur clé : 	Error de la clave: 
+Erreur clé : 	Error del dongle: 
 Erreur audio : 	Error de audio: 
 Erreur démarrage : 	Error de arranque: 
 En marche	En marcha
@@ -46,10 +46,10 @@ Fort (1 s)	Fuerte (1 s)
 Très fort (2 s)	Muy fuerte (2 s)
 TX — son coupé	TX — sonido cortado
 AGC moy.	AGC med.
-audio libéré (Mute)	audio liberado (Mute)
+audio libéré (Mute)	audio liberado (Silencio)
 audio %s %.1f ms, latence ≈ %.0f ms	audio %s %.1f ms, latencia ≈ %.0f ms
 partagé	compartido
- (FI)	 (IF)
+ (FI)	 (FI)
  miroir	 espejo
 Enregistrement	Grabación
 CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
@@ -143,10 +143,10 @@ Se connecter à HamRadioLink pour suivre le poste	Conectar a HamRadioLink para s
 Piloter le poste (envoyer fréquence et mode)	Controlar el equipo (enviar frecuencia y modo)
 Adresse du serveur	Dirección del servidor
 Port	Puerto
-Clé	Clave
-SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: tasa IQ, ATT / Preamp…
+Clé	Dongle
+SDR-Device : cadence IQ, ATT / Preamp…	Receptor: tasa IQ, ATT / Preamp…
 Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Calibración (IF, desplazamientos, espejo, realineación)… (cierra esta ventana)
-La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	La calibración solo se modifica aquí (o en Options > Calibración).
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	La calibración solo se modifica aquí (o en Opciones > Calibración).
 Gain de réception par bande (spectre, S-mètre et son)	Ganancia de recepción por banda (espectro, S-meter y sonido)
 Bande actuelle : %s — gain appliqué : %+.1f dB	Banda actual: %s — ganancia aplicada: %+.1f dB
 Réglage automatique	Ajuste automático
@@ -168,10 +168,10 @@ Récepteurs SDR connus et état de prise en charge…	Receptores SDR conocidos y
 Mémoires	Memorias
 Fréquences et bandes	Frecuencias y bandas
 Mémoires de fréquences…	Memorias de frecuencias…
-Gestionnaire de bandes (FreqMgr)…	Gestor de bandas (FreqMgr)…
+Gestionnaire de bandes (FreqMgr)…	Gestor de bandas (botón Bandas)…
 Réglages ColibrinanoLink	Ajustes de ColibrinanoLink
 Calibration de la ColibriNANO	Calibración de la ColibriNANO
-La clé est sur la sortie FI du poste (affichage = fréquence du poste)	La clave está en la salida IF del equipo (pantalla = frecuencia del equipo)
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	El dongle está en la salida de FI del equipo (pantalla = frecuencia del equipo)
 Fréquence FI	Frecuencia IF
 Décalage global	Desplazamiento global
 Décalages par mode (Hz) :	Desplazamientos por modo (Hz):
@@ -183,10 +183,10 @@ Inverser le signe des décalages de mode	Invertir el signo de los desplazamiento
 Miroir du spectre RF en général (inversion de spectre)	Espejo del espectro RF en general (inversión de espectro)
 Miroir seulement à partir d'une fréquence :	Espejo solo a partir de una frecuencia:
 … fréquence limite	… frecuencia límite
-Horloge du convertisseur de la clé	Reloj del conversor de la clave
+Horloge du convertisseur de la clé	Reloj del convertidor del dongle
 Niveau correspondant à S9	Nivel correspondiente a S9
 Valeurs d'origine et alignement	Valores de origen y alineación
-Réinit : valeurs d'origine de cette clé	Reinic.: valores de origen de esta clave
+Réinit : valeurs d'origine de cette clé	Restablecer: valores de origen de este dongle
 Réalignement automatique (tous les modes, commande le poste)	Realineación automática (todos los modos, controla el equipo)
 Réalignement rapide (mode en cours seulement)	Realineación rápida (solo el modo actual)
 Calibration	Calibración
@@ -197,15 +197,15 @@ Bord haut	Borde superior
 Largeur totale du filtre	Anchura total del filtro
 Ordre du filtre (4 à 16)	Orden del filtro (4 a 16)
 Bande passante et AGC	Ancho de banda y AGC
-ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — recepción ColibriNANO de baja latencia\n\n• Clic en la cascada o el espectro: sintonizar. Rueda: sintonizar (Mayús = ×10, Ctrl = zoom).\n• Arrastrar las líneas amarillas del espectro: ancho de banda. Clic derecho + arrastrar: zoom. Clic central: anula el desplazamiento.\n• Cifras de la frecuencia: clic arriba = +, clic abajo = −, o rueda.\n• Sin atajos de teclado: todo se controla con el ratón.\n• SDR-Device: tasa IQ y ATT/Preamp (−31,5 a +6 dB, modo Auto). Options > Calibración: ajustes de la clave (único lugar).\n• IF de radio: la clave está en la salida IF del equipo; HamRadioLink sigue la frecuencia y el modo del equipo (Controlar: también los envía).\n• REC: graba el audio en MP3 en Documents\\ColibrinanoLink. Al cerrar durante un REC se pregunta si se guarda el QSO.\n\nTodos los ajustes se hacen en pantalla y se guardan automáticamente.
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — recepción ColibriNANO de baja latencia\n\n• Clic en la cascada o el espectro: sintonizar. Rueda: sintonizar (Mayús = ×10, Ctrl = zoom).\n• Arrastrar las líneas amarillas del espectro: ancho de banda. Clic derecho + arrastrar: zoom. Clic central: anula el desplazamiento.\n• Cifras de la frecuencia: clic arriba = +, clic abajo = −, o rueda.\n• Sin atajos de teclado: todo se controla con el ratón.\n• Receptor: tasa IQ y ATT/Preamp (−31,5 a +6 dB, modo Auto). Opciones > Calibración: ajustes de la clave (único lugar).\n• IF de radio: la clave está en la salida IF del equipo; HamRadioLink sigue la frecuencia y el modo del equipo (Controlar: también los envía).\n• REC: graba el audio en MP3 en Documents\\ColibrinanoLink. Al cerrar durante un REC se pregunta si se guarda el QSO.\n\nTodos los ajustes se hacen en pantalla y se guardan automáticamente.
 Aide	Ayuda
 +6 dB (préampli)	+6 dB (preamplificador)
-SDR-Device : clé ColibriNANO	SDR-Device: clave ColibriNANO
+SDR-Device : clé ColibriNANO	Receptor: dongle ColibriNANO
 Cadence d'échantillonnage IQ	Tasa de muestreo IQ
 Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: la atenuación sigue el nivel del conversor (saturación = más atenuación)
-Valeur actuelle de la clé : 	Valor actual de la clave: 
+Valeur actuelle de la clé : 	Valor actual del dongle: 
 Autres récepteurs SDR : liste et état de prise en charge…	Otros receptores SDR: lista y estado de compatibilidad…
-Soundcard : sortie audio	Soundcard: salida de audio
+Soundcard : sortie audio	Tarjeta sonido: salida de audio
 Réglages…  (onglets)	Ajustes…  (pestañas)
 Calibration…	Calibración…
 Maintien des crêtes (Peak hold)	Retención de picos (Peak hold)
@@ -228,7 +228,7 @@ PTT : émission	PTT: emisión
  (délai de sécurité, clic droit sur PTT pour le changer)	 (retardo de seguridad, clic derecho en PTT para cambiarlo)
 Délai de sécurité TX (bouton PTT)	Retardo de seguridad TX (botón PTT)
 Délai de sécurité TX : 	Retardo de seguridad TX: 
-Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Anchura personalizada: arrastre las líneas amarillas del espectro, u Options > Ajustes > Recepción
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Anchura personalizada: arrastre las líneas amarillas del espectro, u Opciones > Ajustes > Recepción
 Filtre 	Filtro 
 Latence mini : mode exclusif activé (bloque les autres sons)	Latencia mín.: modo exclusivo activado (bloquea otros sonidos)
 Latence mini désactivée : mode partagé	Latencia mín. desactivada: modo compartido
@@ -269,7 +269,6 @@ Tout supprimer	Eliminar todo
 Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Frecuencia no válida: escriba un valor en kHz, p. ej. 7074 o 14074.5
 Mémorisée dans les mémoires de fréquences.	Memorizada en las memorias de frecuencias.
 Mem — 20 dernières fréquences	Mem — últimas 20 frecuencias
-Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Lista vacía: «Store» o la grabación automática la rellenan.
 Double-clic : rappeler la fréquence et le mode.	Doble clic: recuperar la frecuencia y el modo.
 Mémoriser	Memorizar
 Fréquence (kHz)	Frecuencia (kHz)
@@ -323,9 +322,9 @@ aucun peripherique FTDI	ningún dispositivo FTDI
 la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	la ColibriNANO ya está abierta por otro programa (ExpertSDR3, HDSDR...)
 ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO no encontrada (revisar el cable USB)
 ouverture de la ColibriNANO impossible	no se puede abrir la ColibriNANO
-clé non ouverte	llave no abierta
+clé non ouverte	dongle no abierto
 débit invalide	frecuencia de muestreo no válida
-échec d'envoi des commandes à la clé	error al enviar los comandos a la llave
+échec d'envoi des commandes à la clé	error al enviar los comandos al dongle
 WASAPI : énumérateur indisponible	WASAPI: enumerador no disponible
 aucune sortie audio par défaut	ninguna salida de audio predeterminada
 sortie audio inaccessible	salida de audio inaccesible
@@ -413,7 +412,7 @@ RTL-SDR non ouvert	RTL-SDR no abierto
 RTL-SDR : cadence refusee	RTL-SDR: tasa rechazada
 RTL-SDR : frequence refusee	RTL-SDR: frecuencia rechazada
 cadence non realisable	tasa no realizable
-disponible en essai (Options > SDR-Device > Source de réception)	disponible como prueba (Opciones > SDR-Device > Fuente de recepción)
+disponible en essai (Options > SDR-Device > Source de réception)	disponible como prueba (Receptor > Fuente de recepción)
 Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Firmware SDDC_FX3.img (MIT) que debe colocarse junto al programa o descargarse con su consentimiento. Probado con una RX888 mk2; por validar con una antena.
 8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 bits, 2,4 MS/s, USB 0BDA:2832 o 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
 24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24 a 1766 MHz (R820T). Usa rtlsdr.dll de 32 bits + libusb-1.0.dll (osmocom) cargadas en tiempo de ejecución, no incluidas (GPL).
@@ -431,8 +430,8 @@ mode du poste non suivi	modo del equipo no seguido
 Largeur personnalisée créée : ajustez-la en glissant les traits jaunes du spectre	Ancho personalizado creado: ajústelo arrastrando las líneas amarillas del espectro
 FM large (WFM) : bande 180 kHz, audio 15 kHz, désaccentuation 50 µs (réception à 192 kHz ou plus conseillée) ; un clic sur FM revient à la FM étroite	FM ancha (WFM): banda de 180 kHz, audio de 15 kHz, desénfasis de 50 µs (se recomiendan 192 kHz o más); un clic en FM vuelve a la FM estrecha
 FM étroite	FM estrecha
-Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	Oversampling ColibriNANO (prueba): sintonizar la llave hasta 500 MHz
-Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: sintonía directa (modo FI desactivado durante la sesión), zonas de Nyquist por encima de 61,44 MHz: sensibilidad reducida, solapamiento si la antena no está filtrada (se recomienda un filtro paso banda externo). Desactive Sync para escuchar fuera del rango del equipo. Sin marcar = la llave funciona como antes.
+Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	Oversampling ColibriNANO (prueba): sintonizar el dongle hasta 500 MHz
+Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: sintonía directa (modo FI desactivado durante la sesión), zonas de Nyquist por encima de 61,44 MHz: sensibilidad reducida, aliasing si la antena no está filtrada (se recomienda un filtro paso banda externo). Desactive Sync para escuchar fuera del rango del equipo. Sin marcar = el dongle funciona como antes.
 SDRplay RSP (essai, nécessite le pilote officiel « SDRplay API » 3.14 ou 3.15)	SDRplay RSP (prueba, requiere el controlador oficial «SDRplay API» 3.14 o 3.15)
 SDRplay : gain par la CAG de l'API	SDRplay: ganancia mediante el AGC de la API
 SDRplay : échanger USB et LSB (à cocher si l'USB s'entend en LSB)	SDRplay: intercambiar USB y LSB (marcar si la USB suena como LSB)
@@ -457,76 +456,76 @@ Inverser le fonctionnement de la molette de la souris	Invertir el funcionamiento
 Mode large bande RX888 (spectre complet de la carte)	Modo banda ancha RX888 (espectro completo de la tarjeta)
 RX888 : mode large bande (spectre complet du convertisseur)	RX888: modo banda ancha (espectro completo del conversor)
 RX888 : mode large bande coupé	RX888: modo banda ancha desactivado
-Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Modo banda ancha: activo en cuanto la fuente de recepción es la RX888 (Opciones > Ajustes > Llave)
-Charge du processeur RX888…	RX888 CPU load…
-Charge du processeur (RX888)	CPU load (RX888)
-Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Key)
-Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economy (61.44 MHz clock below 28 MHz and on VHF/UHF)
-Adaptative (selon la charge visée)	Adaptive (according to the target load)
-Charge visée du cœur de réception (%)	Target load of the receiving core (%)
-Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptive: when the load exceeds this value, the clock drops to 61.44 MHz, then the wide-band waterfall is refreshed less often; 100 % = real-time limit
-Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Current load: %.0f %%   converter clock: %.2f MHz   wide-band waterfall: 1 frame out of %d
-Charge RX888	RX888 load
-Copier vers Mémoires	Copy to Memories
-Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copied to Options > "Frequency memories..." (not to FreqMgr).
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Modo banda ancha: activo en cuanto la fuente de recepción es la RX888 (Opciones > Ajustes > Dongle)
+Charge du processeur RX888…	Carga del procesador (RX888)…
+Charge du processeur (RX888)	Carga del procesador (RX888)
+Pleine charge (horloge choisie dans Réglages > Clé)	Plena carga (reloj elegido en Ajustes > Dongle)
+Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Económica (reloj de 61,44 MHz por debajo de 28 MHz y en VHF/UHF)
+Adaptative (selon la charge visée)	Adaptativa (según la carga objetivo)
+Charge visée du cœur de réception (%)	Carga objetivo del núcleo de recepción (%)
+Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptativa: si la carga supera este valor, el reloj pasa a 61,44 MHz y después la cascada de banda ancha se actualiza con menos frecuencia; 100 % = límite del tiempo real
+Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Carga actual: %.0f %%   reloj del convertidor: %.2f MHz   cascada de banda ancha: 1 imagen de cada %d
+Charge RX888	Carga RX888
+Copier vers Mémoires	Copiar a Memorias
+Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copiada en Opciones > «Memorias de frecuencias…» (y no en Bandas).
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni le gain, ni la taille de la FFT.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency, the gain or the FFT size.
-Type de signal	Signal type
-Signal à bande (BLU, voix)	Band signal (SSB, voice)
-Deux tons	Two tones
-Fréquence mini (kHz)	Minimum frequency (kHz)
-Fréquence maxi (kHz)	Maximum frequency (kHz)
-Lancer la mesure	Start measurement
-Arrêter la mesure	Stop measurement
-Mesure de l'IMD3	IMD3 measurement
-Mesure arrêtée.	Measurement stopped.
-ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	WARNING: converter close to saturation (%.1f dBFS), add attenuation (Gain).
-Zone hors de la bande reçue.	Zone outside the received band.
+Type de signal	Tipo de señal
+Signal à bande (BLU, voix)	Señal de banda (SSB, voz)
+Deux tons	Dos tonos
+Fréquence mini (kHz)	Frecuencia mínima (kHz)
+Fréquence maxi (kHz)	Frecuencia máxima (kHz)
+Lancer la mesure	Iniciar la medida
+Arrêter la mesure	Detener la medida
+Mesure de l'IMD3	Medida de la IMD3
+Mesure arrêtée.	Medida detenida.
+ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	ATENCIÓN: convertidor cerca de la saturación (%.1f dBFS), añada atenuación (Gain).
+Zone hors de la bande reçue.	Zona fuera de la banda recibida.
 Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible).	The two tones were not found at the given frequencies (level too low).
-mieux que -%.1f dB	better than -%.1f dB
-Tons : %.1f et %.1f dB (pleine échelle)	Tones: %.1f and %.1f dB (full scale)
-IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 low (%.3f kHz): %ls    IM3 high (%.3f kHz): %ls
-IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (worst side)
-Tons déséquilibrés de plus de 3 dB.	Tones unbalanced by more than 3 dB.
-Pics voisins hors de ± %.0f Hz ignorés.	Neighbouring peaks outside ± %.0f Hz are ignored.
-Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signal too weak or absent (less than 15 dB above the noise floor).
--%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signal too steady, neighbours not separated)
-Signal crête : %.1f dB (pleine échelle)	Peak signal: %.1f dB (full scale)
-IM3 bas : %ls    IM3 haut : %ls	IM3 low: %ls    IM3 high: %ls
+mieux que -%.1f dB	mejor que -%.1f dB
+Tons : %.1f et %.1f dB (pleine échelle)	Tonos: %.1f y %.1f dB (fondo de escala)
+IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 inferior (%.3f kHz): %ls    IM3 superior (%.3f kHz): %ls
+IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (peor lado)
+Tons déséquilibrés de plus de 3 dB.	Tonos desequilibrados en más de 3 dB.
+Pics voisins hors de ± %.0f Hz ignorés.	Picos vecinos fuera de ± %.0f Hz ignorados.
+Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Señal demasiado débil o ausente (menos de 15 dB por encima del ruido de fondo).
+-%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (señal demasiado constante, vecinos no separados)
+Signal crête : %.1f dB (pleine échelle)	Pico de la señal: %.1f dB (fondo de escala)
+IM3 bas : %ls    IM3 haut : %ls	IM3 inferior: %ls    IM3 superior: %ls
 Brut, voisins inclus : -%.1f / -%.1f dB   Confiance : %.2f / %.2f	Raw, neighbours included: -%.1f / -%.1f dB   Confidence: %.2f / %.2f
-Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Mostly linear broadening (filter, phase noise): not pure IMD3.
-Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Measurement cancelled: a setting was changed during the test (frequency, FFT size, gain or stop).
+Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Ensanchamiento más bien lineal (filtro, ruido de fase): no es IMD3 pura.
+Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Medida cancelada: se ha cambiado un ajuste durante la prueba (frecuencia, tamaño de la FFT, ganancia o parada).
 Mesure en cours : %.0f s (maximum 50 s)…	Measuring: %.0f s (maximum 50 s)…
-Mesure terminée en %.0f s (résultat stabilisé).	Measurement finished in %.0f s (result stabilised).
+Mesure terminée en %.0f s (résultat stabilisé).	Medida terminada en %.0f s (resultado estabilizado).
 Mesure terminée en %.0f s (durée maximale atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration reached, less reliable result).
-Démarrez la réception (Start) avant la mesure.	Start reception (Start) before measuring.
+Démarrez la réception (Start) avant la mesure.	Inicie la recepción (botón Iniciar) antes de la medida.
 Désactivez le bouton Auto du gain : la mesure exige un gain fixe.	Turn off the gain Auto button: the measurement needs a fixed gain.
-Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Spacing too small for the spectrum resolution (%.1f Hz per bin): increase the FFT size.
-Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	The signal and its IM3 zones must fit in the received band.
+Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Separación demasiado pequeña para la resolución del espectro (%.1f Hz por punto): aumente el tamaño de la FFT.
+Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	La señal y sus zonas de IM3 deben caber en la banda recibida.
 Mesure en cours…	Measuring…
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Gain d'origine rétabli.	Original gain restored.
-Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Setting the gain: %+.1f dB (peak %.1f dBFS)…
-Réglage du gain…	Setting the gain…
-Un réglage automatique du gain est en cours : attendez sa fin.	An automatic gain adjustment is in progress: wait for it to finish.
+Gain d'origine rétabli.	Ganancia original restablecida.
+Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Ajuste de la ganancia: %+.1f dB (pico %.1f dBFS)…
+Réglage du gain…	Ajuste de la ganancia…
+Un réglage automatique du gain est en cours : attendez sa fin.	Hay un ajuste automático de la ganancia en curso: espere a que termine.
 Mesure arrêtée (résultat partiel).	Measurement stopped (partial result).
 Mesure en cours : %.0f s (maximum 50 s, arrêt anticipé si le résultat est stable)…	Measuring: %.0f s (maximum 50 s, stops early when the result is stable)…
-Sortir	Close
-Brut, voisins inclus : -%.1f / -%.1f dB	Raw, neighbours included: -%.1f / -%.1f dB
-Confiance : %.2f / %.2f (%ls)	Confidence: %.2f / %.2f (%ls)
-non évaluable (signal trop constant)	not assessable (signal too steady)
-bonne	good
-moyenne	fair
-faible	low
+Sortir	Cerrar
+Brut, voisins inclus : -%.1f / -%.1f dB	En bruto, vecinos incluidos: -%.1f / -%.1f dB
+Confiance : %.2f / %.2f (%ls)	Confianza: %.2f / %.2f (%ls)
+non évaluable (signal trop constant)	no evaluable (señal demasiado constante)
+bonne	buena
+moyenne	media
+faible	baja
 nulle : borne seulement	none: bound only
-non mesurable précisément	cannot be measured precisely
+non mesurable précisément	no se puede medir con precisión
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le résultat actuel)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the current result)…
-Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration of 5 min reached, less reliable result).
-Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement, do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Mesure en cours	Measuring
-Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained during the measurement (at %.0f s).
-Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
-Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
-Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Medida terminada en %.0f s (duración máxima de 5 min alcanzada, resultado menos fiable).
+Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	Medida de la IMD3 en la señal recibida (espectro mostrado). Indique las frecuencias mínima y máxima de la señal. Señal de banda: los bordes de la banda. Dos tonos: la frecuencia de cada tono. Durante la medida, no cambie la frecuencia ni el tamaño de la FFT. La ganancia se ajusta automáticamente (botón Auto de la ganancia desactivado) y se restablece al final.
+Mesure en cours	Medida en curso
+Meilleur résultat obtenu pendant la mesure (à %.0f s).	Mejor resultado obtenido durante la medida (a los %.0f s).
+Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Convertidor cerca de la saturación: ganancia reducida a %+.1f dB, medida reiniciada.
+Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Medida en curso: %.0f s (se detiene sola cuando el resultado es estable y fiable; Detener conserva el mejor resultado)…
+Mesure arrêtée (meilleur résultat conservé).	Medida detenida (se conserva el mejor resultado).
 Test Réception	Prueba de recepción
 Test Émission	Prueba de emisión
 Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Prueba de emisión: ColibrinanoLink genera una señal de dos tonos enviada al equipo (PTT o VOX) y mide la IMD3 del transmisor en la clave. Se recomienda carga ficticia y potencia reducida. Los dos tonos generados requieren el modo USB o LSB. Durante la medida, no cambie la frecuencia ni el tamaño de la FFT.
@@ -543,11 +542,11 @@ Ton 1	Tono 1
 Ton 2	Tono 2
 Niveau de chaque ton	Nivel de cada tono
 Durée maximale d'émission	Duración máxima de emisión
-Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Clave en banda base: en la frecuencia del transmisor, sin desplazamiento de FI (restablecida tras la prueba)
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Dongle en banda base: en la frecuencia del transmisor, sin desplazamiento de FI (restablecido tras la prueba)
 Mesure	Medida
 Générer le deux tons	Generar los dos tonos
 Arrêter le deux tons	Detener los dos tonos
-Démarrez la réception (Start) avant le test.	Inicie la recepción (Start) antes de la prueba.
+Démarrez la réception (Start) avant le test.	Inicie la recepción (botón Iniciar) antes de la prueba.
 Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Elija la salida de audio conectada a la entrada del equipo (USB, línea o micrófono).
 Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Tonos incorrectos: tono 1 de al menos 50 Hz, tono 2 al menos 200 Hz superior, 5000 Hz como máximo.
 PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink debe estar conectado con «Controlar el equipo» activo. Si no, elija VOX.
@@ -563,9 +562,9 @@ PTT demandé, attente de l'émission du poste…	PTT solicitado, esperando la em
 ● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● EMISIÓN dos tonos %.0f + %.0f Hz (%s), parada automática en %d s
 PTT	PTT
 VOX	VOX
-Mesure du signal reçu, clé en bande de base.	Midiendo la señal recibida, clave en banda base.
+Mesure du signal reçu, clé en bande de base.	Midiendo la señal recibida, dongle en banda base.
 Pas d'émission.	Sin emisión.
-Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Clave en banda base (sin desplazamiento de FI), restablecida al final de la prueba.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Dongle en banda base (sin desplazamiento de FI), restablecido al final de la prueba.
 Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Los dos tonos generados requieren el modo USB o LSB (cambie el modo del equipo o de la recepción).
 Sortie audio vers le poste : 	Salida de audio hacia el equipo:
 Bande latérale émise	Banda lateral emitida
@@ -591,7 +590,7 @@ Sortie audio vers le poste (micro distant)	Salida de audio hacia el equipo (micr
 (même sortie que le Test Émission de l'IMD3)	(misma salida que la Prueba de emisión de la IMD3)
 Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Dirección(es) IP de este PC a introducir en el otro aparato:
 Serveur arrêté	Servidor detenido
-Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Red local: en el otro PC, elija la fuente «ColibrinanoLink remoto» (SDR-Device > Fuente de recepción) con la dirección IP de este PC y la misma contraseña. En el primer inicio, Windows pide autorizar ColibrinanoLink en el cortafuegos: aceptar para las redes privadas.
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Red local: en el otro PC, elija la fuente «ColibrinanoLink remoto» (Receptor > Fuente de recepción) con la dirección IP de este PC y la misma contraseña. En el primer inicio, Windows pide autorizar ColibrinanoLink en el cortafuegos: aceptar para las redes privadas.
 Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	El PTT remoto pasa por HamRadioLink («Controlar» activo); se suelta si el enlace queda en silencio durante 1 s. El micrófono remoto se reproduce en la salida de audio elegida arriba (entrada de audio USB del equipo).
 Un mot de passe est obligatoire pour activer le serveur.	Se necesita una contraseña para activar el servidor.
 Serveur distant désactivé	Servidor remoto desactivado
@@ -637,11 +636,11 @@ Choix Serveur distant / Client…	Elección Servidor remoto / Cliente…
 Choix Serveur distant / Client	Elección Servidor remoto / Cliente
 Client (ce PC affiche un ColibrinanoLink distant)	Cliente (este PC muestra un ColibrinanoLink remoto)
 Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Activación del cliente: este PC muestra y controla el ColibrinanoLink de otro PC (el servidor)
-Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Micrófono, velocidad del sonido e imágenes por segundo del cliente: SDR-Device > Fuente de recepción. Desmarcar «Activación del cliente» vuelve al receptor local usado antes.
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Micrófono, velocidad del sonido e imágenes por segundo del cliente: Receptor > Fuente de recepción. Desmarcar «Activación del cliente» vuelve al receptor local usado antes.
 Indiquez l'adresse du PC serveur pour activer le client.	Indique la dirección del PC servidor para activar el cliente.
 Client activé : affichage du ColibrinanoLink distant	Cliente activado: mostrando el ColibrinanoLink remoto
 Client désactivé : retour au récepteur local	Cliente desactivado: vuelta al receptor local
-Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Red local: en el otro PC, marque «Activación del cliente» en esta misma ventana (o SDR-Device > Fuente de recepción > «ColibrinanoLink remoto») con la dirección IP de este PC y la misma contraseña. En el primer inicio, Windows pide autorizar ColibrinanoLink en el cortafuegos: aceptar para las redes privadas.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Red local: en el otro PC, marque «Activación del cliente» en esta misma ventana (o Receptor > Fuente de recepción > «ColibrinanoLink remoto») con la dirección IP de este PC y la misma contraseña. En el primer inicio, Windows pide autorizar ColibrinanoLink en el cortafuegos: aceptar para las redes privadas.
 Rechercher les adresses IP du réseau local	Buscar las direcciones IP de la red local
 port %d ouvert : serveur ColibrinanoLink probable	puerto %d abierto: probable servidor ColibrinanoLink
 ce PC	este PC
@@ -664,7 +663,7 @@ Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC
 VMware (carte réseau virtuelle)	VMware (tarjeta de red virtual)
 Hyper-V (carte réseau virtuelle)	Hyper-V (tarjeta de red virtual)
 Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Cliente activado: este PC muestra el ColibrinanoLink remoto, el receptor no se cambia aquí. Para volver a un receptor local, desmarque «Activación del cliente» en Opciones > Elección Servidor remoto / Cliente.
-Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Desmarcar «Activación del cliente» vuelve al receptor local usado antes. Mismo ajuste que SDR-Device > Fuente de recepción > «ColibrinanoLink remoto».
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Desmarcar «Activación del cliente» vuelve al receptor local usado antes. Mismo ajuste que Receptor > Fuente de recepción > «ColibrinanoLink remoto».
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	ColibrinanoLink remoto (pantalla remota): elegir esta fuente abre Opciones > Elección Servidor remoto / Cliente (dirección del servidor, contraseña, micrófono, sonido), donde se ajusta todo el cliente.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Red local: en el otro PC, marque «Activación del cliente» en esta misma ventana con la dirección IP de este PC y la misma contraseña. En el primer inicio, Windows pide autorizar ColibrinanoLink en el cortafuegos: aceptar para las redes privadas.
 Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Detección automática (modelo leído en la página de estado del KiwiSDR)
@@ -674,7 +673,7 @@ KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1 en modo 3 canal
 KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2 en modo 3 canales anchos (rx3: IQ 20,25 kHz)
 pas de réponse de 	sin respuesta de 
 adresse introuvable : 	dirección no encontrada: 
-adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	dirección del KiwiSDR no indicada (SDR-Device > Fuente de recepción)
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	dirección del KiwiSDR no indicada (Receptor > Fuente de recepción)
 KiwiSDR hors service (page d'état : offline)	KiwiSDR fuera de servicio (página de estado: offline)
 KiwiSDR complet (	KiwiSDR lleno (
 réessayer plus tard ou choisir un autre KiwiSDR	reintentar más tarde o elegir otro KiwiSDR
@@ -716,7 +715,7 @@ Vitesses de l'AGC	Velocidades del AGC
 Choix vitesse en fonction du mode	Velocidad según el modo
 Lissage du seuil de l'AGC Auto	Suavizado del umbral del AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows no ve la RX888. Al arrancar el PC, a veces falla su conexión USB (desconectar y volver a conectar el cable la recupera).\n\nColibrinanoLink puede relanzar la detección USB en su lugar. Windows pedirá permiso de administrador.\n\n¿Relanzar la detección USB ahora?\n\nPara evitar este fallo: desactivar el «inicio rápido» de Windows (Opciones de energía) o conectar la RX888 a otro puerto USB 3.
-La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	La RX888 sigue sin ser visible: su chip USB queda bloqueado mientras no se corte su alimentación. Desconecte y vuelva a conectar su cable USB y pulse Start.\n\nPara evitar este fallo, a elegir:\n• desactivar el «inicio rápido» de Windows (Panel de control > Opciones de energía > Elegir el comportamiento de los botones de inicio/apagado);\n• activar ErP en la BIOS (el USB se apaga con el PC apagado);\n• conectar la RX888 a un hub USB 3.0 alimentado con interruptor.\n\nPara un solo apagado completo: apagar el PC manteniendo pulsada la tecla Mayús.
+La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	La RX888 sigue sin ser visible: su chip USB queda bloqueado mientras no se corte su alimentación. Desconecte y vuelva a conectar su cable USB y luego haga clic en Iniciar.\n\nPara evitar este fallo, a elegir:\n• desactivar el «inicio rápido» de Windows (Panel de control > Opciones de energía > Elegir el comportamiento de los botones de inicio/apagado);\n• activar ErP en la BIOS (el USB se apaga con el PC apagado);\n• conectar la RX888 a un hub USB 3.0 con alimentación propia e interruptor.\n\nPara un solo apagado completo: apagar el PC manteniendo pulsada la tecla Mayús.
 Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Volumen automático: el nivel de escucha se mantiene constante (clic derecho: nivel objetivo y reactividad)
 Volume manuel	Volumen manual
 Volume utilisé	Volumen usado
@@ -828,8 +827,8 @@ Boutons de gauche : fond	Botones de la izquierda: fondo
 Boutons de gauche : bord	Botones de la izquierda: borde
 Boutons de gauche : texte	Botones de la izquierda: texto
 Boutons de gauche : survol	Botones de la izquierda: al pasar
-Start / SDR-Device actif : fond	Start / SDR-Device activo: fondo
-Start / SDR-Device actif : bord	Start / SDR-Device activo: borde
+Start / SDR-Device actif : fond	Iniciar / Receptor activo: fondo
+Start / SDR-Device actif : bord	Iniciar / Receptor activo: borde
 Boutons de mode : fond	Botones de modo: fondo
 Boutons de mode actifs : fond	Botones de modo activos: fondo
 Boutons de mode : texte	Botones de modo: texto
@@ -857,3 +856,169 @@ Poste ne répond pas : 	El equipo no responde:
 Poste (%s) : %lld Hz %s	Equipo (%s): %lld Hz %s
 Poste (%s) : %s	Equipo (%s): %s
  (PTT distant, micro %.0f ko)	 (PTT remoto, micro %.0f KB)
+SDR-Device	Receptor
+Soundcard	Tarjeta sonido
+Options	Opciones
+Start	Iniciar
+Stop	Detener
+FreqMgr	Bandas
+Volume	Volumen
+AGC Thresh.	Umbral AGC
+Mute	Silencio
+Mute PTT	Silencio PTT
+USER	Pers.
+Waterfall	Cascada
+Spectrum	Espectro
+Avg	Prom.
+Speed	Velocidad
+L'entrée audio « %s » n'a pas répondu en 15 secondes (périphérique ou câble audio virtuel bloqué). L'essai est abandonné.	La entrada de audio «%s» no ha respondido en 15 segundos (dispositivo o cable de audio virtual bloqueado). Se abandona la prueba.
+Liste vide : « Mémoriser » ou l'enregistrement automatique l'alimentent.	Lista vacía: «Memorizar» o la memorización automática la rellenan.
+Pas	Paso
+Clé / récepteur absent ou arrêté (pas de réception) : la télécommande du poste reste active	Dongle / receptor ausente o detenido (sin recepción): el control remoto del equipo sigue activo
+, débit IQ mesuré : %.0f Hz	, tasa IQ medida: %.0f Hz
+SANS RÉCEPTION	SIN RECEPCIÓN
+Clé / récepteur absent ou arrêté (la télécommande du poste reste active)	Dongle / receptor ausente o detenido (el control remoto del equipo sigue activo)
+Durée %02d:%02d:%02d   Taille %.2f Mo   Libre %.2f Go	Duración %02d:%02d:%02d   Tamaño %.2f MB   Libre %.2f GB
+écart %+.1f Hz → %+.1f Hz (%d porteuses) ; %s = %.1f.	error %+.1f Hz → %+.1f Hz (%d portadoras); %s = %.1f.
+\n\nLe réglage s'est arrêté avant la bande %s.\nReprendre à cette bande ?	\n\nEl ajuste se detuvo antes de la banda de %s.\n¿Reanudar desde esta banda?
+Le réglage précédent s'est arrêté avant la bande %s.\n\nOui = reprendre à cette bande\nNon = recommencer depuis 160 m\nAnnuler = ne rien faire	El ajuste anterior se detuvo antes de la banda de %s.\n\nSí = reanudar desde esta banda\nNo = empezar de nuevo desde 160 m\nCancelar = no hacer nada
+Bande %s : accordez d'abord l'émetteur-récepteur (boîte de couplage, antenne) sur cette bande.\n\nCliquez sur OK seulement quand l'accord est terminé ; le bruit sera alors mesuré (6 s). Le programme n'émet jamais.	Banda de %s: acople primero el equipo a la antena (acoplador) en esta banda.\n\nHaga clic en Aceptar solo cuando haya terminado de acoplar; entonces se medirá el ruido (6 s). El programa nunca emite.
+Bande %s : le poste est placé sur %.3f MHz.\n\nAccordez maintenant l'émetteur-récepteur sur cette bande (boîte de couplage, antenne) AVANT de cliquer sur Oui. C'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande (une fois l'accord terminé)\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Banda de %s: el equipo está en %.3f MHz.\n\nAcople ahora el equipo a la antena (acoplador) en esta banda ANTES de hacer clic en Sí. Debe hacerlo usted, el programa nunca emite.\n\nSí = medir el ruido de esta banda (una vez terminado el acoplamiento)\nNo = saltar esta banda\nCancelar = detener y dejar el equipo como estaba
+Gain de la bande %s réglé à %+.1f dB.	Ganancia de la banda de %s ajustada a %+.1f dB.
+Mise à jour de ColibrinanoLink	Actualización de ColibrinanoLink
+Téléchargement de la version %s…	Descargando la versión %s…
+Installation puis relance du logiciel…	Instalación y reinicio del programa…
+La mise à jour n'a pas pu être téléchargée ou installée. Le logiciel reste inchangé.	No se ha podido descargar o instalar la actualización. El programa no se ha modificado.
+Arrêtez l'émission et l'enregistrement avant de mettre à jour.	Detenga la emisión y la grabación antes de actualizar.
+Impossible de joindre GitHub (connexion Internet ?).	No se puede conectar con GitHub (¿hay conexión a Internet?).
+Le logiciel est à jour (version %s).	El programa está actualizado (versión %s).
+La version %s est disponible (vous avez la %s).\n\nInstaller maintenant ? Le logiciel va se relancer ; vos réglages sont conservés.	La versión %s está disponible (usted tiene la %s).\n\n¿Instalarla ahora? El programa se reiniciará; sus ajustes se conservan.
+Rouge	Rojo
+Vert	Verde
+Bleu	Azul
+Couleur RVB (0 à 255) :	Color RGB (0 a 255):
+Par défaut	Por defecto
+Nouvelle	Nuevo
+Actuelle	Actual
+Étalonnage du S-mètre (par rapport au poste)	Calibración del S-metro (respecto al equipo)
+Signal stable : lisez le S-mètre du poste, entrez la valeur, cliquez Étalonner.	Señal estable: lea el S-metro del equipo, introduzca el valor y haga clic en Calibrar.
+S-mètre du poste : S (0 à 9)	S-metro del equipo: S (0 a 9)
+… plus dB au-dessus de S9	… más dB por encima de S9
+Étalonner maintenant (mesure du signal reçu)	Calibrar ahora (mide la señal recibida)
+Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.	Inicie la recepción (botón Iniciar) con una señal estable leída en el S-metro del equipo.
+Étalonnage du S-mètre	Calibración del S-metro
+Offset calculé : %+.1f dB. Il sera appliqué en permanence en validant la fenêtre.	Offset calculado: %+.1f dB. Se aplicará de forma permanente al aceptar la ventana.
+Offset du S-mètre appliqué : %+.1f dB	Offset del S-metro aplicado: %+.1f dB
+Remettre l'offset à 0	Restablecer el offset a 0
+AGC, squelch, notch	AGC, squelch y notch
+Le test se fait en USB : passez le poste en USB (et la réception en USB si le poste n'est pas piloté).	La prueba se hace en USB: ponga el equipo en USB (y la recepción en USB si no se controla el equipo).
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le test se fait en USB : le poste doit être en USB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Prueba de emisión: ColibrinanoLink genera una señal de dos tonos enviada al equipo (PTT o VOX) y mide la IMD3 del transmisor con el dongle. Se recomiendan carga ficticia y potencia reducida. La prueba se hace en USB: el equipo debe estar en USB. Durante la medida, no cambie la frecuencia ni el tamaño de la FFT.
+Négatif = atténuateur (pas de 0,5 dB) ; +6 dB = préampli.	Negativo = atenuador (pasos de 0,5 dB); +6 dB = preamplificador.
+Désactivé	Desactivado
+PTT indisponible : Sync coupé (activer Sync pour émettre)	PTT no disponible: Sync desactivado (active Sync para emitir)
+Largeur personnalisée retrouvée	Anchura personalizada recuperada
+CAG automatique : seuil = fond de bruit + rapport S/N	AGC automático: umbral = ruido de fondo + relación S/N
+CAG manuel (curseur AGC Thresh.)	AGC manual (deslizador Umbral AGC)
+Gain RF SDRplay automatique : il baisse d'un cran en cas de surcharge	Ganancia RF SDRplay automática: baja un paso en caso de sobrecarga
+Gain RF SDRplay manuel (curseur ou molette, un cran du LNA)	Ganancia RF SDRplay manual (deslizador o rueda, un paso del LNA)
+ATT automatique : l'atténuation suit le niveau du convertisseur	ATT automático: la atenuación sigue el nivel del convertidor
+ATT manuel (curseur ou molette, pas de 0,5 dB)	ATT manual (deslizador o rueda, pasos de 0,5 dB)
+Essai VHF/UHF de la RX888 : le rapport a été enregistré automatiquement.\n\nOui = ouvrir un mail déjà adressé (il suffit de joindre le fichier, déjà sélectionné dans l'explorateur, puis d'envoyer)\nNon = rien d'autre	Prueba VHF/UHF de la RX888: el informe se ha guardado automáticamente.\n\nSí = abrir un correo con la dirección ya puesta (basta con adjuntar el archivo, ya seleccionado en el Explorador, y enviarlo)\nNo = nada más
+Zoom : clic droit + glisser, ou molette + Maj, pour pouvoir déplacer le spectre	Zoom: clic derecho + arrastrar, o rueda + Mayús, para poder desplazar el espectro
+Hauteur du son CW (tonalité)	Tono CW (altura del sonido)
+Hauteur du son CW : %.0f Hz	Tono CW: %.0f Hz
+micro indisponible (0x%08X)	micrófono no disponible (0x%08X)
+Port %d indisponible (déjà utilisé ?)	Puerto %d no disponible (¿ya en uso?)
+En attente d'un client sur le port %d	Esperando un cliente en el puerto %d
+Client connecté : %s	Cliente conectado: %s
+PTT distant : émission	PTT remoto: emisión
+%s:%.0f : connexion…	%s:%.0f: conectando…
+%s:%.0f : serveur injoignable (nouvel essai dans 3 s)	%s:%.0f: servidor inaccesible (nuevo intento en 3 s)
+%s : pas de réponse du serveur ColibrinanoLink	%s: sin respuesta del servidor ColibrinanoLink
+Connecté à %s (chiffré)	Conectado a %s (cifrado)
+%s : liaison perdue, reconnexion…	%s: enlace perdido, reconectando…
+connexion au serveur %s	conectando con el servidor %s
+connecté à %s  (%.0f kbit/s)	conectado a %s  (%.0f kbit/s)
+ (port %.0f)	 (puerto %.0f)
+   —   %.0f ko envoyés, micro reçu %.0f ko	   —   %.0f kB enviados, micrófono recibido %.0f kB
+fonction FTDI manquante : %s	falta la función FTDI: %s
+mot de passe refusé par le KiwiSDR	contraseña rechazada por el KiwiSDR
+Pas de serveur TCI sur %s	No hay servidor TCI en %s
+Pas de serveur TCI sur %s (poignee de main refusee)	No hay servidor TCI en %s (handshake rechazado)
+Pas de serveur HRD sur %s (activez le serveur IP dans HRD Rig Control).	No hay servidor HRD en %s (active el servidor IP en HRD Rig Control).
+Connexion HRD fermee	Conexión HRD cerrada
+Connexion HRD fermee ou sans reponse	Conexión HRD cerrada o sin respuesta
+Reponse HRD invalide	Respuesta HRD no válida
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld").	No hay rigctld en %s (inicie rigctld o marque «Hamlib: iniciar rigctld yo mismo»).
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld"). rigctld : %s	No hay rigctld en %s (inicie rigctld o marque «Hamlib: iniciar rigctld yo mismo»). rigctld: %s
+Connexion rigctld fermee ou sans reponse	Conexión rigctld cerrada o sin respuesta
+Connexion rigctld fermee	Conexión rigctld cerrada
+Impossible de lancer rigctld (tube)	No se puede iniciar rigctld (pipe)
+Impossible de lancer rigctld (erreur %s)	No se puede iniciar rigctld (error %s)
+Impossible de lancer rigctld : %s	No se puede iniciar rigctld: %s
+OmniRig n'est pas installe (OmniRig.OmniRigX introuvable).	OmniRig no está instalado (OmniRig.OmniRigX no encontrado).
+Impossible de lancer OmniRig (verifiez qu'il est bien installe).	No se puede iniciar OmniRig (compruebe que está bien instalado).
+OmniRig : acces au poste Rig%s impossible.	OmniRig: no se puede acceder al equipo Rig%s.
+Port série impossible à ouvrir	No se puede abrir el puerto serie
+Modèle Yaesu inconnu : %s	Modelo Yaesu desconocido: %s
+Choisissez un modèle de poste	Elija un modelo de equipo
+Adresse CI-V invalide (ex. 70 pour l'IC-7000)	Dirección CI-V no válida (p. ej. 70 para el IC-7000)
+rigctld.exe (Hamlib) introuvable : indiquez son emplacement ou installez Hamlib	rigctld.exe (Hamlib) no encontrado: indique su ubicación o instale Hamlib
+Choisissez un modèle de poste (Marque / Modèle)	Elija un modelo de equipo (Marca / Modelo)
+Interface non prise en charge	Interfaz no compatible
+Port COM occupe par un autre programme	Puerto COM ocupado por otro programa
+Port COM introuvable	Puerto COM no encontrado
+Ouverture du port COM impossible (erreur %s)	No se puede abrir el puerto COM (error %s)
+Reglage du port COM impossible (vitesse ?)	No se puede configurar el puerto COM (¿velocidad?)
+cadence inconnue	tasa de muestreo desconocida
+RTL-SDR : fil de lecture impossible	RTL-SDR: no se puede crear el hilo de lectura
+signature CY absente	falta la firma CY
+type d'image inattendu	tipo de imagen inesperado
+image tronquee	imagen truncada
+section trop longue	sección demasiado larga
+somme de controle absente	falta la suma de comprobación
+somme de controle fausse	suma de comprobación incorrecta
+dossier de destination inconnu	carpeta de destino desconocida
+telechargement impossible (pas de connexion ?)	no se puede descargar (¿sin conexión?)
+fichier recu invalide : %s	archivo recibido no válido: %s
+le fichier du depot n'est plus celui qui a ete verifie (empreinte differente) : copiez SDDC_FX3.img a la main	el archivo del repositorio ya no es el que se verificó (huella digital distinta): copie SDDC_FX3.img a mano
+ecriture impossible dans le dossier de donnees	no se puede escribir en la carpeta de datos
+ecriture incomplete	escritura incompleta
+firmware invalide (%s)	firmware no válido (%s)
+ecriture en memoire de la carte refusee (adresse %s, erreur %s)	escritura en la memoria de la placa rechazada (dirección %s, error %s)
+verification du firmware charge : difference	verificación del firmware cargado: no coincide
+%s ; 2e essai : %s	%s; 2.º intento: %s
+RX888 : ouverture impossible (erreur %s) ; un autre logiciel utilise-t-il la carte ?	RX888: no se puede abrir (error %s); ¿otro programa está usando la placa?
+RX888 : firmware sans reponse, carte remise a zero	RX888: el firmware no responde, placa reiniciada
+RX888 : fil de lecture impossible	RX888: no se puede crear el hilo de lectura
+code inconnu (%s)	código desconocido (%s)
+sdrplay_api.dll introuvable : installez l'API SDRplay (sdrplay.com, "Hardware API") puis relancez	sdrplay_api.dll no encontrada: instale la API de SDRplay (sdrplay.com, «Hardware API») y reinicie
+sdrplay_api.dll incomplete (fonctions manquantes)	sdrplay_api.dll incompleta (faltan funciones)
+sdrplay_api_Open : faute interne de l'API	sdrplay_api_Open: fallo interno de la API
+sdrplay_api_Open : %s (service SDRplay absent ou arrete : service sdrplay_api)	sdrplay_api_Open: %s (servicio SDRplay ausente o detenido: servicio sdrplay_api)
+version de l'API SDRplay non prise en charge : %s (3.14 ou 3.15 requise)	versión de la API de SDRplay no compatible: %s (se necesita la 3.14 o la 3.15)
+faute interne	fallo interno
+parametres absents	faltan los parámetros
+aucun SDRplay libre (utilise par un autre logiciel ?)	ningún SDRplay libre (¿en uso por otro programa?)
+aucun SDRplay detecte (branche ? pilote installe ?)	ningún SDRplay detectado (¿conectado? ¿controlador instalado?)
+SDRplay non ouvert	SDRplay no abierto
+debit invalide	tasa de muestreo no válida
+sdrplay_api_Init : faute interne de l'API	sdrplay_api_Init: fallo interno de la API
+sdrplay_api_Init (fs %s Hz, decimation %s, bande %s kHz) : %s	sdrplay_api_Init (fs %s Hz, diezmado %s, banda %s kHz): %s
+Serveur : sortie audio vers le poste impossible à ouvrir (%s)	Servidor: no se puede abrir la salida de audio hacia el equipo (%s)
+Distant : liaison perdue, PTT relâché	Remoto: enlace perdido, PTT soltado
+PTT refusé : Sync coupé sur le serveur	PTT rechazado: Sync desactivado en el servidor
+Distant : plus rien du client depuis 1 s, PTT relâché par sécurité	Remoto: sin datos del cliente desde hace 1 s, PTT soltado por seguridad
+PTT distant : émission terminée (délai de sécurité ou poste)	PTT remoto: emisión terminada (retardo de seguridad o equipo)
+Sync coupé : PTT relâché	Sync desactivado: PTT soltado
+device not found%s	dispositivo no encontrado%s
+enumerator%s	lista de dispositivos de audio no disponible%s
+activate refused%s	activación rechazada%s
+mix format%s	formato de audio ilegible%s
+initialize refused%s	inicialización rechazada%s
+capture service%s	servicio de captura de audio no disponible%s
+start refused%s	inicio rechazado%s
+not enough samples captured	no se han recibido suficientes muestras
+sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
+sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
+sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s

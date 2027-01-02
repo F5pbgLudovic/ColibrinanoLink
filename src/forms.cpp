@@ -7,26 +7,69 @@
 #include <algorithm>
 #include <math.h>
 #include <unordered_map>
+#include <mutex>
 
 // ---- traduction (langue de l'interface)
 static std::unordered_map<std::wstring, std::wstring> g_trmap;
-std::wstring trw(const std::wstring& s) { if (g_trmap.empty() || s.empty()) return s; auto it = g_trmap.find(s); return it == g_trmap.end() ? s : it->second; }
+static std::vector<std::pair<std::wstring, std::wstring>> g_trholes;   // 1.68 : cles a trous « %s » (messages composes), la plus precise d abord
+static SRWLOCK g_trLock = SRWLOCK_INIT;   // 1.68 : les fils du poste et du mode distant traduisent aussi, pendant un changement de langue par exemple
+// 1.68 : controle des traductions (essai COLIBRI_TRAUDIT=fichier) : chaque texte affiche est note une seule fois, « = » traduit, « ? » sans traduction (en francais : tous)
+static void trAudit(const std::wstring& s, bool found) {
+    static std::mutex mx; static std::unordered_map<std::wstring, bool> seen; std::lock_guard<std::mutex> lk(mx); if (!seen.emplace(s, found).second) return;
+    wchar_t p[MAX_PATH] = {}; GetEnvironmentVariableW(L"COLIBRI_TRAUDIT", p, MAX_PATH); std::wstring l = found ? L"=\t" : L"?\t"; for (wchar_t c : s) { if (c == L'\n') l += L"\\n"; else if (c == L'\r') l += L"\\r"; else if (c == L'\t') l += L"\\t"; else l += c; } l += L"\r\n";
+    int n = WideCharToMultiByte(CP_UTF8, 0, l.c_str(), (int)l.size(), nullptr, 0, nullptr, nullptr); std::string u(n > 0 ? n : 0, 0); if (n > 0) WideCharToMultiByte(CP_UTF8, 0, l.c_str(), (int)l.size(), &u[0], n, nullptr, nullptr);
+    FILE* f = _wfopen(p, L"ab"); if (f) { fwrite(u.data(), 1, u.size(), f); fclose(f); }
+}
+std::wstring trw(const std::wstring& s) {
+    static const bool aud = GetEnvironmentVariableW(L"COLIBRI_TRAUDIT", nullptr, 0) > 0; if (s.empty()) return s;
+    std::wstring v; AcquireSRWLockShared(&g_trLock); auto it = g_trmap.find(s); const bool ok = it != g_trmap.end(); if (ok) v = it->second; ReleaseSRWLockShared(&g_trLock);
+    if (aud) trAudit(s, ok); return ok ? v : s;
+}
+static bool trHoles(const std::wstring& k, const std::wstring& s, std::vector<std::wstring>& h) {   // s correspond-il a la cle k ? h = texte trouve dans chaque trou
+    h.clear(); size_t p = 0, q = 0;
+    for (bool first = true;; first = false) {
+        const size_t e = k.find(L"%s", p); const std::wstring lit = k.substr(p, e == std::wstring::npos ? e : e - p); size_t at = std::wstring::npos;
+        if (first) { if (s.compare(0, lit.size(), lit) == 0) at = 0; }
+        else if (e == std::wstring::npos) { if (s.size() >= q + lit.size() && s.compare(s.size() - lit.size(), lit.size(), lit) == 0) at = s.size() - lit.size(); }
+        else if (!lit.empty()) at = s.find(lit, q);
+        if (at == std::wstring::npos) return false; if (!first) h.push_back(s.substr(q, at - q));
+        q = at + lit.size(); if (e == std::wstring::npos) return q == s.size(); p = e + 2;
+    }
+}
+std::wstring trMsg(const std::wstring& s, int depth) {   // 1.68 : message compose (erreur du recepteur, du poste, du mode distant) : cle exacte, sinon cle a trous ; le contenu de chaque trou est traduit a son tour
+    std::wstring v; std::vector<std::wstring> h; bool hit = false;
+    AcquireSRWLockShared(&g_trLock); if (depth < 4 && g_trmap.find(s) == g_trmap.end()) for (auto& k : g_trholes) if (trHoles(k.first, s, h)) { v = k.second; hit = true; break; } ReleaseSRWLockShared(&g_trLock);
+    if (!hit) return trw(s);
+    std::wstring o; size_t p = 0, n = 0; for (;;) { const size_t e = v.find(L"%s", p); if (e == std::wstring::npos || n >= h.size()) { o += v.substr(p); break; } o += v.substr(p, e - p) + trMsg(h[n++], depth + 1); p = e + 2; } return o;
+}
 static std::wstring trUnesc(const std::wstring& t) {
     std::wstring o; for (size_t i = 0; i < t.size(); i++) { if (t[i] == L'\\' && i + 1 < t.size()) { wchar_t n = t[i + 1]; if (n == L'n') { o += L'\n'; i++; continue; } if (n == L'r') { o += L'\r'; i++; continue; } if (n == L't') { o += L'\t'; i++; continue; } if (n == L'\\') { o += L'\\'; i++; continue; } } o += t[i]; } return o;
 }
-bool langLoad(const std::wstring& dir, const std::wstring& code) {
-    g_trmap.clear(); if (code.empty() || code == L"fr") return true;
+bool langLoad(const std::wstring& dir, const std::wstring& code) {   // 1.68 : « fr » aussi : lang\fr.txt met en francais les mots repris de HDSDR (Waterfall, SDR-Device...) ; sans ce fichier, textes du code
+    std::unordered_map<std::wstring, std::wstring> map; std::vector<std::pair<std::wstring, std::wstring>> holes;
+    { AcquireSRWLockExclusive(&g_trLock); g_trmap.clear(); g_trholes.clear(); ReleaseSRWLockExclusive(&g_trLock); } if (code.empty()) return true;
     FILE* f = _wfopen((dir + L"\\" + code + L".txt").c_str(), L"rb"); if (!f) return false;
     std::string b; char buf[8192]; size_t n; while ((n = fread(buf, 1, sizeof buf, f)) > 0) b.append(buf, n); fclose(f);
     size_t st = (b.size() >= 3 && (unsigned char)b[0] == 0xEF && (unsigned char)b[1] == 0xBB && (unsigned char)b[2] == 0xBF) ? 3 : 0;
     int k = MultiByteToWideChar(CP_UTF8, 0, b.data() + st, (int)(b.size() - st), nullptr, 0); std::wstring w(k > 0 ? k : 0, 0); if (k > 0) MultiByteToWideChar(CP_UTF8, 0, b.data() + st, (int)(b.size() - st), &w[0], k);
     size_t p = 0; while (p < w.size()) {
         size_t e = w.find(L'\n', p); if (e == std::wstring::npos) e = w.size(); std::wstring ln = w.substr(p, e - p); p = e + 1; if (!ln.empty() && ln.back() == L'\r') ln.pop_back();
-        size_t t = ln.find(L'\t'); if (t == std::wstring::npos || t == 0) continue; std::wstring key = trUnesc(ln.substr(0, t)), val = trUnesc(ln.substr(t + 1)); if (!val.empty()) g_trmap[key] = val; }
-    return !g_trmap.empty();
+        size_t t = ln.find(L'\t'); if (t == std::wstring::npos || t == 0) continue; std::wstring key = trUnesc(ln.substr(0, t)), val = trUnesc(ln.substr(t + 1)); if (!val.empty()) map[key] = val; }
+    for (auto& kv : map) { size_t n = 0, pc = 0; for (size_t i = 0; i < kv.first.size(); i++) if (kv.first[i] == L'%') { pc++; if (i + 1 < kv.first.size() && kv.first[i + 1] == L's') n++; } if (n && n == pc && kv.first.size() - 2 * n >= 8) holes.push_back(kv); }
+    std::sort(holes.begin(), holes.end(), [](const std::pair<std::wstring, std::wstring>& a, const std::pair<std::wstring, std::wstring>& b) { auto j = [](const std::wstring& k) { return k.size() > 4 && k.compare(0, 2, L"%s") == 0 && k.compare(k.size() - 2, 2, L"%s") == 0; }; const bool ja = j(a.first), jb = j(b.first); if (ja != jb) return ja;   /* « %s ; 2e essai : %s » d abord : deux messages a la suite */ return a.first.size() != b.first.size() ? a.first.size() > b.first.size() : a.first < b.first; });
+    const bool ok = !map.empty(); AcquireSRWLockExclusive(&g_trLock); g_trmap.swap(map); g_trholes.swap(holes); ReleaseSRWLockExclusive(&g_trLock); return ok;
 }
 
-static HFONT uiFont() { static HFONT f = nullptr; if (!f) { LOGFONTW l = {}; l.lfHeight = -15; l.lfWeight = FW_NORMAL; wcscpy_s(l.lfFaceName, L"Segoe UI"); l.lfQuality = CLEARTYPE_QUALITY; f = CreateFontIndirectW(&l); } return f; }
+static HFONT uiFontH(int px) { static HFONT f[16] = {}; if (!f[px]) { LOGFONTW l = {}; l.lfHeight = -px; l.lfWeight = FW_NORMAL; wcscpy_s(l.lfFaceName, L"Segoe UI"); l.lfQuality = CLEARTYPE_QUALITY; f[px] = CreateFontIndirectW(&l); } return f[px]; }
+static HFONT uiFont() { return uiFontH(15); }
+struct TextFit { int need = 0, have = 0, larg = 0, w = 0; bool coupe = false; };
+static TextFit textFit(HWND y, HFONT f, bool dessines = false) {   // 1.68 : le texte d'un bouton ou d'un libelle tient-il dans son cadre avec cette police ? (dessines : boutons dessines par le programme aussi)
+    TextFit r; wchar_t cls[16] = {}, tx[2048] = {}; GetClassNameW(y, cls, 16); GetWindowTextW(y, tx, 2048); if (!tx[0]) return r;
+    const bool btn = !_wcsicmp(cls, L"Button"), sta = !_wcsicmp(cls, L"Static"); const LONG ty = GetWindowLongW(y, GWL_STYLE); const bool od = btn && (ty & BS_TYPEMASK) == BS_OWNERDRAW; if ((!btn && !sta) || (od && !dessines)) return r;
+    RECT cr; GetClientRect(y, &cr); r.w = cr.right - (btn ? ((ty & BS_TYPEMASK) == BS_AUTOCHECKBOX ? 22 : 12) : 0); r.have = cr.bottom - (btn ? 4 : 0); const bool une = btn && !od && !(ty & BS_MULTILINE);
+    HDC dc = GetDC(nullptr); HGDIOBJ o = SelectObject(dc, f); RECT t = { 0, 0, r.w, 0 }; DrawTextW(dc, tx, -1, &t, (une ? DT_SINGLELINE : DT_WORDBREAK) | DT_CALCRECT | DT_LEFT); SelectObject(dc, o); ReleaseDC(nullptr, dc);
+    r.need = t.bottom; r.larg = t.right; r.coupe = r.need > r.have || r.larg > r.w + (btn ? (une ? 2 : 6) : 0); return r;
+}
 static int textNeedH(const std::wstring& txt, int w) {   // hauteur d'un texte a la largeur w (retour a la ligne), meme police que les champs
     HDC dc = GetDC(nullptr); HGDIOBJ o = SelectObject(dc, uiFont()); RECT r = { 0, 0, w, 0 }; DrawTextW(dc, txt.c_str(), -1, &r, DT_WORDBREAK | DT_CALCRECT | DT_LEFT); SelectObject(dc, o); ReleaseDC(nullptr, dc); return r.bottom;
 }
@@ -45,7 +88,7 @@ static int fieldRows(const FormField& f, int colW, int labW, int rowH) {   // li
     case FormField::NUM: case FormField::TEXT: return rowsFor(f.label, labW - 6, rowH);
     default: return 1; }
 }
-static void setFont(HWND h) { SendMessageW(h, WM_SETFONT, (WPARAM)uiFont(), TRUE); }
+static void setFont(HWND h) { int px = 15; while (px > 11 && textFit(h, uiFontH(px)).coupe) px--; SendMessageW(h, WM_SETFONT, (WPARAM)uiFontH(px), TRUE); }   // 1.68 : un texte qui ne tient pas (mot long d'une langue) prend une taille plus petite au lieu d'etre coupe
 
 struct FormState { std::vector<FormField>* f; std::vector<HWND> ctl, lab; std::vector<std::vector<HWND>> parts; bool ok = false, done = false; std::function<void(HWND)> help; std::vector<FormExtra> extra; std::vector<int> excol; std::function<bool()> tick; HWND wnd = nullptr; std::vector<std::vector<HWND>> pages; HWND tabc = nullptr; };
 static std::vector<HWND> g_formStack;
@@ -87,6 +130,16 @@ void helpWindow(HWND parent, const wchar_t* text, const wchar_t* title) {
     g_helpEditOld = (WNDPROC)SetWindowLongPtrW(e, GWLP_WNDPROC, (LONG_PTR)HelpEditProc); SetWindowTextW(e, t.c_str());
     g_helpWnds[title] = h; RECT r; GetClientRect(h, &r); SendMessageW(h, WM_SIZE, 0, MAKELPARAM(r.right, r.bottom)); ShowWindow(h, SW_SHOW); SetForegroundWindow(h); SetFocus(e);
 }
+static void auditText(FILE* lf, const std::wstring& where, HWND y) {   // 1.68 : tous les textes montres (listes et colonnes comprises) : en les comparant d une langue a l autre, on voit ceux qui ne changent pas
+    if (!lf || !y) return; auto put = [&](const wchar_t* t) { std::wstring o; for (; *t; t++) { if (*t == L'\n') o += L"\\n"; else if (*t != L'\r') o += *t; } if (!o.empty()) fwprintf(lf, L"TEXTE: [%s] %s\r\n", where.c_str(), o.c_str()); };
+    wchar_t cls[24] = {}; GetClassNameW(y, cls, 24); static wchar_t b[2048];
+    if (!_wcsicmp(cls, L"ComboBox")) { int n = (int)SendMessageW(y, CB_GETCOUNT, 0, 0); for (int i = 0; i < n && i < 60; i++) if (SendMessageW(y, CB_GETLBTEXTLEN, i, 0) < 2047) { b[0] = 0; SendMessageW(y, CB_GETLBTEXT, i, (LPARAM)b); put(b); } return; }
+    if (!_wcsicmp(cls, WC_LISTVIEWW)) { for (int i = 0; i < 12; i++) { LVCOLUMNW c = {}; c.mask = LVCF_TEXT; c.pszText = b; c.cchTextMax = 2047; b[0] = 0; if (!SendMessageW(y, LVM_GETCOLUMNW, i, (LPARAM)&c)) break; put(b); } return; }
+    if (!_wcsicmp(cls, WC_TABCONTROLW)) { int n = TabCtrl_GetItemCount(y); for (int i = 0; i < n; i++) { TCITEMW t = {}; t.mask = TCIF_TEXT; t.pszText = b; t.cchTextMax = 2047; b[0] = 0; SendMessageW(y, TCM_GETITEMW, i, (LPARAM)&t); put(b); } return; }
+    b[0] = 0; GetWindowTextW(y, b, 2048); put(b);
+}
+static BOOL CALLBACK auditTextProc(HWND y, LPARAM lp) { auto* a = (std::pair<FILE*, std::wstring>*)lp; auditText(a->first, a->second, y); return TRUE; }
+static void auditTexts(FILE* lf, const std::wstring& where, HWND h) { if (!lf) return; auditText(lf, where, h); std::pair<FILE*, std::wstring> a(lf, where); EnumChildWindows(h, auditTextProc, (LPARAM)&a); }
 std::wstring g_formAuditDir;   // essai : si defini (COLIBRI_FORMAUDIT), chaque fenetre de reglages est photographiee (une image par onglet), controlee (texte coupe ?) puis fermee
 static void auditShot(HWND h, const std::wstring& file) {
     RECT r; GetWindowRect(h, &r); int w = r.right - r.left, hh = r.bottom - r.top; HDC sd = GetDC(nullptr); HDC md = CreateCompatibleDC(sd);
@@ -101,25 +154,22 @@ static void auditForm(FormState& st, const std::wstring& title, bool tabs, int n
     for (int p = 0; p < (tabs ? npg : 1); p++) {
         if (tabs) { TabCtrl_SetCurSel(st.tabc, p); for (size_t q = 0; q < st.pages.size(); q++) for (HWND x : st.pages[q]) ShowWindow(x, (int)q == p ? SW_SHOW : SW_HIDE); }
         for (size_t k = 0; k < st.parts.size(); k++) { if (tabs && (int)p != -1) { bool inPage = false; for (HWND z : st.pages[p]) for (HWND y : st.parts[k]) if (y && y == z) inPage = true; if (!inPage) continue; }
-            for (HWND y : st.parts[k]) { if (!y) continue; wchar_t cls[16] = {}, tx[1024] = {}; GetClassNameW(y, cls, 16); GetWindowTextW(y, tx, 1024); if (!tx[0]) continue; bool btn = !_wcsicmp(cls, L"Button"), sta = !_wcsicmp(cls, L"Static"); if (!btn && !sta) continue;
-                RECT cr; GetClientRect(y, &cr); LONG sty = GetWindowLongW(y, GWL_STYLE); int w = cr.right - (btn ? ((sty & BS_TYPEMASK) == BS_AUTOCHECKBOX ? 22 : 12) : 0), need = textNeedH(tx, w), have = cr.bottom - (btn ? 4 : 0);
-                if (need > have && lf) fwprintf(lf, L"COUPE: [%s] onglet %d : besoin %d px, dispo %d px : %.70s\r\n", title.c_str(), p, need, have, tx); } }
+            for (HWND y : st.parts[k]) { if (!y) continue; const TextFit t = textFit(y, (HFONT)SendMessageW(y, WM_GETFONT, 0, 0), true); if (!t.coupe || !lf) continue; wchar_t tx[1024] = {}; GetWindowTextW(y, tx, 1024);
+                fwprintf(lf, L"COUPE: [%s] onglet %d : hauteur %d px pour %d px, largeur %d px pour %d px : %.70s\r\n", title.c_str(), p, t.need, t.have, t.larg, t.w, tx); } }
         wchar_t nm[MAX_PATH]; swprintf(nm, MAX_PATH, L"%s\\form%02d_tab%d.bmp", g_formAuditDir.c_str(), n, p); auditShot(st.wnd, nm);
         if (lf) fwprintf(lf, L"IMAGE: %s = %s (onglet %d)\r\n", nm, title.c_str(), p);
     }
+    auditTexts(lf, title, st.wnd);
     if (lf) fclose(lf);
 }
 static BOOL CALLBACK auditChildProc(HWND y, LPARAM lp) {   // controle d'un enfant : texte plus haut que son cadre = coupe
-    FILE* lf = (FILE*)lp; wchar_t cls[16] = {}, tx[1024] = {}; GetClassNameW(y, cls, 16); GetWindowTextW(y, tx, 1024); if (!tx[0]) return TRUE;
-    bool btn = !_wcsicmp(cls, L"Button"), sta = !_wcsicmp(cls, L"Static"); if (!btn && !sta) return TRUE; LONG sty = GetWindowLongW(y, GWL_STYLE); if (btn && (sty & BS_TYPEMASK) == BS_OWNERDRAW) return TRUE;
-    RECT cr; GetClientRect(y, &cr); int w = cr.right - (btn ? ((sty & BS_TYPEMASK) == BS_AUTOCHECKBOX ? 22 : 12) : 0), need = textNeedH(tx, w), have = cr.bottom - (btn ? 4 : 0); HWND ph = GetParent(y); wchar_t pt[128] = {}; GetWindowTextW(ph, pt, 128);
-    if (btn && !(sty & BS_MULTILINE)) { RECT sr = { 0, 0, 0, 0 }; HDC dc = GetDC(nullptr); HGDIOBJ o = SelectObject(dc, uiFont()); DrawTextW(dc, tx, -1, &sr, DT_SINGLELINE | DT_CALCRECT | DT_NOPREFIX); SelectObject(dc, o); ReleaseDC(nullptr, dc); if (sr.right > cr.right - 10 && lf) fwprintf(lf, L"COUPE: [%s] bouton trop etroit (%d px pour %d px) : %.70s\r\n", pt, (int)cr.right, (int)sr.right, tx); }
-    if (need > have && lf) fwprintf(lf, L"COUPE: [%s] besoin %d px, dispo %d px : %.70s\r\n", pt, need, have, tx);
+    FILE* lf = (FILE*)lp; const TextFit t = textFit(y, (HFONT)SendMessageW(y, WM_GETFONT, 0, 0)); if (!t.coupe || !lf) return TRUE;
+    wchar_t tx[1024] = {}, pt[128] = {}; GetWindowTextW(y, tx, 1024); GetWindowTextW(GetParent(y), pt, 128); fwprintf(lf, L"COUPE: [%s] hauteur %d px pour %d px, largeur %d px pour %d px : %.70s\r\n", pt, t.need, t.have, t.larg, t.w, tx);
     return TRUE;
 }
 void auditWindow(HWND h, const std::wstring& title) {   // fenetres annexes (egaliseur, memoires, bandes, clavier, couleurs) : controle + photo
     static int n = 50; n++; std::wstring log = g_formAuditDir + L"\\audit.txt"; FILE* lf = _wfopen(log.c_str(), L"ab, ccs=UTF-8");
-    EnumChildWindows(h, auditChildProc, (LPARAM)lf);
+    EnumChildWindows(h, auditChildProc, (LPARAM)lf); auditTexts(lf, title, h);
     wchar_t nm[MAX_PATH]; swprintf(nm, MAX_PATH, L"%s\\form%02d_%s.bmp", g_formAuditDir.c_str(), n, title.c_str()); auditShot(h, nm);
     if (lf) { fwprintf(lf, L"IMAGE: %s = %s\r\n", nm, title.c_str()); fclose(lf); }
 }

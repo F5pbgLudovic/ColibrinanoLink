@@ -14,7 +14,7 @@ Violet	Fiolett
 Accord verrouillé (Maj+T pour déverrouiller)	Avstemming låst (Skift+T for å låse opp)
 Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Avstemming låst på radioen: aktiver «Styr» for å stille inn radioen herfra
 Arrêtée	Stoppet
-Erreur clé : 	Nøkkelfeil : 
+Erreur clé : 	Donglefeil: 
 Erreur audio : 	Lydfeil : 
 Erreur démarrage : 	Startfeil : 
 En marche	Kjører
@@ -52,7 +52,7 @@ Très fort (2 s)	Svært sterk (2 s)
 TX — son coupé	TX — lyd av
 Stop	Stopp
 AGC moy.	AGC middels
-audio libéré (Mute)	lyd frigitt (Mute)
+audio libéré (Mute)	lyd frigitt (Demp)
 audio %s %.1f ms, latence ≈ %.0f ms	lyd %s %.1f ms, latens ≈ %.0f ms
 partagé	delt
  (FI)	 (IF)
@@ -148,8 +148,8 @@ HamRadioLink (fréquence et mode du poste)	HamRadioLink (radioens frekvens og mo
 Se connecter à HamRadioLink pour suivre le poste	Koble til HamRadioLink for å følge radioen
 Piloter le poste (envoyer fréquence et mode)	Styr radioen (send frekvens og modus)
 Adresse du serveur	Serveradresse
-Clé	Nøkkel
-SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device : IQ-rate, ATT / Preamp…
+Clé	Dongle
+SDR-Device : cadence IQ, ATT / Preamp…	Mottaker: IQ-rate, ATT / Preamp…
 Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibrering (IF, offset, speil, justering)… (lukker dette vinduet)
 La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Kalibreringen kan bare endres her (eller i Valg > Kalibrering).
 Gain de réception par bande (spectre, S-mètre et son)	Mottaksforsterkning per bånd (spektrum, S-meter og lyd)
@@ -173,10 +173,10 @@ Récepteurs SDR connus et état de prise en charge…	Kjente SDR-mottakere og st
 Mémoires	Minner
 Fréquences et bandes	Frekvenser og bånd
 Mémoires de fréquences…	Frekvensminner…
-Gestionnaire de bandes (FreqMgr)…	Båndbehandler (FreqMgr)…
+Gestionnaire de bandes (FreqMgr)…	Båndbehandler (Bånd)…
 Réglages ColibrinanoLink	ColibrinanoLink-innstillinger
 Calibration de la ColibriNANO	Kalibrering av ColibriNANO
-La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Nøkkelen sitter på radioens IF-utgang (visning = radioens frekvens)
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Donglen sitter på radioens IF-utgang (visning = radioens frekvens)
 Fréquence FI	IF-frekvens
 Décalage global	Global offset
 Décalages par mode (Hz) :	Offset per modus (Hz) :
@@ -188,10 +188,10 @@ Inverser le signe des décalages de mode	Snu fortegnet på modus-offset
 Miroir du spectre RF en général (inversion de spectre)	Speiling av RF-spekteret generelt (spektrumsinversjon)
 Miroir seulement à partir d'une fréquence :	Speiling bare fra en frekvens :
 … fréquence limite	… grensefrekvens
-Horloge du convertisseur de la clé	Klokke for nøkkelens omformer
+Horloge du convertisseur de la clé	Klokke for donglens omformer
 Niveau correspondant à S9	Nivå tilsvarende S9
 Valeurs d'origine et alignement	Opprinnelige verdier og justering
-Réinit : valeurs d'origine de cette clé	Tilbakestill: opprinnelige verdier for denne nøkkelen
+Réinit : valeurs d'origine de cette clé	Tilbakestill: opprinnelige verdier for denne donglen
 Réalignement automatique (tous les modes, commande le poste)	Automatisk justering (alle moduser, styrer radioen)
 Réalignement rapide (mode en cours seulement)	Hurtigjustering (kun gjeldende modus)
 Calibration	Kalibrering
@@ -202,15 +202,15 @@ Bord haut	Øvre kant
 Largeur totale du filtre	Total filterbredde
 Ordre du filtre (4 à 16)	Filterorden (4 til 16)
 Bande passante et AGC	Båndbredde og AGC
-ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO-mottak med lav latens\n\n• Klikk i fossefallet eller spekteret: still inn. Musehjul: still inn (Skift = ×10, Ctrl = zoom).\n• Dra de gule strekene i spekteret: båndbredde. Høyreklikk + dra: zoom. Midtklikk: nullstiller offset.\n• Frekvenssifre: klikk øverst = +, klikk nederst = −, eller musehjul.\n• Ingen hurtigtaster: alt styres med musen.\n• SDR-Device: IQ-rate og ATT/Preamp (−31,5 til +6 dB, Auto-modus). Valg > Kalibrering: nøkkelinnstillinger (eneste sted).\n• Radio-IF: nøkkelen sitter på radioens IF-utgang; HamRadioLink følger radioens frekvens og modus (Styr: sender dem også).\n• REC: tar opp lyden som MP3 i Documents\\ColibrinanoLink. Hvis du lukker under REC, spørres det om QSO-et skal lagres.\n\nAlle innstillinger gjøres på skjermen og lagres automatisk.
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO-mottak med lav latens\n\n• Klikk i fossefallet eller spekteret: still inn. Musehjul: still inn (Skift = ×10, Ctrl = zoom).\n• Dra de gule strekene i spekteret: båndbredde. Høyreklikk + dra: zoom. Midtklikk: nullstiller offset.\n• Frekvenssifre: klikk øverst = +, klikk nederst = −, eller musehjul.\n• Ingen hurtigtaster: alt styres med musen.\n• Mottaker: IQ-rate og ATT/Preamp (−31,5 til +6 dB, Auto-modus). Valg > Kalibrering: nøkkelinnstillinger (eneste sted).\n• Radio-IF: nøkkelen sitter på radioens IF-utgang; HamRadioLink følger radioens frekvens og modus (Styr: sender dem også).\n• REC: tar opp lyden som MP3 i Documents\\ColibrinanoLink. Hvis du lukker under REC, spørres det om QSO-et skal lagres.\n\nAlle innstillinger gjøres på skjermen og lagres automatisk.
 Aide	Hjelp
 +6 dB (préampli)	+6 dB (preamp)
-SDR-Device : clé ColibriNANO	SDR-Device : ColibriNANO-nøkkel
+SDR-Device : clé ColibriNANO	Mottaker: ColibriNANO-dongle
 Cadence d'échantillonnage IQ	IQ-samplingsrate
 Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: dempingen følger omformerens nivå (metning = mer demping)
-Valeur actuelle de la clé : 	Nåværende verdi i nøkkelen : 
+Valeur actuelle de la clé : 	Gjeldende verdi i donglen: 
 Autres récepteurs SDR : liste et état de prise en charge…	Andre SDR-mottakere: liste og støttestatus…
-Soundcard : sortie audio	Soundcard : lydutgang
+Soundcard : sortie audio	Lydkort: lydutgang
 Réglages…  (onglets)	Innstillinger…  (faner)
 Calibration…	Kalibrering…
 Maintien des crêtes (Peak hold)	Toppholding (Peak hold)
@@ -232,7 +232,7 @@ PTT : émission	PTT : sending
  (délai de sécurité, clic droit sur PTT pour le changer)	 (sikkerhetsforsinkelse, høyreklikk på PTT for å endre)
 Délai de sécurité TX (bouton PTT)	TX-sikkerhetsforsinkelse (PTT-knapp)
 Délai de sécurité TX : 	TX-sikkerhetsforsinkelse : 
-Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Egendefinert bredde: dra de gule strekene i spekteret, eller Valg > Innstillinger > Mottak
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Egen bredde: dra de gule linjene i spekteret, eller Valg > Innstillinger > Mottak
 Filtre 	Filter 
 Latence mini : mode exclusif activé (bloque les autres sons)	Min. latens: eksklusiv modus aktivert (blokkerer andre lyder)
 Latence mini désactivée : mode partagé	Min. latens av: delt modus
@@ -273,7 +273,6 @@ Tout supprimer	Slett alle
 Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Ugyldig frekvens: skriv en verdi i kHz, f.eks. 7074 eller 14074.5
 Mémorisée dans les mémoires de fréquences.	Lagret i frekvensminnene.
 Mem — 20 dernières fréquences	Mem — siste 20 frekvenser
-Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Tom liste: «Store» eller automatisk lagring fyller den.
 Double-clic : rappeler la fréquence et le mode.	Dobbeltklikk: hent frem frekvens og modus.
 Mémoriser	Lagre
 Fréquence (kHz)	Frekvens (kHz)
@@ -327,9 +326,9 @@ aucun peripherique FTDI	ingen FTDI-enhet
 la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	ColibriNANO er allerede åpnet av et annet program (ExpertSDR3, HDSDR...)
 ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO ikke funnet (sjekk USB-kabelen)
 ouverture de la ColibriNANO impossible	kan ikke åpne ColibriNANO
-clé non ouverte	nøkkelen er ikke åpnet
+clé non ouverte	donglen er ikke åpnet
 débit invalide	ugyldig samplingsrate
-échec d'envoi des commandes à la clé	kunne ikke sende kommandoer til nøkkelen
+échec d'envoi des commandes à la clé	kunne ikke sende kommandoer til donglen
 WASAPI : énumérateur indisponible	WASAPI: oppregner utilgjengelig
 aucune sortie audio par défaut	ingen standard lydutgang
 sortie audio inaccessible	lydutgangen er utilgjengelig
@@ -417,7 +416,7 @@ RTL-SDR non ouvert	RTL-SDR ikke åpnet
 RTL-SDR : cadence refusee	RTL-SDR: hastighet avvist
 RTL-SDR : frequence refusee	RTL-SDR: frekvens avvist
 cadence non realisable	hastigheten kan ikke oppnås
-disponible en essai (Options > SDR-Device > Source de réception)	tilgjengelig som prøve (Valg > SDR-Device > Mottakskilde)
+disponible en essai (Options > SDR-Device > Source de réception)	tilgjengelig for utprøving (Mottaker > Mottakskilde)
 Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Firmwaren SDDC_FX3.img (MIT) må plasseres ved siden av programmet eller lastes ned med ditt samtykke. Testet med en RX888 mk2; må valideres med en antenne.
 8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 bit, 2,4 MS/s, USB 0BDA:2832 eller 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
 24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24 til 1766 MHz (R820T). Bruker rtlsdr.dll 32 bit + libusb-1.0.dll (osmocom), lastet under kjøring, følger ikke med (GPL).
@@ -435,8 +434,8 @@ mode du poste non suivi	transceiverens modus følges ikke
 Largeur personnalisée créée : ajustez-la en glissant les traits jaunes du spectre	Egen båndbredde opprettet: juster den ved å dra de gule linjene i spekteret
 FM large (WFM) : bande 180 kHz, audio 15 kHz, désaccentuation 50 µs (réception à 192 kHz ou plus conseillée) ; un clic sur FM revient à la FM étroite	Bred FM (WFM): 180 kHz bånd, 15 kHz lyd, 50 µs de-emfase (192 kHz eller mer anbefales); klikk på FM for å gå tilbake til smal FM
 FM étroite	Smal FM
-Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO-oversampling (test): still inn nøkkelen opp til 500 MHz
-Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: direkte innstilling (IF-modus av under økten), Nyquist-soner over 61,44 MHz: lavere følsomhet, aliasing hvis antennen ikke er filtrert (eksternt båndpassfilter anbefales). Slå av Sync for å lytte utenfor transceiverens område. Ikke avkrysset = nøkkelen fungerer som før.
+Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO-oversampling (test): still inn donglen opp til 500 MHz
+Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: direkte innstilling (IF-modus av under økten), Nyquist-soner over 61,44 MHz: redusert følsomhet, aliasing hvis antennen ikke er filtrert (eksternt båndpassfilter anbefales). Slå av Sync for å lytte utenfor radioens område. Ikke avkrysset = donglen fungerer som før.
 SDRplay RSP (essai, nécessite le pilote officiel « SDRplay API » 3.14 ou 3.15)	SDRplay RSP (test, krever den offisielle driveren «SDRplay API» 3.14 eller 3.15)
 SDRplay : gain par la CAG de l'API	SDRplay: forsterkning via API-ets AGC
 SDRplay : échanger USB et LSB (à cocher si l'USB s'entend en LSB)	SDRplay: bytt USB og LSB (huk av hvis USB høres som LSB)
@@ -461,76 +460,76 @@ Inverser le fonctionnement de la molette de la souris	Snu musehjulets funksjon
 Mode large bande RX888 (spectre complet de la carte)	RX888 bredbåndsmodus (kortets hele spektrum)
 RX888 : mode large bande (spectre complet du convertisseur)	RX888: bredbåndsmodus (omformerens hele spektrum)
 RX888 : mode large bande coupé	RX888: bredbåndsmodus av
-Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Bredbåndsmodus: aktiv så snart mottakskilden er RX888 (Valg > Innstillinger > Nøkkel)
-Charge du processeur RX888…	RX888 CPU load…
-Charge du processeur (RX888)	CPU load (RX888)
-Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Key)
-Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economy (61.44 MHz clock below 28 MHz and on VHF/UHF)
-Adaptative (selon la charge visée)	Adaptive (according to the target load)
-Charge visée du cœur de réception (%)	Target load of the receiving core (%)
-Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptive: when the load exceeds this value, the clock drops to 61.44 MHz, then the wide-band waterfall is refreshed less often; 100 % = real-time limit
-Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Current load: %.0f %%   converter clock: %.2f MHz   wide-band waterfall: 1 frame out of %d
-Charge RX888	RX888 load
-Copier vers Mémoires	Copy to Memories
-Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copied to Options > "Frequency memories..." (not to FreqMgr).
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Bredbåndsmodus: aktiv så snart mottakskilden er RX888 (Valg > Innstillinger > Dongle)
+Charge du processeur RX888…	Prosessorbelastning for RX888…
+Charge du processeur (RX888)	Prosessorbelastning (RX888)
+Pleine charge (horloge choisie dans Réglages > Clé)	Full belastning (klokken som er valgt i Innstillinger > Dongle)
+Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Økonomisk (klokke 61,44 MHz under 28 MHz og på VHF/UHF)
+Adaptative (selon la charge visée)	Adaptiv (etter ønsket belastning)
+Charge visée du cœur de réception (%)	Ønsket belastning på prosessorkjernen for mottak (%)
+Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptiv: når belastningen overstiger denne verdien, går klokken ned til 61,44 MHz, deretter oppdateres bredbåndsfossefallet sjeldnere; 100 % = sanntidsgrensen
+Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Gjeldende belastning: %.0f %%   omformerens klokke: %.2f MHz   bredbåndsfossefall: 1 bilde av %d
+Charge RX888	RX888-belastning
+Copier vers Mémoires	Kopier til Minner
+Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Kopiert til Valg > «Frekvensminner…» (ikke til Bånd).
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni le gain, ni la taille de la FFT.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency, the gain or the FFT size.
-Type de signal	Signal type
-Signal à bande (BLU, voix)	Band signal (SSB, voice)
-Deux tons	Two tones
-Fréquence mini (kHz)	Minimum frequency (kHz)
-Fréquence maxi (kHz)	Maximum frequency (kHz)
-Lancer la mesure	Start measurement
-Arrêter la mesure	Stop measurement
-Mesure de l'IMD3	IMD3 measurement
-Mesure arrêtée.	Measurement stopped.
-ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	WARNING: converter close to saturation (%.1f dBFS), add attenuation (Gain).
-Zone hors de la bande reçue.	Zone outside the received band.
+Type de signal	Signaltype
+Signal à bande (BLU, voix)	Båndsignal (SSB, tale)
+Deux tons	To toner
+Fréquence mini (kHz)	Laveste frekvens (kHz)
+Fréquence maxi (kHz)	Høyeste frekvens (kHz)
+Lancer la mesure	Start målingen
+Arrêter la mesure	Stopp målingen
+Mesure de l'IMD3	IMD3-måling
+Mesure arrêtée.	Målingen er stoppet.
+ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	ADVARSEL: omformeren er nær metning (%.1f dBFS), øk dempingen (Gain).
+Zone hors de la bande reçue.	Området ligger utenfor det mottatte båndet.
 Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible).	The two tones were not found at the given frequencies (level too low).
-mieux que -%.1f dB	better than -%.1f dB
-Tons : %.1f et %.1f dB (pleine échelle)	Tones: %.1f and %.1f dB (full scale)
-IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 low (%.3f kHz): %ls    IM3 high (%.3f kHz): %ls
-IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (worst side)
-Tons déséquilibrés de plus de 3 dB.	Tones unbalanced by more than 3 dB.
-Pics voisins hors de ± %.0f Hz ignorés.	Neighbouring peaks outside ± %.0f Hz are ignored.
-Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signal too weak or absent (less than 15 dB above the noise floor).
--%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signal too steady, neighbours not separated)
-Signal crête : %.1f dB (pleine échelle)	Peak signal: %.1f dB (full scale)
-IM3 bas : %ls    IM3 haut : %ls	IM3 low: %ls    IM3 high: %ls
+mieux que -%.1f dB	bedre enn -%.1f dB
+Tons : %.1f et %.1f dB (pleine échelle)	Toner: %.1f og %.1f dB (full skala)
+IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	Nedre IM3 (%.3f kHz): %ls    Øvre IM3 (%.3f kHz): %ls
+IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (dårligste side)
+Tons déséquilibrés de plus de 3 dB.	Tonene har mer enn 3 dB nivåforskjell.
+Pics voisins hors de ± %.0f Hz ignorés.	Nabotopper utenfor ± %.0f Hz ignoreres.
+Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signalet er for svakt eller mangler (mindre enn 15 dB over støygulvet).
+-%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signalet er for konstant, nabosignaler ikke skilt ut)
+Signal crête : %.1f dB (pleine échelle)	Toppsignal: %.1f dB (full skala)
+IM3 bas : %ls    IM3 haut : %ls	Nedre IM3: %ls    Øvre IM3: %ls
 Brut, voisins inclus : -%.1f / -%.1f dB   Confiance : %.2f / %.2f	Raw, neighbours included: -%.1f / -%.1f dB   Confidence: %.2f / %.2f
-Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Mostly linear broadening (filter, phase noise): not pure IMD3.
-Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Measurement cancelled: a setting was changed during the test (frequency, FFT size, gain or stop).
+Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Hovedsakelig lineær breddeøkning (filter, fasestøy): ikke ren IMD3.
+Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Målingen er avbrutt: en innstilling ble endret under testen (frekvens, FFT-størrelse, forsterkning eller stopp).
 Mesure en cours : %.0f s (maximum 50 s)…	Measuring: %.0f s (maximum 50 s)…
-Mesure terminée en %.0f s (résultat stabilisé).	Measurement finished in %.0f s (result stabilised).
+Mesure terminée en %.0f s (résultat stabilisé).	Målingen var ferdig på %.0f s (resultatet er stabilt).
 Mesure terminée en %.0f s (durée maximale atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration reached, less reliable result).
-Démarrez la réception (Start) avant la mesure.	Start reception (Start) before measuring.
+Démarrez la réception (Start) avant la mesure.	Start mottaket (knappen Start) før målingen.
 Désactivez le bouton Auto du gain : la mesure exige un gain fixe.	Turn off the gain Auto button: the measurement needs a fixed gain.
-Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Spacing too small for the spectrum resolution (%.1f Hz per bin): increase the FFT size.
-Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	The signal and its IM3 zones must fit in the received band.
+Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Avstanden er for liten for spekterets oppløsning (%.1f Hz per bin): øk FFT-størrelsen.
+Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	Signalet og IM3-områdene må få plass i det mottatte båndet.
 Mesure en cours…	Measuring…
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Gain d'origine rétabli.	Original gain restored.
-Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Setting the gain: %+.1f dB (peak %.1f dBFS)…
-Réglage du gain…	Setting the gain…
-Un réglage automatique du gain est en cours : attendez sa fin.	An automatic gain adjustment is in progress: wait for it to finish.
+Gain d'origine rétabli.	Opprinnelig forsterkning er gjenopprettet.
+Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Stiller inn forsterkningen: %+.1f dB (topp %.1f dBFS)…
+Réglage du gain…	Stiller inn forsterkningen…
+Un réglage automatique du gain est en cours : attendez sa fin.	En automatisk forsterkningsinnstilling pågår: vent til den er ferdig.
 Mesure arrêtée (résultat partiel).	Measurement stopped (partial result).
 Mesure en cours : %.0f s (maximum 50 s, arrêt anticipé si le résultat est stable)…	Measuring: %.0f s (maximum 50 s, stops early when the result is stable)…
-Sortir	Close
-Brut, voisins inclus : -%.1f / -%.1f dB	Raw, neighbours included: -%.1f / -%.1f dB
-Confiance : %.2f / %.2f (%ls)	Confidence: %.2f / %.2f (%ls)
-non évaluable (signal trop constant)	not assessable (signal too steady)
-bonne	good
-moyenne	fair
-faible	low
+Sortir	Lukk
+Brut, voisins inclus : -%.1f / -%.1f dB	Råverdi, inkl. nabosignaler: -%.1f / -%.1f dB
+Confiance : %.2f / %.2f (%ls)	Pålitelighet: %.2f / %.2f (%ls)
+non évaluable (signal trop constant)	kan ikke vurderes (for konstant signal)
+bonne	god
+moyenne	middels
+faible	lav
 nulle : borne seulement	none: bound only
-non mesurable précisément	cannot be measured precisely
+non mesurable précisément	kan ikke måles nøyaktig
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le résultat actuel)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the current result)…
-Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration of 5 min reached, less reliable result).
-Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement, do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Mesure en cours	Measuring
-Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained during the measurement (at %.0f s).
-Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
-Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
-Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Målingen var ferdig på %.0f s (makstiden på 5 min er nådd, resultatet er mindre sikkert).
+Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3-måling på det mottatte signalet (vist spektrum). Angi signalets laveste og høyeste frekvens. Båndsignal: kantene av båndet. To toner: frekvensen til hver tone. Ikke endre frekvensen eller FFT-størrelsen under målingen. Forsterkningen stilles inn automatisk (Auto for Gain slås av) og gjenopprettes til slutt.
+Mesure en cours	Måling pågår
+Meilleur résultat obtenu pendant la mesure (à %.0f s).	Beste resultat under målingen (ved %.0f s).
+Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Omformeren er nær metning: forsterkningen redusert til %+.1f dB, målingen startet på nytt.
+Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Måler: %.0f s (stopper av seg selv når resultatet er stabilt og pålitelig; Stopp beholder det beste resultatet)…
+Mesure arrêtée (meilleur résultat conservé).	Målingen er stoppet (beste resultat beholdt).
 CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
 Mem : 	Minne: 
 Test Réception	Mottakstest
@@ -549,11 +548,11 @@ Ton 1	Tone 1
 Ton 2	Tone 2
 Niveau de chaque ton	Nivå for hver tone
 Durée maximale d'émission	Maksimal sendetid
-Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Nøkkel i basisbånd: på senderens frekvens, uten IF-forskyvning (gjenopprettes etter testen)
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Dongle i basisbånd: på senderens frekvens, uten IF-forskyvning (gjenopprettes etter testen)
 Mesure	Måling
 Générer le deux tons	Generer to toner
 Arrêter le deux tons	Stopp to toner
-Démarrez la réception (Start) avant le test.	Start mottaket (Start) før testen.
+Démarrez la réception (Start) avant le test.	Start mottaket (knappen Start) før testen.
 Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Velg lydutgangen som er koblet til radioens inngang (USB, linje eller mikrofon).
 Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Ugyldige toner: tone 1 minst 50 Hz, tone 2 minst 200 Hz høyere, høyst 5000 Hz.
 PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink må være tilkoblet med «Styr radioen» aktivt. Ellers velg VOX.
@@ -569,9 +568,9 @@ PTT demandé, attente de l'émission du poste…	PTT forespurt, venter på at ra
 ● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● SENDER to toner %.0f + %.0f Hz (%s), automatisk stopp om %d s
 PTT	PTT
 VOX	VOX
-Mesure du signal reçu, clé en bande de base.	Måler det mottatte signalet, nøkkel i basisbånd.
+Mesure du signal reçu, clé en bande de base.	Måler det mottatte signalet, dongle i basisbånd.
 Pas d'émission.	Ingen sending.
-Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Nøkkel i basisbånd (uten IF-forskyvning), gjenopprettes ved slutten av testen.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Dongle i basisbånd (uten IF-forskyvning), gjenopprettes ved slutten av testen.
 Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Det genererte totonesignalet krever modus USB eller LSB (endre modus på radioen eller i mottaket).
 Sortie audio vers le poste : 	Lydutgang til radioen: 
 Bande latérale émise	Sendt sidebånd
@@ -597,7 +596,7 @@ Sortie audio vers le poste (micro distant)	Lydutgang til radioen (fjernmikrofon)
 (même sortie que le Test Émission de l'IMD3)	(samme utgang som IMD3-sendetesten)
 Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	IP-adresse(r) for denne PC-en som skal skrives inn på den andre enheten: 
 Serveur arrêté	Server stoppet
-Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalt nettverk: på den andre PC-en velger du kilden «Fjern-ColibrinanoLink» (SDR-Device > Mottakskilde) med IP-adressen til denne PC-en og samme passord. Ved første oppstart ber Windows om å tillate ColibrinanoLink i brannmuren: godta for private nettverk.
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalt nettverk: på den andre PC-en velger du kilden «Fjern-ColibrinanoLink» (Mottaker > Mottakskilde) med IP-adressen til denne PC-en og samme passord. Ved første oppstart ber Windows om å tillate ColibrinanoLink i brannmuren: godta for private nettverk.
 Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Fjern-PTT går gjennom HamRadioLink («Styr» aktivt); den slippes hvis forbindelsen er stille i 1 s. Fjernmikrofonen spilles av på lydutgangen valgt ovenfor (radioens USB-lydinngang).
 Un mot de passe est obligatoire pour activer le serveur.	Et passord er påkrevd for å aktivere serveren.
 Serveur distant désactivé	Fjernserver deaktivert
@@ -643,11 +642,11 @@ Choix Serveur distant / Client…	Valg av fjernserver / klient…
 Choix Serveur distant / Client	Valg av fjernserver / klient
 Client (ce PC affiche un ColibrinanoLink distant)	Klient (denne PC-en viser en fjern-ColibrinanoLink)
 Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Klientaktivering: denne PC-en viser og styrer ColibrinanoLink på en annen PC (serveren)
-Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Mikrofon, lydrate og bilder per sekund for klienten: SDR-Device > Mottakskilde. Å fjerne avkrysningen for «Klientaktivering» går tilbake til den lokale mottakeren som ble brukt før.
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Mikrofon, lydrate og bilder per sekund for klienten: Mottaker > Mottakskilde. Å fjerne avkrysningen for «Klientaktivering» går tilbake til den lokale mottakeren som ble brukt før.
 Indiquez l'adresse du PC serveur pour activer le client.	Angi adressen til server-PC-en for å aktivere klienten.
 Client activé : affichage du ColibrinanoLink distant	Klient aktivert: viser fjern-ColibrinanoLink
 Client désactivé : retour au récepteur local	Klient deaktivert: tilbake til den lokale mottakeren
-Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalt nettverk: på den andre PC-en krysser du av for «Klientaktivering» i dette samme vinduet (eller SDR-Device > Mottakskilde > «Fjern-ColibrinanoLink») med IP-adressen til denne PC-en og samme passord. Ved første oppstart ber Windows om å tillate ColibrinanoLink i brannmuren: godta for private nettverk.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalt nettverk: på den andre PC-en krysser du av for «Klientaktivering» i dette samme vinduet (eller Mottaker > Mottakskilde > «Fjern-ColibrinanoLink») med IP-adressen til denne PC-en og samme passord. Ved første oppstart ber Windows om å tillate ColibrinanoLink i brannmuren: godta for private nettverk.
 Rechercher les adresses IP du réseau local	Søk etter IP-adresser i det lokale nettverket
 port %d ouvert : serveur ColibrinanoLink probable	port %d åpen: sannsynligvis en ColibrinanoLink-server
 ce PC	denne PC-en
@@ -670,7 +669,7 @@ Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC
 VMware (carte réseau virtuelle)	VMware (virtuelt nettverkskort)
 Hyper-V (carte réseau virtuelle)	Hyper-V (virtuelt nettverkskort)
 Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klient aktivert: denne PC-en viser fjern-ColibrinanoLink, mottakeren kan ikke endres her. For å gå tilbake til en lokal mottaker, fjern avkrysningen for «Klientaktivering» i Valg > Valg av fjernserver / klient.
-Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Å fjerne avkrysningen for «Klientaktivering» går tilbake til den lokale mottakeren som ble brukt før. Samme innstilling som SDR-Device > Mottakskilde > «Fjern-ColibrinanoLink».
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Når avkrysningen for «Klientaktivering» fjernes, brukes den lokale mottakeren fra før igjen. Samme innstilling som Mottaker > Mottakskilde > «Fjern-ColibrinanoLink».
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Fjern-ColibrinanoLink (fjernskjerm): valg av denne kilden åpner Valg > Valg av fjernserver / klient (serveradresse, passord, mikrofon, lyd), der hele klienten stilles inn.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalt nettverk: på den andre PC-en krysser du av for «Klientaktivering» i dette samme vinduet med IP-adressen til denne PC-en og samme passord. Ved første oppstart ber Windows om å tillate ColibrinanoLink i brannmuren: godta for private nettverk.
 Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Automatisk gjenkjenning (modell lest fra KiwiSDR-ens statusside)
@@ -680,7 +679,7 @@ KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1 i modus 3 brede
 KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2 i modus 3 brede kanaler (rx3: IQ 20,25 kHz)
 pas de réponse de 	intet svar fra 
 adresse introuvable : 	adresse ikke funnet: 
-adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	KiwiSDR-adresse ikke angitt (SDR-Device > Mottakskilde)
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	KiwiSDR-adresse ikke angitt (Mottaker > Mottakskilde)
 KiwiSDR hors service (page d'état : offline)	KiwiSDR ute av drift (statusside: offline)
 KiwiSDR complet (	KiwiSDR full (
 réessayer plus tard ou choisir un autre KiwiSDR	prøv igjen senere eller velg en annen KiwiSDR
@@ -722,7 +721,7 @@ Vitesses de l'AGC	AGC-hastigheter
 Choix vitesse en fonction du mode	Hastighet per modus
 Lissage du seuil de l'AGC Auto	Utjevning av AGC Auto-terskelen
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows ser ikke RX888. Ved oppstart av PC-en mislykkes USB-tilkoblingen noen ganger (å koble kabelen ut og inn henter den tilbake).\n\nColibrinanoLink kan i stedet starte USB-gjenkjenningen på nytt. Windows ber om administratortillatelse.\n\nStarte USB-gjenkjenningen på nytt nå?\n\nFor å unngå feilen: slå av Windows «rask oppstart» (Strømalternativer) eller koble RX888 til en annen USB 3-port.
-La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 er fortsatt ikke synlig: USB-brikken forblir låst til strømmen brytes. Koble USB-kabelen ut og inn igjen, og klikk deretter på Start.\n\nFor å unngå denne feilen, velg:\n• slå av Windows «rask oppstart» (Kontrollpanel > Strømalternativer > Velg hva av/på-knappene gjør);\n• slå på ErP i BIOS (USB-strømmen brytes når PC-en er av);\n• koble RX888 til en USB 3.0-hub med egen strøm og bryter.\n\nFor én fullstendig avslutning: slå av PC-en mens Shift-tasten holdes nede.
+La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 er fortsatt ikke synlig: USB-brikken forblir låst til strømmen brytes. Koble USB-kabelen ut og inn igjen, og klikk deretter på Start.\n\nFor å unngå denne feilen, velg ett av følgende:\n• slå av Windows «rask oppstart» (Kontrollpanel > Strømalternativer > Velg hva av/på-knappene gjør);\n• slå på ErP i BIOS (USB-strømmen brytes når PC-en er av);\n• koble RX888 til en USB 3.0-hub med egen strøm og bryter.\n\nFor én fullstendig avslutning: slå av PC-en mens Skift-tasten holdes nede.
 Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automatisk volum: lyttenivået holdes konstant (høyreklikk: målnivå og reaksjon)
 Volume manuel	Manuelt volum
 Volume utilisé	Brukt volum
@@ -834,8 +833,8 @@ Boutons de gauche : fond	Venstre knapper: bakgrunn
 Boutons de gauche : bord	Venstre knapper: kant
 Boutons de gauche : texte	Venstre knapper: tekst
 Boutons de gauche : survol	Venstre knapper: peking
-Start / SDR-Device actif : fond	Start / SDR-Device aktiv: bakgrunn
-Start / SDR-Device actif : bord	Start / SDR-Device aktiv: kant
+Start / SDR-Device actif : fond	Start / Mottaker aktiv: bakgrunn
+Start / SDR-Device actif : bord	Start / Mottaker aktiv: kant
 Boutons de mode : fond	Modusknapper: bakgrunn
 Boutons de mode actifs : fond	Aktive modusknapper: bakgrunn
 Boutons de mode : texte	Modusknapper: tekst
@@ -863,3 +862,162 @@ Poste ne répond pas : 	Riggen svarer ikke:
 Poste (%s) : %lld Hz %s	Radio (%s): %lld Hz %s
 Poste (%s) : %s	Radio (%s): %s
  (PTT distant, micro %.0f ko)	 (fjern-PTT, mikrofon %.0f KB)
+SDR-Device	Mottaker
+Soundcard	Lydkort
+FreqMgr	Bånd
+AGC Thresh.	AGC-terskel
+Mute	Demp
+Mute PTT	Demp v/PTT
+USER	Egen
+Avg	Snitt
+L'entrée audio « %s » n'a pas répondu en 15 secondes (périphérique ou câble audio virtuel bloqué). L'essai est abandonné.	Lydinngangen «%s» svarte ikke innen 15 sekunder (enheten eller den virtuelle lydkabelen har hengt seg opp). Testen er avbrutt.
+Liste vide : « Mémoriser » ou l'enregistrement automatique l'alimentent.	Tom liste: «Lagre» eller automatisk lagring fyller den.
+Fin	Slutt
+Pas	Steg
+Clé / récepteur absent ou arrêté (pas de réception) : la télécommande du poste reste active	Dongle / mottaker mangler eller er stoppet (ikke noe mottak): fjernstyringen av radioen er fortsatt aktiv
+, débit IQ mesuré : %.0f Hz	, målt IQ-rate: %.0f Hz
+SANS RÉCEPTION	INTET MOTTAK
+Clé / récepteur absent ou arrêté (la télécommande du poste reste active)	Dongle / mottaker mangler eller er stoppet (fjernstyringen av radioen er fortsatt aktiv)
+Durée %02d:%02d:%02d   Taille %.2f Mo   Libre %.2f Go	Varighet %02d:%02d:%02d   Størrelse %.2f MB   Ledig %.2f GB
+écart %+.1f Hz → %+.1f Hz (%d porteuses) ; %s = %.1f.	avvik %+.1f Hz → %+.1f Hz (%d bærebølger); %s = %.1f.
+\n\nLe réglage s'est arrêté avant la bande %s.\nReprendre à cette bande ?	\n\nInnstillingen stoppet før %s-båndet.\nFortsette fra dette båndet?
+Le réglage précédent s'est arrêté avant la bande %s.\n\nOui = reprendre à cette bande\nNon = recommencer depuis 160 m\nAnnuler = ne rien faire	Forrige innstilling stoppet før %s-båndet.\n\nJa = fortsett fra dette båndet\nNei = start på nytt fra 160 m\nAvbryt = gjør ingenting
+Bande %s : accordez d'abord l'émetteur-récepteur (boîte de couplage, antenne) sur cette bande.\n\nCliquez sur OK seulement quand l'accord est terminé ; le bruit sera alors mesuré (6 s). Le programme n'émet jamais.	Bånd %s: avstem først radioen (antennetuner, antenne) på dette båndet.\n\nKlikk på OK først når avstemmingen er ferdig; deretter måles støyen (6 s). Programmet sender aldri.
+Bande %s : le poste est placé sur %.3f MHz.\n\nAccordez maintenant l'émetteur-récepteur sur cette bande (boîte de couplage, antenne) AVANT de cliquer sur Oui. C'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande (une fois l'accord terminé)\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Bånd %s: radioen er satt til %.3f MHz.\n\nAvstem nå radioen på dette båndet (antennetuner, antenne) FØR du klikker på Ja. Det må du gjøre selv, programmet sender aldri.\n\nJa = mål støyen på dette båndet (når avstemmingen er ferdig)\nNei = hopp over dette båndet\nAvbryt = stopp og sett radioen tilbake som før
+Gain de la bande %s réglé à %+.1f dB.	Forsterkningen på %s-båndet er satt til %+.1f dB.
+Mise à jour de ColibrinanoLink	Oppdatering av ColibrinanoLink
+Téléchargement de la version %s…	Laster ned versjon %s…
+Installation puis relance du logiciel…	Installerer og starter deretter programmet på nytt…
+La mise à jour n'a pas pu être téléchargée ou installée. Le logiciel reste inchangé.	Oppdateringen kunne ikke lastes ned eller installeres. Programmet er uendret.
+Arrêtez l'émission et l'enregistrement avant de mettre à jour.	Stopp sending og opptak før du oppdaterer.
+Impossible de joindre GitHub (connexion Internet ?).	Får ikke kontakt med GitHub (Internett-tilkobling?).
+Le logiciel est à jour (version %s).	Du har allerede den nyeste versjonen (%s).
+La version %s est disponible (vous avez la %s).\n\nInstaller maintenant ? Le logiciel va se relancer ; vos réglages sont conservés.	Versjon %s er tilgjengelig (du har %s).\n\nInstallere nå? Programmet starter på nytt; innstillingene dine beholdes.
+Rouge	Rød
+Vert	Grønn
+Bleu	Blå
+Couleur RVB (0 à 255) :	RGB-farge (0 til 255):
+Par défaut	Standard
+Nouvelle	Ny
+Actuelle	I bruk
+Étalonnage du S-mètre (par rapport au poste)	Kalibrering av S-meteret (mot radioen)
+Signal stable : lisez le S-mètre du poste, entrez la valeur, cliquez Étalonner.	Stabilt signal: les av radioens S-meter, skriv inn verdien og klikk på Kalibrer.
+S-mètre du poste : S (0 à 9)	Radioens S-meter: S (0 til 9)
+… plus dB au-dessus de S9	… pluss dB over S9
+Étalonner maintenant (mesure du signal reçu)	Kalibrer nå (måler det mottatte signalet)
+Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.	Start mottaket (knappen Start) med et stabilt signal som kan leses av på radioens S-meter.
+Étalonnage du S-mètre	Kalibrering av S-meteret
+Offset calculé : %+.1f dB. Il sera appliqué en permanence en validant la fenêtre.	Beregnet offset: %+.1f dB. Den brukes permanent når du bekrefter vinduet.
+Offset du S-mètre appliqué : %+.1f dB	Brukt offset for S-meteret: %+.1f dB
+Remettre l'offset à 0	Sett offset tilbake til 0
+AGC, squelch, notch	AGC, squelch og notch
+Le test se fait en USB : passez le poste en USB (et la réception en USB si le poste n'est pas piloté).	Testen gjøres i USB: sett radioen i USB (og mottaket i USB hvis radioen ikke styres).
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le test se fait en USB : le poste doit être en USB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Sendetest: ColibrinanoLink genererer et totonesignal som sendes til radioen (PTT eller VOX), og måler senderens IMD3 med donglen. Kunstantenne og redusert effekt anbefales. Testen gjøres i USB: radioen må stå i USB. Ikke endre frekvensen eller FFT-størrelsen under målingen.
+Négatif = atténuateur (pas de 0,5 dB) ; +6 dB = préampli.	Negativ = demper (trinn på 0,5 dB); +6 dB = preamp.
+Désactivé	Av
+PTT indisponible : Sync coupé (activer Sync pour émettre)	PTT utilgjengelig: Sync er av (slå på Sync for å sende)
+Largeur personnalisée retrouvée	Egen bredde gjenopprettet
+CAG automatique : seuil = fond de bruit + rapport S/N	Automatisk AGC: terskel = støygulv + S/N-forhold
+CAG manuel (curseur AGC Thresh.)	Manuell AGC (glidebryteren AGC-terskel)
+Gain RF SDRplay automatique : il baisse d'un cran en cas de surcharge	Automatisk RF-forsterkning for SDRplay: den senkes ett trinn ved overstyring
+Gain RF SDRplay manuel (curseur ou molette, un cran du LNA)	Manuell RF-forsterkning for SDRplay (glidebryter eller musehjul, ett LNA-trinn om gangen)
+ATT automatique : l'atténuation suit le niveau du convertisseur	Automatisk ATT: dempingen følger omformerens nivå
+ATT manuel (curseur ou molette, pas de 0,5 dB)	Manuell ATT (glidebryter eller musehjul, trinn på 0,5 dB)
+Essai VHF/UHF de la RX888 : le rapport a été enregistré automatiquement.\n\nOui = ouvrir un mail déjà adressé (il suffit de joindre le fichier, déjà sélectionné dans l'explorateur, puis d'envoyer)\nNon = rien d'autre	VHF/UHF-test av RX888: rapporten ble lagret automatisk.\n\nJa = åpne en ferdig adressert e-post (bare legg ved filen, som allerede er markert i Filutforsker, og send)\nNei = ikke noe mer
+Zoom : clic droit + glisser, ou molette + Maj, pour pouvoir déplacer le spectre	Zoom: høyreklikk + dra, eller musehjul + Skift, for å kunne flytte spekteret
+Hauteur du son CW (tonalité)	CW-tonehøyde (pitch)
+Hauteur du son CW : %.0f Hz	CW-tonehøyde: %.0f Hz
+micro indisponible (0x%08X)	mikrofonen er utilgjengelig (0x%08X)
+Port %d indisponible (déjà utilisé ?)	Port %d er utilgjengelig (allerede i bruk?)
+En attente d'un client sur le port %d	Venter på en klient på port %d
+Client connecté : %s	Klient tilkoblet: %s
+PTT distant : émission	Fjern-PTT: sender
+%s:%.0f : connexion…	%s:%.0f: kobler til…
+%s:%.0f : serveur injoignable (nouvel essai dans 3 s)	%s:%.0f: får ikke kontakt med serveren (nytt forsøk om 3 s)
+%s : pas de réponse du serveur ColibrinanoLink	%s: intet svar fra ColibrinanoLink-serveren
+Connecté à %s (chiffré)	Koblet til %s (kryptert)
+%s : liaison perdue, reconnexion…	%s: forbindelsen brutt, kobler til på nytt…
+connexion au serveur %s	kobler til server %s
+connecté à %s  (%.0f kbit/s)	koblet til %s  (%.0f kbit/s)
+   —   %.0f ko envoyés, micro reçu %.0f ko	   —   %.0f kB sendt, mikrofon mottatt %.0f kB
+fonction FTDI manquante : %s	FTDI-funksjon mangler: %s
+mot de passe refusé par le KiwiSDR	passordet ble avvist av KiwiSDR-en
+Pas de serveur TCI sur %s	Ingen TCI-server på %s
+Pas de serveur TCI sur %s (poignee de main refusee)	Ingen TCI-server på %s (håndtrykk avvist)
+Pas de serveur HRD sur %s (activez le serveur IP dans HRD Rig Control).	Ingen HRD-server på %s (aktiver IP-serveren i HRD Rig Control).
+Connexion HRD fermee	HRD-forbindelsen er lukket
+Connexion HRD fermee ou sans reponse	HRD-forbindelsen er lukket eller svarer ikke
+Reponse HRD invalide	Ugyldig svar fra HRD
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld").	Ingen rigctld på %s (start rigctld, eller kryss av for «Hamlib: start rigctld selv»).
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld"). rigctld : %s	Ingen rigctld på %s (start rigctld, eller kryss av for «Hamlib: start rigctld selv»). rigctld: %s
+Connexion rigctld fermee ou sans reponse	rigctld-forbindelsen er lukket eller svarer ikke
+Connexion rigctld fermee	rigctld-forbindelsen er lukket
+Impossible de lancer rigctld (tube)	Kan ikke starte rigctld (pipe)
+Impossible de lancer rigctld (erreur %s)	Kan ikke starte rigctld (feil %s)
+Impossible de lancer rigctld : %s	Kan ikke starte rigctld: %s
+OmniRig n'est pas installe (OmniRig.OmniRigX introuvable).	OmniRig er ikke installert (OmniRig.OmniRigX ikke funnet).
+Impossible de lancer OmniRig (verifiez qu'il est bien installe).	Kan ikke starte OmniRig (kontroller at det er riktig installert).
+OmniRig : acces au poste Rig%s impossible.	OmniRig: får ikke tilgang til radioen Rig%s.
+Port série impossible à ouvrir	Kan ikke åpne serieporten
+Modèle Yaesu inconnu : %s	Ukjent Yaesu-modell: %s
+Choisissez un modèle de poste	Velg en radiomodell
+Adresse CI-V invalide (ex. 70 pour l'IC-7000)	Ugyldig CI-V-adresse (f.eks. 70 for IC-7000)
+rigctld.exe (Hamlib) introuvable : indiquez son emplacement ou installez Hamlib	rigctld.exe (Hamlib) ikke funnet: angi plasseringen eller installer Hamlib
+Choisissez un modèle de poste (Marque / Modèle)	Velg en radiomodell (Merke / Modell)
+Interface non prise en charge	Grensesnittet støttes ikke
+Port COM occupe par un autre programme	COM-porten brukes av et annet program
+Port COM introuvable	COM-porten ble ikke funnet
+Ouverture du port COM impossible (erreur %s)	Kan ikke åpne COM-porten (feil %s)
+Reglage du port COM impossible (vitesse ?)	Kan ikke stille inn COM-porten (hastighet?)
+cadence inconnue	ukjent samplingsrate
+RTL-SDR : fil de lecture impossible	RTL-SDR: kan ikke opprette lesetråden
+signature CY absente	CY-signaturen mangler
+type d'image inattendu	uventet avbildningstype
+image tronquee	avkortet avbildning
+section trop longue	seksjonen er for lang
+somme de controle absente	kontrollsum mangler
+somme de controle fausse	feil kontrollsum
+dossier de destination inconnu	ukjent målmappe
+telechargement impossible (pas de connexion ?)	nedlastingen mislyktes (ingen forbindelse?)
+fichier recu invalide : %s	ugyldig fil mottatt: %s
+le fichier du depot n'est plus celui qui a ete verifie (empreinte differente) : copiez SDDC_FX3.img a la main	filen på nedlastingssiden er ikke lenger den som ble kontrollert (annet fingeravtrykk): kopier SDDC_FX3.img manuelt
+ecriture impossible dans le dossier de donnees	kan ikke skrive i datamappen
+ecriture incomplete	ufullstendig skriving
+firmware invalide (%s)	ugyldig firmware (%s)
+ecriture en memoire de la carte refusee (adresse %s, erreur %s)	skriving til kortets minne avvist (adresse %s, feil %s)
+verification du firmware charge : difference	kontroll av lastet firmware: avvik
+%s ; 2e essai : %s	%s; 2. forsøk: %s
+RX888 : ouverture impossible (erreur %s) ; un autre logiciel utilise-t-il la carte ?	RX888: kan ikke åpnes (feil %s); bruker et annet program kortet?
+RX888 : firmware sans reponse, carte remise a zero	RX888: firmwaren svarer ikke, kortet er tilbakestilt
+RX888 : fil de lecture impossible	RX888: kan ikke opprette lesetråden
+code inconnu (%s)	ukjent kode (%s)
+sdrplay_api.dll introuvable : installez l'API SDRplay (sdrplay.com, "Hardware API") puis relancez	sdrplay_api.dll ikke funnet: installer SDRplay API (sdrplay.com, «Hardware API»), og start deretter på nytt
+sdrplay_api.dll incomplete (fonctions manquantes)	sdrplay_api.dll er ufullstendig (funksjoner mangler)
+sdrplay_api_Open : faute interne de l'API	sdrplay_api_Open: intern feil i API-et
+sdrplay_api_Open : %s (service SDRplay absent ou arrete : service sdrplay_api)	sdrplay_api_Open: %s (SDRplay-tjenesten mangler eller er stoppet: tjenesten sdrplay_api)
+version de l'API SDRplay non prise en charge : %s (3.14 ou 3.15 requise)	versjonen av SDRplay API støttes ikke: %s (3.14 eller 3.15 kreves)
+faute interne	intern feil
+parametres absents	parametere mangler
+aucun SDRplay libre (utilise par un autre logiciel ?)	ingen ledig SDRplay (brukes den av et annet program?)
+aucun SDRplay detecte (branche ? pilote installe ?)	ingen SDRplay funnet (plugget i? driver installert?)
+SDRplay non ouvert	SDRplay ikke åpnet
+debit invalide	ugyldig samplingsrate
+sdrplay_api_Init : faute interne de l'API	sdrplay_api_Init: intern feil i API-et
+sdrplay_api_Init (fs %s Hz, decimation %s, bande %s kHz) : %s	sdrplay_api_Init (fs %s Hz, desimering %s, båndbredde %s kHz): %s
+Serveur : sortie audio vers le poste impossible à ouvrir (%s)	Server: kan ikke åpne lydutgangen til radioen (%s)
+Distant : liaison perdue, PTT relâché	Fjernforbindelsen er brutt, PTT sluppet
+PTT refusé : Sync coupé sur le serveur	PTT avvist: Sync er av på serveren
+Distant : plus rien du client depuis 1 s, PTT relâché par sécurité	Ingenting fra fjernklienten på 1 s, PTT sluppet av sikkerhetshensyn
+PTT distant : émission terminée (délai de sécurité ou poste)	Fjern-PTT: sendingen er avsluttet (sikkerhetsforsinkelse eller radioen)
+Sync coupé : PTT relâché	Sync av: PTT sluppet
+device not found%s	enheten ble ikke funnet%s
+enumerator%s	listen over lydenheter er utilgjengelig%s
+activate refused%s	aktivering avvist%s
+mix format%s	kan ikke lese lydformatet%s
+initialize refused%s	initialisering avvist%s
+capture service%s	tjenesten for lydopptak er utilgjengelig%s
+start refused%s	start avvist%s
+not enough samples captured	for få sampler mottatt
+sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
+sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
+sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s

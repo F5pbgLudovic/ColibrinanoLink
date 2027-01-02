@@ -67,7 +67,7 @@ static void showUsbList() {
 // ---- essai d'entree audio I/Q (lecture seule) : compte rendu dans la langue de l'interface, ligne anglaise dans le journal
 static std::wstring aiReport(const InTest& t, const std::wstring& name) {
     std::wstring o = W(L"Entrée : %s", name.c_str()) + L"\n";
-    if (!t.ok) { o += W(L"Impossible d'ouvrir l'entrée : %s", t.err.c_str()); if (t.denied) o += L"\n" + trw(L"Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone)."); return o; }
+    if (!t.ok) { o += W(L"Impossible d'ouvrir l'entrée : %s", trMsg(t.err).c_str()); if (t.denied) o += L"\n" + trw(L"Accès refusé : Windows bloque peut-être le microphone (Paramètres > Confidentialité > Microphone)."); return o; }
     o += W(L"Format : %d voies, %d Hz", t.channels, t.rate) + L"\n";
     if (t.mono) o += trw(L"Une seule voie : l'entrée est mono, il faut une entrée stéréo.") + L"\n";
     o += W(L"Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS", t.rmsDb[0], t.peakDb[0], t.dcDb[0]) + L"\n";

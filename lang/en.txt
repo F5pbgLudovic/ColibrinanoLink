@@ -260,7 +260,6 @@ Tout supprimer	Delete all
 Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Invalid frequency: enter a value in kHz, e.g. 7074 or 14074.5
 Mémorisée dans les mémoires de fréquences.	Stored in the frequency memories.
 Mem — 20 dernières fréquences	Mem — last 20 frequencies
-Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Empty list: "Store" or automatic recording fills it.
 Double-clic : rappeler la fréquence et le mode.	Double-click: recall the frequency and mode.
 Mémoriser	Store
 Fréquence (kHz)	Frequency (kHz)
@@ -404,7 +403,7 @@ RTL-SDR non ouvert	RTL-SDR not open
 RTL-SDR : cadence refusee	RTL-SDR: rate refused
 RTL-SDR : frequence refusee	RTL-SDR: frequency refused
 cadence non realisable	rate not achievable
-disponible en essai (Options > SDR-Device > Source de réception)	available as a trial (Options > SDR-Device > Receive source)
+disponible en essai (Options > SDR-Device > Source de réception)	available as a trial (SDR-Device > Receive source)
 Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	SDDC_FX3.img firmware (MIT) to be placed next to the program, or downloaded with your consent. Tested with an RX888 mk2; to be validated with an antenna.
 8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 bits, 2.4 MS/s, USB 0BDA:2832 or 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
 24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24 to 1766 MHz (R820T). Uses 32-bit rtlsdr.dll + libusb-1.0.dll (osmocom) loaded at run time, not supplied (GPL).
@@ -422,7 +421,7 @@ mode du poste non suivi	transceiver mode not followed
 Largeur personnalisée créée : ajustez-la en glissant les traits jaunes du spectre	Custom width created: adjust it by dragging the yellow lines of the spectrum
 FM large (WFM) : bande 180 kHz, audio 15 kHz, désaccentuation 50 µs (réception à 192 kHz ou plus conseillée) ; un clic sur FM revient à la FM étroite	Wide FM (WFM): 180 kHz band, 15 kHz audio, 50 µs de-emphasis (192 kHz or more recommended); click FM to return to narrow FM
 FM étroite	Narrow FM
-Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO oversampling (trial): tune the key up to 500 MHz
+Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO oversampling (trial): tune the dongle up to 500 MHz
 Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: direct tuning (IF mode off during the session), Nyquist zones above 61.44 MHz: reduced sensitivity, aliasing if the antenna is not filtered (external band-pass filter recommended). Turn Sync off to listen outside the radio's range. Unchecked = the key works as before.
 SDRplay RSP (essai, nécessite le pilote officiel « SDRplay API » 3.14 ou 3.15)	SDRplay RSP (test, requires the official "SDRplay API" driver 3.14 or 3.15)
 SDRplay : gain par la CAG de l'API	SDRplay: gain controlled by the API's AGC
@@ -448,10 +447,10 @@ Inverser le fonctionnement de la molette de la souris	Reverse mouse wheel direct
 Mode large bande RX888 (spectre complet de la carte)	RX888 wide-band mode (full spectrum of the board)
 RX888 : mode large bande (spectre complet du convertisseur)	RX888: wide-band mode (full converter spectrum)
 RX888 : mode large bande coupé	RX888: wide-band mode off
-Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Wide-band mode: active as soon as the reception source is the RX888 (Options > Settings > Key)
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Wide-band mode: active as soon as the reception source is the RX888 (Options > Settings > Dongle)
 Charge du processeur RX888…	RX888 CPU load…
 Charge du processeur (RX888)	CPU load (RX888)
-Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Key)
+Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Dongle)
 Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economy (61.44 MHz clock below 28 MHz and on VHF/UHF)
 Adaptative (selon la charge visée)	Adaptive (according to the target load)
 Charge visée du cœur de réception (%)	Target load of the receiving core (%)
@@ -534,7 +533,7 @@ Ton 1	Tone 1
 Ton 2	Tone 2
 Niveau de chaque ton	Level of each tone
 Durée maximale d'émission	Maximum transmit time
-Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Key in baseband: on the transmitter frequency, no IF offset (restored after the test)
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Dongle in baseband: on the transmitter frequency, no IF offset (restored after the test)
 Mesure	Measurement
 Générer le deux tons	Generate the two tones
 Arrêter le deux tons	Stop the two tones
@@ -545,7 +544,6 @@ PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon
 Le poste émet déjà.	The radio is already transmitting.
 Émission annulée.	Transmission cancelled.
 ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink is going to TRANSMIT a two-tone signal through the radio (PTT or VOX).\n\nCheck: dummy load (or an antenna suited to this frequency), reduced power, audio output connected to the radio input, cautious level, USB or LSB mode.\n\nTransmit now?
-Test Émission	Transmit test
 Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	The radio does not go into transmit (check HamRadioLink and the CAT link).
 Émission arrêtée : durée maximale atteinte.	Transmission stopped: maximum duration reached.
 Mesure arrêtée (durée maximale d'émission).	Measurement stopped (maximum transmit time).
@@ -555,9 +553,9 @@ PTT demandé, attente de l'émission du poste…	PTT requested, waiting for the 
 ● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● TRANSMITTING two tones %.0f + %.0f Hz (%s), automatic stop in %d s
 PTT	PTT
 VOX	VOX
-Mesure du signal reçu, clé en bande de base.	Measuring the received signal, key in baseband.
+Mesure du signal reçu, clé en bande de base.	Measuring the received signal, dongle in baseband.
 Pas d'émission.	Not transmitting.
-Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Key in baseband (no IF offset), restored at the end of the test.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Dongle in baseband (no IF offset), restored at the end of the test.
 Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	The generated two-tone signal needs USB or LSB mode (change the radio or reception mode).
 Sortie audio vers le poste : 	Audio output to the radio: 
 Bande latérale émise	Transmitted sideband
@@ -572,7 +570,6 @@ Couple de tons	Tone pair
 1100 + 1900 Hz	1100 + 1900 Hz
 Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Forbidden tone pair: the tones and their IM3 products must fall inside the transmitter passband (300 to 2800 Hz).
 Arrêter l'émission	Stop the transmission
-# 1.42 ecran deporte
 Serveur distant activé (écran déporté)	Remote server enabled (remote display)
 Serveur distant…	Remote server…
 Serveur distant	Remote server
@@ -630,11 +627,11 @@ Choix Serveur distant / Client…	Remote server / Client choice…
 Choix Serveur distant / Client	Remote server / Client choice
 Client (ce PC affiche un ColibrinanoLink distant)	Client (this PC shows a remote ColibrinanoLink)
 Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Client activation: this PC shows and controls the ColibrinanoLink of another PC (the server)
-Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Client microphone, sound rate and frames per second: SDR-Device > Reception source. Unticking “Client activation” returns to the local receiver used before.
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Client microphone, sound rate and frames per second: SDR-Device > Receive source. Unticking “Client activation” returns to the local receiver used before.
 Indiquez l'adresse du PC serveur pour activer le client.	Enter the server PC address to enable the client.
 Client activé : affichage du ColibrinanoLink distant	Client enabled: showing the remote ColibrinanoLink
 Client désactivé : retour au récepteur local	Client disabled: back to the local receiver
-Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Local network: on the other PC, tick “Client activation” in this same window (or SDR-Device > Reception source > “Remote ColibrinanoLink”) with this PC's IP address and the same password. On first launch, Windows asks to allow ColibrinanoLink through the firewall: accept for private networks.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Local network: on the other PC, tick “Client activation” in this same window (or SDR-Device > Receive source > “Remote ColibrinanoLink”) with this PC's IP address and the same password. On first launch, Windows asks to allow ColibrinanoLink through the firewall: accept for private networks.
 Rechercher les adresses IP du réseau local	Search the local network IP addresses
 port %d ouvert : serveur ColibrinanoLink probable	port %d open: probably a ColibrinanoLink server
 ce PC	this PC
@@ -657,7 +654,7 @@ Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC
 VMware (carte réseau virtuelle)	VMware (virtual network adapter)
 Hyper-V (carte réseau virtuelle)	Hyper-V (virtual network adapter)
 Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Client enabled: this PC shows the remote ColibrinanoLink, the receiver cannot be changed here. To go back to a local receiver, untick “Client activation” in Options > Remote server / Client choice.
-Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Unticking “Client activation” returns to the local receiver used before. Same setting as SDR-Device > Reception source > “Remote ColibrinanoLink”.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Unticking “Client activation” returns to the local receiver used before. Same setting as SDR-Device > Receive source > “Remote ColibrinanoLink”.
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Remote ColibrinanoLink (remote display): choosing this source opens Options > Remote server / Client choice (server address, password, microphone, sound), where the whole client is set.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Local network: on the other PC, tick “Client activation” in this same window with this PC's IP address and the same password. On first launch, Windows asks to allow ColibrinanoLink through the firewall: accept for private networks.
 Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Automatic detection (model read from the KiwiSDR status page)
@@ -850,3 +847,151 @@ Poste ne répond pas : 	Transceiver not responding:
 Poste (%s) : %lld Hz %s	Transceiver (%s): %lld Hz %s
 Poste (%s) : %s	Transceiver (%s): %s
  (PTT distant, micro %.0f ko)	 (remote PTT, mic %.0f KB)
+L'entrée audio « %s » n'a pas répondu en 15 secondes (périphérique ou câble audio virtuel bloqué). L'essai est abandonné.	The audio input "%s" did not respond within 15 seconds (device or virtual audio cable blocked). The test is abandoned.
+Liste vide : « Mémoriser » ou l'enregistrement automatique l'alimentent.	Empty list: "Store" or automatic recording fills it.
+Fin	End
+Pas	Step
+Clé / récepteur absent ou arrêté (pas de réception) : la télécommande du poste reste active	Dongle / receiver missing or stopped (no reception): the radio remote control stays active
+, débit IQ mesuré : %.0f Hz	, measured IQ rate: %.0f Hz
+SANS RÉCEPTION	NO RECEPTION
+Clé / récepteur absent ou arrêté (la télécommande du poste reste active)	Dongle / receiver missing or stopped (the radio remote control stays active)
+Durée %02d:%02d:%02d   Taille %.2f Mo   Libre %.2f Go	Duration %02d:%02d:%02d   Size %.2f MB   Free %.2f GB
+écart %+.1f Hz → %+.1f Hz (%d porteuses) ; %s = %.1f.	offset %+.1f Hz → %+.1f Hz (%d carriers); %s = %.1f.
+\n\nLe réglage s'est arrêté avant la bande %s.\nReprendre à cette bande ?	\n\nThe adjustment stopped before band %s.\nResume at this band?
+Le réglage précédent s'est arrêté avant la bande %s.\n\nOui = reprendre à cette bande\nNon = recommencer depuis 160 m\nAnnuler = ne rien faire	The previous adjustment stopped before band %s.\n\nYes = resume at this band\nNo = start again from 160 m\nCancel = do nothing
+Bande %s : accordez d'abord l'émetteur-récepteur (boîte de couplage, antenne) sur cette bande.\n\nCliquez sur OK seulement quand l'accord est terminé ; le bruit sera alors mesuré (6 s). Le programme n'émet jamais.	Band %s: first tune the transceiver (antenna tuner, antenna) on this band.\n\nClick OK only when the tuning is finished; the noise will then be measured (6 s). The program never transmits.
+Bande %s : le poste est placé sur %.3f MHz.\n\nAccordez maintenant l'émetteur-récepteur sur cette bande (boîte de couplage, antenne) AVANT de cliquer sur Oui. C'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande (une fois l'accord terminé)\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Band %s: the radio is set to %.3f MHz.\n\nNow tune the transceiver on this band (antenna tuner, antenna) BEFORE clicking Yes. You have to do it yourself, the program never transmits.\n\nYes = measure the noise of this band (once the tuning is finished)\nNo = skip this band\nCancel = stop and put the radio back as before
+Gain de la bande %s réglé à %+.1f dB.	Gain of band %s set to %+.1f dB.
+Mise à jour de ColibrinanoLink	ColibrinanoLink update
+Téléchargement de la version %s…	Downloading version %s…
+Installation puis relance du logiciel…	Installing, then restarting the program…
+La mise à jour n'a pas pu être téléchargée ou installée. Le logiciel reste inchangé.	The update could not be downloaded or installed. The program is unchanged.
+Arrêtez l'émission et l'enregistrement avant de mettre à jour.	Stop transmitting and recording before updating.
+Impossible de joindre GitHub (connexion Internet ?).	Cannot reach GitHub (Internet connection?).
+Le logiciel est à jour (version %s).	The program is up to date (version %s).
+La version %s est disponible (vous avez la %s).\n\nInstaller maintenant ? Le logiciel va se relancer ; vos réglages sont conservés.	Version %s is available (you have %s).\n\nInstall now? The program will restart; your settings are kept.
+Rouge	Red
+Vert	Green
+Bleu	Blue
+Couleur RVB (0 à 255) :	RGB colour (0 to 255):
+Par défaut	Default
+Nouvelle	New
+Actuelle	Current
+Étalonnage du S-mètre (par rapport au poste)	S-meter calibration (against the radio)
+Signal stable : lisez le S-mètre du poste, entrez la valeur, cliquez Étalonner.	Steady signal: read the radio's S-meter, enter the value, click Calibrate.
+S-mètre du poste : S (0 à 9)	Radio S-meter: S (0 to 9)
+… plus dB au-dessus de S9	… plus dB above S9
+Étalonner maintenant (mesure du signal reçu)	Calibrate now (measures the received signal)
+Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.	Start reception (Start) with a steady signal read on the radio's S-meter.
+Étalonnage du S-mètre	S-meter calibration
+Offset calculé : %+.1f dB. Il sera appliqué en permanence en validant la fenêtre.	Computed offset: %+.1f dB. It will be applied permanently when you confirm the window.
+Offset du S-mètre appliqué : %+.1f dB	S-meter offset applied: %+.1f dB
+Remettre l'offset à 0	Reset the offset to 0
+Le test se fait en USB : passez le poste en USB (et la réception en USB si le poste n'est pas piloté).	The test is done in USB: switch the radio to USB (and the receiver to USB if the radio is not controlled).
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le test se fait en USB : le poste doit être en USB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Transmit test: ColibrinanoLink generates a two-tone signal sent to the radio (PTT or VOX) and measures the transmitter's IMD3 with the dongle. Dummy load and reduced power recommended. The test is done in USB: the radio must be in USB. During the measurement, do not change the frequency or the FFT size.
+Négatif = atténuateur (pas de 0,5 dB) ; +6 dB = préampli.	Negative = attenuator (0.5 dB steps); +6 dB = preamp.
+Désactivé	Off
+PTT indisponible : Sync coupé (activer Sync pour émettre)	PTT unavailable: Sync off (turn Sync on to transmit)
+Largeur personnalisée retrouvée	Custom width restored
+CAG automatique : seuil = fond de bruit + rapport S/N	Automatic AGC: threshold = noise floor + S/N ratio
+CAG manuel (curseur AGC Thresh.)	Manual AGC (AGC Thresh. slider)
+Gain RF SDRplay automatique : il baisse d'un cran en cas de surcharge	Automatic SDRplay RF gain: it drops one step on overload
+Gain RF SDRplay manuel (curseur ou molette, un cran du LNA)	Manual SDRplay RF gain (slider or wheel, one LNA step)
+ATT automatique : l'atténuation suit le niveau du convertisseur	Automatic ATT: the attenuation follows the converter level
+ATT manuel (curseur ou molette, pas de 0,5 dB)	Manual ATT (slider or wheel, 0.5 dB steps)
+Essai VHF/UHF de la RX888 : le rapport a été enregistré automatiquement.\n\nOui = ouvrir un mail déjà adressé (il suffit de joindre le fichier, déjà sélectionné dans l'explorateur, puis d'envoyer)\nNon = rien d'autre	RX888 VHF/UHF test: the report was saved automatically.\n\nYes = open an email already addressed (just attach the file, already selected in Explorer, then send)\nNo = nothing else
+Zoom : clic droit + glisser, ou molette + Maj, pour pouvoir déplacer le spectre	Zoom: right-click + drag, or wheel + Shift, to be able to move the spectrum
+Hauteur du son CW (tonalité)	CW sound pitch (tone)
+Hauteur du son CW : %.0f Hz	CW pitch: %.0f Hz
+micro indisponible (0x%08X)	microphone unavailable (0x%08X)
+Port %d indisponible (déjà utilisé ?)	Port %d unavailable (already in use?)
+En attente d'un client sur le port %d	Waiting for a client on port %d
+Client connecté : %s	Client connected: %s
+PTT distant : émission	Remote PTT: transmitting
+%s:%.0f : connexion…	%s:%.0f: connecting…
+%s:%.0f : serveur injoignable (nouvel essai dans 3 s)	%s:%.0f: server unreachable (retrying in 3 s)
+%s : pas de réponse du serveur ColibrinanoLink	%s: no answer from the ColibrinanoLink server
+Connecté à %s (chiffré)	Connected to %s (encrypted)
+%s : liaison perdue, reconnexion…	%s: connection lost, reconnecting…
+connexion au serveur %s	connecting to server %s
+connecté à %s  (%.0f kbit/s)	connected to %s  (%.0f kbit/s)
+   —   %.0f ko envoyés, micro reçu %.0f ko	   —   %.0f kB sent, microphone received %.0f kB
+fonction FTDI manquante : %s	missing FTDI function: %s
+mot de passe refusé par le KiwiSDR	password refused by the KiwiSDR
+Pas de serveur TCI sur %s	No TCI server at %s
+Pas de serveur TCI sur %s (poignee de main refusee)	No TCI server at %s (handshake refused)
+Pas de serveur HRD sur %s (activez le serveur IP dans HRD Rig Control).	No HRD server at %s (enable the IP server in HRD Rig Control).
+Connexion HRD fermee	HRD connection closed
+Connexion HRD fermee ou sans reponse	HRD connection closed or not responding
+Reponse HRD invalide	Invalid HRD response
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld").	No rigctld at %s (start rigctld, or tick "Hamlib: start rigctld myself").
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld"). rigctld : %s	No rigctld at %s (start rigctld, or tick "Hamlib: start rigctld myself"). rigctld: %s
+Connexion rigctld fermee ou sans reponse	rigctld connection closed or not responding
+Connexion rigctld fermee	rigctld connection closed
+Impossible de lancer rigctld (tube)	Cannot start rigctld (pipe)
+Impossible de lancer rigctld (erreur %s)	Cannot start rigctld (error %s)
+Impossible de lancer rigctld : %s	Cannot start rigctld: %s
+OmniRig n'est pas installe (OmniRig.OmniRigX introuvable).	OmniRig is not installed (OmniRig.OmniRigX not found).
+Impossible de lancer OmniRig (verifiez qu'il est bien installe).	Cannot start OmniRig (check that it is properly installed).
+OmniRig : acces au poste Rig%s impossible.	OmniRig: cannot access radio Rig%s.
+Port série impossible à ouvrir	Cannot open the serial port
+Modèle Yaesu inconnu : %s	Unknown Yaesu model: %s
+Choisissez un modèle de poste	Choose a radio model
+Adresse CI-V invalide (ex. 70 pour l'IC-7000)	Invalid CI-V address (e.g. 70 for the IC-7000)
+rigctld.exe (Hamlib) introuvable : indiquez son emplacement ou installez Hamlib	rigctld.exe (Hamlib) not found: enter its location or install Hamlib
+Choisissez un modèle de poste (Marque / Modèle)	Choose a radio model (Manufacturer / Model)
+Interface non prise en charge	Interface not supported
+Port COM occupe par un autre programme	COM port in use by another program
+Port COM introuvable	COM port not found
+Ouverture du port COM impossible (erreur %s)	Cannot open the COM port (error %s)
+Reglage du port COM impossible (vitesse ?)	Cannot configure the COM port (speed?)
+cadence inconnue	unknown sampling rate
+RTL-SDR : fil de lecture impossible	RTL-SDR: cannot create the read thread
+signature CY absente	CY signature missing
+type d'image inattendu	unexpected image type
+image tronquee	truncated image
+section trop longue	section too long
+somme de controle absente	checksum missing
+somme de controle fausse	wrong checksum
+dossier de destination inconnu	unknown destination folder
+telechargement impossible (pas de connexion ?)	download failed (no connection?)
+fichier recu invalide : %s	invalid file received: %s
+le fichier du depot n'est plus celui qui a ete verifie (empreinte differente) : copiez SDDC_FX3.img a la main	the file in the repository is no longer the one that was checked (different fingerprint): copy SDDC_FX3.img by hand
+ecriture impossible dans le dossier de donnees	cannot write to the data folder
+ecriture incomplete	incomplete write
+firmware invalide (%s)	invalid firmware (%s)
+ecriture en memoire de la carte refusee (adresse %s, erreur %s)	writing to the board memory refused (address %s, error %s)
+verification du firmware charge : difference	check of the loaded firmware: mismatch
+%s ; 2e essai : %s	%s; 2nd attempt: %s
+RX888 : ouverture impossible (erreur %s) ; un autre logiciel utilise-t-il la carte ?	RX888: cannot open it (error %s); is another program using the board?
+RX888 : firmware sans reponse, carte remise a zero	RX888: firmware not responding, board reset
+RX888 : fil de lecture impossible	RX888: cannot create the read thread
+code inconnu (%s)	unknown code (%s)
+sdrplay_api.dll introuvable : installez l'API SDRplay (sdrplay.com, "Hardware API") puis relancez	sdrplay_api.dll not found: install the SDRplay API (sdrplay.com, "Hardware API"), then restart
+sdrplay_api.dll incomplete (fonctions manquantes)	sdrplay_api.dll incomplete (missing functions)
+sdrplay_api_Open : faute interne de l'API	sdrplay_api_Open: internal API fault
+sdrplay_api_Open : %s (service SDRplay absent ou arrete : service sdrplay_api)	sdrplay_api_Open: %s (SDRplay service missing or stopped: sdrplay_api service)
+version de l'API SDRplay non prise en charge : %s (3.14 ou 3.15 requise)	SDRplay API version not supported: %s (3.14 or 3.15 required)
+faute interne	internal fault
+parametres absents	parameters missing
+aucun SDRplay libre (utilise par un autre logiciel ?)	no free SDRplay (in use by another program?)
+aucun SDRplay detecte (branche ? pilote installe ?)	no SDRplay detected (plugged in? driver installed?)
+SDRplay non ouvert	SDRplay not open
+debit invalide	invalid rate
+sdrplay_api_Init : faute interne de l'API	sdrplay_api_Init: internal API fault
+sdrplay_api_Init (fs %s Hz, decimation %s, bande %s kHz) : %s	sdrplay_api_Init (fs %s Hz, decimation %s, band %s kHz): %s
+Serveur : sortie audio vers le poste impossible à ouvrir (%s)	Server: cannot open the audio output to the radio (%s)
+Distant : liaison perdue, PTT relâché	Remote: connection lost, PTT released
+PTT refusé : Sync coupé sur le serveur	PTT refused: Sync off on the server
+Distant : plus rien du client depuis 1 s, PTT relâché par sécurité	Remote: nothing from the client for 1 s, PTT released for safety
+PTT distant : émission terminée (délai de sécurité ou poste)	Remote PTT: transmission ended (safety time-out or radio)
+Sync coupé : PTT relâché	Sync off: PTT released
+enumerator%s	list of audio devices unavailable%s
+activate refused%s	activation refused%s
+mix format%s	cannot read the audio format%s
+initialize refused%s	initialisation refused%s
+capture service%s	capture service unavailable%s
+not enough samples captured	not enough samples received
+sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
+sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
+sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s

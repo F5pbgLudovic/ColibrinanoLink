@@ -46,7 +46,7 @@ Fort (1 s)	Sterk (1 s)
 Très fort (2 s)	Zeer sterk (2 s)
 TX — son coupé	TX — geluid uit
 AGC moy.	AGC gem.
-audio libéré (Mute)	audio vrijgegeven (Mute)
+audio libéré (Mute)	audio vrijgegeven (Dempen)
 audio %s %.1f ms, latence ≈ %.0f ms	audio %s %.1f ms, latentie ≈ %.0f ms
 partagé	gedeeld
  (FI)	 (IF)
@@ -62,17 +62,17 @@ Enregistrement IQ terminé : 	IQ-opname voltooid:
 Enregistrement IQ : 	IQ-opname: 
 DIG haut (PKT-U)	DIG hoog (PKT-U)
 DIG bas (PKT-L)	DIG laag (PKT-L)
-Réalignement automatique	Automatische herafstemming
-Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Volledige herafstemming niet mogelijk: ze bestuurt de transceiver. HamRadioLink moet verbonden zijn, «Besturen» actief, Sync actief, VFO A gekozen, de transceiver in ontvangst en de ontvangst gestart.
-Réalignement complet : accord sur 7,300 MHz…	Volledige herafstemming: afstemmen op 7,300 MHz…
-Réalignement : stabilisation…	Herafstemming: stabiliseren…
-Réalignement interrompu : la réception n'est pas démarrée.	Herafstemming onderbroken: de ontvangst is niet gestart.
+Réalignement automatique	Automatische heruitlijning
+Réalignement complet impossible : il commande le poste. Il faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi, le poste en réception et la réception démarrée.	Volledige heruitlijning niet mogelijk: ze bestuurt de transceiver. HamRadioLink moet verbonden zijn, «Besturen» actief, Sync actief, VFO A gekozen, de transceiver in ontvangst en de ontvangst gestart.
+Réalignement complet : accord sur 7,300 MHz…	Volledige heruitlijning: afstemmen op 7,300 MHz…
+Réalignement : stabilisation…	Heruitlijning: stabiliseren…
+Réalignement interrompu : la réception n'est pas démarrée.	Heruitlijning onderbroken: de ontvangst is niet gestart.
 Interrompu : émission en cours ou liaison HamRadioLink perdue.\n	Onderbroken: zenden bezig of HamRadioLink-verbinding verbroken.\n
-Réalignement complet : mode %s (%d/8)	Volledige herafstemming: modus %s (%d/8)
+Réalignement complet : mode %s (%d/8)	Volledige heruitlijning: modus %s (%d/8)
 mode non obtenu sur le poste (ignoré)	modus niet verkregen op de transceiver (genegeerd)
-Réalignement complet : retour au mode et à la fréquence d'origine…	Volledige herafstemming: terug naar oorspronkelijke modus en frequentie…
-Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Volledige herafstemming voltooid. Globale offset %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG hoog %.0f, DIG laag %.0f, AM %.0f, FM %.0f Hz. Transceiver teruggezet op %.3f kHz.
-Réalignement : mesure %d (%d/6)	Herafstemming: meting %d (%d/6)
+Réalignement complet : retour au mode et à la fréquence d'origine…	Volledige heruitlijning: terug naar oorspronkelijke modus en frequentie…
+Réalignement complet terminé. Décalage global %.1f Hz ; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG haut %.0f, DIG bas %.0f, AM %.0f, FM %.0f Hz. Poste remis sur %.3f kHz.	Volledige heruitlijning voltooid. Globale offset %.1f Hz; LSB %.0f, USB %.0f, CW %.0f, CW-R %.0f, DIG hoog %.0f, DIG laag %.0f, AM %.0f, FM %.0f Hz. Transceiver teruggezet op %.3f kHz.
+Réalignement : mesure %d (%d/6)	Heruitlijning: meting %d (%d/6)
 pas assez de porteuses de radiodiffusion dans la bande visible (grille de 5 kHz). Accordez le poste vers une bande de radiodiffusion (par exemple 7,3 MHz) et recommencez.	te weinig omroepdragers in de zichtbare band (raster van 5 kHz). Stem de transceiver af op een omroepband (bijvoorbeeld 7,3 MHz) en begin opnieuw.
 la mesure de contrôle n'a pas pu être faite.	de controlemeting kon niet worden uitgevoerd.
 déjà aligné (écart %+.1f Hz sur %d porteuses).	al uitgelijnd (afwijking %+.1f Hz op %d dragers).
@@ -81,7 +81,7 @@ décalage global	globale offset
 écart %+.1f Hz → %+.1f Hz (%d porteuses).	afwijking %+.1f Hz → %+.1f Hz (%d dragers).
 Gain par bande	Gain per band
 La réception n'est pas démarrée.	De ontvangst is niet gestart.
-Un réalignement est en cours.	Er is een herafstemming bezig.
+Un réalignement est en cours.	Er is een heruitlijning bezig.
 Le réglage de toutes les bandes commande le poste (réception seulement, jamais d'émission).\nIl faut HamRadioLink connecté, « Piloter » actif, Sync actif, le VFO A choisi et le poste en réception.	Het instellen van alle banden bestuurt de transceiver (alleen ontvangst, nooit zenden).\nHamRadioLink moet verbonden zijn, «Besturen» actief, Sync actief, VFO A gekozen en de transceiver in ontvangst.
 Gain par bande : parcours des bandes…	Gain per band: banden doorlopen…
 Gain par bande : mesure du bruit sur %s…	Gain per band: ruis meten op %s…
@@ -144,9 +144,9 @@ Piloter le poste (envoyer fréquence et mode)	De transceiver besturen (frequenti
 Adresse du serveur	Serveradres
 Port	Poort
 Clé	Dongle
-SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: IQ-samplerate, ATT / Preamp…
-Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibratie (IF, offsets, spiegeling, herafstemming)… (sluit dit venster)
-La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	De kalibratie wordt alleen hier gewijzigd (of in Options > Kalibratie).
+SDR-Device : cadence IQ, ATT / Preamp…	Ontvanger: IQ-samplerate, ATT / Preamp…
+Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibratie (IF, offsets, spiegeling, heruitlijning)… (sluit dit venster)
+La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	De kalibratie kan alleen hier worden gewijzigd (of in Opties > Kalibratie).
 Gain de réception par bande (spectre, S-mètre et son)	Ontvangstgain per band (spectrum, S-meter en geluid)
 Bande actuelle : %s — gain appliqué : %+.1f dB	Huidige band: %s — toegepaste gain: %+.1f dB
 Réglage automatique	Automatische instelling
@@ -168,7 +168,7 @@ Récepteurs SDR connus et état de prise en charge…	Bekende SDR-ontvangers en 
 Mémoires	Geheugens
 Fréquences et bandes	Frequenties en banden
 Mémoires de fréquences…	Frequentiegeheugens…
-Gestionnaire de bandes (FreqMgr)…	Bandenbeheer (FreqMgr)…
+Gestionnaire de bandes (FreqMgr)…	Bandenbeheer (Banden)…
 Réglages ColibrinanoLink	Instellingen ColibrinanoLink
 Calibration de la ColibriNANO	Kalibratie van de ColibriNANO
 La clé est sur la sortie FI du poste (affichage = fréquence du poste)	De dongle zit op de IF-uitgang van de transceiver (weergave = frequentie van de transceiver)
@@ -187,8 +187,8 @@ Horloge du convertisseur de la clé	Klok van de dongle-omzetter
 Niveau correspondant à S9	Niveau overeenkomend met S9
 Valeurs d'origine et alignement	Oorspronkelijke waarden en uitlijning
 Réinit : valeurs d'origine de cette clé	Reset: oorspronkelijke waarden van deze dongle
-Réalignement automatique (tous les modes, commande le poste)	Automatische herafstemming (alle modi, bestuurt de transceiver)
-Réalignement rapide (mode en cours seulement)	Snelle herafstemming (alleen huidige modus)
+Réalignement automatique (tous les modes, commande le poste)	Automatische heruitlijning (alle modi, bestuurt de transceiver)
+Réalignement rapide (mode en cours seulement)	Snelle heruitlijning (alleen huidige modus)
 Calibration	Kalibratie
 Bande passante — mode %s	Bandbreedte — modus %s
 Hauteur du son CW	CW-toonhoogte
@@ -197,15 +197,15 @@ Bord haut	Bovenrand
 Largeur totale du filtre	Totale filterbreedte
 Ordre du filtre (4 à 16)	Filterorde (4 tot 16)
 Bande passante et AGC	Bandbreedte en AGC
-ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO-ontvangst met lage latentie\n\n• Klikken in de waterfall of het spectrum: afstemmen. Muiswiel: afstemmen (Shift = ×10, Ctrl = zoom).\n• De gele lijnen van het spectrum slepen: bandbreedte. Rechtsklik + slepen: zoom. Middelklik: offset wissen.\n• Cijfers van de frequentie: klik boven = +, klik onder = −, of muiswiel.\n• Geen sneltoetsen: alles wordt met de muis bediend.\n• SDR-Device: IQ-samplerate en ATT/Preamp (−31,5 tot +6 dB, Auto-modus). Options > Kalibratie: dongle-instellingen (enige plek).\n• IF radio: de dongle zit op de IF-uitgang van de transceiver; HamRadioLink volgt frequentie en modus van de transceiver (Besturen: stuurt ze ook).\n• REC: neemt audio op als MP3 in Documenten\\ColibrinanoLink. Sluiten tijdens een REC vraagt of de QSO wordt opgenomen.\n\nAlle instellingen worden op het scherm gedaan en automatisch onthouden.
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO-ontvangst met lage latentie\n\n• Klikken in de waterfall of het spectrum: afstemmen. Muiswiel: afstemmen (Shift = ×10, Ctrl = zoom).\n• De gele lijnen van het spectrum slepen: bandbreedte. Rechtsklik + slepen: zoom. Middelklik: offset wissen.\n• Cijfers van de frequentie: klik boven = +, klik onder = −, of muiswiel.\n• Geen sneltoetsen: alles wordt met de muis bediend.\n• Ontvanger: IQ-samplerate en ATT/Preamp (−31,5 tot +6 dB, Auto-modus). Opties > Kalibratie: dongle-instellingen (enige plek).\n• IF radio: de dongle zit op de IF-uitgang van de transceiver; HamRadioLink volgt frequentie en modus van de transceiver (Besturen: stuurt ze ook).\n• REC: neemt audio op als MP3 in Documenten\\ColibrinanoLink. Sluiten tijdens een REC vraagt of de QSO wordt opgenomen.\n\nAlle instellingen worden op het scherm gedaan en automatisch onthouden.
 Aide	Help
 +6 dB (préampli)	+6 dB (preamp)
-SDR-Device : clé ColibriNANO	SDR-Device: ColibriNANO-dongle
+SDR-Device : clé ColibriNANO	Ontvanger: ColibriNANO-dongle
 Cadence d'échantillonnage IQ	IQ-samplerate
 Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: de demping volgt het niveau van de omzetter (overstuurd = meer demping)
 Valeur actuelle de la clé : 	Huidige waarde van de dongle: 
 Autres récepteurs SDR : liste et état de prise en charge…	Andere SDR-ontvangers: lijst en ondersteuningsstatus…
-Soundcard : sortie audio	Soundcard: audio-uitvoer
+Soundcard : sortie audio	Geluidskaart: audio-uitvoer
 Réglages…  (onglets)	Instellingen…  (tabbladen)
 Calibration…	Kalibratie…
 Maintien des crêtes (Peak hold)	Piekhouden (Peak hold)
@@ -228,7 +228,7 @@ PTT : émission	PTT: zenden
  (délai de sécurité, clic droit sur PTT pour le changer)	 (veiligheidstijd, rechtsklik op PTT om te wijzigen)
 Délai de sécurité TX (bouton PTT)	TX-veiligheidstijd (PTT-knop)
 Délai de sécurité TX : 	TX-veiligheidstijd: 
-Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Aangepaste breedte: sleep de gele lijnen van het spectrum, of Options > Instellingen > Ontvangst
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Aangepaste breedte: sleep de gele lijnen van het spectrum, of Opties > Instellingen > Ontvangst
 Filtre 	Filter 
 Latence mini : mode exclusif activé (bloque les autres sons)	Min. latentie: exclusieve modus actief (blokkeert andere geluiden)
 Latence mini désactivée : mode partagé	Min. latentie uitgeschakeld: gedeelde modus
@@ -269,7 +269,6 @@ Tout supprimer	Alles verwijderen
 Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Ongeldige frequentie: typ een waarde in kHz, bv. 7074 of 14074.5
 Mémorisée dans les mémoires de fréquences.	Opgeslagen in de frequentiegeheugens.
 Mem — 20 dernières fréquences	Mem — laatste 20 frequenties
-Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Lege lijst: «Store» of automatisch opslaan vullen ze.
 Double-clic : rappeler la fréquence et le mode.	Dubbelklik: frequentie en modus oproepen.
 Mémoriser	Opslaan
 Fréquence (kHz)	Frequentie (kHz)
@@ -323,9 +322,9 @@ aucun peripherique FTDI	geen FTDI-apparaat
 la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	de ColibriNANO is al geopend door een ander programma (ExpertSDR3, HDSDR...)
 ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO niet gevonden (controleer de USB-kabel)
 ouverture de la ColibriNANO impossible	ColibriNANO kan niet worden geopend
-clé non ouverte	stick niet geopend
+clé non ouverte	dongle niet geopend
 débit invalide	ongeldige samplefrequentie
-échec d'envoi des commandes à la clé	verzenden van de commando's naar de stick mislukt
+échec d'envoi des commandes à la clé	verzenden van de commando's naar de dongle mislukt
 WASAPI : énumérateur indisponible	WASAPI: enumerator niet beschikbaar
 aucune sortie audio par défaut	geen standaard audio-uitgang
 sortie audio inaccessible	audio-uitgang niet toegankelijk
@@ -337,8 +336,8 @@ Entrée audio I/Q (Xiegu G90, carte son)	I/Q-audio-ingang (Xiegu G90, geluidskaa
 Entrée à essayer	Te testen ingang
 Essai d'entrée I/Q (4 s, lecture seule)…	I/Q-ingangstest (4 s, alleen-lezen)…
 Aucune entrée audio trouvée	Geen audio-ingang gevonden
-Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Sluit de I/Q-uitgang van de zendontvanger aan op de stereo-lijningang van de pc (niet de mono-microfoon).
-Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Plaats een draaggolf boven de frequentie van de zendontvanger om de I/Q-volgorde te controleren.
+Branchez la sortie I/Q du poste sur l'entrée ligne stéréo du PC (pas le micro mono).	Sluit de I/Q-uitgang van de transceiver aan op de stereo-lijningang van de pc (niet de mono-microfoon).
+Placez une porteuse au-dessus de la fréquence du poste pour vérifier l'ordre I/Q.	Plaats een draaggolf boven de frequentie van de transceiver om de I/Q-volgorde te controleren.
 Le résultat est aussi ajouté au journal de diagnostic.	Het resultaat wordt ook toegevoegd aan het diagnoselogboek.
 Essai d'entrée I/Q	I/Q-ingangstest
 Essai d'entrée I/Q en cours…	I/Q-ingangstest bezig…
@@ -352,8 +351,8 @@ Voie gauche (I) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Linkerka
 Voie droite (Q) : niveau %.1f dBFS, crête %.1f dBFS, continu %.1f dBFS	Rechterkanaal (Q): niveau %.1f dBFS, piek %.1f dBFS, DC-offset %.1f dBFS
 Signal saturé : baissez le niveau d'entrée de Windows.	Signaal oversturd: verlaag het ingangsniveau van Windows.
 Raie dominante : %+.0f Hz à %.1f dBFS ; image à %+.0f Hz : réjection %.0f dB	Dominante lijn: %+.0f Hz bij %.1f dBFS; beeld bij %+.0f Hz: beeldonderdrukking %.0f dB
-Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Zijde van de lijn: hoge frequenties (normale I/Q-volgorde als het signaal boven de zendontvanger ligt).
-Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Zijde van de lijn: lage frequenties (probeer "I/Q omwisselen" als het signaal boven de zendontvanger ligt).
+Côté de la raie : fréquences hautes (ordre I/Q normal si le signal est au-dessus du poste).	Zijde van de lijn: hoge frequenties (normale I/Q-volgorde als het signaal boven de transceiver ligt).
+Côté de la raie : fréquences basses (essayez « échanger I/Q » si le signal est au-dessus du poste).	Zijde van de lijn: lage frequenties (probeer "I/Q omwisselen" als het signaal boven de transceiver ligt).
 Aucun signal net : niveau trop faible ou entrée non branchée.	Geen duidelijk signaal: niveau te laag of ingang niet aangesloten.
 Xiegu G90 (sortie I/Q par carte son)	Xiegu G90 (I/Q-uitgang via geluidskaart)
 en préparation (essai d'entrée disponible)	in voorbereiding (ingangstest beschikbaar)
@@ -412,26 +411,26 @@ RTL-SDR non ouvert	RTL-SDR niet geopend
 RTL-SDR : cadence refusee	RTL-SDR: snelheid geweigerd
 RTL-SDR : frequence refusee	RTL-SDR: frequentie geweigerd
 cadence non realisable	snelheid niet haalbaar
-disponible en essai (Options > SDR-Device > Source de réception)	beschikbaar als proef (Opties > SDR-Device > Ontvangstbron)
+disponible en essai (Options > SDR-Device > Source de réception)	beschikbaar als proef (Ontvanger > Ontvangstbron)
 Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Firmware SDDC_FX3.img (MIT) naast het programma te plaatsen, of met uw toestemming te downloaden. Getest met een RX888 mk2; nog te valideren met een antenne.
 8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 bits, 2,4 MS/s, USB 0BDA:2832 of 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
 24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24 tot 1766 MHz (R820T). Gebruikt rtlsdr.dll 32-bits + libusb-1.0.dll (osmocom), tijdens het uitvoeren geladen, niet meegeleverd (GPL).
 Pilote WinUSB du dongle (Zadig) requis, comme pour SDR#.	WinUSB-stuurprogramma van de dongle (Zadig) vereist, zoals voor SDR#.
 Testé hors ligne avec une fausse DLL ; à valider avec un vrai dongle.	Offline getest met een nep-DLL; nog te valideren met een echte dongle.
 Sync : que suit la réception ?	Sync: wat volgt de ontvangst?
-Normal : fréquence et mode du poste, en tout temps	Normaal: frequentie en modus van de zendontvanger, altijd
+Normal : fréquence et mode du poste, en tout temps	Normaal: frequentie en modus van de transceiver, altijd
 Ignorer l'émission : garder la fréquence de réception (relais, split)	Zenden negeren: ontvangstfrequentie behouden (repeater, split)
 Duplex (relais, satellite) : ignorer l'émission ET garder le son	Duplex (repeater, satelliet): zenden negeren EN geluid behouden
-Suivre la fréquence seulement (pas le mode du poste)	Alleen de frequentie volgen (niet de modus van de zendontvanger)
+Suivre la fréquence seulement (pas le mode du poste)	Alleen de frequentie volgen (niet de modus van de transceiver)
 émission ignorée (le son est coupé pendant l'émission)	zenden genegeerd (geluid wordt gedempt tijdens het zenden)
 émission ignorée, son du récepteur gardé	zenden genegeerd, geluid van de ontvanger behouden
-fréquence du poste suivie en tout temps	frequentie van de zendontvanger altijd gevolgd
-mode du poste non suivi	modus van de zendontvanger niet gevolgd
+fréquence du poste suivie en tout temps	frequentie van de transceiver altijd gevolgd
+mode du poste non suivi	modus van de transceiver niet gevolgd
 Largeur personnalisée créée : ajustez-la en glissant les traits jaunes du spectre	Eigen bandbreedte gemaakt: pas aan door de gele lijnen in het spectrum te slepen
 FM large (WFM) : bande 180 kHz, audio 15 kHz, désaccentuation 50 µs (réception à 192 kHz ou plus conseillée) ; un clic sur FM revient à la FM étroite	Brede FM (WFM): 180 kHz band, 15 kHz audio, 50 µs de-emphasis (192 kHz of meer aanbevolen); klik op FM om terug te keren naar smalle FM
 FM étroite	Smalle FM
-Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO-oversampling (test): de stick afstemmen tot 500 MHz
-Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: directe afstemming (IF-modus uit tijdens de sessie), Nyquist-zones boven 61,44 MHz: lagere gevoeligheid, aliasing als de antenne niet gefilterd is (extern banddoorlaatfilter aanbevolen). Zet Sync uit om buiten het bereik van de zendontvanger te luisteren. Uitgevinkt = de stick werkt zoals voorheen.
+Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO-oversampling (test): de dongle afstemmen tot 500 MHz
+Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: directe afstemming (IF-modus uit tijdens de sessie), Nyquist-zones boven 61,44 MHz: lagere gevoeligheid, aliasing als de antenne niet gefilterd is (extern banddoorlaatfilter aanbevolen). Zet Sync uit om buiten het bereik van de transceiver te luisteren. Uitgevinkt = de dongle werkt zoals voorheen.
 SDRplay RSP (essai, nécessite le pilote officiel « SDRplay API » 3.14 ou 3.15)	SDRplay RSP (test, vereist het officiële stuurprogramma «SDRplay API» 3.14 of 3.15)
 SDRplay : gain par la CAG de l'API	SDRplay: versterking via de AGC van de API
 SDRplay : échanger USB et LSB (à cocher si l'USB s'entend en LSB)	SDRplay: USB en LSB omwisselen (aanvinken als USB als LSB klinkt)
@@ -456,76 +455,76 @@ Inverser le fonctionnement de la molette de la souris	Werking van het muiswiel o
 Mode large bande RX888 (spectre complet de la carte)	RX888 breedbandmodus (volledig spectrum van de kaart)
 RX888 : mode large bande (spectre complet du convertisseur)	RX888: breedbandmodus (volledig spectrum van de omzetter)
 RX888 : mode large bande coupé	RX888: breedbandmodus uit
-Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Breedbandmodus: actief zodra de ontvangstbron de RX888 is (Opties > Instellingen > Sleutel)
-Charge du processeur RX888…	RX888 CPU load…
-Charge du processeur (RX888)	CPU load (RX888)
-Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Key)
-Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economy (61.44 MHz clock below 28 MHz and on VHF/UHF)
-Adaptative (selon la charge visée)	Adaptive (according to the target load)
-Charge visée du cœur de réception (%)	Target load of the receiving core (%)
-Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptive: when the load exceeds this value, the clock drops to 61.44 MHz, then the wide-band waterfall is refreshed less often; 100 % = real-time limit
-Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Current load: %.0f %%   converter clock: %.2f MHz   wide-band waterfall: 1 frame out of %d
-Charge RX888	RX888 load
-Copier vers Mémoires	Copy to Memories
-Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copied to Options > "Frequency memories..." (not to FreqMgr).
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Breedbandmodus: actief zodra de ontvangstbron de RX888 is (Opties > Instellingen > Dongle)
+Charge du processeur RX888…	Processorbelasting RX888…
+Charge du processeur (RX888)	Processorbelasting (RX888)
+Pleine charge (horloge choisie dans Réglages > Clé)	Volle belasting (klok gekozen in Instellingen > Dongle)
+Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Zuinig (klok 61,44 MHz onder 28 MHz en op VHF/UHF)
+Adaptative (selon la charge visée)	Adaptief (volgens de doelbelasting)
+Charge visée du cœur de réception (%)	Doelbelasting van de ontvangstkern (%)
+Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptief: als de belasting deze waarde overschrijdt, gaat de klok naar 61,44 MHz en wordt daarna de breedband-waterfall minder vaak ververst; 100 % = realtimegrens
+Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Belasting nu: %.0f %%   omzetterklok: %.2f MHz   breedband-waterfall: 1 op de %d beelden
+Charge RX888	Belasting RX888
+Copier vers Mémoires	Kopieer naar Geheugens
+Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Gekopieerd naar Opties > «Frequentiegeheugens…» (niet naar «Banden»).
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni le gain, ni la taille de la FFT.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency, the gain or the FFT size.
-Type de signal	Signal type
-Signal à bande (BLU, voix)	Band signal (SSB, voice)
-Deux tons	Two tones
-Fréquence mini (kHz)	Minimum frequency (kHz)
-Fréquence maxi (kHz)	Maximum frequency (kHz)
-Lancer la mesure	Start measurement
-Arrêter la mesure	Stop measurement
-Mesure de l'IMD3	IMD3 measurement
-Mesure arrêtée.	Measurement stopped.
-ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	WARNING: converter close to saturation (%.1f dBFS), add attenuation (Gain).
-Zone hors de la bande reçue.	Zone outside the received band.
+Type de signal	Signaaltype
+Signal à bande (BLU, voix)	Bandsignaal (SSB, spraak)
+Deux tons	Tweetoonsignaal
+Fréquence mini (kHz)	Min. frequentie (kHz)
+Fréquence maxi (kHz)	Max. frequentie (kHz)
+Lancer la mesure	Meting starten
+Arrêter la mesure	Meting stoppen
+Mesure de l'IMD3	IMD3-meting
+Mesure arrêtée.	Meting gestopt.
+ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	LET OP: omzetter bijna overstuurd (%.1f dBFS), voeg demping toe (Gain).
+Zone hors de la bande reçue.	Zone buiten de ontvangen band.
 Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible).	The two tones were not found at the given frequencies (level too low).
-mieux que -%.1f dB	better than -%.1f dB
-Tons : %.1f et %.1f dB (pleine échelle)	Tones: %.1f and %.1f dB (full scale)
-IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 low (%.3f kHz): %ls    IM3 high (%.3f kHz): %ls
-IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (worst side)
-Tons déséquilibrés de plus de 3 dB.	Tones unbalanced by more than 3 dB.
-Pics voisins hors de ± %.0f Hz ignorés.	Neighbouring peaks outside ± %.0f Hz are ignored.
-Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signal too weak or absent (less than 15 dB above the noise floor).
--%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signal too steady, neighbours not separated)
-Signal crête : %.1f dB (pleine échelle)	Peak signal: %.1f dB (full scale)
-IM3 bas : %ls    IM3 haut : %ls	IM3 low: %ls    IM3 high: %ls
+mieux que -%.1f dB	beter dan -%.1f dB
+Tons : %.1f et %.1f dB (pleine échelle)	Tonen: %.1f en %.1f dB (volle schaal)
+IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 laag (%.3f kHz): %ls    IM3 hoog (%.3f kHz): %ls
+IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (slechtste kant)
+Tons déséquilibrés de plus de 3 dB.	Tonen meer dan 3 dB uit balans.
+Pics voisins hors de ± %.0f Hz ignorés.	Naburige pieken buiten ± %.0f Hz worden genegeerd.
+Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signaal te zwak of afwezig (minder dan 15 dB boven de ruisvloer).
+-%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signaal te constant, buursignalen niet gescheiden)
+Signal crête : %.1f dB (pleine échelle)	Pieksignaal: %.1f dB (volle schaal)
+IM3 bas : %ls    IM3 haut : %ls	IM3 laag: %ls    IM3 hoog: %ls
 Brut, voisins inclus : -%.1f / -%.1f dB   Confiance : %.2f / %.2f	Raw, neighbours included: -%.1f / -%.1f dB   Confidence: %.2f / %.2f
-Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Mostly linear broadening (filter, phase noise): not pure IMD3.
-Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Measurement cancelled: a setting was changed during the test (frequency, FFT size, gain or stop).
+Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Verbreding vooral lineair (filter, faseruis): geen zuivere IMD3.
+Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Meting afgebroken: instelling gewijzigd tijdens de test (frequentie, FFT-grootte, gain of stop).
 Mesure en cours : %.0f s (maximum 50 s)…	Measuring: %.0f s (maximum 50 s)…
-Mesure terminée en %.0f s (résultat stabilisé).	Measurement finished in %.0f s (result stabilised).
+Mesure terminée en %.0f s (résultat stabilisé).	Meting voltooid in %.0f s (resultaat stabiel).
 Mesure terminée en %.0f s (durée maximale atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration reached, less reliable result).
-Démarrez la réception (Start) avant la mesure.	Start reception (Start) before measuring.
+Démarrez la réception (Start) avant la mesure.	Start de ontvangst (knop «Start») vóór de meting.
 Désactivez le bouton Auto du gain : la mesure exige un gain fixe.	Turn off the gain Auto button: the measurement needs a fixed gain.
-Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Spacing too small for the spectrum resolution (%.1f Hz per bin): increase the FFT size.
-Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	The signal and its IM3 zones must fit in the received band.
+Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Afstand te klein voor de resolutie van het spectrum (%.1f Hz per bin): verhoog de FFT-grootte.
+Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	Het signaal en zijn IM3-zones moeten binnen de ontvangen band vallen.
 Mesure en cours…	Measuring…
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Gain d'origine rétabli.	Original gain restored.
-Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Setting the gain: %+.1f dB (peak %.1f dBFS)…
-Réglage du gain…	Setting the gain…
-Un réglage automatique du gain est en cours : attendez sa fin.	An automatic gain adjustment is in progress: wait for it to finish.
+Gain d'origine rétabli.	Oorspronkelijke gain hersteld.
+Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Gain instellen: %+.1f dB (piek %.1f dBFS)…
+Réglage du gain…	Gain instellen…
+Un réglage automatique du gain est en cours : attendez sa fin.	Er loopt een automatische gain-instelling: wacht tot die klaar is.
 Mesure arrêtée (résultat partiel).	Measurement stopped (partial result).
 Mesure en cours : %.0f s (maximum 50 s, arrêt anticipé si le résultat est stable)…	Measuring: %.0f s (maximum 50 s, stops early when the result is stable)…
-Sortir	Close
-Brut, voisins inclus : -%.1f / -%.1f dB	Raw, neighbours included: -%.1f / -%.1f dB
-Confiance : %.2f / %.2f (%ls)	Confidence: %.2f / %.2f (%ls)
-non évaluable (signal trop constant)	not assessable (signal too steady)
-bonne	good
-moyenne	fair
-faible	low
+Sortir	Sluiten
+Brut, voisins inclus : -%.1f / -%.1f dB	Ruw, inclusief buursignalen: -%.1f / -%.1f dB
+Confiance : %.2f / %.2f (%ls)	Betrouwbaarheid: %.2f / %.2f (%ls)
+non évaluable (signal trop constant)	niet te beoordelen (signaal te constant)
+bonne	goed
+moyenne	matig
+faible	laag
 nulle : borne seulement	none: bound only
-non mesurable précisément	cannot be measured precisely
+non mesurable précisément	niet nauwkeurig te meten
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le résultat actuel)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the current result)…
-Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration of 5 min reached, less reliable result).
-Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement, do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Mesure en cours	Measuring
-Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained during the measurement (at %.0f s).
-Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
-Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
-Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Meting voltooid in %.0f s (maximale duur van 5 min bereikt, resultaat minder zeker).
+Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3-meting op het ontvangen signaal (weergegeven spectrum). Voer de minimum- en maximumfrequentie van het signaal in. Bandsignaal: de randen van de band. Tweetoonsignaal: de frequentie van elke toon. Wijzig tijdens de meting de frequentie en de FFT-grootte niet. De gain wordt automatisch ingesteld (Auto van de gain uit) en aan het einde hersteld.
+Mesure en cours	Meting bezig
+Meilleur résultat obtenu pendant la mesure (à %.0f s).	Beste resultaat tijdens de meting (na %.0f s).
+Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Omzetter bijna overstuurd: gain verlaagd tot %+.1f dB, meting opnieuw gestart.
+Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Meting bezig: %.0f s (stopt vanzelf zodra het resultaat stabiel en betrouwbaar is; «Meting stoppen» behoudt het beste resultaat)…
+Mesure arrêtée (meilleur résultat conservé).	Meting gestopt (beste resultaat behouden).
 Test Réception	Ontvangsttest
 Test Émission	Zendtest
 Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Zendtest: ColibrinanoLink genereert een tweetoonsignaal dat naar de transceiver wordt gestuurd (PTT of VOX) en meet de IMD3 van de zender op de dongle. Kunstantenne en verlaagd vermogen aanbevolen. Het gegenereerde tweetoonsignaal vereist de modus USB of LSB. Wijzig tijdens de meting de frequentie en de FFT-grootte niet.
@@ -546,7 +545,7 @@ Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (
 Mesure	Meting
 Générer le deux tons	Twee tonen genereren
 Arrêter le deux tons	Twee tonen stoppen
-Démarrez la réception (Start) avant le test.	Start de ontvangst (Start) vóór de test.
+Démarrez la réception (Start) avant le test.	Start de ontvangst (knop «Start») vóór de test.
 Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Kies de audio-uitgang die verbonden is met de ingang van de transceiver (USB, lijn of microfoon).
 Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Onjuiste tonen: toon 1 minstens 50 Hz, toon 2 minstens 200 Hz hoger, hoogstens 5000 Hz.
 PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink moet verbonden zijn met «De transceiver besturen» actief. Kies anders VOX.
@@ -590,7 +589,7 @@ Sortie audio vers le poste (micro distant)	Audio-uitgang naar de transceiver (mi
 (même sortie que le Test Émission de l'IMD3)	(zelfde uitgang als de IMD3-zendtest)
 Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	IP-adres(sen) van deze pc om op het andere apparaat in te voeren: 
 Serveur arrêté	Server gestopt
-Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokaal netwerk: kies op de andere pc de bron «ColibrinanoLink op afstand» (SDR-Device > Ontvangstbron) met het IP-adres van deze pc en hetzelfde wachtwoord. Bij de eerste start vraagt Windows om ColibrinanoLink toe te laten in de firewall: accepteer voor privénetwerken.
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokaal netwerk: kies op de andere pc de bron «ColibrinanoLink op afstand» (Ontvanger > Ontvangstbron) met het IP-adres van deze pc en hetzelfde wachtwoord. Bij de eerste start vraagt Windows om ColibrinanoLink toe te laten in de firewall: accepteer voor privénetwerken.
 Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	De PTT op afstand loopt via HamRadioLink («Besturen» actief); hij wordt losgelaten als de verbinding 1 s stil blijft. De microfoon op afstand wordt afgespeeld op de hierboven gekozen audio-uitgang (USB-audio-ingang van de transceiver).
 Un mot de passe est obligatoire pour activer le serveur.	Een wachtwoord is verplicht om de server in te schakelen.
 Serveur distant désactivé	Externe server uitgeschakeld
@@ -636,11 +635,11 @@ Choix Serveur distant / Client…	Keuze externe server / client…
 Choix Serveur distant / Client	Keuze externe server / client
 Client (ce PC affiche un ColibrinanoLink distant)	Client (deze pc toont een ColibrinanoLink op afstand)
 Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Clientactivering: deze pc toont en bedient de ColibrinanoLink van een andere pc (de server)
-Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Microfoon, geluidsbitrate en beelden per seconde van de client: SDR-Device > Ontvangstbron. «Clientactivering» uitvinken keert terug naar de eerder gebruikte lokale ontvanger.
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Microfoon, geluidsbitrate en beelden per seconde van de client: Ontvanger > Ontvangstbron. «Clientactivering» uitvinken keert terug naar de eerder gebruikte lokale ontvanger.
 Indiquez l'adresse du PC serveur pour activer le client.	Voer het adres van de server-pc in om de client in te schakelen.
 Client activé : affichage du ColibrinanoLink distant	Client ingeschakeld: weergave van de ColibrinanoLink op afstand
 Client désactivé : retour au récepteur local	Client uitgeschakeld: terug naar de lokale ontvanger
-Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokaal netwerk: vink op de andere pc «Clientactivering» aan in ditzelfde venster (of SDR-Device > Ontvangstbron > «ColibrinanoLink op afstand») met het IP-adres van deze pc en hetzelfde wachtwoord. Bij de eerste start vraagt Windows om ColibrinanoLink toe te laten in de firewall: accepteer voor privénetwerken.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokaal netwerk: vink op de andere pc «Clientactivering» aan in ditzelfde venster (of Ontvanger > Ontvangstbron > «ColibrinanoLink op afstand») met het IP-adres van deze pc en hetzelfde wachtwoord. Bij de eerste start vraagt Windows om ColibrinanoLink toe te laten in de firewall: accepteer voor privénetwerken.
 Rechercher les adresses IP du réseau local	IP-adressen van het lokale netwerk zoeken
 port %d ouvert : serveur ColibrinanoLink probable	poort %d open: waarschijnlijk een ColibrinanoLink-server
 ce PC	deze pc
@@ -662,8 +661,8 @@ Détail	Details
 Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Klik op een apparaat om het IP-adres in het vak «Adres van de server-pc» te zetten. Op de stations-pc staat de serverpoort meestal open, als de externe server ervan is ingeschakeld.
 VMware (carte réseau virtuelle)	VMware (virtuele netwerkadapter)
 Hyper-V (carte réseau virtuelle)	Hyper-V (virtuele netwerkadapter)
-Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Client ingeschakeld: deze pc toont de ColibrinanoLink op afstand, de ontvanger wordt hier niet gewijzigd. Om terug te gaan naar een lokale ontvanger, vink «Clientactivering» uit in Opties > Keuze externe server / client.
-Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	«Clientactivering» uitvinken keert terug naar de eerder gebruikte lokale ontvanger. Zelfde instelling als SDR-Device > Ontvangstbron > «ColibrinanoLink op afstand».
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Client ingeschakeld: deze pc toont de ColibrinanoLink op afstand, de ontvanger kan hier niet worden gewijzigd. Om terug te gaan naar een lokale ontvanger, vink «Clientactivering» uit in Opties > Keuze externe server / client.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	«Clientactivering» uitvinken keert terug naar de eerder gebruikte lokale ontvanger. Zelfde instelling als Ontvanger > Ontvangstbron > «ColibrinanoLink op afstand».
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	ColibrinanoLink op afstand (scherm op afstand): deze bron kiezen opent Opties > Keuze externe server / client (serveradres, wachtwoord, microfoon, geluid), waar de hele client wordt ingesteld.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokaal netwerk: vink op de andere pc «Clientactivering» aan in ditzelfde venster met het IP-adres van deze pc en hetzelfde wachtwoord. Bij de eerste start vraagt Windows om ColibrinanoLink toe te laten in de firewall: accepteer voor privénetwerken.
 Niveau %d	Niveau %d
@@ -674,7 +673,7 @@ KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1 in modus 3 bred
 KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2 in modus 3 brede kanalen (rx3: IQ 20,25 kHz)
 pas de réponse de 	geen antwoord van 
 adresse introuvable : 	adres niet gevonden: 
-adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	adres van de KiwiSDR niet ingevuld (SDR-Device > Ontvangstbron)
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	adres van de KiwiSDR niet ingevuld (Ontvanger > Ontvangstbron)
 KiwiSDR hors service (page d'état : offline)	KiwiSDR buiten dienst (statuspagina: offline)
 KiwiSDR complet (	KiwiSDR vol (
 réessayer plus tard ou choisir un autre KiwiSDR	later opnieuw proberen of een andere KiwiSDR kiezen
@@ -699,7 +698,7 @@ ce KiwiSDR n'accepte pas les applications : si c'est le vôtre, les autoriser da
 Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC.	Klik op een KiwiSDR om zijn adres in te vullen. Geen KiwiSDR gevonden: controleer of hij aan staat en met een ethernetkabel op dezelfde router (of switch) als deze pc is aangesloten.
 KiwiSDR : récepteur 10 kHz - 30 MHz relié par câble Ethernet à la box (pas en USB), reçu par le réseau. La loupe cherche le vôtre sur le réseau local ; le bouton ouvre la liste publique. Bande d'environ 10 kHz (20 kHz en 3 canaux larges), retard d'environ 0,3 s. Applications à autoriser dans la page d'administration du KiwiSDR. Liaison coupée : nouvel essai toutes les 15 s.	KiwiSDR: ontvanger 10 kHz - 30 MHz, met ethernetkabel op de router aangesloten (niet USB), ontvangen via het netwerk. Het vergrootglas vindt de uwe op het lokale netwerk; de knop opent de openbare lijst. Band van ongeveer 10 kHz (20 kHz bij 3 brede kanalen), ongeveer 0,3 s vertraging. Toepassingen toestaan op de beheerpagina van de KiwiSDR. Verbinding verbroken: nieuwe poging elke 15 s.
 Réglage auto Bruit	Automatische ruisinstelling
-Réglage auto Bruit : fond de bruit en bas du spectre et de la cascade	Automatische ruisinstelling: ruisvloer onderaan het spectrum en de waterval
+Réglage auto Bruit : fond de bruit en bas du spectre et de la cascade	Automatische ruisinstelling: ruisvloer onderaan het spectrum en de waterfall
 Réglage auto Bruit coupé	Automatische ruisinstelling uit
 Réglage auto Max	Automatische maximuminstelling
 Réglage auto Max : le plus fort signal reste dans le spectre avec une marge	Automatische maximuminstelling: het sterkste signaal blijft met marge binnen het spectrum
@@ -716,7 +715,7 @@ Vitesses de l'AGC	AGC-snelheden
 Choix vitesse en fonction du mode	Snelheid per modus
 Lissage du seuil de l'AGC Auto	Afvlakking van de AGC Auto-drempel
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows ziet de RX888 niet. Bij het opstarten van de pc mislukt soms de USB-verbinding (de kabel los- en weer aankoppelen herstelt hem).\n\nColibrinanoLink kan in plaats daarvan de USB-detectie opnieuw starten. Windows vraagt om beheerderstoestemming.\n\nUSB-detectie nu opnieuw starten?\n\nOm deze fout te voorkomen: 'snel opstarten' van Windows uitschakelen (Energiebeheer) of de RX888 op een andere USB 3-poort aansluiten.
-La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	De RX888 is nog steeds niet zichtbaar: de USB-chip blijft hangen tot de stroom wordt onderbroken. Koppel de USB-kabel los en weer aan en klik op Start.\n\nOm deze fout te voorkomen, naar keuze:\n• "Snel opstarten" van Windows uitschakelen (Configuratiescherm > Energiebeheer > Het gedrag van de aan/uit-knoppen bepalen);\n• ErP inschakelen in het BIOS (USB-stroom gaat uit als de pc uit staat);\n• de RX888 aansluiten op een gevoede USB 3.0-hub met schakelaar.\n\nVoor één volledige afsluiting: de pc afsluiten met de Shift-toets ingedrukt.
+La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	De RX888 is nog steeds niet zichtbaar: de USB-chip blijft hangen tot de stroom wordt onderbroken. Koppel de USB-kabel los en weer aan en klik op Start.\n\nOm deze fout te voorkomen, naar keuze:\n• «Snel opstarten» van Windows uitschakelen (Configuratiescherm > Energiebeheer > Het gedrag van de aan/uit-knoppen bepalen);\n• ErP inschakelen in het BIOS (USB-stroom gaat uit als de pc uit staat);\n• de RX888 aansluiten op een gevoede USB 3.0-hub met schakelaar.\n\nVoor één volledige afsluiting: de pc afsluiten met de Shift-toets ingedrukt.
 Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automatisch volume: het luisterniveau blijft constant (rechtsklik: doelniveau en reactie)
 Volume manuel	Handmatig volume
 Volume utilisé	Gebruikt volume
@@ -791,7 +790,7 @@ Déconnecter	Verbreken
 Connexion automatique au démarrage	Automatisch verbinden bij opstarten
 Couleurs de l'interface	Kleuren van de interface
 Choisissez un élément, puis « Choisir la couleur… » : palette de 64 couleurs ou saisie Rouge / Vert / Bleu (0 à 255).	Kies een element en daarna “Kleur kiezen…”: palet van 64 kleuren of invoer Rood / Groen / Blauw (0 tot 255).
-Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Een kleur verandert overal waar ze wordt gebruikt. De kleuren van de waterval stel je in via de paletten (tabblad Weergave).
+Une couleur change partout où elle est utilisée. Les couleurs de la cascade se règlent par les palettes (onglet Affichage).	Een kleur verandert overal waar ze wordt gebruikt. De kleuren van de waterfall stel je in via de paletten (tabblad Weergave).
 Élément	Element
 Couleur actuelle : R %d, V %d, B %d   (par défaut : R %d, V %d, B %d)	Huidige kleur: R %d, G %d, B %d   (standaard: R %d, G %d, B %d)
 Choisir la couleur…	Kleur kiezen…
@@ -828,8 +827,8 @@ Boutons de gauche : fond	Linkerknoppen: achtergrond
 Boutons de gauche : bord	Linkerknoppen: rand
 Boutons de gauche : texte	Linkerknoppen: tekst
 Boutons de gauche : survol	Linkerknoppen: aanwijzen
-Start / SDR-Device actif : fond	Start / SDR-Device actief: achtergrond
-Start / SDR-Device actif : bord	Start / SDR-Device actief: rand
+Start / SDR-Device actif : fond	Start / Ontvanger actief: achtergrond
+Start / SDR-Device actif : bord	Start / Ontvanger actief: rand
 Boutons de mode : fond	Modusknoppen: achtergrond
 Boutons de mode actifs : fond	Actieve modusknoppen: achtergrond
 Boutons de mode : texte	Modusknoppen: tekst
@@ -857,3 +856,165 @@ Poste ne répond pas : 	Transceiver reageert niet:
 Poste (%s) : %lld Hz %s	Transceiver (%s): %lld Hz %s
 Poste (%s) : %s	Transceiver (%s): %s
  (PTT distant, micro %.0f ko)	 (PTT op afstand, microfoon %.0f KB)
+SDR-Device	Ontvanger
+Soundcard	Geluidskaart
+Options	Opties
+FreqMgr	Banden
+AGC Thresh.	AGC-drempel
+Mute	Dempen
+Mute PTT	PTT dempen
+USER	Eigen
+Avg	Gem.
+Speed	Snelheid
+L'entrée audio « %s » n'a pas répondu en 15 secondes (périphérique ou câble audio virtuel bloqué). L'essai est abandonné.	De audio-ingang «%s» heeft niet binnen 15 seconden gereageerd (apparaat of virtuele audiokabel geblokkeerd). De test is afgebroken.
+Liste vide : « Mémoriser » ou l'enregistrement automatique l'alimentent.	Lijst leeg: «Opslaan» of automatisch opslaan vult deze.
+Fin	Einde
+Pas	Stap
+Clé / récepteur absent ou arrêté (pas de réception) : la télécommande du poste reste active	Dongle / ontvanger ontbreekt of is gestopt (geen ontvangst): de besturing van de transceiver blijft actief
+, débit IQ mesuré : %.0f Hz	, gemeten IQ-rate: %.0f Hz
+SANS RÉCEPTION	GEEN ONTVANGST
+Clé / récepteur absent ou arrêté (la télécommande du poste reste active)	Dongle / ontvanger ontbreekt of is gestopt (de besturing van de transceiver blijft actief)
+Durée %02d:%02d:%02d   Taille %.2f Mo   Libre %.2f Go	Duur %02d:%02d:%02d   Grootte %.2f MB   Vrij %.2f GB
+écart %+.1f Hz → %+.1f Hz (%d porteuses) ; %s = %.1f.	afwijking %+.1f Hz → %+.1f Hz (%d dragers); %s = %.1f.
+\n\nLe réglage s'est arrêté avant la bande %s.\nReprendre à cette bande ?	\n\nDe gain-instelling is vóór band %s gestopt.\nVerdergaan bij deze band?
+Le réglage précédent s'est arrêté avant la bande %s.\n\nOui = reprendre à cette bande\nNon = recommencer depuis 160 m\nAnnuler = ne rien faire	De vorige gain-instelling is vóór band %s gestopt.\n\nJa = verdergaan bij deze band\nNee = opnieuw beginnen vanaf 160 m\nAnnuleren = niets doen
+Bande %s : accordez d'abord l'émetteur-récepteur (boîte de couplage, antenne) sur cette bande.\n\nCliquez sur OK seulement quand l'accord est terminé ; le bruit sera alors mesuré (6 s). Le programme n'émet jamais.	Band %s: stem eerst de transceiver af op deze band (antennetuner, antenne).\n\nKlik pas op OK als het afstemmen klaar is; daarna wordt de ruis gemeten (6 s). Het programma zendt nooit.
+Bande %s : le poste est placé sur %.3f MHz.\n\nAccordez maintenant l'émetteur-récepteur sur cette bande (boîte de couplage, antenne) AVANT de cliquer sur Oui. C'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande (une fois l'accord terminé)\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Band %s: de transceiver staat op %.3f MHz.\n\nStem de transceiver nu af op deze band (antennetuner, antenne) VOORDAT u op Ja klikt. Dat moet u zelf doen, het programma zendt nooit.\n\nJa = ruis van deze band meten (zodra het afstemmen klaar is)\nNee = deze band overslaan\nAnnuleren = stoppen en de transceiver terugzetten zoals voorheen
+Gain de la bande %s réglé à %+.1f dB.	Gain van band %s ingesteld op %+.1f dB.
+Mise à jour de ColibrinanoLink	Update van ColibrinanoLink
+Téléchargement de la version %s…	Versie %s downloaden…
+Installation puis relance du logiciel…	Installeren en programma herstarten…
+La mise à jour n'a pas pu être téléchargée ou installée. Le logiciel reste inchangé.	De update kon niet worden gedownload of geïnstalleerd. Het programma blijft ongewijzigd.
+Arrêtez l'émission et l'enregistrement avant de mettre à jour.	Stop het zenden en de opname voordat u bijwerkt.
+Impossible de joindre GitHub (connexion Internet ?).	GitHub is niet bereikbaar (internetverbinding?).
+Le logiciel est à jour (version %s).	Het programma is up-to-date (versie %s).
+La version %s est disponible (vous avez la %s).\n\nInstaller maintenant ? Le logiciel va se relancer ; vos réglages sont conservés.	Versie %s is beschikbaar (u hebt %s).\n\nNu installeren? Het programma start opnieuw; uw instellingen blijven behouden.
+Rouge	Rood
+Vert	Groen
+Bleu	Blauw
+Couleur RVB (0 à 255) :	RGB-kleur (0 tot 255):
+Par défaut	Standaard
+Nouvelle	Nieuw
+Actuelle	Huidig
+Étalonnage du S-mètre (par rapport au poste)	Kalibratie van de S-meter (ten opzichte van de transceiver)
+Signal stable : lisez le S-mètre du poste, entrez la valeur, cliquez Étalonner.	Stabiel signaal: lees de S-meter van de transceiver af, voer de waarde in en klik op «Nu kalibreren».
+S-mètre du poste : S (0 à 9)	S-meter van de transceiver: S (0 tot 9)
+… plus dB au-dessus de S9	… plus dB boven S9
+Étalonner maintenant (mesure du signal reçu)	Nu kalibreren (meet het ontvangen signaal)
+Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.	Start de ontvangst (knop «Start») met een stabiel signaal dat u afleest op de S-meter van de transceiver.
+Étalonnage du S-mètre	Kalibratie van de S-meter
+Offset calculé : %+.1f dB. Il sera appliqué en permanence en validant la fenêtre.	Berekende offset: %+.1f dB. Deze wordt blijvend toegepast wanneer u het venster met OK bevestigt.
+Offset du S-mètre appliqué : %+.1f dB	Toegepaste S-meter-offset: %+.1f dB
+Remettre l'offset à 0	Offset terugzetten op 0
+AGC, squelch, notch	AGC, squelch en notch
+Le test se fait en USB : passez le poste en USB (et la réception en USB si le poste n'est pas piloté).	De test gebeurt in USB: zet de transceiver op USB (en de ontvangst op USB als de transceiver niet wordt bestuurd).
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le test se fait en USB : le poste doit être en USB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Zendtest: ColibrinanoLink genereert een tweetoonsignaal dat naar de transceiver wordt gestuurd (PTT of VOX) en meet de IMD3 van de zender met de dongle. Kunstantenne en verlaagd vermogen aanbevolen. De test gebeurt in USB: de transceiver moet op USB staan. Wijzig tijdens de meting de frequentie en de FFT-grootte niet.
+Négatif = atténuateur (pas de 0,5 dB) ; +6 dB = préampli.	Negatief = verzwakker (stappen van 0,5 dB); +6 dB = preamp.
+Désactivé	Uitgeschakeld
+PTT indisponible : Sync coupé (activer Sync pour émettre)	PTT niet beschikbaar: Sync uit (zet Sync aan om te zenden)
+Largeur personnalisée retrouvée	Aangepaste breedte hersteld
+CAG automatique : seuil = fond de bruit + rapport S/N	Automatische AGC: drempel = ruisvloer + S/N-verhouding
+CAG manuel (curseur AGC Thresh.)	Handmatige AGC (schuifregelaar «AGC-drempel»)
+Gain RF SDRplay automatique : il baisse d'un cran en cas de surcharge	Automatische RF-gain SDRplay: gaat bij oversturing één stap omlaag
+Gain RF SDRplay manuel (curseur ou molette, un cran du LNA)	Handmatige RF-gain SDRplay (schuifregelaar of muiswiel, één LNA-stap)
+ATT automatique : l'atténuation suit le niveau du convertisseur	Automatische ATT: de demping volgt het niveau van de omzetter
+ATT manuel (curseur ou molette, pas de 0,5 dB)	Handmatige ATT (schuifregelaar of muiswiel, stappen van 0,5 dB)
+Essai VHF/UHF de la RX888 : le rapport a été enregistré automatiquement.\n\nOui = ouvrir un mail déjà adressé (il suffit de joindre le fichier, déjà sélectionné dans l'explorateur, puis d'envoyer)\nNon = rien d'autre	VHF/UHF-test van de RX888: het rapport is automatisch opgeslagen.\n\nJa = een al geadresseerde e-mail openen (voeg alleen het bestand toe, dat al geselecteerd is in de Verkenner, en verstuur de e-mail)\nNee = verder niets
+Zoom : clic droit + glisser, ou molette + Maj, pour pouvoir déplacer le spectre	Zoom: rechtsklik + slepen, of muiswiel + Shift, om het spectrum te kunnen verplaatsen
+Hauteur du son CW (tonalité)	CW-toonhoogte (toonfrequentie)
+Hauteur du son CW : %.0f Hz	CW-toonhoogte: %.0f Hz
+micro indisponible (0x%08X)	microfoon niet beschikbaar (0x%08X)
+Port %d indisponible (déjà utilisé ?)	Poort %d niet beschikbaar (al in gebruik?)
+En attente d'un client sur le port %d	Wachten op een client op poort %d
+Client connecté : %s	Client verbonden: %s
+PTT distant : émission	PTT op afstand: zenden
+%s:%.0f : connexion…	%s:%.0f: verbinden…
+%s:%.0f : serveur injoignable (nouvel essai dans 3 s)	%s:%.0f: server niet bereikbaar (nieuwe poging over 3 s)
+%s : pas de réponse du serveur ColibrinanoLink	%s: geen antwoord van de ColibrinanoLink-server
+Connecté à %s (chiffré)	Verbonden met %s (versleuteld)
+%s : liaison perdue, reconnexion…	%s: verbinding verbroken, opnieuw verbinden…
+connexion au serveur %s	verbinden met server %s
+connecté à %s  (%.0f kbit/s)	verbonden met %s  (%.0f kbit/s)
+ (port %.0f)	 (poort %.0f)
+   —   %.0f ko envoyés, micro reçu %.0f ko	   —   %.0f KB verzonden, microfoon: %.0f KB
+fonction FTDI manquante : %s	FTDI-functie ontbreekt: %s
+mot de passe refusé par le KiwiSDR	wachtwoord geweigerd door de KiwiSDR
+Pas de serveur TCI sur %s	Geen TCI-server op %s
+Pas de serveur TCI sur %s (poignee de main refusee)	Geen TCI-server op %s (handshake geweigerd)
+Pas de serveur HRD sur %s (activez le serveur IP dans HRD Rig Control).	Geen HRD-server op %s (schakel de IP-server in HRD Rig Control in).
+Connexion HRD fermee	HRD-verbinding gesloten
+Connexion HRD fermee ou sans reponse	HRD-verbinding gesloten of geen antwoord
+Reponse HRD invalide	Ongeldig antwoord van HRD
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld").	Geen rigctld op %s (start rigctld, of vink «Hamlib: rigctld zelf starten» aan).
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld"). rigctld : %s	Geen rigctld op %s (start rigctld, of vink «Hamlib: rigctld zelf starten» aan). rigctld: %s
+Connexion rigctld fermee ou sans reponse	rigctld-verbinding gesloten of geen antwoord
+Connexion rigctld fermee	rigctld-verbinding gesloten
+Impossible de lancer rigctld (tube)	Kan rigctld niet starten (pipe)
+Impossible de lancer rigctld (erreur %s)	Kan rigctld niet starten (fout %s)
+Impossible de lancer rigctld : %s	Kan rigctld niet starten: %s
+OmniRig n'est pas installe (OmniRig.OmniRigX introuvable).	OmniRig is niet geïnstalleerd (OmniRig.OmniRigX niet gevonden).
+Impossible de lancer OmniRig (verifiez qu'il est bien installe).	Kan OmniRig niet starten (controleer of het goed is geïnstalleerd).
+OmniRig : acces au poste Rig%s impossible.	OmniRig: geen toegang tot transceiver Rig%s.
+Port série impossible à ouvrir	Kan de seriële poort niet openen
+Modèle Yaesu inconnu : %s	Onbekend Yaesu-model: %s
+Choisissez un modèle de poste	Kies een transceivermodel
+Adresse CI-V invalide (ex. 70 pour l'IC-7000)	Ongeldig CI-V-adres (bv. 70 voor de IC-7000)
+rigctld.exe (Hamlib) introuvable : indiquez son emplacement ou installez Hamlib	rigctld.exe (Hamlib) niet gevonden: geef de locatie op of installeer Hamlib
+Choisissez un modèle de poste (Marque / Modèle)	Kies een transceivermodel (Merk / Model)
+Interface non prise en charge	Interface niet ondersteund
+Port COM occupe par un autre programme	COM-poort in gebruik door een ander programma
+Port COM introuvable	COM-poort niet gevonden
+Ouverture du port COM impossible (erreur %s)	Kan de COM-poort niet openen (fout %s)
+Reglage du port COM impossible (vitesse ?)	Kan de COM-poort niet instellen (snelheid?)
+cadence inconnue	onbekende samplerate
+RTL-SDR : fil de lecture impossible	RTL-SDR: kan de leesthread niet starten
+signature CY absente	CY-handtekening ontbreekt
+type d'image inattendu	onverwacht type image
+image tronquee	onvolledige image
+section trop longue	sectie te lang
+somme de controle absente	controlesom ontbreekt
+somme de controle fausse	onjuiste controlesom
+dossier de destination inconnu	onbekende doelmap
+telechargement impossible (pas de connexion ?)	download mislukt (geen verbinding?)
+fichier recu invalide : %s	ongeldig bestand ontvangen: %s
+le fichier du depot n'est plus celui qui a ete verifie (empreinte differente) : copiez SDDC_FX3.img a la main	het bestand in de repository is niet meer het gecontroleerde bestand (andere hash): kopieer SDDC_FX3.img handmatig
+ecriture impossible dans le dossier de donnees	kan niet in de gegevensmap schrijven
+ecriture incomplete	onvolledig geschreven
+firmware invalide (%s)	ongeldige firmware (%s)
+ecriture en memoire de la carte refusee (adresse %s, erreur %s)	schrijven in het geheugen van de kaart geweigerd (adres %s, fout %s)
+verification du firmware charge : difference	controle van de geladen firmware: verschil
+%s ; 2e essai : %s	%s; 2e poging: %s
+RX888 : ouverture impossible (erreur %s) ; un autre logiciel utilise-t-il la carte ?	RX888: openen onmogelijk (fout %s); gebruikt een ander programma de kaart?
+RX888 : firmware sans reponse, carte remise a zero	RX888: firmware reageert niet, kaart gereset
+RX888 : fil de lecture impossible	RX888: kan de leesthread niet starten
+code inconnu (%s)	onbekende code (%s)
+sdrplay_api.dll introuvable : installez l'API SDRplay (sdrplay.com, "Hardware API") puis relancez	sdrplay_api.dll niet gevonden: installeer de SDRplay API (sdrplay.com, «Hardware API») en start daarna opnieuw
+sdrplay_api.dll incomplete (fonctions manquantes)	sdrplay_api.dll onvolledig (functies ontbreken)
+sdrplay_api_Open : faute interne de l'API	sdrplay_api_Open: interne API-fout
+sdrplay_api_Open : %s (service SDRplay absent ou arrete : service sdrplay_api)	sdrplay_api_Open: %s (SDRplay-service ontbreekt of is gestopt: service sdrplay_api)
+version de l'API SDRplay non prise en charge : %s (3.14 ou 3.15 requise)	versie van de SDRplay API niet ondersteund: %s (3.14 of 3.15 vereist)
+faute interne	interne fout
+parametres absents	parameters ontbreken
+aucun SDRplay libre (utilise par un autre logiciel ?)	geen vrije SDRplay (in gebruik door een ander programma?)
+aucun SDRplay detecte (branche ? pilote installe ?)	geen SDRplay gedetecteerd (aangesloten? stuurprogramma geïnstalleerd?)
+SDRplay non ouvert	SDRplay niet geopend
+debit invalide	ongeldige samplerate
+sdrplay_api_Init : faute interne de l'API	sdrplay_api_Init: interne API-fout
+sdrplay_api_Init (fs %s Hz, decimation %s, bande %s kHz) : %s	sdrplay_api_Init (fs %s Hz, decimatie %s, bandbreedte %s kHz): %s
+Serveur : sortie audio vers le poste impossible à ouvrir (%s)	Server: kan de audio-uitgang naar de transceiver niet openen (%s)
+Distant : liaison perdue, PTT relâché	Op afstand: verbinding verbroken, PTT losgelaten
+PTT refusé : Sync coupé sur le serveur	PTT geweigerd: Sync uit op de server
+Distant : plus rien du client depuis 1 s, PTT relâché par sécurité	Op afstand: al 1 s niets meer van de client, PTT voor de veiligheid losgelaten
+PTT distant : émission terminée (délai de sécurité ou poste)	PTT op afstand: zenden beëindigd (veiligheidstijd of transceiver)
+Sync coupé : PTT relâché	Sync uit: PTT losgelaten
+device not found%s	apparaat niet gevonden%s
+enumerator%s	lijst met audioapparaten niet beschikbaar%s
+activate refused%s	activering geweigerd%s
+mix format%s	audioformaat onleesbaar%s
+initialize refused%s	initialisatie geweigerd%s
+capture service%s	opnameservice niet beschikbaar%s
+start refused%s	starten geweigerd%s
+not enough samples captured	niet genoeg samples ontvangen
+sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
+sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
+sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s

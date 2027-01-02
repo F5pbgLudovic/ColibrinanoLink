@@ -14,9 +14,9 @@ Violet	Violetti
 Accord verrouillé (Maj+T pour déverrouiller)	Viritys lukittu (Vaihto+T avaa lukituksen)
 Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Viritys lukittu radiossa: ota «Ohjaa» käyttöön viritelläksesi radiota täältä
 Arrêtée	Pysäytetty
-Erreur clé : 	Avainvirhe : 
-Erreur audio : 	Äänivirhe : 
-Erreur démarrage : 	Käynnistysvirhe : 
+Erreur clé : 	USB-tikun virhe: 
+Erreur audio : 	Äänivirhe: 
+Erreur démarrage : 	Käynnistysvirhe: 
 En marche	Käynnissä
 Audio : reprise impossible (	Ääni: jatkaminen ei onnistu (
 Spectre : bande %s (%.3f à %.3f MHz)	Spektri: kaista %s (%.3f – %.3f MHz)
@@ -37,7 +37,7 @@ Kaiser β = 14 — lobes −120 dB (très haute précision)	Kaiser β = 14 — s
 Flat-top — niveau exact des raies	Flat-top — tarkka viivojen taso
 Gauss — sans rebonds, raies larges	Gauss — ei värinää, leveät viivat
 Options	Asetukset
-Volume	Äänenvoimakkuus
+Volume	Voimakkuus
 Latence mini	Min. viive
 Waterfall	Vesiputous
 Spectrum	Spektri
@@ -51,19 +51,19 @@ Fort (1 s)	Vahva (1 s)
 Très fort (2 s)	Hyvin vahva (2 s)
 TX — son coupé	TX — ääni pois
 AGC moy.	AGC keski
-audio libéré (Mute)	ääni vapautettu (Mute)
+audio libéré (Mute)	ääni vapautettu (Mykistä)
 audio %s %.1f ms, latence ≈ %.0f ms	ääni %s %.1f ms, viive ≈ %.0f ms
 partagé	jaettu
  (FI)	 (IF)
  miroir	 peilattu
 Enregistrement	Tallennus
 Conversion en MP3…	Muunnetaan MP3:ksi…
-Enregistrement MP3 : 	MP3-tallennus : 
-MP3 indisponible, enregistrement WAV conservé : 	MP3 ei käytettävissä, WAV-tallenne säilytetty : 
-REC : démarrer la réception d'abord	REC : käynnistä ensin vastaanotto
-REC en cours (MP3 à l'arrêt) : 	REC käynnissä (MP3 pysäytettäessä) : 
-Enregistrement IQ terminé : 	IQ-tallennus valmis : 
-Enregistrement IQ : 	IQ-tallennus : 
+Enregistrement MP3 : 	MP3-tallennus: 
+MP3 indisponible, enregistrement WAV conservé : 	MP3 ei käytettävissä, WAV-tallenne säilytetty: 
+REC : démarrer la réception d'abord	REC: käynnistä ensin vastaanotto
+REC en cours (MP3 à l'arrêt) : 	REC käynnissä (MP3 pysäytettäessä): 
+Enregistrement IQ terminé : 	IQ-tallennus valmis: 
+Enregistrement IQ : 	IQ-tallennus: 
 DIG haut (PKT-U)	DIG ylä (PKT-U)
 DIG bas (PKT-L)	DIG ala (PKT-L)
 Réalignement automatique	Automaattinen kohdistus
@@ -93,9 +93,9 @@ Réglage du gain interrompu.	Vahvistuksen säätö keskeytetty.
 Gain par bande : %s (%d/11)…	Vahvistus kaistoittain: %s (%d/11)…
 Bande %s : le poste est accordé sur %.3f MHz.\n\nRéglez maintenant la bande (accord de la boîte de couplage, antenne) : c'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Kaista %s: radio on viritetty taajuudelle %.3f MHz.\n\nSäädä nyt kaista (antennisovittimen viritys, antenni): se on sinun tehtäväsi, ohjelma ei koskaan lähetä.\n\nKyllä = mittaa tämän kaistan kohina\nEi = ohita tämä kaista\nPeruuta = pysäytä ja palauta radio ennalleen
 Gain par bande : %s (%d/11)	Vahvistus kaistoittain: %s (%d/11)
-%s : passée\n	%s : ohitettu\n
+%s : passée\n	%s: ohitettu\n
 Arrêté par l'opérateur.\n	Käyttäjä pysäytti.\n
-%s : bruit %.1f dBFS → gain %+.1f dB\n	%s : kohina %.1f dBFS → vahvistus %+.1f dB\n
+%s : bruit %.1f dBFS → gain %+.1f dB\n	%s: kohina %.1f dBFS → vahvistus %+.1f dB\n
 Gain %s : %+.1f dB	Vahvistus %s : %+.1f dB
 Gain par bande : retour à la fréquence d'origine…	Vahvistus kaistoittain: palataan alkuperäiselle taajuudelle…
 Terminé. Poste remis sur %.3f kHz.	Valmis. Radio palautettu taajuudelle %.3f kHz.
@@ -119,8 +119,8 @@ Bord bas (distance à la porteuse)	Alareuna (etäisyys kantoaallosta)
 Bord haut (AM, SAM, FM : demi-largeur)	Yläreuna (AM, SAM, FM: puolileveys)
 Pente du filtre : ordre (4 à 16)	Suodattimen jyrkkyys: kertaluku (4–16)
 4 filtres rapides (boutons sous le S-mètre)	4 pikasuodatinta (S-mittarin alla olevat painikkeet)
-Filtre %d : bord bas	Suodatin %d : alareuna
-Filtre %d : bord haut	Suodatin %d : yläreuna
+Filtre %d : bord bas	Suodatin %d: alareuna
+Filtre %d : bord haut	Suodatin %d: yläreuna
 AGC du mode	Moden AGC
 Vitesse de l'AGC	AGC:n nopeus
 Désactivé (gain fixe = seuil)	Pois (kiinteä vahvistus = kynnys)
@@ -128,9 +128,9 @@ Rapide	Nopea
 Moyen	Keskinopea
 Lent	Hidas
 Seuil / gain AGC	AGC-kynnys / vahvistus
-%s : attaque	%s : attack
-%s : décroissance	%s : decay
-%s : maintien	%s : hold
+%s : attaque	%s: attack
+%s : décroissance	%s: decay
+%s : maintien	%s: hold
 Squelch, notch, bruit	Squelch, notch, kohina
 Squelch (−140 = désactivé)	Squelch (−140 = pois)
 Fréquence du notch manuel	Manuaalisen notchin taajuus
@@ -148,8 +148,8 @@ Se connecter à HamRadioLink pour suivre le poste	Yhdistä HamRadioLinkiin radio
 Piloter le poste (envoyer fréquence et mode)	Ohjaa radiota (lähetä taajuus ja mode)
 Adresse du serveur	Palvelimen osoite
 Port	Portti
-Clé	Avain
-SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device : IQ-nopeus, ATT / Preamp…
+Clé	USB-tikku
+SDR-Device : cadence IQ, ATT / Preamp…	Vastaanotin: IQ-nopeus, ATT / esivahvistin…
 Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibrointi (IF, siirtymät, peilaus, kohdistus)… (sulkee tämän ikkunan)
 La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Kalibrointia voi muuttaa vain täällä (tai kohdassa Asetukset > Kalibrointi).
 Gain de réception par bande (spectre, S-mètre et son)	Vastaanottovahvistus kaistoittain (spektri, S-mittari ja ääni)
@@ -173,25 +173,25 @@ Récepteurs SDR connus et état de prise en charge…	Tunnetut SDR-vastaanottime
 Mémoires	Muistit
 Fréquences et bandes	Taajuudet ja kaistat
 Mémoires de fréquences…	Taajuusmuistit…
-Gestionnaire de bandes (FreqMgr)…	Kaistanhallinta (FreqMgr)…
+Gestionnaire de bandes (FreqMgr)…	Kaistanhallinta (Kaistat)…
 Réglages ColibrinanoLink	ColibrinanoLink-asetukset
 Calibration de la ColibriNANO	ColibriNANOn kalibrointi
-La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Avain on radion IF-lähdössä (näyttö = radion taajuus)
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	USB-tikku on radion IF-lähdössä (näyttö = radion taajuus)
 Fréquence FI	IF-taajuus
 Décalage global	Yleinen siirtymä
-Décalages par mode (Hz) :	Siirtymät modeittain (Hz) :
+Décalages par mode (Hz) :	Siirtymät modeittain (Hz):
 CW (bande haute)	CW (yläsivukaista)
 CW (bande basse, CW-R)	CW (alasivukaista, CW-R)
 DIG (bande haute, PKT-U)	DIG (yläsivukaista, PKT-U)
 DIG (bande basse, PKT-L)	DIG (alasivukaista, PKT-L)
 Inverser le signe des décalages de mode	Käännä modesiirtymien etumerkki
 Miroir du spectre RF en général (inversion de spectre)	RF-spektrin peilaus yleisesti (spektrin inversio)
-Miroir seulement à partir d'une fréquence :	Peilaus vain tietystä taajuudesta alkaen :
+Miroir seulement à partir d'une fréquence :	Peilaus vain tietystä taajuudesta alkaen:
 … fréquence limite	… rajataajuus
-Horloge du convertisseur de la clé	Avaimen muuntimen kello
+Horloge du convertisseur de la clé	USB-tikun muuntimen kello
 Niveau correspondant à S9	S9:ää vastaava taso
 Valeurs d'origine et alignement	Alkuperäiset arvot ja kohdistus
-Réinit : valeurs d'origine de cette clé	Nollaa: tämän avaimen alkuperäiset arvot
+Réinit : valeurs d'origine de cette clé	Nollaa: tämän USB-tikun alkuperäiset arvot
 Réalignement automatique (tous les modes, commande le poste)	Automaattinen kohdistus (kaikki modet, ohjaa radiota)
 Réalignement rapide (mode en cours seulement)	Pikakohdistus (vain nykyinen mode)
 Calibration	Kalibrointi
@@ -202,15 +202,15 @@ Bord haut	Yläreuna
 Largeur totale du filtre	Suodattimen kokonaisleveys
 Ordre du filtre (4 à 16)	Suodattimen kertaluku (4–16)
 Bande passante et AGC	Kaistanleveys ja AGC
-ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO-vastaanotto pienellä viiveellä\n\n• Napsauta vesiputousta tai spektriä: viritä. Hiiren rulla: viritä (Vaihto = ×10, Ctrl = zoom).\n• Vedä spektrin keltaisia viivoja: kaistanleveys. Oikea painike + veto: zoom. Keskiklikkaus: nollaa siirtymä.\n• Taajuuden numerot: napsautus ylhäällä = +, alhaalla = −, tai hiiren rulla.\n• Ei pikanäppäimiä: kaikkea ohjataan hiirellä.\n• SDR-Device: IQ-nopeus ja ATT/Preamp (−31,5 – +6 dB, Auto-tila). Asetukset > Kalibrointi: avaimen säädöt (ainoa paikka).\n• Radion IF: avain on radion IF-lähdössä; HamRadioLink seuraa radion taajuutta ja modea (Ohjaa: lähettää ne myös).\n• REC: tallentaa äänen MP3-tiedostoksi kansioon Documents\\ColibrinanoLink. Suljettaessa REC:n aikana kysytään, tallennetaanko QSO.\n\nKaikki asetukset tehdään näytöllä ja tallentuvat automaattisesti.
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — ColibriNANO-vastaanotto pienellä viiveellä\n\n• Napsauta vesiputousta tai spektriä: viritä. Hiiren rulla: viritä (Vaihto = ×10, Ctrl = zoom).\n• Vedä spektrin keltaisia viivoja: kaistanleveys. Oikea painike + veto: zoom. Keskiklikkaus: nollaa siirtymä.\n• Taajuuden numerot: napsautus ylhäällä = +, alhaalla = −, tai hiiren rulla.\n• Ei pikanäppäimiä: kaikkea ohjataan hiirellä.\n• Vastaanotin: IQ-nopeus ja ATT/Preamp (−31,5 – +6 dB, Auto-tila). Asetukset > Kalibrointi: avaimen säädöt (ainoa paikka).\n• Radion IF: avain on radion IF-lähdössä; HamRadioLink seuraa radion taajuutta ja modea (Ohjaa: lähettää ne myös).\n• REC: tallentaa äänen MP3-tiedostoksi kansioon Documents\\ColibrinanoLink. Suljettaessa REC:n aikana kysytään, tallennetaanko QSO.\n\nKaikki asetukset tehdään näytöllä ja tallentuvat automaattisesti.
 Aide	Ohje
 +6 dB (préampli)	+6 dB (esivahvistin)
-SDR-Device : clé ColibriNANO	SDR-Device : ColibriNANO-avain
+SDR-Device : clé ColibriNANO	Vastaanotin: ColibriNANO-tikku
 Cadence d'échantillonnage IQ	IQ-näytteenottotaajuus
 Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: vaimennus seuraa muuntimen tasoa (kyllästyminen = enemmän vaimennusta)
-Valeur actuelle de la clé : 	Avaimen nykyinen arvo : 
+Valeur actuelle de la clé : 	USB-tikun nykyinen arvo: 
 Autres récepteurs SDR : liste et état de prise en charge…	Muut SDR-vastaanottimet: luettelo ja tukitila…
-Soundcard : sortie audio	Soundcard : äänilähtö
+Soundcard : sortie audio	Äänikortti: äänilähtö
 Réglages…  (onglets)	Asetukset…  (välilehdet)
 Calibration…	Kalibrointi…
 Maintien des crêtes (Peak hold)	Huippujen pito (Peak hold)
@@ -221,36 +221,36 @@ Niveau automatique du spectre	Spektrin automaattinen taso
 Lissage du S-mètre (moyennage dans le temps)	S-mittarin tasoitus (aikakeskiarvo)
 Lissage du S-mètre : 	S-mittarin tasoitus : 
 Fenêtre du spectre (du moins précis au plus précis)	Spektri-ikkuna (epätarkimmasta tarkimpaan)
-Fenêtre du spectre : 	Spektri-ikkuna : 
+Fenêtre du spectre : 	Spektri-ikkuna: 
 Spectre fixe : la fenêtre ne bouge pas, la fréquence (et le poste) s'y déplacent	Kiinteä spektri: ikkuna ei liiku, taajuus (ja radio) liikkuu siinä
 Fréquence fixe au centre : le spectre défile autour de la fréquence	Kiinteä taajuus keskellä: spektri vierii taajuuden ympärillä
  mémorisée	 tallennettu
-PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT : HamRadioLink ei yhdistetty tai «Ohjaa radiota» pois käytöstä
-PTT : retour en réception	PTT : paluu vastaanotolle
-PTT : émission	PTT : lähetys
+PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT: HamRadioLink ei yhdistetty tai «Ohjaa radiota» pois käytöstä
+PTT : retour en réception	PTT: paluu vastaanotolle
+PTT : émission	PTT: lähetys
 Émission arrêtée automatiquement après 	Lähetys pysäytetty automaattisesti kun oli kulunut 
  (délai de sécurité, clic droit sur PTT pour le changer)	 (turvaviive, vaihda napsauttamalla PTT:tä oikealla painikkeella)
 Délai de sécurité TX (bouton PTT)	TX-turvaviive (PTT-painike)
-Délai de sécurité TX : 	TX-turvaviive : 
-Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Oma leveys: vedä spektrin keltaisia viivoja tai Asetukset > Vastaanotto
+Délai de sécurité TX : 	TX-turvaviive: 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Oma leveys: vedä spektrin keltaisia viivoja tai valitse Asetukset > Asetukset… > Vastaanotto
 Filtre 	Suodatin 
 Latence mini : mode exclusif activé (bloque les autres sons)	Min. viive: yksinoikeustila käytössä (estää muut äänet)
 Latence mini désactivée : mode partagé	Min. viive pois: jaettu tila
-VFO B : accord = VFO B du poste	VFO B : viritys = radion VFO B
-VFO A : accord = VFO A du poste	VFO A : viritys = radion VFO A
-Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync : vastaanotto seuraa lähettimen taajuutta ja modea
-Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync pois : vapaa viritys, lähettimelle ei lähetetä mitään
+VFO B : accord = VFO B du poste	VFO B: viritys = radion VFO B
+VFO A : accord = VFO A du poste	VFO A: viritys = radion VFO A
+Sync : la réception reprend la fréquence et le mode de l'émetteur	Sync: vastaanotto seuraa lähettimen taajuutta ja modea
+Sync coupé : accord libre, rien n'est envoyé à l'émetteur	Sync pois: vapaa viritys, lähettimelle ei lähetetä mitään
 Flux interrompu	Virta keskeytetty
 Auto gain (le seuil suit le bruit de fond)	Auto gain (kynnys seuraa taustakohinaa)
 Dossier des enregistrements	Tallennuskansio
-Dossier des enregistrements : 	Tallennuskansio : 
+Dossier des enregistrements : 	Tallennuskansio: 
 Notchs manuels effacés	Manuaaliset notchit poistettu
 Largeur des notchs	Notchien leveys
-Largeur des notchs : %.0f Hz	Notchien leveys : %.0f Hz
+Largeur des notchs : %.0f Hz	Notchien leveys: %.0f Hz
 Un enregistrement est en cours.\nEnregistrer le QSO avant de fermer ?\n\nOui = enregistrer (MP3), Non = abandonner l'enregistrement, Annuler = rester.	Tallennus on käynnissä.\nTallennetaanko QSO ennen sulkemista?\n\nKyllä = tallenna (MP3), Ei = hylkää tallennus, Peruuta = jää.
 Annuler	Peruuta
 Mémoires de fréquences	Taajuusmuistit
-Nom de la nouvelle mémoire :	Uuden muistin nimi :
+Nom de la nouvelle mémoire :	Uuden muistin nimi:
 Rappeler	Hae
 Ajouter l'actuelle	Lisää nykyinen
 Supprimer	Poista
@@ -272,7 +272,6 @@ Tout supprimer	Poista kaikki
 Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Virheellinen taajuus: kirjoita arvo kHz:nä, esim. 7074 tai 14074.5
 Mémorisée dans les mémoires de fréquences.	Tallennettu taajuusmuisteihin.
 Mem — 20 dernières fréquences	Mem — 20 viimeisintä taajuutta
-Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Tyhjä luettelo: «Store» tai automaattinen tallennus täyttää sen.
 Double-clic : rappeler la fréquence et le mode.	Kaksoisnapsautus: hae taajuus ja mode.
 Mémoriser	Tallenna
 Fréquence (kHz)	Taajuus (kHz)
@@ -306,14 +305,14 @@ Seule la ColibriNANO est active. Les autres sont documentées pour des essais.	V
 La réception de la ColibriNANO n'est pas modifiée par ces entrées.	Nämä merkinnät eivät vaikuta ColibriNANOn vastaanottoon.
 ✔ Détecté sur ce PC	✔ Löytyi tältä tietokoneelta
 Non détecté sur ce PC	Ei löytynyt tältä tietokoneelta
-Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	Löydetty USB-laitteisto (vain luku, mitään ei avata) :\n\n
+Matériel USB détecté (lecture seule, rien n'est ouvert) :\n\n	Löydetty USB-laitteisto (vain luku, mitään ei avata):\n\n
 Matériel USB	USB-laitteisto
 Impossible d'écrire le fichier de diagnostic.	Diagnostiikkatiedostoa ei voi kirjoittaa.
-Diagnostic exporté : 	Diagnostiikka viety : 
-Journal de diagnostic enregistré :\n\n	Diagnostiikkaloki tallennettu :\n\n
+Diagnostic exporté : 	Diagnostiikka viety: 
+Journal de diagnostic enregistré :\n\n	Diagnostiikkaloki tallennettu:\n\n
 \n\nEnvoyez ce fichier avec votre compte rendu d'essai.	\n\nLähetä tämä tiedosto testiraporttisi mukana.
 Langue	Kieli
-Langue : %s	Kieli : %s
+Langue : %s	Kieli: %s
 exclusif	yksinomainen
 pilotage	ohjaus
 lecture	luku
@@ -326,9 +325,9 @@ aucun peripherique FTDI	ei FTDI-laitetta
 la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	toinen ohjelma on jo avannut ColibriNANOn (ExpertSDR3, HDSDR...)
 ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANOa ei löytynyt (tarkista USB-johto)
 ouverture de la ColibriNANO impossible	ColibriNANOn avaaminen epäonnistui
-clé non ouverte	avainta ei ole avattu
+clé non ouverte	USB-tikkua ei ole avattu
 débit invalide	virheellinen näytteenottotaajuus
-échec d'envoi des commandes à la clé	komentojen lähetys avaimelle epäonnistui
+échec d'envoi des commandes à la clé	komentojen lähetys USB-tikulle epäonnistui
 WASAPI : énumérateur indisponible	WASAPI: luettelija ei käytettävissä
 aucune sortie audio par défaut	ei oletusäänilähtöä
 sortie audio inaccessible	äänilähtö ei ole käytettävissä
@@ -416,7 +415,7 @@ RTL-SDR non ouvert	RTL-SDR ei avattu
 RTL-SDR : cadence refusee	RTL-SDR: nopeus hylätty
 RTL-SDR : frequence refusee	RTL-SDR: taajuus hylätty
 cadence non realisable	nopeus ei ole toteutettavissa
-disponible en essai (Options > SDR-Device > Source de réception)	saatavilla kokeiluna (Asetukset > SDR-Device > Vastaanottolähde)
+disponible en essai (Options > SDR-Device > Source de réception)	saatavilla kokeiluna (Vastaanotin > Vastaanottolähde)
 Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Laiteohjelmisto SDDC_FX3.img (MIT) sijoitettava ohjelman viereen tai ladattava suostumuksellasi. Testattu RX888 mk2:lla; vahvistettava antennilla.
 8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 bittiä, 2,4 MS/s, USB 0BDA:2832 tai 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
 24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24–1766 MHz (R820T). Käyttää rtlsdr.dll (32-bittinen) + libusb-1.0.dll (osmocom), ladataan suoritettaessa, ei mukana (GPL).
@@ -434,8 +433,8 @@ mode du poste non suivi	lähetinvastaanottimen moodia ei seurata
 Largeur personnalisée créée : ajustez-la en glissant les traits jaunes du spectre	Oma kaistanleveys luotu: säädä vetämällä spektrin keltaisia viivoja
 FM large (WFM) : bande 180 kHz, audio 15 kHz, désaccentuation 50 µs (réception à 192 kHz ou plus conseillée) ; un clic sur FM revient à la FM étroite	Leveä FM (WFM): 180 kHz kaista, 15 kHz ääni, 50 µs de-emfaasi (suositus 192 kHz tai enemmän); FM-painikkeen napsautus palauttaa kapean FM:n
 FM étroite	Kapea FM
-Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO-ylinäytteistys (kokeilu): virittää avain jopa 500 MHz:iin
-Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Ylinäytteistys: suora viritys (IF-tila pois päältä istunnon ajan), Nyquist-vyöhykkeet yli 61,44 MHz: heikompi herkkyys, laskostuminen jos antennia ei ole suodatettu (ulkoinen kaistanpäästösuodatin suositeltava). Kytke Sync pois kuunnellaksesi radion alueen ulkopuolella. Ei valittu = avain toimii kuten ennen.
+Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO-ylinäytteistys (kokeilu): tikun viritys aina 500 MHz:iin asti
+Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Ylinäytteistys: suora viritys (IF-tila pois päältä istunnon ajan), Nyquist-vyöhykkeet yli 61,44 MHz: heikompi herkkyys, laskostumista, jos antennia ei ole suodatettu (ulkoinen kaistanpäästösuodatin suositeltava). Kytke Sync pois, jos haluat kuunnella radion alueen ulkopuolella. Ei valittu = tikku toimii kuten ennen.
 SDRplay RSP (essai, nécessite le pilote officiel « SDRplay API » 3.14 ou 3.15)	SDRplay RSP (koe, vaatii virallisen „SDRplay API“ -ohjaimen 3.14 tai 3.15)
 SDRplay : gain par la CAG de l'API	SDRplay: vahvistus API:n AGC:llä
 SDRplay : échanger USB et LSB (à cocher si l'USB s'entend en LSB)	SDRplay: USB:n ja LSB:n vaihto (valitse, jos USB kuuluu LSB:nä)
@@ -460,76 +459,76 @@ Inverser le fonctionnement de la molette de la souris	Käännä hiiren rullan to
 Mode large bande RX888 (spectre complet de la carte)	RX888-laajakaistatila (kortin koko spektri)
 RX888 : mode large bande (spectre complet du convertisseur)	RX888: laajakaistatila (muuntimen koko spektri)
 RX888 : mode large bande coupé	RX888: laajakaistatila pois
-Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Laajakaistatila: aktiivinen heti kun vastaanottolähde on RX888 (Asetukset > Säädöt > Avain)
-Charge du processeur RX888…	RX888 CPU load…
-Charge du processeur (RX888)	CPU load (RX888)
-Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Key)
-Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economy (61.44 MHz clock below 28 MHz and on VHF/UHF)
-Adaptative (selon la charge visée)	Adaptive (according to the target load)
-Charge visée du cœur de réception (%)	Target load of the receiving core (%)
-Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptive: when the load exceeds this value, the clock drops to 61.44 MHz, then the wide-band waterfall is refreshed less often; 100 % = real-time limit
-Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Current load: %.0f %%   converter clock: %.2f MHz   wide-band waterfall: 1 frame out of %d
-Charge RX888	RX888 load
-Copier vers Mémoires	Copy to Memories
-Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copied to Options > "Frequency memories..." (not to FreqMgr).
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Laajakaistatila: aktiivinen heti, kun vastaanottolähde on RX888 (Asetukset > Asetukset… > USB-tikku)
+Charge du processeur RX888…	RX888:n suoritinkuorma…
+Charge du processeur (RX888)	Suoritinkuorma (RX888)
+Pleine charge (horloge choisie dans Réglages > Clé)	Täysi kuorma (kello valitaan kohdassa Asetukset > USB-tikku)
+Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Säästävä (61,44 MHz:n kello alle 28 MHz:n taajuuksilla ja VHF/UHF-alueella)
+Adaptative (selon la charge visée)	Mukautuva (tavoitekuorman mukaan)
+Charge visée du cœur de réception (%)	Vastaanottoytimen tavoitekuorma (%)
+Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Mukautuva: jos kuorma ylittää tämän arvon, kello vaihtuu 61,44 MHz:iin, ja sen jälkeen laajakaistavesiputousta päivitetään harvemmin; 100 % = reaaliaikaisuuden raja
+Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Nykyinen kuorma: %.0f %%   muuntimen kello: %.2f MHz   laajakaistavesiputous: 1/%d kuvista
+Charge RX888	RX888:n kuorma
+Copier vers Mémoires	Kopioi muisteihin
+Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Kopioitu kohtaan Asetukset > ”Taajuusmuistit…” (ei kohtaan ”Kaistat”).
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni le gain, ni la taille de la FFT.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency, the gain or the FFT size.
-Type de signal	Signal type
-Signal à bande (BLU, voix)	Band signal (SSB, voice)
-Deux tons	Two tones
-Fréquence mini (kHz)	Minimum frequency (kHz)
-Fréquence maxi (kHz)	Maximum frequency (kHz)
-Lancer la mesure	Start measurement
-Arrêter la mesure	Stop measurement
-Mesure de l'IMD3	IMD3 measurement
-Mesure arrêtée.	Measurement stopped.
-ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	WARNING: converter close to saturation (%.1f dBFS), add attenuation (Gain).
-Zone hors de la bande reçue.	Zone outside the received band.
+Type de signal	Signaalin tyyppi
+Signal à bande (BLU, voix)	Kaistarajoitettu signaali (SSB, puhe)
+Deux tons	Kaksiäänisignaali
+Fréquence mini (kHz)	Alin taajuus (kHz)
+Fréquence maxi (kHz)	Ylin taajuus (kHz)
+Lancer la mesure	Aloita mittaus
+Arrêter la mesure	Pysäytä mittaus
+Mesure de l'IMD3	IMD3-mittaus
+Mesure arrêtée.	Mittaus pysäytetty.
+ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	VAROITUS: muunnin lähellä kyllästymistä (%.1f dBFS), lisää vaimennusta (Gain).
+Zone hors de la bande reçue.	Alue on vastaanotettavan kaistan ulkopuolella.
 Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible).	The two tones were not found at the given frequencies (level too low).
-mieux que -%.1f dB	better than -%.1f dB
-Tons : %.1f et %.1f dB (pleine échelle)	Tones: %.1f and %.1f dB (full scale)
-IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 low (%.3f kHz): %ls    IM3 high (%.3f kHz): %ls
-IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (worst side)
-Tons déséquilibrés de plus de 3 dB.	Tones unbalanced by more than 3 dB.
-Pics voisins hors de ± %.0f Hz ignorés.	Neighbouring peaks outside ± %.0f Hz are ignored.
-Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signal too weak or absent (less than 15 dB above the noise floor).
--%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signal too steady, neighbours not separated)
-Signal crête : %.1f dB (pleine échelle)	Peak signal: %.1f dB (full scale)
-IM3 bas : %ls    IM3 haut : %ls	IM3 low: %ls    IM3 high: %ls
+mieux que -%.1f dB	parempi kuin -%.1f dB
+Tons : %.1f et %.1f dB (pleine échelle)	Äänet: %.1f ja %.1f dB (suhteessa täyteen asteikkoon)
+IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	Alempi IM3 (%.3f kHz): %ls    Ylempi IM3 (%.3f kHz): %ls
+IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (huonompi puoli)
+Tons déséquilibrés de plus de 3 dB.	Äänten tasoero on yli 3 dB.
+Pics voisins hors de ± %.0f Hz ignorés.	Viereiset huiput ± %.0f Hz:n ulkopuolella jätetään huomiotta.
+Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signaali liian heikko tai puuttuu (alle 15 dB pohjakohinan yläpuolella).
+-%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signaali liian tasainen, viereisiä signaaleja ei erotettu)
+Signal crête : %.1f dB (pleine échelle)	Signaalin huippu: %.1f dB (suhteessa täyteen asteikkoon)
+IM3 bas : %ls    IM3 haut : %ls	Alempi IM3: %ls    Ylempi IM3: %ls
 Brut, voisins inclus : -%.1f / -%.1f dB   Confiance : %.2f / %.2f	Raw, neighbours included: -%.1f / -%.1f dB   Confidence: %.2f / %.2f
-Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Mostly linear broadening (filter, phase noise): not pure IMD3.
-Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Measurement cancelled: a setting was changed during the test (frequency, FFT size, gain or stop).
+Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Enimmäkseen lineaarista leviämistä (suodatin, vaihekohina): ei puhdasta IMD3:a.
+Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Mittaus peruutettu: asetusta muutettiin testin aikana (taajuus, FFT:n koko, vahvistus tai pysäytys).
 Mesure en cours : %.0f s (maximum 50 s)…	Measuring: %.0f s (maximum 50 s)…
-Mesure terminée en %.0f s (résultat stabilisé).	Measurement finished in %.0f s (result stabilised).
+Mesure terminée en %.0f s (résultat stabilisé).	Mittaus valmis, kesto %.0f s (tulos vakiintunut).
 Mesure terminée en %.0f s (durée maximale atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration reached, less reliable result).
-Démarrez la réception (Start) avant la mesure.	Start reception (Start) before measuring.
+Démarrez la réception (Start) avant la mesure.	Käynnistä vastaanotto Käynnistä-painikkeella ennen mittausta.
 Désactivez le bouton Auto du gain : la mesure exige un gain fixe.	Turn off the gain Auto button: the measurement needs a fixed gain.
-Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Spacing too small for the spectrum resolution (%.1f Hz per bin): increase the FFT size.
-Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	The signal and its IM3 zones must fit in the received band.
+Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Taajuusväli liian pieni spektrin erottelukyvylle (%.1f Hz/lokero): suurenna FFT:n kokoa.
+Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	Signaalin ja sen IM3-alueiden on mahduttava vastaanotettavalle kaistalle.
 Mesure en cours…	Measuring…
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Gain d'origine rétabli.	Original gain restored.
-Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Setting the gain: %+.1f dB (peak %.1f dBFS)…
-Réglage du gain…	Setting the gain…
-Un réglage automatique du gain est en cours : attendez sa fin.	An automatic gain adjustment is in progress: wait for it to finish.
+Gain d'origine rétabli.	Alkuperäinen vahvistus palautettu.
+Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Säädetään vahvistusta: %+.1f dB (huippu %.1f dBFS)…
+Réglage du gain…	Säädetään vahvistusta…
+Un réglage automatique du gain est en cours : attendez sa fin.	Vahvistuksen automaattinen säätö on käynnissä: odota, että se päättyy.
 Mesure arrêtée (résultat partiel).	Measurement stopped (partial result).
 Mesure en cours : %.0f s (maximum 50 s, arrêt anticipé si le résultat est stable)…	Measuring: %.0f s (maximum 50 s, stops early when the result is stable)…
-Sortir	Close
-Brut, voisins inclus : -%.1f / -%.1f dB	Raw, neighbours included: -%.1f / -%.1f dB
-Confiance : %.2f / %.2f (%ls)	Confidence: %.2f / %.2f (%ls)
-non évaluable (signal trop constant)	not assessable (signal too steady)
-bonne	good
-moyenne	fair
-faible	low
+Sortir	Sulje
+Brut, voisins inclus : -%.1f / -%.1f dB	Raaka-arvo, viereiset signaalit mukana: -%.1f / -%.1f dB
+Confiance : %.2f / %.2f (%ls)	Luotettavuus: %.2f / %.2f (%ls)
+non évaluable (signal trop constant)	ei arvioitavissa (signaali liian tasainen)
+bonne	hyvä
+moyenne	kohtalainen
+faible	heikko
 nulle : borne seulement	none: bound only
-non mesurable précisément	cannot be measured precisely
+non mesurable précisément	ei mitattavissa tarkasti
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le résultat actuel)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the current result)…
-Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration of 5 min reached, less reliable result).
-Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement, do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Mesure en cours	Measuring
-Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained during the measurement (at %.0f s).
-Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
-Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
-Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Mittaus valmis, kesto %.0f s (5 min:n enimmäiskesto saavutettu, tulos epävarmempi).
+Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3-mittaus vastaanotetusta signaalista (näytetty spektri). Anna signaalin alin ja ylin taajuus. Kaistarajoitettu signaali: kaistan reunat. Kaksiäänisignaali: kummankin äänen taajuus. Älä muuta mittauksen aikana taajuutta äläkä FFT:n kokoa. Vahvistus säädetään automaattisesti (vahvistuksen Auto pois päältä) ja palautetaan lopussa.
+Mesure en cours	Mittaus käynnissä
+Meilleur résultat obtenu pendant la mesure (à %.0f s).	Paras mittauksen aikana saatu tulos (%.0f s:n kohdalla).
+Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Muunnin lähellä kyllästymistä: vahvistus pienennetty arvoon %+.1f dB, mittaus aloitettu uudelleen.
+Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Mittaus käynnissä: %.0f s (päättyy itsestään, kun tulos on vakaa ja luotettava; ”Pysäytä mittaus” säilyttää parhaan tuloksen)…
+Mesure arrêtée (meilleur résultat conservé).	Mittaus pysäytetty (paras tulos säilytetty).
 CPU ColibrinanoLink : %.0f %%	ColibrinanoLink CPU: %.0f %%
 Mem : 	Muisti:
 Test Réception	Vastaanottotesti
@@ -537,53 +536,53 @@ Test Émission	Lähetystesti
 Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Lähetystesti: ColibrinanoLink tuottaa kaksisävysignaalin, joka lähetetään radioon (PTT tai VOX), ja mittaa lähettimen IMD3:n avaimella. Keinokuorma ja pienennetty teho suositeltavia. Tuotettu kaksisävysignaali vaatii USB- tai LSB-moden. Älä muuta mittauksen aikana taajuutta äläkä FFT:n kokoa.
 Émission	Lähetys
 Résultat de l'IMD3	IMD3-tulos
-Avec le deux tons généré	Tuotetuilla kahdella sävyllä
+Avec le deux tons généré	Tuotetulla kaksiäänisignaalilla
 Sur le signal reçu seulement (sans émettre)	Vain vastaanotetusta signaalista (ilman lähetystä)
-Émission du deux tons	Kaksisävylähetys
+Émission du deux tons	Kaksiäänilähetys
 PTT (HamRadioLink)	PTT (HamRadioLink)
 VOX (le poste décide)	VOX (radio päättää)
 Sortie audio vers le poste	Äänilähtö radioon
 (choisir la sortie vers le poste)	(valitse lähtö radioon)
 Ton 1	Sävy 1
 Ton 2	Sävy 2
-Niveau de chaque ton	Kunkin sävyn taso
+Niveau de chaque ton	Kummankin äänen taso
 Durée maximale d'émission	Lähetyksen enimmäisaika
-Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Avain kantataajuudella: lähettimen taajuudella, ilman välitaajuussiirtoa (palautetaan testin jälkeen)
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Tikku kantataajuudella: lähettimen taajuudella, ilman IF-siirtymää (palautetaan testin jälkeen)
 Mesure	Mittaus
-Générer le deux tons	Tuota kaksi sävyä
-Arrêter le deux tons	Pysäytä kaksi sävyä
-Démarrez la réception (Start) avant le test.	Käynnistä vastaanotto (Start) ennen testiä.
+Générer le deux tons	Tuota kaksiäänisignaali
+Arrêter le deux tons	Pysäytä kaksiäänisignaali
+Démarrez la réception (Start) avant le test.	Käynnistä vastaanotto Käynnistä-painikkeella ennen testiä.
 Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Valitse äänilähtö, joka on kytketty radion tuloon (USB, linja tai mikrofoni).
 Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Virheelliset sävyt: sävy 1 vähintään 50 Hz, sävy 2 vähintään 200 Hz korkeampi, enintään 5000 Hz.
 PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLinkin on oltava yhdistetty ja ”Ohjaa radiota” päällä. Muuten valitse VOX.
 Le poste émet déjà.	Radio lähettää jo.
 Émission annulée.	Lähetys peruttu.
-ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink aikoo LÄHETTÄÄ kaksisävysignaalin radion kautta (PTT tai VOX).\n\nTarkista: keinokuorma (tai tälle taajuudelle sopiva antenni), pienennetty teho, äänilähtö kytketty radion tuloon, varovainen taso, USB- tai LSB-mode.\n\nLähetetäänkö nyt?
+ColibrinanoLink va ÉMETTRE un signal deux tons par le poste (PTT ou VOX).\n\nVérifiez : charge fictive (ou antenne adaptée à cette fréquence), puissance réduite, sortie audio reliée à l'entrée du poste, niveau prudent, mode USB ou LSB.\n\nÉmettre maintenant ?	ColibrinanoLink aikoo LÄHETTÄÄ kaksiäänisignaalin radion kautta (PTT tai VOX).\n\nTarkista: keinokuorma (tai tälle taajuudelle sopiva antenni), pienennetty teho, äänilähtö kytketty radion tuloon, varovainen taso, USB- tai LSB-mode.\n\nLähetetäänkö nyt?
 Le poste ne passe pas en émission (vérifiez HamRadioLink et la liaison CAT).	Radio ei siirry lähetykseen (tarkista HamRadioLink ja CAT-yhteys).
 Émission arrêtée : durée maximale atteinte.	Lähetys pysäytetty: enimmäisaika saavutettu.
 Mesure arrêtée (durée maximale d'émission).	Mittaus pysäytetty (lähetyksen enimmäisaika).
 Le poste est repassé en réception : test arrêté.	Radio palasi vastaanottoon: testi pysäytetty.
 Mesure arrêtée (le poste a quitté l'émission).	Mittaus pysäytetty (radio lopetti lähetyksen).
 PTT demandé, attente de l'émission du poste…	PTT pyydetty, odotetaan radion lähetystä…
-● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● LÄHETYS kaksi sävyä %.0f + %.0f Hz (%s), automaattinen pysäytys %d s kuluttua
+● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● LÄHETYS, kaksi ääntä %.0f + %.0f Hz (%s), automaattinen pysäytys %d s:n kuluttua
 PTT	PTT
 VOX	VOX
-Mesure du signal reçu, clé en bande de base.	Vastaanotetun signaalin mittaus, avain kantataajuudella.
+Mesure du signal reçu, clé en bande de base.	Vastaanotetun signaalin mittaus, tikku kantataajuudella.
 Pas d'émission.	Ei lähetystä.
-Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Avain kantataajuudella (ilman välitaajuussiirtoa), palautetaan testin lopussa.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Tikku kantataajuudella (ilman IF-siirtymää), palautetaan testin lopussa.
 Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Tuotettu kaksisävysignaali vaatii USB- tai LSB-moden (vaihda radion tai vastaanoton mode).
 Sortie audio vers le poste : 	Äänilähtö radioon:
 Bande latérale émise	Lähetettävä sivukaista
 Automatique (mode du poste)	Automaattinen (radion mode)
 Le deux tons généré demande USB ou LSB : choisissez la bande latérale émise (le mode du poste n'est ni USB ni LSB).	Tuotetut kaksi sävyä vaativat USB:n tai LSB:n: valitse lähetettävä sivukaista (radion mode ei ole USB eikä LSB).
-Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Sävyt löytyivät taajuuksilta %.3f ja %.3f kHz (odotettu: %.3f ja %.3f kHz): mittaus kohdistettu nähtyihin sävyihin.
-Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	Kahta sävyä ei löydy annetuilta taajuuksilta (taso liian matala). Voimakkain huippu nähty taajuudella %.3f kHz.
-Couple de tons	Sävypari
+Tons trouvés à %.3f et %.3f kHz (attendus : %.3f et %.3f kHz) : mesure recalée sur les tons vus.	Äänet löytyivät taajuuksilta %.3f ja %.3f kHz (odotettu: %.3f ja %.3f kHz): mittaus kohdistettu löydettyihin ääniin.
+Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible). Pic le plus fort vu à %.3f kHz.	Kahta ääntä ei löydy annetuilta taajuuksilta (taso liian matala). Voimakkain huippu nähty taajuudella %.3f kHz.
+Couple de tons	Äänipari
 1300 + 1900 Hz (recommandé)	1300 + 1900 Hz (suositus)
 1200 + 1800 Hz	1200 + 1800 Hz
 1500 + 2100 Hz	1500 + 2100 Hz
 1100 + 1900 Hz	1100 + 1900 Hz
-Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Kielletty sävypari: sävyjen ja niiden IM3-tuotteiden on osuttava lähettimen päästökaistalle (300–2800 Hz).
+Couple de tons interdit : les tons et leurs produits IM3 doivent tomber dans la bande de l'émetteur (300 à 2800 Hz).	Kielletty äänipari: äänten ja niiden IM3-tuotteiden on osuttava lähettimen päästökaistalle (300–2800 Hz).
 Arrêter l'émission	Pysäytä lähetys
 Serveur distant activé (écran déporté)	Etäpalvelin käytössä (etänäyttö)
 Serveur distant…	Etäpalvelin…
@@ -596,7 +595,7 @@ Sortie audio vers le poste (micro distant)	Äänilähtö radioon (etämikrofoni)
 (même sortie que le Test Émission de l'IMD3)	(sama lähtö kuin IMD3:n lähetystestissä)
 Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Tämän PC:n IP-osoite (-osoitteet) syötettäväksi toiseen laitteeseen:
 Serveur arrêté	Palvelin pysäytetty
-Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lähiverkko: valitse toisessa PC:ssä lähde ”Etä-ColibrinanoLink” (SDR-Device > Vastaanottolähde) tämän PC:n IP-osoitteella ja samalla salasanalla. Ensimmäisellä käynnistyskerralla Windows pyytää sallimaan ColibrinanoLinkin palomuurissa: hyväksy yksityisille verkoille.
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lähiverkko: valitse toisessa PC:ssä lähde ”Etä-ColibrinanoLink” (Vastaanotin > Vastaanottolähde) tämän PC:n IP-osoitteella ja samalla salasanalla. Ensimmäisellä käynnistyskerralla Windows pyytää sallimaan ColibrinanoLinkin palomuurissa: hyväksy yksityisille verkoille.
 Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Etä-PTT kulkee HamRadioLinkin kautta (”Ohjaa” päällä); se vapautetaan, jos yhteys on hiljaa 1 s. Etämikrofoni toistetaan yllä valittuun äänilähtöön (radion USB-äänitulo).
 Un mot de passe est obligatoire pour activer le serveur.	Palvelimen käyttöönotto vaatii salasanan.
 Serveur distant désactivé	Etäpalvelin pois käytöstä
@@ -642,11 +641,11 @@ Choix Serveur distant / Client…	Etäpalvelimen / asiakkaan valinta…
 Choix Serveur distant / Client	Etäpalvelimen / asiakkaan valinta
 Client (ce PC affiche un ColibrinanoLink distant)	Asiakas (tämä PC näyttää etä-ColibrinanoLinkin)
 Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Asiakkaan aktivointi: tämä PC näyttää ja ohjaa toisen PC:n (palvelimen) ColibrinanoLinkiä
-Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Asiakkaan mikrofoni, äänen nopeus ja kuvaa sekunnissa: SDR-Device > Vastaanottolähde. ”Asiakkaan aktivointi” -valinnan poistaminen palauttaa aiemmin käytetyn paikallisen vastaanottimen.
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Asiakkaan mikrofoni, äänen nopeus ja kuvaa sekunnissa: Vastaanotin > Vastaanottolähde. ”Asiakkaan aktivointi” -valinnan poistaminen palauttaa aiemmin käytetyn paikallisen vastaanottimen.
 Indiquez l'adresse du PC serveur pour activer le client.	Anna palvelin-PC:n osoite asiakkaan käyttöönottoa varten.
 Client activé : affichage du ColibrinanoLink distant	Asiakas käytössä: näytetään etä-ColibrinanoLink
 Client désactivé : retour au récepteur local	Asiakas pois käytöstä: paluu paikalliseen vastaanottimeen
-Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lähiverkko: valitse toisessa PC:ssä ”Asiakkaan aktivointi” tässä samassa ikkunassa (tai SDR-Device > Vastaanottolähde > ”Etä-ColibrinanoLink”) tämän PC:n IP-osoitteella ja samalla salasanalla. Ensimmäisellä käynnistyskerralla Windows pyytää sallimaan ColibrinanoLinkin palomuurissa: hyväksy yksityisille verkoille.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lähiverkko: valitse toisessa PC:ssä ”Asiakkaan aktivointi” tässä samassa ikkunassa (tai Vastaanotin > Vastaanottolähde > ”Etä-ColibrinanoLink”) tämän PC:n IP-osoitteella ja samalla salasanalla. Ensimmäisellä käynnistyskerralla Windows pyytää sallimaan ColibrinanoLinkin palomuurissa: hyväksy yksityisille verkoille.
 Rechercher les adresses IP du réseau local	Etsi lähiverkon IP-osoitteet
 port %d ouvert : serveur ColibrinanoLink probable	portti %d auki: todennäköisesti ColibrinanoLink-palvelin
 ce PC	tämä PC
@@ -668,9 +667,9 @@ Détail	Tiedot
 Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Napsauta laitetta asettaaksesi sen IP-osoitteen ruutuun ”Palvelin-PC:n osoite”. Aseman PC:ssä palvelimen portti on yleensä auki, jos sen etäpalvelin on käytössä.
 VMware (carte réseau virtuelle)	VMware (virtuaalinen verkkokortti)
 Hyper-V (carte réseau virtuelle)	Hyper-V (virtuaalinen verkkokortti)
-Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Asiakas käytössä: tämä PC näyttää etä-ColibrinanoLinkin, vastaanotinta ei vaihdeta täällä. Palataksesi paikalliseen vastaanottimeen poista valinta ”Asiakkaan aktivointi” kohdasta Asetukset > Etäpalvelimen / asiakkaan valinta.
-Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	”Asiakkaan aktivointi” -valinnan poistaminen palauttaa aiemmin käytetyn paikallisen vastaanottimen. Sama asetus kuin SDR-Device > Vastaanottolähde > ”Etä-ColibrinanoLink”.
-ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Etä-ColibrinanoLink (etänäyttö): tämän lähteen valinta avaa kohdan Asetukset > Etäpalvelimen / asiakkaan valinta (palvelimen osoite, salasana, mikrofoni, ääni), jossa koko asiakas säädetään.
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Asiakas käytössä: tämä PC näyttää etä-ColibrinanoLinkin, vastaanotinta ei vaihdeta täällä. Jos haluat palata paikalliseen vastaanottimeen, poista valinta ”Asiakkaan aktivointi” kohdassa Asetukset > Etäpalvelimen / asiakkaan valinta.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	”Asiakkaan aktivointi” -valinnan poistaminen palauttaa aiemmin käytetyn paikallisen vastaanottimen. Sama asetus kuin Vastaanotin > Vastaanottolähde > ”Etä-ColibrinanoLink”.
+ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Etä-ColibrinanoLink (etänäyttö): tämän lähteen valinta avaa kohdan Asetukset > Etäpalvelimen / asiakkaan valinta (palvelimen osoite, salasana, mikrofoni, ääni), jossa koko asiakas määritetään.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lähiverkko: valitse toisessa PC:ssä ”Asiakkaan aktivointi” tässä samassa ikkunassa tämän PC:n IP-osoitteella ja samalla salasanalla. Ensimmäisellä käynnistyskerralla Windows pyytää sallimaan ColibrinanoLinkin palomuurissa: hyväksy yksityisille verkoille.
 Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Automaattinen tunnistus (malli luettu KiwiSDR:n tilasivulta)
 KiwiSDR 1 (BeagleBone Green ou AI : 0 à 30 MHz, 4 ou 8 canaux, IQ 12 kHz)	KiwiSDR 1 (BeagleBone Green tai AI: 0–30 MHz, 4 tai 8 kanavaa, IQ 12 kHz)
@@ -679,7 +678,7 @@ KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1, 3 leveän kana
 KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2, 3 leveän kanavan tila (rx3: IQ 20,25 kHz)
 pas de réponse de 	ei vastausta osoitteesta 
 adresse introuvable : 	osoitetta ei löydy: 
-adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	KiwiSDR:n osoite puuttuu (SDR-Device > Vastaanottolähde)
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	KiwiSDR:n osoite puuttuu (Vastaanotin > Vastaanottolähde)
 KiwiSDR hors service (page d'état : offline)	KiwiSDR poissa käytöstä (tilasivu: offline)
 KiwiSDR complet (	KiwiSDR täynnä (
 réessayer plus tard ou choisir un autre KiwiSDR	yritä myöhemmin uudelleen tai valitse toinen KiwiSDR
@@ -721,7 +720,7 @@ Vitesses de l'AGC	AGC-nopeudet
 Choix vitesse en fonction du mode	Nopeus lähetelajin mukaan
 Lissage du seuil de l'AGC Auto	AGC Auton kynnyksen tasoitus
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows ei näe RX888:aa. Tietokoneen käynnistyessä sen USB-yhteys joskus epäonnistuu (kaapelin irrotus ja kytkentä palauttaa sen).\n\nColibrinanoLink voi sen sijaan käynnistää USB-tunnistuksen uudelleen. Windows pyytää järjestelmänvalvojan lupaa.\n\nKäynnistetäänkö USB-tunnistus uudelleen nyt?\n\nVian välttämiseksi: poista Windowsin ”pikakäynnistys” käytöstä (Virranhallinta) tai kytke RX888 toiseen USB 3 -porttiin.
-La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 ei vieläkään näy: sen USB-piiri pysyy jumissa, kunnes virta katkaistaan. Irrota ja kytke USB-kaapeli uudelleen ja napsauta sitten Start.\n\nVian välttämiseksi valitse:\n• poista Windowsin ”nopea käynnistys” käytöstä (Ohjauspaneeli > Virranhallinta-asetukset > Valitse virtapainikkeiden toiminta);\n• ota ErP käyttöön BIOSissa (USB-virta katkeaa, kun tietokone on sammutettu);\n• kytke RX888 virtalähteelliseen USB 3.0 -keskittimeen, jossa on kytkin.\n\nYhtä täydellistä sammutusta varten: sammuta tietokone Vaihto-näppäin pohjassa.
+La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 ei vieläkään näy: sen USB-piiri pysyy jumissa, kunnes virta katkaistaan. Irrota ja kytke USB-kaapeli uudelleen ja napsauta sitten Käynnistä.\n\nVian välttämiseksi valitse jokin seuraavista:\n• poista Windowsin ”nopea käynnistys” käytöstä (Ohjauspaneeli > Virranhallinta-asetukset > Valitse virtapainikkeiden toiminta);\n• ota ErP käyttöön BIOSissa (USB-virta katkeaa, kun tietokone on sammutettu);\n• kytke RX888 virtalähteelliseen USB 3.0 -keskittimeen, jossa on kytkin.\n\nYhtä täydellistä sammutusta varten: sammuta tietokone Vaihto-näppäin pohjassa.
 Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automaattinen äänenvoimakkuus: kuuntelutaso pysyy vakiona (hiiren oikea: tavoitetaso ja reagointi)
 Volume manuel	Käsisäätöinen äänenvoimakkuus
 Volume utilisé	Käytetty äänenvoimakkuus
@@ -833,8 +832,8 @@ Boutons de gauche : fond	Vasemmat painikkeet: tausta
 Boutons de gauche : bord	Vasemmat painikkeet: reuna
 Boutons de gauche : texte	Vasemmat painikkeet: teksti
 Boutons de gauche : survol	Vasemmat painikkeet: osoitettaessa
-Start / SDR-Device actif : fond	Start / SDR-Device aktiivinen: tausta
-Start / SDR-Device actif : bord	Start / SDR-Device aktiivinen: reuna
+Start / SDR-Device actif : fond	Käynnistä / Vastaanotin aktiivinen: tausta
+Start / SDR-Device actif : bord	Käynnistä / Vastaanotin aktiivinen: reuna
 Boutons de mode : fond	Tilapainikkeet: tausta
 Boutons de mode actifs : fond	Aktiiviset tilapainikkeet: tausta
 Boutons de mode : texte	Tilapainikkeet: teksti
@@ -862,3 +861,167 @@ Poste ne répond pas : 	Radio ei vastaa:
 Poste (%s) : %lld Hz %s	Radio (%s): %lld Hz %s
 Poste (%s) : %s	Radio (%s): %s
  (PTT distant, micro %.0f ko)	 (etä-PTT, mikrofoni %.0f kt)
+SDR-Device	Vastaanotin
+Soundcard	Äänikortti
+Start	Käynnistä
+Stop	Pysäytä
+FreqMgr	Kaistat
+AGC Thresh.	AGC-kynnys
+Mute	Mykistä
+Mute PTT	TX-mykistys
+USER	Oma
+Avg	Kesk.
+Zoom	Zoomaus
+L'entrée audio « %s » n'a pas répondu en 15 secondes (périphérique ou câble audio virtuel bloqué). L'essai est abandonné.	Äänitulo ”%s” ei vastannut 15 sekunnin kuluessa (laite tai virtuaalinen äänikaapeli jumissa). Testi keskeytetty.
+Liste vide : « Mémoriser » ou l'enregistrement automatique l'alimentent.	Luettelo on tyhjä: ”Tallenna” tai automaattinen tallennus täyttää sen.
+Fin	Loppu
+Pas	Askel
+Clé / récepteur absent ou arrêté (pas de réception) : la télécommande du poste reste active	USB-tikku / vastaanotin puuttuu tai on pysäytetty (ei vastaanottoa): radion kauko-ohjaus pysyy käytössä
+, débit IQ mesuré : %.0f Hz	, mitattu IQ-nopeus: %.0f Hz
+SANS RÉCEPTION	EI VASTAANOTTOA
+Clé / récepteur absent ou arrêté (la télécommande du poste reste active)	USB-tikku / vastaanotin puuttuu tai on pysäytetty (radion kauko-ohjaus pysyy käytössä)
+Durée %02d:%02d:%02d   Taille %.2f Mo   Libre %.2f Go	Kesto %02d:%02d:%02d   Koko %.2f Mt   Vapaana %.2f Gt
+écart %+.1f Hz → %+.1f Hz (%d porteuses) ; %s = %.1f.	poikkeama %+.1f Hz → %+.1f Hz (%d kantoaaltoa); %s = %.1f.
+\n\nLe réglage s'est arrêté avant la bande %s.\nReprendre à cette bande ?	\n\nSäätö pysähtyi ennen kaistaa %s.\nJatketaanko tältä kaistalta?
+Le réglage précédent s'est arrêté avant la bande %s.\n\nOui = reprendre à cette bande\nNon = recommencer depuis 160 m\nAnnuler = ne rien faire	Edellinen säätö pysähtyi ennen kaistaa %s.\n\nKyllä = jatka tältä kaistalta\nEi = aloita uudelleen 160 m:n kaistalta\nPeruuta = älä tee mitään
+Bande %s : accordez d'abord l'émetteur-récepteur (boîte de couplage, antenne) sur cette bande.\n\nCliquez sur OK seulement quand l'accord est terminé ; le bruit sera alors mesuré (6 s). Le programme n'émet jamais.	Kaista %s: viritä ensin radio (antennisovitin, antenni) tälle kaistalle.\n\nNapsauta OK vasta, kun viritys on valmis; sen jälkeen mitataan kohina (6 s). Ohjelma ei koskaan lähetä.
+Bande %s : le poste est placé sur %.3f MHz.\n\nAccordez maintenant l'émetteur-récepteur sur cette bande (boîte de couplage, antenne) AVANT de cliquer sur Oui. C'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande (une fois l'accord terminé)\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Kaista %s: radio on asetettu taajuudelle %.3f MHz.\n\nViritä nyt radio tälle kaistalle (antennisovitin, antenni) ENNEN kuin napsautat Kyllä. Sinun on tehtävä se itse, ohjelma ei koskaan lähetä.\n\nKyllä = mittaa tämän kaistan kohina (kun viritys on valmis)\nEi = ohita tämä kaista\nPeruuta = pysäytä ja palauta radio ennalleen
+Gain de la bande %s réglé à %+.1f dB.	Kaistan %s vahvistukseksi asetettu %+.1f dB.
+Mise à jour de ColibrinanoLink	ColibrinanoLink-päivitys
+Téléchargement de la version %s…	Ladataan versiota %s…
+Installation puis relance du logiciel…	Asennetaan ja käynnistetään ohjelma uudelleen…
+La mise à jour n'a pas pu être téléchargée ou installée. Le logiciel reste inchangé.	Päivitystä ei voitu ladata tai asentaa. Ohjelma pysyy ennallaan.
+Arrêtez l'émission et l'enregistrement avant de mettre à jour.	Pysäytä lähetys ja tallennus ennen päivitystä.
+Impossible de joindre GitHub (connexion Internet ?).	GitHubiin ei saada yhteyttä (toimiiko internetyhteys?).
+Le logiciel est à jour (version %s).	Ohjelma on ajan tasalla (versio %s).
+La version %s est disponible (vous avez la %s).\n\nInstaller maintenant ? Le logiciel va se relancer ; vos réglages sont conservés.	Versio %s on saatavilla (sinulla on versio %s).\n\nAsennetaanko nyt? Ohjelma käynnistyy uudelleen; asetuksesi säilyvät.
+Rouge	Puna
+Vert	Vihreä
+Bleu	Sini
+Couleur RVB (0 à 255) :	RGB-väri (0–255):
+Par défaut	Oletusväri
+Nouvelle	Uusi
+Actuelle	Nyt
+Étalonnage du S-mètre (par rapport au poste)	S-mittarin kalibrointi (radioon verrattuna)
+Signal stable : lisez le S-mètre du poste, entrez la valeur, cliquez Étalonner.	Vakaa signaali: lue radion S-mittari, syötä arvo ja napsauta Kalibroi.
+S-mètre du poste : S (0 à 9)	Radion S-mittari: S (0–9)
+… plus dB au-dessus de S9	… plus dB yli S9:n
+Étalonner maintenant (mesure du signal reçu)	Kalibroi nyt (mittaa vastaanotetun signaalin)
+Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.	Käynnistä vastaanotto Käynnistä-painikkeella ja käytä vakaata signaalia, jonka luet radion S-mittarista.
+Étalonnage du S-mètre	S-mittarin kalibrointi
+Offset calculé : %+.1f dB. Il sera appliqué en permanence en validant la fenêtre.	Laskettu siirtymä: %+.1f dB. Se otetaan pysyvästi käyttöön, kun hyväksyt ikkunan OK-painikkeella.
+Offset du S-mètre appliqué : %+.1f dB	Käytössä oleva S-mittarin siirtymä: %+.1f dB
+Remettre l'offset à 0	Nollaa siirtymä
+AGC, squelch, notch	AGC, squelch ja notch
+Le test se fait en USB : passez le poste en USB (et la réception en USB si le poste n'est pas piloté).	Testi tehdään USB-modella: vaihda radio USB:lle (ja vastaanotto USB:lle, jos radiota ei ohjata).
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le test se fait en USB : le poste doit être en USB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Lähetystesti: ColibrinanoLink tuottaa kaksiäänisignaalin, joka lähetetään radioon (PTT tai VOX), ja mittaa lähettimen IMD3:n tikulla. Keinokuorma ja pienennetty teho ovat suositeltavia. Testi tehdään USB-modella: radion on oltava USB-modella. Älä muuta mittauksen aikana taajuutta äläkä FFT:n kokoa.
+ATT / Preamp	ATT / esivahvistin
+Négatif = atténuateur (pas de 0,5 dB) ; +6 dB = préampli.	Negatiivinen = vaimennin (0,5 dB:n askelin); +6 dB = esivahvistin.
+Désactivé	Pois
+PTT indisponible : Sync coupé (activer Sync pour émettre)	PTT ei käytettävissä: Sync pois päältä (kytke Sync päälle lähettääksesi)
+Largeur personnalisée retrouvée	Oma leveys palautettu
+CAG automatique : seuil = fond de bruit + rapport S/N	Automaattinen AGC: kynnys = pohjakohina + S/N-suhde
+CAG manuel (curseur AGC Thresh.)	Käsisäätöinen AGC (liukusäädin ”AGC-kynnys”)
+Gain RF SDRplay automatique : il baisse d'un cran en cas de surcharge	SDRplayn automaattinen RF-vahvistus: laskee yhden portaan ylikuormituksessa
+Gain RF SDRplay manuel (curseur ou molette, un cran du LNA)	SDRplayn käsisäätöinen RF-vahvistus (liukusäädin tai hiiren rulla, yksi LNA-porras kerrallaan)
+ATT automatique : l'atténuation suit le niveau du convertisseur	Automaattinen ATT: vaimennus seuraa muuntimen tasoa
+ATT manuel (curseur ou molette, pas de 0,5 dB)	Käsisäätöinen ATT (liukusäädin tai hiiren rulla, 0,5 dB:n askelin)
+Essai VHF/UHF de la RX888 : le rapport a été enregistré automatiquement.\n\nOui = ouvrir un mail déjà adressé (il suffit de joindre le fichier, déjà sélectionné dans l'explorateur, puis d'envoyer)\nNon = rien d'autre	RX888:n VHF/UHF-testi: raportti tallennettiin automaattisesti.\n\nKyllä = avaa valmiiksi osoitettu sähköposti (liitä vain tiedosto, joka on jo valittuna Resurssienhallinnassa, ja lähetä)\nEi = ei muuta
+Zoom : clic droit + glisser, ou molette + Maj, pour pouvoir déplacer le spectre	Zoomaus: vedä hiiren oikealla painikkeella tai käytä rullaa Vaihto pohjassa, jotta voit siirtää spektriä
+Hauteur du son CW (tonalité)	CW-äänen korkeus (äänitaajuus)
+Hauteur du son CW : %.0f Hz	CW-äänen korkeus: %.0f Hz
+micro indisponible (0x%08X)	mikrofoni ei käytettävissä (0x%08X)
+Port %d indisponible (déjà utilisé ?)	Portti %d ei ole käytettävissä (jo käytössä?)
+En attente d'un client sur le port %d	Odotetaan asiakasta portissa %d
+Client connecté : %s	Asiakas yhdistetty: %s
+PTT distant : émission	Etä-PTT: lähetys
+%s:%.0f : connexion…	%s:%.0f: yhdistetään…
+%s:%.0f : serveur injoignable (nouvel essai dans 3 s)	%s:%.0f: palvelimeen ei saada yhteyttä (uusi yritys 3 s:n kuluttua)
+%s : pas de réponse du serveur ColibrinanoLink	%s: ColibrinanoLink-palvelin ei vastaa
+Connecté à %s (chiffré)	Yhdistetty: %s (salattu)
+%s : liaison perdue, reconnexion…	%s: yhteys katkesi, yhdistetään uudelleen…
+connexion au serveur %s	yhdistetään palvelimeen %s
+connecté à %s  (%.0f kbit/s)	yhdistetty: %s  (%.0f kbit/s)
+ (port %.0f)	 (portti %.0f)
+   —   %.0f ko envoyés, micro reçu %.0f ko	   —   lähetetty %.0f kt, mikrofoniääntä vastaanotettu %.0f kt
+fonction FTDI manquante : %s	puuttuva FTDI-funktio: %s
+mot de passe refusé par le KiwiSDR	KiwiSDR hylkäsi salasanan
+Pas de serveur TCI sur %s	Ei TCI-palvelinta osoitteessa %s
+Pas de serveur TCI sur %s (poignee de main refusee)	Ei TCI-palvelinta osoitteessa %s (kättely hylättiin)
+Pas de serveur HRD sur %s (activez le serveur IP dans HRD Rig Control).	Ei HRD-palvelinta osoitteessa %s (ota IP-palvelin käyttöön HRD Rig Controlissa).
+Connexion HRD fermee	HRD-yhteys suljettu
+Connexion HRD fermee ou sans reponse	HRD-yhteys suljettu tai ei vastaa
+Reponse HRD invalide	Virheellinen HRD-vastaus
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld").	rigctld ei vastaa osoitteessa %s (käynnistä rigctld tai valitse ”Hamlib: käynnistä rigctld itse”).
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld"). rigctld : %s	rigctld ei vastaa osoitteessa %s (käynnistä rigctld tai valitse ”Hamlib: käynnistä rigctld itse”). rigctld: %s
+Connexion rigctld fermee ou sans reponse	rigctld-yhteys suljettu tai ei vastaa
+Connexion rigctld fermee	rigctld-yhteys suljettu
+Impossible de lancer rigctld (tube)	rigctld:n käynnistys ei onnistu (putki)
+Impossible de lancer rigctld (erreur %s)	rigctld:n käynnistys ei onnistu (virhe %s)
+Impossible de lancer rigctld : %s	rigctld:n käynnistys ei onnistu: %s
+OmniRig n'est pas installe (OmniRig.OmniRigX introuvable).	OmniRig ei ole asennettuna (OmniRig.OmniRigX puuttuu).
+Impossible de lancer OmniRig (verifiez qu'il est bien installe).	OmniRigin käynnistys ei onnistu (tarkista, että se on asennettu oikein).
+OmniRig : acces au poste Rig%s impossible.	OmniRig: radioon Rig%s ei saada yhteyttä.
+Port série impossible à ouvrir	Sarjaporttia ei voi avata
+Modèle Yaesu inconnu : %s	Tuntematon Yaesu-malli: %s
+Choisissez un modèle de poste	Valitse radion malli
+Adresse CI-V invalide (ex. 70 pour l'IC-7000)	Virheellinen CI-V-osoite (esim. 70, IC-7000)
+rigctld.exe (Hamlib) introuvable : indiquez son emplacement ou installez Hamlib	Tiedostoa rigctld.exe (Hamlib) ei löydy: anna sen sijainti tai asenna Hamlib
+Choisissez un modèle de poste (Marque / Modèle)	Valitse radion malli (Merkki / Malli)
+Interface non prise en charge	Liitäntää ei tueta
+Port COM occupe par un autre programme	COM-portti on toisen ohjelman käytössä
+Port COM introuvable	COM-porttia ei löydy
+Ouverture du port COM impossible (erreur %s)	COM-porttia ei voi avata (virhe %s)
+Reglage du port COM impossible (vitesse ?)	COM-portin asetusten määritys ei onnistu (nopeus?)
+cadence inconnue	tuntematon näytteenottotaajuus
+RTL-SDR : fil de lecture impossible	RTL-SDR: lukusäiettä ei voi luoda
+signature CY absente	CY-tunniste puuttuu
+type d'image inattendu	odottamaton laiteohjelmistotiedoston tyyppi
+image tronquee	laiteohjelmistotiedosto on vajaa
+section trop longue	liian pitkä osio
+somme de controle absente	tarkistussumma puuttuu
+somme de controle fausse	virheellinen tarkistussumma
+dossier de destination inconnu	tuntematon kohdekansio
+telechargement impossible (pas de connexion ?)	lataus ei onnistunut (ei yhteyttä?)
+fichier recu invalide : %s	virheellinen vastaanotettu tiedosto: %s
+le fichier du depot n'est plus celui qui a ete verifie (empreinte differente) : copiez SDDC_FX3.img a la main	julkisen arkiston tiedosto ei ole enää sama kuin tarkistettu (eri tiiviste): kopioi SDDC_FX3.img käsin
+ecriture impossible dans le dossier de donnees	tietokansioon ei voi kirjoittaa
+ecriture incomplete	kirjoitus jäi kesken
+firmware invalide (%s)	virheellinen laiteohjelmisto (%s)
+ecriture en memoire de la carte refusee (adresse %s, erreur %s)	kirjoitus kortin muistiin hylättiin (osoite %s, virhe %s)
+verification du firmware charge : difference	ladatun laiteohjelmiston tarkistus: ei täsmää
+%s ; 2e essai : %s	%s; 2. yritys: %s
+RX888 : ouverture impossible (erreur %s) ; un autre logiciel utilise-t-il la carte ?	RX888: avaaminen ei onnistu (virhe %s); käyttääkö toinen ohjelma korttia?
+RX888 : firmware sans reponse, carte remise a zero	RX888: laiteohjelmisto ei vastaa, kortti nollattu
+RX888 : fil de lecture impossible	RX888: lukusäiettä ei voi luoda
+code inconnu (%s)	tuntematon koodi (%s)
+sdrplay_api.dll introuvable : installez l'API SDRplay (sdrplay.com, "Hardware API") puis relancez	tiedostoa sdrplay_api.dll ei löydy: asenna SDRplay API (sdrplay.com, ”Hardware API”) ja käynnistä sitten uudelleen
+sdrplay_api.dll incomplete (fonctions manquantes)	sdrplay_api.dll on vajaa (funktioita puuttuu)
+sdrplay_api_Open : faute interne de l'API	sdrplay_api_Open: API:n sisäinen virhe
+sdrplay_api_Open : %s (service SDRplay absent ou arrete : service sdrplay_api)	sdrplay_api_Open: %s (SDRplay-palvelu puuttuu tai on pysäytetty: palvelu sdrplay_api)
+version de l'API SDRplay non prise en charge : %s (3.14 ou 3.15 requise)	SDRplay API:n versiota ei tueta: %s (vaaditaan 3.14 tai 3.15)
+faute interne	sisäinen virhe
+parametres absents	parametrit puuttuvat
+aucun SDRplay libre (utilise par un autre logiciel ?)	ei vapaata SDRplay-laitetta (toisen ohjelman käytössä?)
+aucun SDRplay detecte (branche ? pilote installe ?)	SDRplay-laitetta ei havaittu (kytketty? ohjain asennettu?)
+SDRplay non ouvert	SDRplay ei ole auki
+debit invalide	virheellinen näytteenottotaajuus
+sdrplay_api_Init : faute interne de l'API	sdrplay_api_Init: API:n sisäinen virhe
+sdrplay_api_Init (fs %s Hz, decimation %s, bande %s kHz) : %s	sdrplay_api_Init (fs %s Hz, desimointi %s, kaista %s kHz): %s
+Serveur : sortie audio vers le poste impossible à ouvrir (%s)	Palvelin: äänilähtöä radioon ei voi avata (%s)
+Distant : liaison perdue, PTT relâché	Etä: yhteys katkesi, PTT vapautettu
+PTT refusé : Sync coupé sur le serveur	PTT hylätty: Sync pois päältä palvelimella
+Distant : plus rien du client depuis 1 s, PTT relâché par sécurité	Etä: asiakkaalta ei ole tullut mitään 1 s:iin, PTT vapautettu turvallisuussyistä
+PTT distant : émission terminée (délai de sécurité ou poste)	Etä-PTT: lähetys päättyi (turvaviive tai radio)
+Sync coupé : PTT relâché	Sync pois päältä: PTT vapautettu
+device not found%s	laitetta ei löydy%s
+enumerator%s	äänilaitteiden luettelo ei ole saatavilla%s
+activate refused%s	aktivointi hylätty%s
+mix format%s	äänimuotoa ei voi lukea%s
+initialize refused%s	alustus hylätty%s
+capture service%s	äänen kaappauspalvelu ei ole käytettävissä%s
+start refused%s	käynnistys hylätty%s
+not enough samples captured	näytteitä vastaanotettu liian vähän
+sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
+sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
+sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s

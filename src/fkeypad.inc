@@ -58,13 +58,14 @@ static bool runMemList(HWND parent, KeypadHost& host, KeypadMem& chosen, int px,
     RECT MW = monWork(parent); int sx = MW.right, sy = MW.bottom; int wx = std::max((int)MW.left, std::min(sx - ww, px)), wy = std::max((int)MW.top, std::min(sy - wh, py));
     HWND h = CreateWindowExW(WS_EX_DLGMODALFRAME, L"CLMemList", L"Mem — 20 dernières fréquences", WS_POPUP | WS_CAPTION | WS_SYSMENU, wx, wy, ww, wh, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
     SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&st);
-    st.list = CreateWindowExW(WS_EX_CLIENTEDGE, L"LISTBOX", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT, 10, 10, cw - 20, ch - 108, h, (HMENU)ML_LIST, nullptr, nullptr); setFont(st.list);
-    HWND hint = CreateWindowW(L"STATIC", host.mem->empty() ? L"Liste vide : « Store » ou l'enregistrement automatique l'alimentent." : L"Double-clic : rappeler la fréquence et le mode.", WS_CHILD | WS_VISIBLE | SS_LEFT, 12, ch - 90, cw - 24, 20, h, nullptr, nullptr, nullptr); setFont(hint);
+    st.list = CreateWindowExW(WS_EX_CLIENTEDGE, L"LISTBOX", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT, 10, 10, cw - 20, ch - 124, h, (HMENU)ML_LIST, nullptr, nullptr); setFont(st.list);
+    static const wchar_t* const VIDE = L"Liste vide : « Mémoriser » ou l'enregistrement automatique l'alimentent.";
+    HWND hint = CreateWindowW(L"STATIC", host.mem->empty() ? VIDE : L"Double-clic : rappeler la fréquence et le mode.", WS_CHILD | WS_VISIBLE | SS_LEFT, 12, ch - 108, cw - 24, 42, h, nullptr, nullptr, nullptr); setFont(hint);   // 1.68 : deux lignes (coupe en francais)
     const wchar_t* bt[4] = { L"Rappeler", L"Copier vers Mémoires", L"Supprimer", L"Fermer" }; int bid[4] = { ML_RECALL, ML_COPY, ML_DEL, ML_CLOSE };
     for (int i = 0; i < 4; i++) { HWND b = CreateWindowW(L"BUTTON", bt[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON | BS_MULTILINE, 10 + i * 104, ch - 56, 98, 44, h, (HMENU)(INT_PTR)bid[i], nullptr, nullptr); setFont(b); }
     mlFill(&st); if (!host.mem->empty()) SendMessageW(st.list, LB_SETCURSEL, 0, 0);
     if (parent) EnableWindow(parent, FALSE); ShowWindow(h, SW_SHOW); UpdateWindow(h);
-    if (!g_formAuditDir.empty()) { auditWindow(h, L"ListeMemoires"); PostMessageW(h, WM_CLOSE, 0, 0); }
+    if (!g_formAuditDir.empty()) { auditWindow(h, L"ListeMemoires"); SetWindowTextW(hint, trw(VIDE).c_str()); auditWindow(h, L"ListeVide"); PostMessageW(h, WM_CLOSE, 0, 0); }
     MSG msg; while (!st.done && GetMessageW(&msg, nullptr, 0, 0)) { if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }
     if (parent) EnableWindow(parent, TRUE); DestroyWindow(h);
     if (st.result == 1) { chosen = st.chosen; return true; } return false;
@@ -79,7 +80,7 @@ static LRESULT CALLBACK KpProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         if (id == KP_STORE) { s->host->storeNow(); return 0; }
         if (id == KP_AUTO) {
             HMENU mn = CreatePopupMenu(); static const int V[] = { 0, 1, 2, 3, 5, 10, 15, 20, 30 };
-            for (int i = 0; i < 9; i++) { wchar_t b[32]; swprintf(b, 32, L"Auto %d min", V[i]); AppendMenuW(mn, MF_STRING | ((s->host->autoMin && *s->host->autoMin == V[i]) ? MF_CHECKED : 0), 1000 + i, b); }
+            for (int i = 0; i < 9; i++) { wchar_t b[32]; swprintf(b, 32, trw(L"Auto %d min").c_str(), V[i]); AppendMenuW(mn, MF_STRING | ((s->host->autoMin && *s->host->autoMin == V[i]) ? MF_CHECKED : 0), 1000 + i, b); }
             RECT r; GetWindowRect(s->btnAuto, &r); int c = (int)TrackPopupMenu(mn, TPM_RETURNCMD | TPM_LEFTALIGN | TPM_TOPALIGN, r.left, r.bottom, 0, h, nullptr); DestroyMenu(mn);
             if (c >= 1000 && s->host->autoMin) { *s->host->autoMin = V[c - 1000]; s->host->changed(); kpAutoText(s); } return 0;
         }
@@ -109,7 +110,7 @@ int runFreqKeypad(HWND parent, double startHz, KeypadHost& host, double& outHz, 
     for (int i = 0; i < 12; i++) { HWND b = CreateWindowW(L"BUTTON", KP_KEYS[i], WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON, pad + (i % 3) * (kw + gap), y + (i / 3) * (kh + gap), kw, kh, h, (HMENU)(INT_PTR)(KP_KEY0 + i), nullptr, nullptr); SendMessageW(b, WM_SETFONT, (WPARAM)st.keyf, TRUE); }
     y += 4 * (kh + gap);
     HWND mem = CreateWindowW(L"BUTTON", L"Mem  \x25BE", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON, pad, y, kw, 42, h, (HMENU)KP_MEM, nullptr, nullptr); setFont(mem);
-    HWND store = CreateWindowW(L"BUTTON", L"Store", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON, pad + kw + gap, y, kw, 42, h, (HMENU)KP_STORE, nullptr, nullptr); setFont(store);
+    HWND store = CreateWindowW(L"BUTTON", L"Mémoriser", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON, pad + kw + gap, y, kw, 42, h, (HMENU)KP_STORE, nullptr, nullptr); setFont(store);
     st.btnAuto = CreateWindowW(L"BUTTON", L"Auto", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON, pad + 2 * (kw + gap), y, kw, 42, h, (HMENU)KP_AUTO, nullptr, nullptr); setFont(st.btnAuto); kpAutoText(&st);
     y += 42 + gap + 8;
     HWND cancel = CreateWindowW(L"BUTTON", L"Annuler", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON, pad + kw + gap, y, kw, 42, h, (HMENU)KP_CANCEL, nullptr, nullptr); setFont(cancel);

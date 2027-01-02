@@ -19,7 +19,7 @@ static std::wstring kiwiTr(const std::string& m) {   // messages du KiwiSDR trad
     for (const char* p : P) if (m.compare(0, strlen(p), p) == 0) { std::string rest = m.substr(strlen(p)); size_t k = rest.find(") : ");
         if (k != std::string::npos) return trw(widen(p)) + widen(rest.substr(0, k + 1)) + L" : " + trw(widen(rest.substr(k + 4)));
         return trw(widen(p)) + widen(rest); }
-    return trw(widen(m));
+    return trMsg(widen(m));
 }
 
 static void kiwiTick() {   // flux KiwiSDR coupe (reseau, KiwiSDR complet, expulsion...) : nouvel essai toutes les 15 s sans bloquer la fenetre

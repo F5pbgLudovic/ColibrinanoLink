@@ -14,7 +14,7 @@ Violet	Vijolična
 Accord verrouillé (Maj+T pour déverrouiller)	Uglaševanje zaklenjeno (Shift+T za odklep)
 Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Uglaševanje zaklenjeno na postaji: vklopite „Upravljaj“, da postajo uglašujete od tukaj
 Arrêtée	Ustavljeno
-Erreur clé : 	Napaka ključa: 
+Erreur clé : 	Napaka ključka: 
 Erreur audio : 	Napaka zvoka: 
 Erreur démarrage : 	Napaka zagona: 
 En marche	Deluje
@@ -55,7 +55,7 @@ Fort (1 s)	Močno (1 s)
 Très fort (2 s)	Zelo močno (2 s)
 TX — son coupé	TX — zvok izklopljen
 AGC moy.	AGC sred.
-audio libéré (Mute)	zvok sproščen (Mute)
+audio libéré (Mute)	zvok sproščen (Utišaj)
 audio %s %.1f ms, latence ≈ %.0f ms	zvok %s %.1f ms, latenca ≈ %.0f ms
 partagé	deljen
  (FI)	 (IF)
@@ -153,8 +153,8 @@ Se connecter à HamRadioLink pour suivre le poste	Poveži se s HamRadioLink za s
 Piloter le poste (envoyer fréquence et mode)	Upravljaj postajo (pošlji frekvenco in način)
 Adresse du serveur	Naslov strežnika
 Port	Vrata
-Clé	Ključ
-SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: hitrost IQ, ATT / Preamp…
+Clé	Ključek USB
+SDR-Device : cadence IQ, ATT / Preamp…	Sprejemnik: hitrost IQ, ATT / predojačevalnik…
 Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibracija (IF, odmiki, zrcaljenje, poravnava)… (zapre to okno)
 La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Kalibracijo je mogoče spreminjati samo tukaj (ali v Možnosti > Kalibracija).
 Gain de réception par bande (spectre, S-mètre et son)	Ojačenje sprejema po pasovih (spekter, S-meter in zvok)
@@ -178,10 +178,10 @@ Récepteurs SDR connus et état de prise en charge…	Znani SDR sprejemniki in s
 Mémoires	Pomnilniki
 Fréquences et bandes	Frekvence in pasovi
 Mémoires de fréquences…	Pomnilniki frekvenc…
-Gestionnaire de bandes (FreqMgr)…	Upravitelj pasov (FreqMgr)…
+Gestionnaire de bandes (FreqMgr)…	Upravitelj pasov (Pasovi)…
 Réglages ColibrinanoLink	Nastavitve ColibrinanoLink
 Calibration de la ColibriNANO	Kalibracija ColibriNANO
-La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Ključ je na IF izhodu postaje (prikaz = frekvenca postaje)
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Ključek je na izhodu IF postaje (prikaz = frekvenca postaje)
 Fréquence FI	Frekvenca IF
 Décalage global	Splošni odmik
 Décalages par mode (Hz) :	Odmiki po načinih (Hz):
@@ -193,10 +193,10 @@ Inverser le signe des décalages de mode	Obrni predznak odmikov načinov
 Miroir du spectre RF en général (inversion de spectre)	Zrcaljenje RF spektra na splošno (inverzija spektra)
 Miroir seulement à partir d'une fréquence :	Zrcaljenje samo od frekvence:
 … fréquence limite	… mejna frekvenca
-Horloge du convertisseur de la clé	Ura pretvornika ključa
+Horloge du convertisseur de la clé	Ura pretvornika ključka
 Niveau correspondant à S9	Raven, ki ustreza S9
 Valeurs d'origine et alignement	Prvotne vrednosti in poravnava
-Réinit : valeurs d'origine de cette clé	Ponastavi: prvotne vrednosti tega ključa
+Réinit : valeurs d'origine de cette clé	Ponastavi: prvotne vrednosti tega ključka
 Réalignement automatique (tous les modes, commande le poste)	Samodejna poravnava (vsi načini, upravlja postajo)
 Réalignement rapide (mode en cours seulement)	Hitra poravnava (samo trenutni način)
 Calibration	Kalibracija
@@ -207,15 +207,15 @@ Bord haut	Zgornji rob
 Largeur totale du filtre	Skupna širina filtra
 Ordre du filtre (4 à 16)	Red filtra (4 do 16)
 Bande passante et AGC	Prepustni pas in AGC
-ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — sprejem ColibriNANO z nizko latenco\n\n• Klik v slapu ali spektru: uglasitev. Kolešček: uglasitev (Shift = ×10, Ctrl = zoom).\n• Vlečenje rumenih črt spektra: prepustni pas. Desni klik + vlečenje: zoom. Srednji klik: ponastavi odmik.\n• Števke frekvence: klik zgoraj = +, spodaj = −, ali kolešček.\n• Brez tipkovnih bližnjic: vse se upravlja z miško.\n• SDR-Device: hitrost IQ in ATT/Preamp (−31,5 do +6 dB, način Auto). Možnosti > Kalibracija: nastavitve ključa (edino mesto).\n• IF radio: ključ je na IF izhodu postaje; HamRadioLink spremlja frekvenco in način postaje (Upravljaj: pošilja ju tudi).\n• REC: snema zvok v MP3 v Documents\\ColibrinanoLink. Ob zaprtju med REC program vpraša, ali shraniti QSO.\n\nVse nastavitve se opravijo na zaslonu in se shranijo samodejno.
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — sprejem ColibriNANO z nizko latenco\n\n• Klik v slapu ali spektru: uglasitev. Kolešček: uglasitev (Shift = ×10, Ctrl = zoom).\n• Vlečenje rumenih črt spektra: prepustni pas. Desni klik + vlečenje: zoom. Srednji klik: ponastavi odmik.\n• Števke frekvence: klik zgoraj = +, spodaj = −, ali kolešček.\n• Brez tipkovnih bližnjic: vse se upravlja z miško.\n• Sprejemnik: hitrost IQ in ATT/Preamp (−31,5 do +6 dB, način Auto). Možnosti > Kalibracija: nastavitve ključa (edino mesto).\n• IF radio: ključ je na IF izhodu postaje; HamRadioLink spremlja frekvenco in način postaje (Upravljaj: pošilja ju tudi).\n• REC: snema zvok v MP3 v Documents\\ColibrinanoLink. Ob zaprtju med REC program vpraša, ali shraniti QSO.\n\nVse nastavitve se opravijo na zaslonu in se shranijo samodejno.
 Aide	Pomoč
 +6 dB (préampli)	+6 dB (predojačevalnik)
-SDR-Device : clé ColibriNANO	SDR-Device: ključ ColibriNANO
+SDR-Device : clé ColibriNANO	Sprejemnik: ključek ColibriNANO
 Cadence d'échantillonnage IQ	Vzorčna hitrost IQ
 Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: slabljenje sledi ravni pretvornika (preobremenitev = več slabljenja)
-Valeur actuelle de la clé : 	Trenutna vrednost ključa: 
+Valeur actuelle de la clé : 	Trenutna vrednost ključka: 
 Autres récepteurs SDR : liste et état de prise en charge…	Drugi SDR sprejemniki: seznam in stanje podpore…
-Soundcard : sortie audio	Soundcard: zvočni izhod
+Soundcard : sortie audio	Zvočna kartica: zvočni izhod
 Réglages…  (onglets)	Nastavitve…  (zavihki)
 Calibration…	Kalibracija…
 Maintien des crêtes (Peak hold)	Zadrževanje vrhov (Peak hold)
@@ -238,7 +238,7 @@ PTT : émission	PTT: oddajanje
  (délai de sécurité, clic droit sur PTT pour le changer)	 (varnostna omejitev, desni klik na PTT jo spremeni)
 Délai de sécurité TX (bouton PTT)	Varnostna omejitev TX (gumb PTT)
 Délai de sécurité TX : 	Varnostna omejitev TX: 
-Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Poljubna širina: vlecite rumene črte spektra ali Možnosti > Nastavitve > Sprejem
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Širina po meri: povlecite rumene črte spektra ali Možnosti > Nastavitve > Sprejem
 Filtre 	Filter 
 Latence mini : mode exclusif activé (bloque les autres sons)	Min. latenca: ekskluzivni način vklopljen (blokira druge zvoke)
 Latence mini désactivée : mode partagé	Min. latenca izklopljena: deljeni način
@@ -279,7 +279,6 @@ Tout supprimer	Izbriši vse
 Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Neveljavna frekvenca: vnesite vrednost v kHz, npr. 7074 ali 14074.5
 Mémorisée dans les mémoires de fréquences.	Shranjeno v pomnilnike frekvenc.
 Mem — 20 dernières fréquences	Mem — zadnjih 20 frekvenc
-Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Prazen seznam: polnita ga „Store“ ali samodejno shranjevanje.
 Double-clic : rappeler la fréquence et le mode.	Dvojni klik: prikliči frekvenco in način.
 Mémoriser	Shrani
 Fréquence (kHz)	Frekvenca (kHz)
@@ -333,9 +332,9 @@ aucun peripherique FTDI	ni naprave FTDI
 la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	ColibriNANO je že odprl drug program (ExpertSDR3, HDSDR...)
 ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO ni najden (preverite kabel USB)
 ouverture de la ColibriNANO impossible	ColibriNANO ni mogoče odpreti
-clé non ouverte	ključ ni odprt
+clé non ouverte	ključek ni odprt
 débit invalide	neveljavna vzorčna frekvenca
-échec d'envoi des commandes à la clé	pošiljanje ukazov ključu ni uspelo
+échec d'envoi des commandes à la clé	pošiljanje ukazov ključku ni uspelo
 WASAPI : énumérateur indisponible	WASAPI: naštevalnik ni na voljo
 aucune sortie audio par défaut	ni privzetega zvočnega izhoda
 sortie audio inaccessible	zvočni izhod ni dostopen
@@ -423,7 +422,7 @@ RTL-SDR non ouvert	RTL-SDR ni odprt
 RTL-SDR : cadence refusee	RTL-SDR: hitrost zavrnjena
 RTL-SDR : frequence refusee	RTL-SDR: frekvenca zavrnjena
 cadence non realisable	hitrosti ni mogoče doseči
-disponible en essai (Options > SDR-Device > Source de réception)	na voljo kot preizkus (Možnosti > SDR-Device > Vir sprejema)
+disponible en essai (Options > SDR-Device > Source de réception)	na voljo za preizkus (Sprejemnik > Vir sprejema)
 Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Strojna programska oprema SDDC_FX3.img (MIT) naj bo poleg programa ali prenesena z vašim soglasjem. Preizkušeno z RX888 mk2; za potrditev z anteno.
 8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 bitov, 2,4 MS/s, USB 0BDA:2832 ali 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
 24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24 do 1766 MHz (R820T). Uporablja rtlsdr.dll 32-bitno + libusb-1.0.dll (osmocom), naloženi med izvajanjem, nista priložena (GPL).
@@ -441,8 +440,8 @@ mode du poste non suivi	vrsta dela radia se ne spremlja
 Largeur personnalisée créée : ajustez-la en glissant les traits jaunes du spectre	Širina po meri ustvarjena: prilagodite jo z vlečenjem rumenih črt v spektru
 FM large (WFM) : bande 180 kHz, audio 15 kHz, désaccentuation 50 µs (réception à 192 kHz ou plus conseillée) ; un clic sur FM revient à la FM étroite	Široki FM (WFM): pas 180 kHz, zvok 15 kHz, deakcentuacija 50 µs (priporočeno 192 kHz ali več); klik na FM vrne ozki FM
 FM étroite	Ozki FM
-Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	Oversampling ColibriNANO (preizkus): uglaševanje ključa do 500 MHz
-Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: neposredno uglaševanje (način IF med sejo izklopljen), Nyquistove cone nad 61,44 MHz: manjša občutljivost, aliasing, če antena ni filtrirana (priporočen zunanji pasovni filter). Izklopite Sync za poslušanje zunaj območja radia. Neoznačeno = ključ deluje kot prej.
+Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	Oversampling ColibriNANO (preizkus): uglaševanje ključka do 500 MHz
+Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: neposredno uglaševanje (način IF med sejo izklopljen), Nyquistove cone nad 61,44 MHz: manjša občutljivost, aliasing, če antena ni filtrirana (priporočen zunanji pasovni filter). Izklopite Sync za poslušanje zunaj območja postaje. Neoznačeno = ključek deluje kot prej.
 SDRplay RSP (essai, nécessite le pilote officiel « SDRplay API » 3.14 ou 3.15)	SDRplay RSP (preizkus, zahteva uradni gonilnik «SDRplay API» 3.14 ali 3.15)
 SDRplay : gain par la CAG de l'API	SDRplay: ojačenje prek AGC iz API-ja
 SDRplay : échanger USB et LSB (à cocher si l'USB s'entend en LSB)	SDRplay: zamenjaj USB in LSB (obkljukajte, če se USB sliši kot LSB)
@@ -467,76 +466,76 @@ Inverser le fonctionnement de la molette de la souris	Obrni delovanje miškinega
 Mode large bande RX888 (spectre complet de la carte)	Širokopasovni način RX888 (celoten spekter kartice)
 RX888 : mode large bande (spectre complet du convertisseur)	RX888: širokopasovni način (celoten spekter pretvornika)
 RX888 : mode large bande coupé	RX888: širokopasovni način izklopljen
-Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Širokopasovni način: aktiven, ko je vir sprejema RX888 (Možnosti > Nastavitve > Ključ)
-Charge du processeur RX888…	RX888 CPU load…
-Charge du processeur (RX888)	CPU load (RX888)
-Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Key)
-Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economy (61.44 MHz clock below 28 MHz and on VHF/UHF)
-Adaptative (selon la charge visée)	Adaptive (according to the target load)
-Charge visée du cœur de réception (%)	Target load of the receiving core (%)
-Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptive: when the load exceeds this value, the clock drops to 61.44 MHz, then the wide-band waterfall is refreshed less often; 100 % = real-time limit
-Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Current load: %.0f %%   converter clock: %.2f MHz   wide-band waterfall: 1 frame out of %d
-Charge RX888	RX888 load
-Copier vers Mémoires	Copy to Memories
-Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copied to Options > "Frequency memories..." (not to FreqMgr).
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Širokopasovni način: aktiven, ko je vir sprejema RX888 (Možnosti > Nastavitve > Ključek USB)
+Charge du processeur RX888…	Obremenitev procesorja (RX888)…
+Charge du processeur (RX888)	Obremenitev procesorja (RX888)
+Pleine charge (horloge choisie dans Réglages > Clé)	Polna obremenitev (ura, izbrana v Nastavitve > Ključek USB)
+Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Varčno (ura 61,44 MHz pod 28 MHz in na VHF/UHF)
+Adaptative (selon la charge visée)	Prilagodljivo (glede na ciljno obremenitev)
+Charge visée du cœur de réception (%)	Ciljna obremenitev jedra za sprejem (%)
+Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Prilagodljivo: če obremenitev preseže to vrednost, se frekvenca ure zniža na 61,44 MHz, nato se širokopasovni slap redkeje osvežuje; 100 % = meja realnega časa
+Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Trenutna obremenitev: %.0f %%   ura pretvornika: %.2f MHz   širokopasovni slap: 1 slika od %d
+Charge RX888	Obremenitev RX888
+Copier vers Mémoires	Kopiraj v Pomnilnike
+Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Kopirano v Možnosti > „Pomnilniki frekvenc…“ (in ne v „Pasovi“).
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni le gain, ni la taille de la FFT.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency, the gain or the FFT size.
-Type de signal	Signal type
-Signal à bande (BLU, voix)	Band signal (SSB, voice)
-Deux tons	Two tones
-Fréquence mini (kHz)	Minimum frequency (kHz)
-Fréquence maxi (kHz)	Maximum frequency (kHz)
-Lancer la mesure	Start measurement
-Arrêter la mesure	Stop measurement
-Mesure de l'IMD3	IMD3 measurement
-Mesure arrêtée.	Measurement stopped.
-ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	WARNING: converter close to saturation (%.1f dBFS), add attenuation (Gain).
-Zone hors de la bande reçue.	Zone outside the received band.
+Type de signal	Vrsta signala
+Signal à bande (BLU, voix)	Pasovni signal (SSB, govor)
+Deux tons	Dva tona
+Fréquence mini (kHz)	Najnižja frekvenca (kHz)
+Fréquence maxi (kHz)	Najvišja frekvenca (kHz)
+Lancer la mesure	Začni meritev
+Arrêter la mesure	Ustavi meritev
+Mesure de l'IMD3	Meritev IMD3
+Mesure arrêtée.	Meritev ustavljena.
+ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	OPOZORILO: pretvornik je blizu nasičenja (%.1f dBFS), dodajte slabljenje (Gain).
+Zone hors de la bande reçue.	Območje je zunaj sprejetega pasu.
 Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible).	The two tones were not found at the given frequencies (level too low).
-mieux que -%.1f dB	better than -%.1f dB
-Tons : %.1f et %.1f dB (pleine échelle)	Tones: %.1f and %.1f dB (full scale)
-IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 low (%.3f kHz): %ls    IM3 high (%.3f kHz): %ls
-IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (worst side)
-Tons déséquilibrés de plus de 3 dB.	Tones unbalanced by more than 3 dB.
-Pics voisins hors de ± %.0f Hz ignorés.	Neighbouring peaks outside ± %.0f Hz are ignored.
-Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signal too weak or absent (less than 15 dB above the noise floor).
--%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signal too steady, neighbours not separated)
-Signal crête : %.1f dB (pleine échelle)	Peak signal: %.1f dB (full scale)
-IM3 bas : %ls    IM3 haut : %ls	IM3 low: %ls    IM3 high: %ls
+mieux que -%.1f dB	bolje od -%.1f dB
+Tons : %.1f et %.1f dB (pleine échelle)	Tona: %.1f in %.1f dB (polna skala)
+IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	Spodnji IM3 (%.3f kHz): %ls    Zgornji IM3 (%.3f kHz): %ls
+IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (slabša stran)
+Tons déséquilibrés de plus de 3 dB.	Tona se razlikujeta za več kot 3 dB.
+Pics voisins hors de ± %.0f Hz ignorés.	Sosednji vrhovi zunaj ± %.0f Hz so prezrti.
+Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signal je prešibek ali ga ni (manj kot 15 dB nad ravnjo šuma).
+-%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signal je preveč konstanten, sosednji niso ločeni)
+Signal crête : %.1f dB (pleine échelle)	Vršni signal: %.1f dB (polna skala)
+IM3 bas : %ls    IM3 haut : %ls	Spodnji IM3: %ls    Zgornji IM3: %ls
 Brut, voisins inclus : -%.1f / -%.1f dB   Confiance : %.2f / %.2f	Raw, neighbours included: -%.1f / -%.1f dB   Confidence: %.2f / %.2f
-Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Mostly linear broadening (filter, phase noise): not pure IMD3.
-Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Measurement cancelled: a setting was changed during the test (frequency, FFT size, gain or stop).
+Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Razširitev je večinoma linearna (filter, fazni šum): ni čisti IMD3.
+Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Meritev preklicana: med testom je bila spremenjena nastavitev (frekvenca, velikost FFT, ojačenje ali ustavitev).
 Mesure en cours : %.0f s (maximum 50 s)…	Measuring: %.0f s (maximum 50 s)…
-Mesure terminée en %.0f s (résultat stabilisé).	Measurement finished in %.0f s (result stabilised).
+Mesure terminée en %.0f s (résultat stabilisé).	Meritev končana v %.0f s (rezultat se je ustalil).
 Mesure terminée en %.0f s (durée maximale atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration reached, less reliable result).
-Démarrez la réception (Start) avant la mesure.	Start reception (Start) before measuring.
+Démarrez la réception (Start) avant la mesure.	Pred meritvijo zaženite sprejem (Začni).
 Désactivez le bouton Auto du gain : la mesure exige un gain fixe.	Turn off the gain Auto button: the measurement needs a fixed gain.
-Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Spacing too small for the spectrum resolution (%.1f Hz per bin): increase the FFT size.
-Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	The signal and its IM3 zones must fit in the received band.
+Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Razmik je premajhen za ločljivost spektra (%.1f Hz na točko): povečajte velikost FFT.
+Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	Signal in njegova območja IM3 morajo biti znotraj sprejetega pasu.
 Mesure en cours…	Measuring…
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Gain d'origine rétabli.	Original gain restored.
-Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Setting the gain: %+.1f dB (peak %.1f dBFS)…
-Réglage du gain…	Setting the gain…
-Un réglage automatique du gain est en cours : attendez sa fin.	An automatic gain adjustment is in progress: wait for it to finish.
+Gain d'origine rétabli.	Prvotno ojačenje obnovljeno.
+Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Nastavljanje ojačenja: %+.1f dB (vrh %.1f dBFS)…
+Réglage du gain…	Nastavljanje ojačenja…
+Un réglage automatique du gain est en cours : attendez sa fin.	Samodejna nastavitev ojačenja je v teku: počakajte, da se konča.
 Mesure arrêtée (résultat partiel).	Measurement stopped (partial result).
 Mesure en cours : %.0f s (maximum 50 s, arrêt anticipé si le résultat est stable)…	Measuring: %.0f s (maximum 50 s, stops early when the result is stable)…
-Sortir	Close
-Brut, voisins inclus : -%.1f / -%.1f dB	Raw, neighbours included: -%.1f / -%.1f dB
-Confiance : %.2f / %.2f (%ls)	Confidence: %.2f / %.2f (%ls)
-non évaluable (signal trop constant)	not assessable (signal too steady)
-bonne	good
-moyenne	fair
-faible	low
+Sortir	Zapri
+Brut, voisins inclus : -%.1f / -%.1f dB	Neobdelano, s sosednjimi: -%.1f / -%.1f dB
+Confiance : %.2f / %.2f (%ls)	Zanesljivost: %.2f / %.2f (%ls)
+non évaluable (signal trop constant)	ni mogoče oceniti (signal je preveč konstanten)
+bonne	dobra
+moyenne	srednja
+faible	nizka
 nulle : borne seulement	none: bound only
-non mesurable précisément	cannot be measured precisely
+non mesurable précisément	ni mogoče natančno izmeriti
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le résultat actuel)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the current result)…
-Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration of 5 min reached, less reliable result).
-Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement, do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Mesure en cours	Measuring
-Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained during the measurement (at %.0f s).
-Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
-Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
-Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Meritev končana v %.0f s (dosežen najdaljši čas 5 min, rezultat je manj zanesljiv).
+Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	Meritev IMD3 na sprejetem signalu (prikazani spekter). Vnesite najnižjo in najvišjo frekvenco signala. Pasovni signal: robova pasu. Dva tona: frekvenca vsakega tona. Med meritvijo ne spreminjajte frekvence niti velikosti FFT. Ojačenje se nastavi samodejno (Auto za ojačenje se izklopi) in se na koncu povrne.
+Mesure en cours	Meritev poteka
+Meilleur résultat obtenu pendant la mesure (à %.0f s).	Najboljši rezultat, dobljen med meritvijo (po %.0f s).
+Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Pretvornik je blizu nasičenja: ojačenje zmanjšano na %+.1f dB, meritev znova zagnana.
+Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Meritev poteka: %.0f s (samodejno se ustavi, ko je rezultat stabilen in zanesljiv; „Ustavi meritev“ ohrani najboljši rezultat)…
+Mesure arrêtée (meilleur résultat conservé).	Meritev ustavljena (ohranjen najboljši rezultat).
 Test Réception	Test sprejema
 Test Émission	Test oddajanja
 Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Test oddajanja: ColibrinanoLink ustvari dvotonski signal, poslan postaji (PTT ali VOX), in izmeri IMD3 oddajnika na ključu. Priporočena sta umetno breme in zmanjšana moč. Ustvarjeni dvotonski signal zahteva način USB ali LSB. Med meritvijo ne spreminjajte frekvence niti velikosti FFT.
@@ -553,7 +552,7 @@ Ton 1	Ton 1
 Ton 2	Ton 2
 Niveau de chaque ton	Raven vsakega tona
 Durée maximale d'émission	Največji čas oddajanja
-Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Ključ v osnovnem pasu: na frekvenci oddajnika, brez odmika IF (obnovljeno po testu)
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Ključek v osnovnem pasu: na frekvenci oddajnika, brez odmika IF (po testu se povrne)
 Mesure	Meritev
 Générer le deux tons	Ustvari dva tona
 Arrêter le deux tons	Ustavi dva tona
@@ -573,9 +572,9 @@ PTT demandé, attente de l'émission du poste…	PTT zahtevan, čakanje na oddaj
 ● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● ODDAJANJE dveh tonov %.0f + %.0f Hz (%s), samodejna ustavitev čez %d s
 PTT	PTT
 VOX	VOX
-Mesure du signal reçu, clé en bande de base.	Merjenje sprejetega signala, ključ v osnovnem pasu.
+Mesure du signal reçu, clé en bande de base.	Merjenje sprejetega signala, ključek v osnovnem pasu.
 Pas d'émission.	Ni oddajanja.
-Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Ključ v osnovnem pasu (brez odmika IF), obnovljeno ob koncu testa.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Ključek v osnovnem pasu (brez odmika IF), ob koncu testa se povrne.
 Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Ustvarjeni dvotonski signal zahteva način USB ali LSB (spremenite način postaje ali sprejema).
 Sortie audio vers le poste : 	Zvočni izhod do postaje: 
 Bande latérale émise	Oddajani bočni pas
@@ -601,7 +600,7 @@ Sortie audio vers le poste (micro distant)	Zvočni izhod do postaje (oddaljeni m
 (même sortie que le Test Émission de l'IMD3)	(isti izhod kot Test oddajanja IMD3)
 Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	Naslov(i) IP tega računalnika za vnos na drugi napravi: 
 Serveur arrêté	Strežnik ustavljen
-Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalno omrežje: na drugem računalniku izberite vir „Oddaljeni ColibrinanoLink“ (SDR-Device > Vir sprejema) z naslovom IP tega računalnika in istim geslom. Ob prvem zagonu Windows zahteva dovoljenje za ColibrinanoLink v požarnem zidu: sprejmite za zasebna omrežja.
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalno omrežje: na drugem računalniku izberite vir „Oddaljeni ColibrinanoLink“ (Sprejemnik > Vir sprejema) z naslovom IP tega računalnika in istim geslom. Ob prvem zagonu Windows zahteva dovoljenje za ColibrinanoLink v požarnem zidu: sprejmite za zasebna omrežja.
 Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Oddaljeni PTT gre prek HamRadioLink (aktivno „Upravljaj“); sprosti se, če povezava utihne za 1 s. Oddaljeni mikrofon se predvaja na zgoraj izbranem zvočnem izhodu (zvočni vhod USB postaje).
 Un mot de passe est obligatoire pour activer le serveur.	Za vklop strežnika je obvezno geslo.
 Serveur distant désactivé	Oddaljeni strežnik izklopljen
@@ -647,11 +646,11 @@ Choix Serveur distant / Client…	Izbira Oddaljeni strežnik / Odjemalec…
 Choix Serveur distant / Client	Izbira Oddaljeni strežnik / Odjemalec
 Client (ce PC affiche un ColibrinanoLink distant)	Odjemalec (ta računalnik prikazuje oddaljeni ColibrinanoLink)
 Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Aktivacija odjemalca: ta računalnik prikazuje in upravlja ColibrinanoLink drugega računalnika (strežnika)
-Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Mikrofon, bitna hitrost zvoka in slike na sekundo odjemalca: SDR-Device > Vir sprejema. Odkljukanje „Aktivacija odjemalca“ vrne prej uporabljeni lokalni sprejemnik.
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Mikrofon, bitna hitrost zvoka in slike na sekundo odjemalca: Sprejemnik > Vir sprejema. Odkljukanje „Aktivacija odjemalca“ vrne prej uporabljeni lokalni sprejemnik.
 Indiquez l'adresse du PC serveur pour activer le client.	Vnesite naslov strežniškega računalnika za vklop odjemalca.
 Client activé : affichage du ColibrinanoLink distant	Odjemalec vklopljen: prikaz oddaljenega ColibrinanoLink
 Client désactivé : retour au récepteur local	Odjemalec izklopljen: vrnitev na lokalni sprejemnik
-Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalno omrežje: na drugem računalniku označite „Aktivacija odjemalca“ v tem istem oknu (ali SDR-Device > Vir sprejema > „Oddaljeni ColibrinanoLink“) z naslovom IP tega računalnika in istim geslom. Ob prvem zagonu Windows zahteva dovoljenje za ColibrinanoLink v požarnem zidu: sprejmite za zasebna omrežja.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalno omrežje: na drugem računalniku označite „Aktivacija odjemalca“ v tem istem oknu (ali Sprejemnik > Vir sprejema > „Oddaljeni ColibrinanoLink“) z naslovom IP tega računalnika in istim geslom. Ob prvem zagonu Windows zahteva dovoljenje za ColibrinanoLink v požarnem zidu: sprejmite za zasebna omrežja.
 Rechercher les adresses IP du réseau local	Išči naslove IP v lokalnem omrežju
 port %d ouvert : serveur ColibrinanoLink probable	vrata %d odprta: verjetno strežnik ColibrinanoLink
 ce PC	ta računalnik
@@ -673,8 +672,8 @@ Détail	Podrobnosti
 Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Kliknite napravo, da njen naslov IP vstavite v polje „Naslov strežniškega računalnika“. Računalnik postaje ima običajno odprta vrata strežnika, če je njegov oddaljeni strežnik vklopljen.
 VMware (carte réseau virtuelle)	VMware (navidezna omrežna kartica)
 Hyper-V (carte réseau virtuelle)	Hyper-V (navidezna omrežna kartica)
-Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Odjemalec vklopljen: ta računalnik prikazuje oddaljeni ColibrinanoLink, sprejemnika se tu ne spreminja. Za vrnitev na lokalni sprejemnik odkljukajte „Aktivacija odjemalca“ v Možnosti > Izbira Oddaljeni strežnik / Odjemalec.
-Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Odkljukanje „Aktivacija odjemalca“ vrne prej uporabljeni lokalni sprejemnik. Ista nastavitev kot SDR-Device > Vir sprejema > „Oddaljeni ColibrinanoLink“.
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Odjemalec vklopljen: ta računalnik prikazuje oddaljeni ColibrinanoLink, sprejemnika tu ni mogoče zamenjati. Za vrnitev na lokalni sprejemnik odstranite kljukico „Aktivacija odjemalca“ v Možnosti > Izbira Oddaljeni strežnik / Odjemalec.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Če odstranite kljukico „Aktivacija odjemalca“, se vrne prej uporabljeni lokalni sprejemnik. Ista nastavitev kot Sprejemnik > Vir sprejema > „Oddaljeni ColibrinanoLink“.
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Oddaljeni ColibrinanoLink (oddaljeni zaslon): izbira tega vira odpre Možnosti > Izbira Oddaljeni strežnik / Odjemalec (naslov strežnika, geslo, mikrofon, zvok), kjer se nastavi celoten odjemalec.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Lokalno omrežje: na drugem računalniku označite „Aktivacija odjemalca“ v tem istem oknu z naslovom IP tega računalnika in istim geslom. Ob prvem zagonu Windows zahteva dovoljenje za ColibrinanoLink v požarnem zidu: sprejmite za zasebna omrežja.
 Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Samodejno zaznavanje (model, prebran s strani stanja KiwiSDR)
@@ -684,7 +683,7 @@ KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1 v načinu 3 ši
 KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2 v načinu 3 širokih kanalov (rx3: IQ 20,25 kHz)
 pas de réponse de 	ni odgovora od 
 adresse introuvable : 	naslova ni mogoče najti: 
-adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	naslov KiwiSDR ni vpisan (SDR-Device > Vir sprejema)
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	naslov KiwiSDR ni vpisan (Sprejemnik > Vir sprejema)
 KiwiSDR hors service (page d'état : offline)	KiwiSDR ne deluje (stran stanja: offline)
 KiwiSDR complet (	KiwiSDR poln (
 réessayer plus tard ou choisir un autre KiwiSDR	poskusite pozneje ali izberite drug KiwiSDR
@@ -726,7 +725,7 @@ Vitesses de l'AGC	Hitrosti AGC
 Choix vitesse en fonction du mode	Izbira hitrosti glede na način
 Lissage du seuil de l'AGC Auto	Glajenje praga AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows ne vidi RX888. Ob zagonu računalnika se njena povezava USB včasih ne posreči (izklop in ponovni priklop kabla jo vrne).\n\nColibrinanoLink lahko namesto tega znova zažene zaznavanje USB. Windows bo zahteval skrbniško dovoljenje.\n\nZnova zaženem zaznavanje USB zdaj?\n\nZa preprečitev te napake: izklopite »hitri zagon« Windows (Možnosti porabe energije) ali priklopite RX888 na drug priključek USB 3.
-La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 še vedno ni viden: njegov čip USB ostane zataknjen, dokler se napajanje ne prekine. Izklopite in znova priklopite kabel USB ter kliknite Start.\n\nDa se napaka ne ponovi, po izbiri:\n• izklopiti »hitri zagon« sistema Windows (Nadzorna plošča > Možnosti porabe energije > Izberite delovanje gumbov za vklop);\n• vklopiti ErP v BIOS-u (napajanje USB se izklopi, ko je računalnik ugasnjen);\n• priklopiti RX888 na napajano zvezdišče USB 3.0 s stikalom.\n\nZa enkratno popolno zaustavitev: zaustavite računalnik ob pritisnjeni tipki Shift.
+La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 še vedno ni viden: njegov čip USB ostane blokiran, dokler se napajanje ne prekine. Odklopite in znova priklopite kabel USB, nato kliknite „Začni“.\n\nDa se napaka ne ponovi, po izbiri:\n• izklopite „hitri zagon“ sistema Windows (Nadzorna plošča > Možnosti porabe energije > Izberite funkcijo gumbov za napajanje);\n• vklopite ErP v BIOS-u (napajanje USB se izklopi, ko je računalnik ugasnjen);\n• priklopite RX888 na zvezdišče USB 3.0 z lastnim napajanjem in stikalom.\n\nZa enkratno popolno zaustavitev: zaustavite računalnik ob pritisnjeni tipki Shift.
 Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Samodejna glasnost: raven poslušanja ostane stalna (desni klik: ciljna raven in odzivnost)
 Volume manuel	Ročna glasnost
 Volume utilisé	Uporabljena glasnost
@@ -838,8 +837,8 @@ Boutons de gauche : fond	Levi gumbi: ozadje
 Boutons de gauche : bord	Levi gumbi: rob
 Boutons de gauche : texte	Levi gumbi: besedilo
 Boutons de gauche : survol	Levi gumbi: prehod miške
-Start / SDR-Device actif : fond	Start / SDR-Device aktiven: ozadje
-Start / SDR-Device actif : bord	Start / SDR-Device aktiven: rob
+Start / SDR-Device actif : fond	Aktivni gumb Začni / Sprejemnik: ozadje
+Start / SDR-Device actif : bord	Aktivni gumb Začni / Sprejemnik: rob
 Boutons de mode : fond	Gumbi načinov: ozadje
 Boutons de mode actifs : fond	Aktivni gumbi načinov: ozadje
 Boutons de mode : texte	Gumbi načinov: besedilo
@@ -867,3 +866,163 @@ Poste ne répond pas : 	Postaja se ne odziva:
 Poste (%s) : %lld Hz %s	Postaja (%s): %lld Hz %s
 Poste (%s) : %s	Postaja (%s): %s
  (PTT distant, micro %.0f ko)	 (oddaljeni PTT, mikrofon %.0f kB)
+SDR-Device	Sprejemnik
+Soundcard	Zvočna kartica
+Stop	Ustavi
+FreqMgr	Pasovi
+USER	Lasten
+Avg	Povpr.
+Zoom	Povečava
+L'entrée audio « %s » n'a pas répondu en 15 secondes (périphérique ou câble audio virtuel bloqué). L'essai est abandonné.	Zvočni vhod „%s“ se v 15 sekundah ni odzval (blokirana naprava ali navidezni zvočni kabel). Test je prekinjen.
+Liste vide : « Mémoriser » ou l'enregistrement automatique l'alimentent.	Prazen seznam: polni se s „Shrani“ ali samodejno.
+Fin	Konec
+Pas	Korak
+Clé / récepteur absent ou arrêté (pas de réception) : la télécommande du poste reste active	Ključek USB / sprejemnik manjka ali je ustavljen (ni sprejema): daljinsko upravljanje postaje ostane aktivno
+, débit IQ mesuré : %.0f Hz	, izmerjena hitrost IQ: %.0f Hz
+SANS RÉCEPTION	NI SPREJEMA
+Clé / récepteur absent ou arrêté (la télécommande du poste reste active)	Ključek USB / sprejemnik manjka ali je ustavljen (daljinsko upravljanje postaje ostane aktivno)
+Durée %02d:%02d:%02d   Taille %.2f Mo   Libre %.2f Go	Trajanje %02d:%02d:%02d   Velikost %.2f MB   Prosto %.2f GB
+écart %+.1f Hz → %+.1f Hz (%d porteuses) ; %s = %.1f.	odstopanje %+.1f Hz → %+.1f Hz (%d nosilcev); %s = %.1f.
+\n\nLe réglage s'est arrêté avant la bande %s.\nReprendre à cette bande ?	\n\nNastavljanje se je ustavilo pred pasom %s.\nNadaljujem od tega pasu?
+Le réglage précédent s'est arrêté avant la bande %s.\n\nOui = reprendre à cette bande\nNon = recommencer depuis 160 m\nAnnuler = ne rien faire	Prejšnje nastavljanje se je ustavilo pred pasom %s.\n\nDa = nadaljuj od tega pasu\nNe = začni znova pri 160 m\nPrekliči = ne naredi ničesar
+Bande %s : accordez d'abord l'émetteur-récepteur (boîte de couplage, antenne) sur cette bande.\n\nCliquez sur OK seulement quand l'accord est terminé ; le bruit sera alors mesuré (6 s). Le programme n'émet jamais.	Pas %s: najprej uglasite postajo (antenski tuner, antena) na tem pasu.\n\nKliknite OK šele, ko je uglaševanje končano; nato bo izmerjen šum (6 s). Program nikoli ne oddaja.
+Bande %s : le poste est placé sur %.3f MHz.\n\nAccordez maintenant l'émetteur-récepteur sur cette bande (boîte de couplage, antenne) AVANT de cliquer sur Oui. C'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande (une fois l'accord terminé)\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Pas %s: postaja je nastavljena na %.3f MHz.\n\nZdaj uglasite postajo na tem pasu (antenski tuner, antena), PREDEN kliknete Da. To morate storiti sami, program nikoli ne oddaja.\n\nDa = izmeri šum tega pasu (ko je uglaševanje končano)\nNe = preskoči ta pas\nPrekliči = ustavi in vrni postajo v prejšnje stanje
+Gain de la bande %s réglé à %+.1f dB.	Ojačenje pasu %s nastavljeno na %+.1f dB.
+Mise à jour de ColibrinanoLink	Posodobitev programa ColibrinanoLink
+Téléchargement de la version %s…	Prenos različice %s…
+Installation puis relance du logiciel…	Nameščanje, nato ponovni zagon programa…
+La mise à jour n'a pas pu être téléchargée ou installée. Le logiciel reste inchangé.	Posodobitve ni bilo mogoče prenesti ali namestiti. Program ostaja nespremenjen.
+Arrêtez l'émission et l'enregistrement avant de mettre à jour.	Pred posodobitvijo ustavite oddajanje in snemanje.
+Impossible de joindre GitHub (connexion Internet ?).	GitHub ni dosegljiv (internetna povezava?).
+Le logiciel est à jour (version %s).	Program je posodobljen (različica %s).
+La version %s est disponible (vous avez la %s).\n\nInstaller maintenant ? Le logiciel va se relancer ; vos réglages sont conservés.	Na voljo je različica %s (vi imate %s).\n\nNamestim zdaj? Program se bo znova zagnal; vaše nastavitve se ohranijo.
+Rouge	Rdeča
+Vert	Zelena
+Bleu	Modra
+Couleur RVB (0 à 255) :	Barva RGB (od 0 do 255):
+Par défaut	Privzeta barva
+Nouvelle	Nova
+Actuelle	Sedanja
+Étalonnage du S-mètre (par rapport au poste)	Kalibracija S-metra (glede na postajo)
+Signal stable : lisez le S-mètre du poste, entrez la valeur, cliquez Étalonner.	Stabilen signal: odčitajte S-meter postaje, vnesite vrednost, kliknite „Kalibriraj zdaj“.
+S-mètre du poste : S (0 à 9)	S-meter postaje: S (od 0 do 9)
+… plus dB au-dessus de S9	… plus dB nad S9
+Étalonner maintenant (mesure du signal reçu)	Kalibriraj zdaj (izmeri sprejeti signal)
+Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.	Zaženite sprejem (Začni) s stabilnim signalom, odčitanim na S-metru postaje.
+Étalonnage du S-mètre	Kalibracija S-metra
+Offset calculé : %+.1f dB. Il sera appliqué en permanence en validant la fenêtre.	Izračunani odmik: %+.1f dB. Ko potrdite okno, se bo uporabljal trajno.
+Offset du S-mètre appliqué : %+.1f dB	Uporabljeni odmik S-metra: %+.1f dB
+Remettre l'offset à 0	Ponastavi odmik na 0
+AGC, squelch, notch	AGC, squelch in notch
+Le test se fait en USB : passez le poste en USB (et la réception en USB si le poste n'est pas piloté).	Test poteka v načinu USB: postajo preklopite na USB (in sprejem na USB, če postaja ni krmiljena).
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le test se fait en USB : le poste doit être en USB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Test oddajanja: ColibrinanoLink ustvari dvotonski signal, poslan postaji (PTT ali VOX), in s ključkom izmeri IMD3 oddajnika. Priporočena sta umetno breme in zmanjšana moč. Test poteka v načinu USB: postaja mora biti v USB. Med meritvijo ne spreminjajte frekvence niti velikosti FFT.
+ATT / Preamp	ATT / predojačevalnik
+Négatif = atténuateur (pas de 0,5 dB) ; +6 dB = préampli.	Negativno = slabilnik (koraki po 0,5 dB); +6 dB = predojačevalnik.
+Désactivé	Izklopljeno
+PTT indisponible : Sync coupé (activer Sync pour émettre)	PTT ni na voljo: Sync je izklopljen (za oddajanje vklopite Sync)
+Largeur personnalisée retrouvée	Širina po meri obnovljena
+CAG automatique : seuil = fond de bruit + rapport S/N	Samodejni AGC: prag = raven šuma + razmerje S/N
+CAG manuel (curseur AGC Thresh.)	Ročni AGC (drsnik „AGC prag“)
+Gain RF SDRplay automatique : il baisse d'un cran en cas de surcharge	SDRplay, samodejno ojačenje RF: ob preobremenitvi se zniža za eno stopnjo
+Gain RF SDRplay manuel (curseur ou molette, un cran du LNA)	SDRplay, ročno ojačenje RF (drsnik ali kolešček, po eno stopnjo LNA)
+ATT automatique : l'atténuation suit le niveau du convertisseur	Samodejni ATT: slabljenje sledi ravni pretvornika
+ATT manuel (curseur ou molette, pas de 0,5 dB)	Ročni ATT (drsnik ali kolešček, koraki po 0,5 dB)
+Essai VHF/UHF de la RX888 : le rapport a été enregistré automatiquement.\n\nOui = ouvrir un mail déjà adressé (il suffit de joindre le fichier, déjà sélectionné dans l'explorateur, puis d'envoyer)\nNon = rien d'autre	Test RX888 na VHF/UHF: poročilo je bilo samodejno shranjeno.\n\nDa = odpri e-sporočilo z že vpisanim naslovom (samo priložite datoteko, ki je že izbrana v Raziskovalcu, in pošljite)\nNe = nič drugega
+Zoom : clic droit + glisser, ou molette + Maj, pour pouvoir déplacer le spectre	Povečava: desni klik + vlečenje ali kolešček + Shift, da je spekter mogoče premikati
+Hauteur du son CW (tonalité)	Višina tona CW
+Hauteur du son CW : %.0f Hz	Višina tona CW: %.0f Hz
+micro indisponible (0x%08X)	mikrofon ni na voljo (0x%08X)
+Port %d indisponible (déjà utilisé ?)	Vrata %d niso na voljo (že v uporabi?)
+En attente d'un client sur le port %d	Čakanje na odjemalca na vratih %d
+Client connecté : %s	Odjemalec povezan: %s
+PTT distant : émission	Oddaljeni PTT: oddajanje
+%s:%.0f : connexion…	%s:%.0f: povezovanje…
+%s:%.0f : serveur injoignable (nouvel essai dans 3 s)	%s:%.0f: strežnik ni dosegljiv (nov poskus čez 3 s)
+%s : pas de réponse du serveur ColibrinanoLink	%s: strežnik ColibrinanoLink se ne odziva
+Connecté à %s (chiffré)	Povezano: %s (šifrirano)
+%s : liaison perdue, reconnexion…	%s: povezava izgubljena, ponovno povezovanje…
+connexion au serveur %s	povezovanje s strežnikom %s
+connecté à %s  (%.0f kbit/s)	povezano: %s  (%.0f kbit/s)
+ (port %.0f)	 (vrata %.0f)
+   —   %.0f ko envoyés, micro reçu %.0f ko	   —   poslano %.0f kB, z mikrofona prejeto %.0f kB
+fonction FTDI manquante : %s	manjka funkcija FTDI: %s
+mot de passe refusé par le KiwiSDR	KiwiSDR je zavrnil geslo
+Pas de serveur TCI sur %s	Ni strežnika TCI na %s
+Pas de serveur TCI sur %s (poignee de main refusee)	Ni strežnika TCI na %s (rokovanje zavrnjeno)
+Pas de serveur HRD sur %s (activez le serveur IP dans HRD Rig Control).	Ni strežnika HRD na %s (vklopite strežnik IP v HRD Rig Control).
+Connexion HRD fermee	Povezava HRD je zaprta
+Connexion HRD fermee ou sans reponse	Povezava HRD je zaprta ali se ne odziva
+Reponse HRD invalide	Neveljaven odgovor HRD
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld").	Ni rigctld na %s (zaženite rigctld ali označite „Hamlib: sam zaženi rigctld“).
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld"). rigctld : %s	Ni rigctld na %s (zaženite rigctld ali označite „Hamlib: sam zaženi rigctld“). rigctld: %s
+Connexion rigctld fermee ou sans reponse	Povezava z rigctld je zaprta ali se ne odziva
+Connexion rigctld fermee	Povezava z rigctld je zaprta
+Impossible de lancer rigctld (tube)	rigctld ni mogoče zagnati (pipe)
+Impossible de lancer rigctld (erreur %s)	rigctld ni mogoče zagnati (napaka %s)
+Impossible de lancer rigctld : %s	rigctld ni mogoče zagnati: %s
+OmniRig n'est pas installe (OmniRig.OmniRigX introuvable).	OmniRig ni nameščen (OmniRig.OmniRigX ni najden).
+Impossible de lancer OmniRig (verifiez qu'il est bien installe).	OmniRig ni mogoče zagnati (preverite, ali je pravilno nameščen).
+OmniRig : acces au poste Rig%s impossible.	OmniRig: dostop do postaje Rig%s ni mogoč.
+Port série impossible à ouvrir	Serijskih vrat ni mogoče odpreti
+Modèle Yaesu inconnu : %s	Neznan model Yaesu: %s
+Choisissez un modèle de poste	Izberite model postaje
+Adresse CI-V invalide (ex. 70 pour l'IC-7000)	Neveljaven naslov CI-V (npr. 70 za IC-7000)
+rigctld.exe (Hamlib) introuvable : indiquez son emplacement ou installez Hamlib	rigctld.exe (Hamlib) ni najden: navedite, kje je, ali namestite Hamlib
+Choisissez un modèle de poste (Marque / Modèle)	Izberite model postaje (Znamka / Model)
+Interface non prise en charge	Vmesnik ni podprt
+Port COM occupe par un autre programme	Vrata COM uporablja drug program
+Port COM introuvable	Vrat COM ni mogoče najti
+Ouverture du port COM impossible (erreur %s)	Vrat COM ni mogoče odpreti (napaka %s)
+Reglage du port COM impossible (vitesse ?)	Vrat COM ni mogoče nastaviti (hitrost?)
+cadence inconnue	neznana vzorčna frekvenca
+RTL-SDR : fil de lecture impossible	RTL-SDR: niti za branje ni mogoče ustvariti
+signature CY absente	manjka podpis CY
+type d'image inattendu	nepričakovana vrsta slike
+image tronquee	nepopolna slika
+section trop longue	predolg odsek
+somme de controle absente	manjka kontrolna vsota
+somme de controle fausse	napačna kontrolna vsota
+dossier de destination inconnu	neznana ciljna mapa
+telechargement impossible (pas de connexion ?)	prenos ni uspel (ni povezave?)
+fichier recu invalide : %s	prejeta datoteka ni veljavna: %s
+le fichier du depot n'est plus celui qui a ete verifie (empreinte differente) : copiez SDDC_FX3.img a la main	datoteka v repozitoriju ni več tista, ki je bila preverjena (drugačen prstni odtis): SDDC_FX3.img kopirajte ročno
+ecriture impossible dans le dossier de donnees	v podatkovno mapo ni mogoče pisati
+ecriture incomplete	nepopoln zapis
+firmware invalide (%s)	neveljavna strojna programska oprema (%s)
+ecriture en memoire de la carte refusee (adresse %s, erreur %s)	zapis v pomnilnik kartice zavrnjen (naslov %s, napaka %s)
+verification du firmware charge : difference	preverjanje naložene strojne programske opreme: neujemanje
+%s ; 2e essai : %s	%s; 2. poskus: %s
+RX888 : ouverture impossible (erreur %s) ; un autre logiciel utilise-t-il la carte ?	RX888: odpiranje ni mogoče (napaka %s); ali kartico uporablja drug program?
+RX888 : firmware sans reponse, carte remise a zero	RX888: strojna programska oprema se ne odziva, kartica je ponastavljena
+RX888 : fil de lecture impossible	RX888: niti za branje ni mogoče ustvariti
+code inconnu (%s)	neznana koda (%s)
+sdrplay_api.dll introuvable : installez l'API SDRplay (sdrplay.com, "Hardware API") puis relancez	sdrplay_api.dll ni najdena: namestite SDRplay API (sdrplay.com, „Hardware API“), nato znova zaženite
+sdrplay_api.dll incomplete (fonctions manquantes)	sdrplay_api.dll je nepopolna (manjkajo funkcije)
+sdrplay_api_Open : faute interne de l'API	sdrplay_api_Open: notranja napaka API-ja
+sdrplay_api_Open : %s (service SDRplay absent ou arrete : service sdrplay_api)	sdrplay_api_Open: %s (storitev SDRplay manjka ali je ustavljena: storitev sdrplay_api)
+version de l'API SDRplay non prise en charge : %s (3.14 ou 3.15 requise)	nepodprta različica SDRplay API: %s (potrebna je 3.14 ali 3.15)
+faute interne	notranja napaka
+parametres absents	manjkajo parametri
+aucun SDRplay libre (utilise par un autre logiciel ?)	noben SDRplay ni prost (ga uporablja drug program?)
+aucun SDRplay detecte (branche ? pilote installe ?)	noben SDRplay ni zaznan (je priključen? je gonilnik nameščen?)
+SDRplay non ouvert	SDRplay ni odprt
+debit invalide	neveljavna vzorčna frekvenca
+sdrplay_api_Init : faute interne de l'API	sdrplay_api_Init: notranja napaka API-ja
+sdrplay_api_Init (fs %s Hz, decimation %s, bande %s kHz) : %s	sdrplay_api_Init (fs %s Hz, decimacija %s, pas %s kHz): %s
+Serveur : sortie audio vers le poste impossible à ouvrir (%s)	Strežnik: zvočnega izhoda do postaje ni mogoče odpreti (%s)
+Distant : liaison perdue, PTT relâché	Oddaljeno: povezava izgubljena, PTT sproščen
+PTT refusé : Sync coupé sur le serveur	PTT zavrnjen: Sync je na strežniku izklopljen
+Distant : plus rien du client depuis 1 s, PTT relâché par sécurité	Oddaljeno: od odjemalca že 1 s ni ničesar, PTT zaradi varnosti sproščen
+PTT distant : émission terminée (délai de sécurité ou poste)	Oddaljeni PTT: oddajanje končano (varnostna omejitev ali postaja)
+Sync coupé : PTT relâché	Sync izklopljen: PTT sproščen
+device not found%s	naprava ni najdena%s
+enumerator%s	seznam zvočnih naprav ni na voljo%s
+activate refused%s	aktivacija zavrnjena%s
+mix format%s	zvočnega formata ni mogoče prebrati%s
+initialize refused%s	inicializacija zavrnjena%s
+capture service%s	storitev zajema zvoka ni na voljo%s
+start refused%s	zagon zavrnjen%s
+not enough samples captured	prejetih je premalo vzorcev
+sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
+sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
+sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s

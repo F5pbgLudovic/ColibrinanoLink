@@ -56,8 +56,8 @@ static DWORD WINAPI rigProc(LPVOID) {
         if (!g_rigWant) { Sleep(150); continue; }
         for (int i = 0; i < 40 && g_hrlBusy && g_hrlRun; i++) Sleep(50);   // HamRadioLink lache d'abord la liaison
         int gen = g_rigGen; std::string err; rigSetStatus(L"Connexion…"); std::unique_ptr<rigs::IRig> r = rigCreate(err);
-        if (!r) { rigSetStatus(trw(L"Échec : ") + widen(err)); g_rigWant = false; continue; }
-        if (!r->open(err)) { r.reset(); rigs::rigctldStop(); rigSetStatus(trw(L"Poste ne répond pas : ") + widen(err) + L" " + trw(L"(nouvel essai…)")); for (int i = 0; i < 30 && g_hrlRun && g_rigWant && gen == g_rigGen; i++) Sleep(100); continue; }
+        if (!r) { rigSetStatus(trw(L"Échec : ") + trMsg(widen(err))); g_rigWant = false; continue; }
+        if (!r->open(err)) { r.reset(); rigs::rigctldStop(); rigSetStatus(trw(L"Poste ne répond pas : ") + trMsg(widen(err)) + L" " + trw(L"(nouvel essai…)")); for (int i = 0; i < 30 && g_hrlRun && g_rigWant && gen == g_rigGen; i++) Sleep(100); continue; }
         { std::lock_guard<std::mutex> l(g_hrlMu); g_modeList = { "LSB", "USB", "CW", "CW-R", "AM", "FM", "DATA-U", "DATA-L" }; }
         g_hrlConn = true; g_radioHzB = 0; rigSetStatus(L"Connecté"); int fails = 0, tick = 0; std::string lastMode;
         while (g_hrlRun && g_rigWant && gen == g_rigGen) {

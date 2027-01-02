@@ -14,7 +14,7 @@ Violet	Lila
 Accord verrouillé (Maj+T pour déverrouiller)	Hangolás zárolva (Shift+T a feloldáshoz)
 Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Hangolás zárolva az adóvevőn: kapcsolja be a „Vezérlés” opciót, hogy innen hangolja az adóvevőt
 Arrêtée	Leállítva
-Erreur clé : 	Kulcshiba: 
+Erreur clé : 	USB stick hiba: 
 Erreur audio : 	Hanghiba: 
 Erreur démarrage : 	Indítási hiba: 
 En marche	Fut
@@ -41,7 +41,7 @@ Volume	Hangerő
 AGC Thresh.	AGC küszöb
 Mute PTT	PTT némítás
 Latence mini	Min. késleltetés
-Mute	Némít
+Mute	Némítás
 Waterfall	Vízesés
 Spectrum	Spektrum
 Speed	Sebesség
@@ -54,7 +54,7 @@ Fort (1 s)	Erős (1 s)
 Très fort (2 s)	Nagyon erős (2 s)
 TX — son coupé	TX — hang elnémítva
 AGC moy.	AGC köz.
-audio libéré (Mute)	hang felszabadítva (Mute)
+audio libéré (Mute)	hang felszabadítva (Némítás)
 audio %s %.1f ms, latence ≈ %.0f ms	hang %s %.1f ms, késleltetés ≈ %.0f ms
 partagé	megosztott
  (FI)	 (KF)
@@ -151,8 +151,8 @@ HamRadioLink (fréquence et mode du poste)	HamRadioLink (az adóvevő frekvenci�
 Se connecter à HamRadioLink pour suivre le poste	Csatlakozás a HamRadioLinkhez az adóvevő követéséhez
 Piloter le poste (envoyer fréquence et mode)	Adóvevő vezérlése (frekvencia és mód küldése)
 Adresse du serveur	Szerver címe
-Clé	Kulcs
-SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device: IQ sebesség, ATT / Preamp…
+Clé	USB stick
+SDR-Device : cadence IQ, ATT / Preamp…	Vevő: IQ sebesség, ATT / előerősítő…
 Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibráció (KF, eltolások, tükrözés, újraillesztés)… (bezárja ezt az ablakot)
 La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	A kalibráció csak itt módosítható (vagy az Opciók > Kalibráció alatt).
 Gain de réception par bande (spectre, S-mètre et son)	Vételi erősítés sávonként (spektrum, S-mérő és hang)
@@ -176,10 +176,10 @@ Récepteurs SDR connus et état de prise en charge…	Ismert SDR vevők és tám
 Mémoires	Memóriák
 Fréquences et bandes	Frekvenciák és sávok
 Mémoires de fréquences…	Frekvenciamemóriák…
-Gestionnaire de bandes (FreqMgr)…	Sávkezelő (FreqMgr)…
+Gestionnaire de bandes (FreqMgr)…	Sávkezelő (Sávok)…
 Réglages ColibrinanoLink	ColibrinanoLink beállítások
 Calibration de la ColibriNANO	A ColibriNANO kalibrációja
-La clé est sur la sortie FI du poste (affichage = fréquence du poste)	A kulcs az adóvevő KF kimenetén van (kijelzés = az adóvevő frekvenciája)
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Az USB stick az adóvevő KF kimenetén van (kijelzés = az adóvevő frekvenciája)
 Fréquence FI	KF frekvencia
 Décalage global	Globális eltolás
 Décalages par mode (Hz) :	Eltolások módonként (Hz):
@@ -191,10 +191,10 @@ Inverser le signe des décalages de mode	A módeltolások előjelének megfordí
 Miroir du spectre RF en général (inversion de spectre)	Az RF spektrum általános tükrözése (spektrumcsere)
 Miroir seulement à partir d'une fréquence :	Tükrözés csak egy frekvenciától:
 … fréquence limite	… határfrekvencia
-Horloge du convertisseur de la clé	A kulcs átalakítójának órajele
+Horloge du convertisseur de la clé	Az USB stick átalakítójának órajele
 Niveau correspondant à S9	Az S9-nek megfelelő szint
 Valeurs d'origine et alignement	Eredeti értékek és illesztés
-Réinit : valeurs d'origine de cette clé	Visszaállítás: a kulcs eredeti értékei
+Réinit : valeurs d'origine de cette clé	Visszaállítás: az USB stick eredeti értékei
 Réalignement automatique (tous les modes, commande le poste)	Automatikus újraillesztés (minden mód, vezérli az adóvevőt)
 Réalignement rapide (mode en cours seulement)	Gyors újraillesztés (csak az aktuális mód)
 Calibration	Kalibráció
@@ -205,15 +205,15 @@ Bord haut	Felső él
 Largeur totale du filtre	A szűrő teljes szélessége
 Ordre du filtre (4 à 16)	Szűrő rendje (4–16)
 Bande passante et AGC	Áteresztő sáv és AGC
-ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — kis késleltetésű ColibriNANO vétel\n\n• Kattintás a vízesésben vagy a spektrumban: hangolás. Görgő: hangolás (Shift = ×10, Ctrl = zoom).\n• A spektrum sárga vonalainak húzása: áteresztő sáv. Jobb gomb + húzás: zoom. Középső kattintás: eltolás törlése.\n• Frekvenciaszámjegyek: fent kattintva = +, lent = −, vagy görgő.\n• Nincsenek billentyűparancsok: minden egérrel vezérelhető.\n• SDR-Device: IQ sebesség és ATT/Preamp (−31,5 – +6 dB, Auto mód). Opciók > Kalibráció: a kulcs beállításai (az egyetlen hely).\n• KF rádió: a kulcs az adóvevő KF kimenetén van; a HamRadioLink követi az adóvevő frekvenciáját és módját (Vezérlés: ezeket is küldi).\n• REC: MP3-ba rögzíti a hangot a Documents\\ColibrinanoLink mappában. REC közbeni bezáráskor a program rákérdez, mentse-e a QSO-t.\n\nMinden beállítás a képernyőn történik, és automatikusan mentődik.
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — kis késleltetésű ColibriNANO vétel\n\n• Kattintás a vízesésben vagy a spektrumban: hangolás. Görgő: hangolás (Shift = ×10, Ctrl = zoom).\n• A spektrum sárga vonalainak húzása: áteresztő sáv. Jobb gomb + húzás: zoom. Középső kattintás: eltolás törlése.\n• Frekvenciaszámjegyek: fent kattintva = +, lent = −, vagy görgő.\n• Nincsenek billentyűparancsok: minden egérrel vezérelhető.\n• Vevő: IQ sebesség és ATT/Preamp (−31,5 – +6 dB, Auto mód). Opciók > Kalibráció: a kulcs beállításai (az egyetlen hely).\n• KF rádió: a kulcs az adóvevő KF kimenetén van; a HamRadioLink követi az adóvevő frekvenciáját és módját (Vezérlés: ezeket is küldi).\n• REC: MP3-ba rögzíti a hangot a Documents\\ColibrinanoLink mappában. REC közbeni bezáráskor a program rákérdez, mentse-e a QSO-t.\n\nMinden beállítás a képernyőn történik, és automatikusan mentődik.
 Aide	Súgó
 +6 dB (préampli)	+6 dB (előerősítő)
-SDR-Device : clé ColibriNANO	SDR-Device: ColibriNANO kulcs
+SDR-Device : clé ColibriNANO	Vevő: ColibriNANO stick
 Cadence d'échantillonnage IQ	IQ mintavételi sebesség
 Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: a csillapítás követi az átalakító szintjét (túlvezérlés = több csillapítás)
-Valeur actuelle de la clé : 	A kulcs aktuális értéke: 
+Valeur actuelle de la clé : 	Az USB stick aktuális értéke: 
 Autres récepteurs SDR : liste et état de prise en charge…	További SDR vevők: lista és támogatási állapot…
-Soundcard : sortie audio	Soundcard: hangkimenet
+Soundcard : sortie audio	Hangkártya: hangkimenet
 Réglages…  (onglets)	Beállítások…  (fülek)
 Calibration…	Kalibráció…
 Maintien des crêtes (Peak hold)	Csúcstartás (Peak hold)
@@ -278,7 +278,6 @@ Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Érvényt
 Auto %d min	Auto %d perc
 Mémorisée dans les mémoires de fréquences.	Elmentve a frekvenciamemóriákba.
 Mem — 20 dernières fréquences	Mem — utolsó 20 frekvencia
-Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Üres lista: a „Store” vagy az automatikus mentés tölti fel.
 Double-clic : rappeler la fréquence et le mode.	Dupla kattintás: frekvencia és mód előhívása.
 Mémoriser	Mentés
 Fréquence (kHz)	Frekvencia (kHz)
@@ -332,9 +331,9 @@ aucun peripherique FTDI	nincs FTDI eszköz
 la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	a ColibriNANO-t már megnyitotta egy másik program (ExpertSDR3, HDSDR...)
 ColibriNANO non trouvee (verifier le cordon USB)	a ColibriNANO nem található (ellenőrizze az USB kábelt)
 ouverture de la ColibriNANO impossible	a ColibriNANO megnyitása sikertelen
-clé non ouverte	a kulcs nincs megnyitva
+clé non ouverte	az USB stick nincs megnyitva
 débit invalide	érvénytelen mintavételi frekvencia
-échec d'envoi des commandes à la clé	a parancsok küldése a kulcsnak sikertelen
+échec d'envoi des commandes à la clé	a parancsok küldése az USB sticknek sikertelen
 WASAPI : énumérateur indisponible	WASAPI: felsoroló nem érhető el
 aucune sortie audio par défaut	nincs alapértelmezett hangkimenet
 sortie audio inaccessible	a hangkimenet nem érhető el
@@ -400,8 +399,8 @@ RTL-SDR (essai, NooElec NESDR, RTL-SDR Blog : rtlsdr.dll 32 bits + WinUSB)	RTL-S
 RX888 : horloge du convertisseur	RX888: az átalakító órajele
 61,44 MHz (par défaut : 0 à 30 MHz, mêmes cadences IQ)	61,44 MHz (alapértelmezett: 0–30 MHz, azonos IQ-sebességek)
 122,88 MHz (couvre aussi les 50 MHz, processeur plus chargé)	122,88 MHz (az 50 MHz-et is lefedi, nagyobb processzorterhelés)
-RX888 : réception directe des ondes courtes (pas de mode FI) ; l'accord suit la Sync. Le firmware SDDC_FX3.img (projet ExtIO_sddc, MIT) est chargé en mémoire de la carte à chaque démarrage ; s'il manque, le logiciel propose de le télécharger.	RX888: a rövidhullámok közvetlen mintavételezése (nincs ZF mód); a hangolás követi a Sync-et. Az SDDC_FX3.img firmware-t (ExtIO_sddc projekt, MIT) a program minden indításkor a kártya memóriájába tölti; ha hiányzik, felajánlja a letöltését.
-RTL-SDR : 24 à 1766 MHz (VHF, UHF), accord direct sans mode FI ; nécessite rtlsdr.dll 32 bits + libusb-1.0.dll à côté du programme (non fournis) et le pilote WinUSB du dongle (Zadig). Gain : curseur Gain du logiciel (36 dB + valeur).	RTL-SDR: 24–1766 MHz (VHF, UHF), közvetlen hangolás ZF mód nélkül; 32 bites rtlsdr.dll + libusb-1.0.dll szükséges a program mellett (nem tartozék) és a stick WinUSB illesztőprogramja (Zadig). Gain: a program Gain csúszkája (36 dB + érték).
+RX888 : réception directe des ondes courtes (pas de mode FI) ; l'accord suit la Sync. Le firmware SDDC_FX3.img (projet ExtIO_sddc, MIT) est chargé en mémoire de la carte à chaque démarrage ; s'il manque, le logiciel propose de le télécharger.	RX888: a rövidhullámok közvetlen mintavételezése (nincs KF mód); a hangolás követi a Sync-et. Az SDDC_FX3.img firmware-t (ExtIO_sddc projekt, MIT) a program minden indításkor a kártya memóriájába tölti; ha hiányzik, felajánlja a letöltését.
+RTL-SDR : 24 à 1766 MHz (VHF, UHF), accord direct sans mode FI ; nécessite rtlsdr.dll 32 bits + libusb-1.0.dll à côté du programme (non fournis) et le pilote WinUSB du dongle (Zadig). Gain : curseur Gain du logiciel (36 dB + valeur).	RTL-SDR: 24–1766 MHz (VHF, UHF), közvetlen hangolás KF mód nélkül; 32 bites rtlsdr.dll + libusb-1.0.dll szükséges a program mellett (nem tartozék) és a stick WinUSB illesztőprogramja (Zadig). Gain: a program Gain csúszkája (36 dB + érték).
 Le changement de source redémarre la réception.	A forrás váltása újraindítja a vételt.
 La carte RX888 attend son firmware (fichier SDDC_FX3.img), qui n'est pas fourni avec ColibrinanoLink.\n\nLe télécharger maintenant depuis le dépôt public de son auteur (github.com/ik1xpv/ExtIO_sddc, licence MIT) ?\nIl sera enregistré dans le dossier Documents\\ColibrinanoLink, vérifié, puis chargé seulement en mémoire de la carte (rien n'est écrit dedans).\n\nSinon, copiez vous-même SDDC_FX3.img à côté du programme.	Az RX888 kártya a firmware-ére vár (SDDC_FX3.img fájl), amely nem tartozik a ColibrinanoLinkhez.\n\nLetöltsem most a szerző nyilvános tárolójából (github.com/ik1xpv/ExtIO_sddc, MIT licenc)?\nA Documents\\ColibrinanoLink mappába kerül, ellenőrzés után csak a kártya memóriájába töltődik (semmi sem íródik rá).\n\nEllenkező esetben másolja be Ön a SDDC_FX3.img fájlt a program mellé.
 La source RTL-SDR a besoin de la bibliothèque rtlsdr.dll (version 32 bits, avec libusb-1.0.dll), qui n'est pas fournie avec ColibrinanoLink.\n\nCopiez ces deux fichiers à côté de ColibrinanoLink.exe (binaires osmocom « rtl-sdr », dossier x32). Le dongle doit avoir le pilote WinUSB (Zadig), comme pour SDR#.\n\nOuvrir la page des binaires osmocom dans le navigateur ?	Az RTL-SDR forrásnak szüksége van az rtlsdr.dll könyvtárra (32 bites verzió, a libusb-1.0.dll-lel), amely nem tartozik a ColibrinanoLinkhez.\n\nMásolja ezt a két fájlt a ColibrinanoLink.exe mellé (osmocom « rtl-sdr » binárisok, x32 mappa). A sticken legyen WinUSB illesztőprogram (Zadig), mint az SDR#-nál.\n\nMegnyissam az osmocom binárisok oldalát a böngészőben?
@@ -422,7 +421,7 @@ RTL-SDR non ouvert	Az RTL-SDR nincs megnyitva
 RTL-SDR : cadence refusee	RTL-SDR: a sebességet elutasította
 RTL-SDR : frequence refusee	RTL-SDR: a frekvenciát elutasította
 cadence non realisable	a sebesség nem valósítható meg
-disponible en essai (Options > SDR-Device > Source de réception)	kísérleti jelleggel elérhető (Beállítások > SDR-Device > Vételi forrás)
+disponible en essai (Options > SDR-Device > Source de réception)	kísérleti jelleggel elérhető (Vevő > Vételi forrás)
 Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Az SDDC_FX3.img firmware-t (MIT) a program mellé kell tenni, vagy az Ön beleegyezésével letölthető. RX888 mk2-vel tesztelve; antennával még ellenőrizendő.
 8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 bit, 2,4 MS/s, USB 0BDA:2832 vagy 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
 24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24–1766 MHz (R820T). 32 bites rtlsdr.dll + libusb-1.0.dll (osmocom) használ, futásidőben töltődnek be, nem tartozékok (GPL).
@@ -440,8 +439,8 @@ mode du poste non suivi	az adóvevő üzemmódját nem követi
 Largeur personnalisée créée : ajustez-la en glissant les traits jaunes du spectre	Egyéni sávszélesség létrehozva: állítsa a színkép sárga vonalainak húzásával
 FM large (WFM) : bande 180 kHz, audio 15 kHz, désaccentuation 50 µs (réception à 192 kHz ou plus conseillée) ; un clic sur FM revient à la FM étroite	Széles FM (WFM): 180 kHz sáv, 15 kHz hang, 50 µs deemfázis (192 kHz vagy több ajánlott); az FM gombra kattintva visszatér a keskeny FM
 FM étroite	Keskeny FM
-Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO oversampling (kísérlet): a kulcs hangolása 500 MHz-ig
-Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: közvetlen hangolás (az IF mód a munkamenet alatt ki van kapcsolva), Nyquist-zónák 61,44 MHz felett: csökkent érzékenység, aliasing szűretlen antenna esetén (külső sávszűrő ajánlott). Kapcsolja ki a Sync-et, ha az adóvevő tartományán kívül hallgat. Nincs bejelölve = a kulcs a korábbi módon működik.
+Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	ColibriNANO oversampling (kísérlet): a stick hangolása 500 MHz-ig
+Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: közvetlen hangolás (a KF mód a munkamenet alatt ki van kapcsolva), Nyquist-zónák 61,44 MHz felett: csökkent érzékenység, aliasing szűretlen antenna esetén (külső sávszűrő ajánlott). Kapcsolja ki a Sync gombot, ha az adóvevő tartományán kívül hallgat. Nincs bejelölve = a stick a korábbi módon működik.
 SDRplay RSP (essai, nécessite le pilote officiel « SDRplay API » 3.14 ou 3.15)	SDRplay RSP (kísérleti, a hivatalos „SDRplay API“ illesztőprogram 3.14 vagy 3.15 verziója szükséges)
 SDRplay : gain par la CAG de l'API	SDRplay: erősítés az API AGC-jével
 SDRplay : échanger USB et LSB (à cocher si l'USB s'entend en LSB)	SDRplay: USB és LSB felcserélése (jelölje be, ha az USB LSB-ként hallatszik)
@@ -466,76 +465,76 @@ Inverser le fonctionnement de la molette de la souris	Az egérgörgő működés
 Mode large bande RX888 (spectre complet de la carte)	RX888 szélessávú mód (a kártya teljes spektruma)
 RX888 : mode large bande (spectre complet du convertisseur)	RX888: szélessávú mód (az átalakító teljes spektruma)
 RX888 : mode large bande coupé	RX888: szélessávú mód kikapcsolva
-Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Szélessávú mód: akkor aktív, ha a vételi forrás az RX888 (Beállítások > Beállítások > Kulcs)
-Charge du processeur RX888…	RX888 CPU load…
-Charge du processeur (RX888)	CPU load (RX888)
-Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Key)
-Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economy (61.44 MHz clock below 28 MHz and on VHF/UHF)
-Adaptative (selon la charge visée)	Adaptive (according to the target load)
-Charge visée du cœur de réception (%)	Target load of the receiving core (%)
-Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptive: when the load exceeds this value, the clock drops to 61.44 MHz, then the wide-band waterfall is refreshed less often; 100 % = real-time limit
-Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Current load: %.0f %%   converter clock: %.2f MHz   wide-band waterfall: 1 frame out of %d
-Charge RX888	RX888 load
-Copier vers Mémoires	Copy to Memories
-Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copied to Options > "Frequency memories..." (not to FreqMgr).
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Szélessávú mód: akkor aktív, ha a vételi forrás az RX888 (Opciók > Beállítások > USB stick)
+Charge du processeur RX888…	RX888 processzorterhelés…
+Charge du processeur (RX888)	Processzorterhelés (RX888)
+Pleine charge (horloge choisie dans Réglages > Clé)	Teljes terhelés (az órajel a Beállítások > USB stick alatt választható)
+Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Takarékos (61,44 MHz-es órajel 28 MHz alatt és VHF/UHF-en)
+Adaptative (selon la charge visée)	Adaptív (a célterhelés szerint)
+Charge visée du cœur de réception (%)	A vételi mag célterhelése (%)
+Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptív: ha a terhelés meghaladja ezt az értéket, az órajel 61,44 MHz-re csökken, majd a szélessávú vízesés ritkábban frissül; 100% = a valós idejű működés határa
+Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Jelenlegi terhelés: %.0f%%   az átalakító órajele: %.2f MHz   szélessávú vízesés: minden %d. kép
+Charge RX888	RX888 terhelés
+Copier vers Mémoires	Másolás a memóriákba
+Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Másolva ide: Opciók > „Frekvenciamemóriák…” (nem a „Sávok” alá).
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni le gain, ni la taille de la FFT.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency, the gain or the FFT size.
-Type de signal	Signal type
-Signal à bande (BLU, voix)	Band signal (SSB, voice)
-Deux tons	Two tones
-Fréquence mini (kHz)	Minimum frequency (kHz)
-Fréquence maxi (kHz)	Maximum frequency (kHz)
-Lancer la mesure	Start measurement
-Arrêter la mesure	Stop measurement
-Mesure de l'IMD3	IMD3 measurement
-Mesure arrêtée.	Measurement stopped.
-ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	WARNING: converter close to saturation (%.1f dBFS), add attenuation (Gain).
-Zone hors de la bande reçue.	Zone outside the received band.
+Type de signal	Jeltípus
+Signal à bande (BLU, voix)	Sávhatárolt jel (SSB, beszéd)
+Deux tons	Kéthangú jel
+Fréquence mini (kHz)	Minimális frekvencia (kHz)
+Fréquence maxi (kHz)	Maximális frekvencia (kHz)
+Lancer la mesure	Mérés indítása
+Arrêter la mesure	Mérés leállítása
+Mesure de l'IMD3	IMD3 mérés
+Mesure arrêtée.	Mérés leállítva.
+ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	FIGYELEM: az átalakító közel van a túlvezérléshez (%.1f dBFS), növelje a csillapítást (Gain).
+Zone hors de la bande reçue.	A zóna a vett sávon kívül esik.
 Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible).	The two tones were not found at the given frequencies (level too low).
-mieux que -%.1f dB	better than -%.1f dB
-Tons : %.1f et %.1f dB (pleine échelle)	Tones: %.1f and %.1f dB (full scale)
-IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 low (%.3f kHz): %ls    IM3 high (%.3f kHz): %ls
-IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (worst side)
-Tons déséquilibrés de plus de 3 dB.	Tones unbalanced by more than 3 dB.
-Pics voisins hors de ± %.0f Hz ignorés.	Neighbouring peaks outside ± %.0f Hz are ignored.
-Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signal too weak or absent (less than 15 dB above the noise floor).
--%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signal too steady, neighbours not separated)
-Signal crête : %.1f dB (pleine échelle)	Peak signal: %.1f dB (full scale)
-IM3 bas : %ls    IM3 haut : %ls	IM3 low: %ls    IM3 high: %ls
+mieux que -%.1f dB	jobb, mint -%.1f dB
+Tons : %.1f et %.1f dB (pleine échelle)	Hangok: %.1f és %.1f dB (a teljes skálához képest)
+IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	Alsó IM3 (%.3f kHz): %ls    Felső IM3 (%.3f kHz): %ls
+IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (a rosszabbik oldal)
+Tons déséquilibrés de plus de 3 dB.	A két hang szintje több mint 3 dB-lel eltér.
+Pics voisins hors de ± %.0f Hz ignorés.	A ± %.0f Hz-en kívüli szomszédos csúcsok figyelmen kívül maradnak.
+Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	A jel túl gyenge vagy hiányzik (kevesebb mint 15 dB-lel az alapzaj felett).
+-%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (a jel túl állandó, a szomszédos jelek nincsenek elválasztva)
+Signal crête : %.1f dB (pleine échelle)	A jel csúcsa: %.1f dB (a teljes skálához képest)
+IM3 bas : %ls    IM3 haut : %ls	Alsó IM3: %ls    Felső IM3: %ls
 Brut, voisins inclus : -%.1f / -%.1f dB   Confiance : %.2f / %.2f	Raw, neighbours included: -%.1f / -%.1f dB   Confidence: %.2f / %.2f
-Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Mostly linear broadening (filter, phase noise): not pure IMD3.
-Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Measurement cancelled: a setting was changed during the test (frequency, FFT size, gain or stop).
+Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Nagyrészt lineáris kiszélesedés (szűrő, fáziszaj): nem tiszta IMD3.
+Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Mérés megszakítva: a teszt közben megváltozott egy beállítás (frekvencia, FFT-méret, erősítés vagy leállítás).
 Mesure en cours : %.0f s (maximum 50 s)…	Measuring: %.0f s (maximum 50 s)…
-Mesure terminée en %.0f s (résultat stabilisé).	Measurement finished in %.0f s (result stabilised).
+Mesure terminée en %.0f s (résultat stabilisé).	Mérés kész %.0f s alatt (az eredmény stabilizálódott).
 Mesure terminée en %.0f s (durée maximale atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration reached, less reliable result).
-Démarrez la réception (Start) avant la mesure.	Start reception (Start) before measuring.
+Démarrez la réception (Start) avant la mesure.	A mérés előtt indítsa el a vételt (Indítás).
 Désactivez le bouton Auto du gain : la mesure exige un gain fixe.	Turn off the gain Auto button: the measurement needs a fixed gain.
-Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Spacing too small for the spectrum resolution (%.1f Hz per bin): increase the FFT size.
-Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	The signal and its IM3 zones must fit in the received band.
+Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	A távolság túl kicsi a spektrum felbontásához (%.1f Hz/pont): növelje az FFT méretét.
+Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	A jelnek és az IM3 zónáinak bele kell férniük a vett sávba.
 Mesure en cours…	Measuring…
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Gain d'origine rétabli.	Original gain restored.
-Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Setting the gain: %+.1f dB (peak %.1f dBFS)…
-Réglage du gain…	Setting the gain…
-Un réglage automatique du gain est en cours : attendez sa fin.	An automatic gain adjustment is in progress: wait for it to finish.
+Gain d'origine rétabli.	Eredeti erősítés visszaállítva.
+Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Erősítés beállítása: %+.1f dB (csúcs %.1f dBFS)…
+Réglage du gain…	Erősítés beállítása…
+Un réglage automatique du gain est en cours : attendez sa fin.	Az erősítés automatikus beállítása folyamatban van: várja meg a végét.
 Mesure arrêtée (résultat partiel).	Measurement stopped (partial result).
 Mesure en cours : %.0f s (maximum 50 s, arrêt anticipé si le résultat est stable)…	Measuring: %.0f s (maximum 50 s, stops early when the result is stable)…
-Sortir	Close
-Brut, voisins inclus : -%.1f / -%.1f dB	Raw, neighbours included: -%.1f / -%.1f dB
-Confiance : %.2f / %.2f (%ls)	Confidence: %.2f / %.2f (%ls)
-non évaluable (signal trop constant)	not assessable (signal too steady)
-bonne	good
-moyenne	fair
-faible	low
+Sortir	Bezárás
+Brut, voisins inclus : -%.1f / -%.1f dB	Nyers érték a szomszédos jelekkel együtt: -%.1f / -%.1f dB
+Confiance : %.2f / %.2f (%ls)	Megbízhatóság: %.2f / %.2f (%ls)
+non évaluable (signal trop constant)	nem értékelhető (a jel túl állandó)
+bonne	jó
+moyenne	közepes
+faible	gyenge
 nulle : borne seulement	none: bound only
-non mesurable précisément	cannot be measured precisely
+non mesurable précisément	pontosan nem mérhető
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le résultat actuel)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the current result)…
-Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration of 5 min reached, less reliable result).
-Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement, do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Mesure en cours	Measuring
-Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained during the measurement (at %.0f s).
-Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
-Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
-Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Mérés kész %.0f s alatt (elérte az 5 perces maximális időt, az eredmény kevésbé megbízható).
+Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 mérés a vett jelen (a megjelenített spektrumon). Adja meg a jel minimális és maximális frekvenciáját. Sávhatárolt jel: a sáv szélei. Kéthangú jel: a két hang frekvenciája. Mérés közben ne változtassa meg a frekvenciát és az FFT méretét. Az erősítés beállítása automatikus (az erősítés Auto gombja kikapcsol), és a végén visszaáll.
+Mesure en cours	Mérés folyamatban
+Meilleur résultat obtenu pendant la mesure (à %.0f s).	A mérés során kapott legjobb eredmény (%.0f s elteltével).
+Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Az átalakító közel van a túlvezérléshez: az erősítés csökkentve: %+.1f dB, a mérés újraindult.
+Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Mérés folyamatban: %.0f s (magától leáll, amikor az eredmény stabil és megbízható; a „Mérés leállítása” a legjobb eredményt őrzi meg)…
+Mesure arrêtée (meilleur résultat conservé).	Mérés leállítva (a legjobb eredmény megőrizve).
 Test Réception	Vételi teszt
 Test Émission	Adásteszt
 Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le deux tons généré demande le mode USB ou LSB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Adásteszt: a ColibrinanoLink kéthangú jelet állít elő, amelyet az adóvevőre küld (PTT vagy VOX), és a kulcson méri az adó IMD3 értékét. Műterhelés és csökkentett teljesítmény ajánlott. Az előállított kéthangú jelhez USB vagy LSB mód szükséges. Mérés közben ne változtassa a frekvenciát és az FFT méretét.
@@ -552,11 +551,11 @@ Ton 1	1. hang
 Ton 2	2. hang
 Niveau de chaque ton	Hangonkénti szint
 Durée maximale d'émission	Maximális adásidő
-Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Kulcs alapsávban: az adó frekvenciáján, KF-eltolás nélkül (a teszt után visszaáll)
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Stick alapsávban: az adó frekvenciáján, KF-eltolás nélkül (a teszt után visszaáll)
 Mesure	Mérés
 Générer le deux tons	Két hang előállítása
 Arrêter le deux tons	Két hang leállítása
-Démarrez la réception (Start) avant le test.	Indítsa el a vételt (Start) a teszt előtt.
+Démarrez la réception (Start) avant le test.	A teszt előtt indítsa el a vételt (Indítás).
 Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Válassza ki az adóvevő bemenetére kötött hangkimenetet (USB, vonal vagy mikrofon).
 Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Hibás hangok: 1. hang legalább 50 Hz, 2. hang legalább 200 Hz-cel magasabb, legfeljebb 5000 Hz.
 PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: a HamRadioLinknek csatlakoztatva kell lennie, bekapcsolt „Adóvevő vezérlése” mellett. Különben válassza a VOX-ot.
@@ -572,9 +571,9 @@ PTT demandé, attente de l'émission du poste…	PTT kérve, várakozás az adó
 ● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● ADÁS két hang %.0f + %.0f Hz (%s), automatikus leállás %d s múlva
 PTT	PTT
 VOX	VOX
-Mesure du signal reçu, clé en bande de base.	A vett jel mérése, kulcs alapsávban.
+Mesure du signal reçu, clé en bande de base.	A vett jel mérése, stick alapsávban.
 Pas d'émission.	Nincs adás.
-Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Kulcs alapsávban (KF-eltolás nélkül), a teszt végén visszaáll.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Stick alapsávban (KF-eltolás nélkül), a teszt végén visszaáll.
 Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Az előállított kéthangú jelhez USB vagy LSB mód szükséges (változtassa meg az adóvevő vagy a vétel módját).
 Sortie audio vers le poste : 	Hangkimenet az adóvevő felé:
 Bande latérale émise	Adott oldalsáv
@@ -600,7 +599,7 @@ Sortie audio vers le poste (micro distant)	Hangkimenet az adóvevő felé (távo
 (même sortie que le Test Émission de l'IMD3)	(ugyanaz a kimenet, mint az IMD3 adástesztnél)
 Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	A PC IP-címe(i), amelyet a másik eszközön meg kell adni:
 Serveur arrêté	Szerver leállítva
-Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Helyi hálózat: a másik PC-n válassza a „Távoli ColibrinanoLink” forrást (SDR-Device > Vételi forrás) ennek a PC-nek az IP-címével és ugyanazzal a jelszóval. Első indításkor a Windows engedélyt kér a ColibrinanoLink számára a tűzfalon: fogadja el a magánhálózatokra.
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Helyi hálózat: a másik PC-n válassza a „Távoli ColibrinanoLink” forrást (Vevő > Vételi forrás) ennek a PC-nek az IP-címével és ugyanazzal a jelszóval. Első indításkor a Windows engedélyt kér a ColibrinanoLink számára a tűzfalon: fogadja el a magánhálózatokra.
 Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	A távoli PTT a HamRadioLinken keresztül megy („Vezérlés” bekapcsolva); elenged, ha a kapcsolat 1 s-ig néma. A távoli mikrofon a fent kiválasztott hangkimeneten szól (az adóvevő USB hangbemenete).
 Un mot de passe est obligatoire pour activer le serveur.	A szerver bekapcsolásához jelszó szükséges.
 Serveur distant désactivé	Távoli szerver kikapcsolva
@@ -646,11 +645,11 @@ Choix Serveur distant / Client…	Távoli szerver / kliens választása…
 Choix Serveur distant / Client	Távoli szerver / kliens választása
 Client (ce PC affiche un ColibrinanoLink distant)	Kliens (ez a PC egy távoli ColibrinanoLinket jelenít meg)
 Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Kliens aktiválása: ez a PC egy másik PC (a szerver) ColibrinanoLinkjét jeleníti meg és vezérli
-Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	A kliens mikrofonja, hangsebessége és képkocka/s értéke: SDR-Device > Vételi forrás. A „Kliens aktiválása” kikapcsolása visszaállítja a korábban használt helyi vevőt.
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	A kliens mikrofonja, hangsebessége és képkocka/s értéke: Vevő > Vételi forrás. A „Kliens aktiválása” kikapcsolása visszaállítja a korábban használt helyi vevőt.
 Indiquez l'adresse du PC serveur pour activer le client.	A kliens bekapcsolásához adja meg a szerver PC címét.
 Client activé : affichage du ColibrinanoLink distant	Kliens bekapcsolva: a távoli ColibrinanoLink megjelenítése
 Client désactivé : retour au récepteur local	Kliens kikapcsolva: vissza a helyi vevőre
-Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Helyi hálózat: a másik PC-n jelölje be a „Kliens aktiválása” lehetőséget ugyanebben az ablakban (vagy SDR-Device > Vételi forrás > „Távoli ColibrinanoLink”) ennek a PC-nek az IP-címével és ugyanazzal a jelszóval. Első indításkor a Windows engedélyt kér a ColibrinanoLink számára a tűzfalon: fogadja el a magánhálózatokra.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Helyi hálózat: a másik PC-n jelölje be a „Kliens aktiválása” lehetőséget ugyanebben az ablakban (vagy Vevő > Vételi forrás > „Távoli ColibrinanoLink”) ennek a PC-nek az IP-címével és ugyanazzal a jelszóval. Első indításkor a Windows engedélyt kér a ColibrinanoLink számára a tűzfalon: fogadja el a magánhálózatokra.
 Rechercher les adresses IP du réseau local	Helyi hálózat IP-címeinek keresése
 port %d ouvert : serveur ColibrinanoLink probable	%d port nyitva: valószínűleg ColibrinanoLink szerver
 ce PC	ez a PC
@@ -673,7 +672,7 @@ Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC
 VMware (carte réseau virtuelle)	VMware (virtuális hálózati kártya)
 Hyper-V (carte réseau virtuelle)	Hyper-V (virtuális hálózati kártya)
 Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Kliens bekapcsolva: ez a PC a távoli ColibrinanoLinket jeleníti meg, a vevő itt nem változtatható. A helyi vevőre való visszatéréshez kapcsolja ki a „Kliens aktiválása” lehetőséget az Opciók > Távoli szerver / kliens választása menüben.
-Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	A „Kliens aktiválása” kikapcsolása visszaállítja a korábban használt helyi vevőt. Ugyanaz a beállítás, mint SDR-Device > Vételi forrás > „Távoli ColibrinanoLink”.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	A „Kliens aktiválása” kikapcsolása visszaállítja a korábban használt helyi vevőt. Ugyanaz a beállítás, mint Vevő > Vételi forrás > „Távoli ColibrinanoLink”.
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Távoli ColibrinanoLink (távoli képernyő): ennek a forrásnak a választása megnyitja az Opciók > Távoli szerver / kliens választása ablakot (szerver címe, jelszó, mikrofon, hang), ahol az egész kliens beállítható.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Helyi hálózat: a másik PC-n jelölje be a „Kliens aktiválása” lehetőséget ugyanebben az ablakban ennek a PC-nek az IP-címével és ugyanazzal a jelszóval. Első indításkor a Windows engedélyt kér a ColibrinanoLink számára a tűzfalon: fogadja el a magánhálózatokra.
 Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Automatikus felismerés (a modell a KiwiSDR állapotoldaláról)
@@ -683,7 +682,7 @@ KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1, 3 széles csat
 KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2, 3 széles csatornás mód (rx3: IQ 20,25 kHz)
 pas de réponse de 	nincs válasz innen: 
 adresse introuvable : 	a cím nem található: 
-adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	a KiwiSDR címe nincs megadva (SDR-Device > Vételi forrás)
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	a KiwiSDR címe nincs megadva (Vevő > Vételi forrás)
 KiwiSDR hors service (page d'état : offline)	a KiwiSDR nem üzemel (állapotoldal: offline)
 KiwiSDR complet (	a KiwiSDR megtelt (
 réessayer plus tard ou choisir un autre KiwiSDR	próbálja később, vagy válasszon másik KiwiSDR-t
@@ -725,7 +724,7 @@ Vitesses de l'AGC	AGC sebességek
 Choix vitesse en fonction du mode	Sebesség üzemmódonként
 Lissage du seuil de l'AGC Auto	Az AGC Auto küszöb simítása
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	A Windows nem látja az RX888-at. A PC indulásakor az USB-kapcsolata néha nem sikerül (a kábel kihúzása és visszadugása helyreállítja).\n\nA ColibrinanoLink helyette újraindíthatja az USB-felismerést. A Windows rendszergazdai engedélyt kér.\n\nÚjraindítja most az USB-felismerést?\n\nA hiba elkerülése: kapcsolja ki a Windows „gyors indítás” funkcióját (Energiagazdálkodási lehetőségek), vagy dugja az RX888-at másik USB 3 portba.
-La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	Az RX888 továbbra sem látható: USB-chipje lefagyva marad, amíg a tápellátását meg nem szakítják. Húzza ki és dugja vissza az USB-kábelt, majd kattintson a Start gombra.\n\nA hiba elkerülésére választható:\n• a Windows „gyors rendszerindítás” kikapcsolása (Vezérlőpult > Energiagazdálkodási lehetőségek > A főkapcsolók funkciójának megadása);\n• az ErP bekapcsolása a BIOS-ban (kikapcsolt gépnél az USB áramtalanul marad);\n• az RX888 csatlakoztatása kapcsolós, tápos USB 3.0 hubra.\n\nEgyszeri teljes leállításhoz: állítsa le a gépet a Shift billentyűt lenyomva tartva.
+La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	Az RX888 továbbra sem látható: USB-chipje lefagyva marad, amíg a tápellátását meg nem szakítják. Húzza ki és dugja vissza az USB-kábelt, majd kattintson az Indítás gombra.\n\nA hiba elkerülésére választható:\n• a Windows „gyors rendszerindítás” kikapcsolása (Vezérlőpult > Energiagazdálkodási lehetőségek > A főkapcsolók funkciójának megadása);\n• az ErP bekapcsolása a BIOS-ban (kikapcsolt gépnél az USB áramtalanul marad);\n• az RX888 csatlakoztatása kapcsolós, tápos USB 3.0 hubra.\n\nEgyszeri teljes leállításhoz: állítsa le a gépet a Shift billentyűt lenyomva tartva.
 Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automatikus hangerő: a hallgatási szint állandó marad (jobb klikk: célszint és reakció)
 Volume manuel	Kézi hangerő
 Volume utilisé	Használt hangerő
@@ -790,7 +789,7 @@ Boutons MOX/TX/PTT	MOX/TX/PTT gombok
 Boutons MOX/VOX/TX/PTT	MOX/VOX/TX/PTT gombok
 Hamlib : adresse de rigctld	Hamlib: rigctld címe
 Hamlib : port de rigctld	Hamlib: rigctld portja
-Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: rigctld indítása saját magam (rádió, COM port és sebesség fent)
+Hamlib : lancer rigctld moi-même (poste, port COM et vitesse ci-dessus)	Hamlib: rigctld indítása a programból (rádió, COM port és sebesség fent)
 Hamlib : rigctld.exe (vide = auto)	Hamlib: rigctld.exe (üres = automatikus)
 Connexion	Kapcsolat
 État : 	Állapot: 
@@ -837,8 +836,8 @@ Boutons de gauche : fond	Bal oldali gombok: háttér
 Boutons de gauche : bord	Bal oldali gombok: keret
 Boutons de gauche : texte	Bal oldali gombok: szöveg
 Boutons de gauche : survol	Bal oldali gombok: rámutatás
-Start / SDR-Device actif : fond	Aktív Start / SDR-Device: háttér
-Start / SDR-Device actif : bord	Aktív Start / SDR-Device: keret
+Start / SDR-Device actif : fond	Aktív Indítás / Vevő: háttér
+Start / SDR-Device actif : bord	Aktív Indítás / Vevő: keret
 Boutons de mode : fond	Módgombok: háttér
 Boutons de mode actifs : fond	Aktív módgombok: háttér
 Boutons de mode : texte	Módgombok: szöveg
@@ -866,3 +865,164 @@ Poste ne répond pas : 	A rádió nem válaszol:
 Poste (%s) : %lld Hz %s	Adóvevő (%s): %lld Hz %s
 Poste (%s) : %s	Adóvevő (%s): %s
  (PTT distant, micro %.0f ko)	 (távoli PTT, mikrofon %.0f kB)
+SDR-Device	Vevő
+Soundcard	Hangkártya
+Start	Indítás
+Stop	Leállítás
+FreqMgr	Sávok
+USER	Egyéni
+Avg	Átlag
+Zoom	Nagyítás
+L'entrée audio « %s » n'a pas répondu en 15 secondes (périphérique ou câble audio virtuel bloqué). L'essai est abandonné.	A(z) „%s” hangbemenet 15 másodpercen belül nem válaszolt (az eszköz vagy a virtuális hangkábel blokkolva). A teszt megszakítva.
+Liste vide : « Mémoriser » ou l'enregistrement automatique l'alimentent.	Üres lista: a „Mentés” vagy az automatikus mentés tölti fel.
+Fin	Vég
+Pas	Lépés
+Clé / récepteur absent ou arrêté (pas de réception) : la télécommande du poste reste active	Az USB stick / vevő hiányzik vagy le van állítva (nincs vétel): az adóvevő távvezérlése aktív marad
+, débit IQ mesuré : %.0f Hz	, mért IQ sebesség: %.0f Hz
+SANS RÉCEPTION	NINCS VÉTEL
+Clé / récepteur absent ou arrêté (la télécommande du poste reste active)	Az USB stick / vevő hiányzik vagy le van állítva (az adóvevő távvezérlése aktív marad)
+Durée %02d:%02d:%02d   Taille %.2f Mo   Libre %.2f Go	Időtartam %02d:%02d:%02d   Méret %.2f MB   Szabad %.2f GB
+écart %+.1f Hz → %+.1f Hz (%d porteuses) ; %s = %.1f.	eltérés %+.1f Hz → %+.1f Hz (%d vivő); %s = %.1f.
+\n\nLe réglage s'est arrêté avant la bande %s.\nReprendre à cette bande ?	\n\nA beállítás a következő sáv előtt állt le: %s.\nFolytatja ennél a sávnál?
+Le réglage précédent s'est arrêté avant la bande %s.\n\nOui = reprendre à cette bande\nNon = recommencer depuis 160 m\nAnnuler = ne rien faire	Az előző beállítás a következő sáv előtt állt le: %s.\n\nIgen = folytatás ennél a sávnál\nNem = újrakezdés a 160 m-es sávtól\nMégse = nem történik semmi
+Bande %s : accordez d'abord l'émetteur-récepteur (boîte de couplage, antenne) sur cette bande.\n\nCliquez sur OK seulement quand l'accord est terminé ; le bruit sera alors mesuré (6 s). Le programme n'émet jamais.	%s sáv: először hangolja be az adóvevőt (antennahangoló, antenna) ezen a sávon.\n\nCsak akkor kattintson az OK gombra, ha a hangolás befejeződött; ezután történik a zajmérés (6 s). A program soha nem kapcsol adásra.
+Bande %s : le poste est placé sur %.3f MHz.\n\nAccordez maintenant l'émetteur-récepteur sur cette bande (boîte de couplage, antenne) AVANT de cliquer sur Oui. C'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande (une fois l'accord terminé)\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	%s sáv: az adóvevő erre a frekvenciára van állítva: %.3f MHz.\n\nMost hangolja be az adóvevőt ezen a sávon (antennahangoló, antenna), MIELŐTT az Igen gombra kattint. Ezt Önnek kell elvégeznie, a program soha nem kapcsol adásra.\n\nIgen = e sáv zajának mérése (a hangolás befejezése után)\nNem = e sáv kihagyása\nMégse = leállítás és az adóvevő visszaállítása
+Gain de la bande %s réglé à %+.1f dB.	%s sáv erősítése beállítva: %+.1f dB.
+Mise à jour de ColibrinanoLink	ColibrinanoLink frissítés
+Téléchargement de la version %s…	%s verzió letöltése…
+Installation puis relance du logiciel…	Telepítés, majd a program újraindítása…
+La mise à jour n'a pas pu être téléchargée ou installée. Le logiciel reste inchangé.	A frissítést nem sikerült letölteni vagy telepíteni. A program változatlan marad.
+Arrêtez l'émission et l'enregistrement avant de mettre à jour.	Frissítés előtt állítsa le az adást és a felvételt.
+Impossible de joindre GitHub (connexion Internet ?).	A GitHub nem érhető el (van internetkapcsolat?).
+Le logiciel est à jour (version %s).	A program naprakész (verzió: %s).
+La version %s est disponible (vous avez la %s).\n\nInstaller maintenant ? Le logiciel va se relancer ; vos réglages sont conservés.	Új verzió érhető el: %s (a jelenlegi: %s).\n\nTelepíti most? A program újraindul; a beállítások megmaradnak.
+Rouge	Vörös
+Vert	Zöld
+Bleu	Kék
+Couleur RVB (0 à 255) :	RGB szín (0–255):
+Par défaut	Alapérték
+Nouvelle	Új
+Actuelle	Aktuális
+Étalonnage du S-mètre (par rapport au poste)	S-mérő kalibrálása (az adóvevőhöz képest)
+Signal stable : lisez le S-mètre du poste, entrez la valeur, cliquez Étalonner.	Stabil jel: olvassa le az adóvevő S-mérőjét, írja be az értéket, majd kattintson a Kalibrálás gombra.
+S-mètre du poste : S (0 à 9)	Az adóvevő S-mérője: S (0–9)
+… plus dB au-dessus de S9	… plusz dB S9 felett
+Étalonner maintenant (mesure du signal reçu)	Kalibrálás most (a vett jel mérése)
+Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.	Indítsa el a vételt (Indítás) egy stabil jellel, amelyet az adóvevő S-mérőjén leolvas.
+Étalonnage du S-mètre	S-mérő kalibrálása
+Offset calculé : %+.1f dB. Il sera appliqué en permanence en validant la fenêtre.	Számított eltolás: %+.1f dB. Véglegesen érvénybe lép, amikor az ablakot az OK gombbal jóváhagyja.
+Offset du S-mètre appliqué : %+.1f dB	Alkalmazott S-mérő-eltolás: %+.1f dB
+Remettre l'offset à 0	Eltolás visszaállítása 0-ra
+AGC, squelch, notch	AGC, squelch és notch
+Le test se fait en USB : passez le poste en USB (et la réception en USB si le poste n'est pas piloté).	A teszt USB módban történik: állítsa az adóvevőt USB módba (és a vételt is, ha az adóvevő nincs vezérelve).
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le test se fait en USB : le poste doit être en USB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Adásteszt: a ColibrinanoLink kéthangú jelet állít elő, amelyet az adóvevőre küld (PTT vagy VOX), és a stickkel méri az adó IMD3 értékét. Műterhelés és csökkentett teljesítmény ajánlott. A teszt USB módban történik: az adóvevőnek USB módban kell lennie. Mérés közben ne változtassa meg a frekvenciát és az FFT méretét.
+ATT / Preamp	ATT / előerősítő
+Négatif = atténuateur (pas de 0,5 dB) ; +6 dB = préampli.	Negatív = csillapító (0,5 dB-es lépésekben); +6 dB = előerősítő.
+Désactivé	Kikapcsolva
+PTT indisponible : Sync coupé (activer Sync pour émettre)	A PTT nem érhető el: a Sync ki van kapcsolva (adáshoz kapcsolja be a Sync gombot)
+Largeur personnalisée retrouvée	Egyéni szélesség visszaállítva
+CAG automatique : seuil = fond de bruit + rapport S/N	Automatikus AGC: küszöb = alapzaj + S/N arány
+CAG manuel (curseur AGC Thresh.)	Kézi AGC („AGC küszöb” csúszka)
+Gain RF SDRplay automatique : il baisse d'un cran en cas de surcharge	Automatikus SDRplay RF erősítés: túlvezérléskor egy fokozattal csökken
+Gain RF SDRplay manuel (curseur ou molette, un cran du LNA)	Kézi SDRplay RF erősítés (csúszka vagy görgő, LNA fokozatonként)
+ATT automatique : l'atténuation suit le niveau du convertisseur	Automatikus ATT: a csillapítás követi az átalakító szintjét
+ATT manuel (curseur ou molette, pas de 0,5 dB)	Kézi ATT (csúszka vagy görgő, 0,5 dB-es lépésekben)
+Essai VHF/UHF de la RX888 : le rapport a été enregistré automatiquement.\n\nOui = ouvrir un mail déjà adressé (il suffit de joindre le fichier, déjà sélectionné dans l'explorateur, puis d'envoyer)\nNon = rien d'autre	RX888 VHF/UHF teszt: a jelentés automatikusan elmentve.\n\nIgen = egy előre megcímzett e-mail megnyitása (csak csatolja a Fájlkezelőben már kijelölt fájlt, majd küldje el)\nNem = nincs más teendő
+Zoom : clic droit + glisser, ou molette + Maj, pour pouvoir déplacer le spectre	Nagyítás: húzás jobb gombbal vagy görgő + Shift, hogy a spektrum mozgatható legyen
+Hauteur du son CW (tonalité)	CW hangmagasság (hangfrekvencia)
+Hauteur du son CW : %.0f Hz	CW hangmagasság: %.0f Hz
+micro indisponible (0x%08X)	a mikrofon nem érhető el (0x%08X)
+Port %d indisponible (déjà utilisé ?)	A port nem érhető el: %d (már használatban van?)
+En attente d'un client sur le port %d	Várakozás kliensre, port: %d
+Client connecté : %s	Kliens csatlakozva: %s
+PTT distant : émission	Távoli PTT: adás
+%s:%.0f : connexion…	%s:%.0f: csatlakozás…
+%s:%.0f : serveur injoignable (nouvel essai dans 3 s)	%s:%.0f: a szerver nem érhető el (új próbálkozás 3 s múlva)
+%s : pas de réponse du serveur ColibrinanoLink	%s: a ColibrinanoLink szerver nem válaszol
+Connecté à %s (chiffré)	Csatlakozva: %s (titkosított)
+%s : liaison perdue, reconnexion…	%s: a kapcsolat megszakadt, újracsatlakozás…
+connexion au serveur %s	csatlakozás a szerverhez: %s
+connecté à %s  (%.0f kbit/s)	csatlakozva: %s  (%.0f kbit/s)
+ (port %.0f)	 (port: %.0f)
+   —   %.0f ko envoyés, micro reçu %.0f ko	   —   %.0f kB elküldve, mikrofon fogadva: %.0f kB
+fonction FTDI manquante : %s	hiányzó FTDI függvény: %s
+mot de passe refusé par le KiwiSDR	a KiwiSDR elutasította a jelszót
+Pas de serveur TCI sur %s	Nincs TCI szerver ezen a címen: %s
+Pas de serveur TCI sur %s (poignee de main refusee)	Nincs TCI szerver ezen a címen: %s (kézfogás elutasítva)
+Pas de serveur HRD sur %s (activez le serveur IP dans HRD Rig Control).	Nincs HRD szerver ezen a címen: %s (kapcsolja be az IP-kiszolgálót a HRD Rig Controlban).
+Connexion HRD fermee	HRD kapcsolat lezárva
+Connexion HRD fermee ou sans reponse	HRD kapcsolat lezárva vagy nem válaszol
+Reponse HRD invalide	Érvénytelen HRD válasz
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld").	Nincs rigctld ezen a címen: %s (indítsa el a rigctld programot, vagy jelölje be: „Hamlib: rigctld indítása…”).
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld"). rigctld : %s	Nincs rigctld ezen a címen: %s (indítsa el a rigctld programot, vagy jelölje be: „Hamlib: rigctld indítása…”). rigctld: %s
+Connexion rigctld fermee ou sans reponse	rigctld kapcsolat lezárva vagy nem válaszol
+Connexion rigctld fermee	rigctld kapcsolat lezárva
+Impossible de lancer rigctld (tube)	A rigctld nem indítható (adatcsatorna)
+Impossible de lancer rigctld (erreur %s)	A rigctld nem indítható (hiba: %s)
+Impossible de lancer rigctld : %s	A rigctld nem indítható: %s
+OmniRig n'est pas installe (OmniRig.OmniRigX introuvable).	Az OmniRig nincs telepítve (OmniRig.OmniRigX nem található).
+Impossible de lancer OmniRig (verifiez qu'il est bien installe).	Az OmniRig nem indítható (ellenőrizze, hogy megfelelően telepítve van-e).
+OmniRig : acces au poste Rig%s impossible.	OmniRig: a Rig%s adóvevő nem érhető el.
+Port série impossible à ouvrir	A soros port nem nyitható meg
+Modèle Yaesu inconnu : %s	Ismeretlen Yaesu modell: %s
+Choisissez un modèle de poste	Válassza ki az adóvevő modelljét
+Adresse CI-V invalide (ex. 70 pour l'IC-7000)	Érvénytelen CI-V cím (pl. 70 az IC-7000-hez)
+rigctld.exe (Hamlib) introuvable : indiquez son emplacement ou installez Hamlib	A rigctld.exe (Hamlib) nem található: adja meg a helyét, vagy telepítse a Hamlib csomagot
+Choisissez un modèle de poste (Marque / Modèle)	Válassza ki az adóvevő modelljét (Gyártó / Modell)
+Interface non prise en charge	Nem támogatott interfész
+Port COM occupe par un autre programme	A COM portot másik program használja
+Port COM introuvable	A COM port nem található
+Ouverture du port COM impossible (erreur %s)	A COM port nem nyitható meg (hiba: %s)
+Reglage du port COM impossible (vitesse ?)	A COM port nem állítható be (sebesség?)
+cadence inconnue	ismeretlen mintavételi frekvencia
+RTL-SDR : fil de lecture impossible	RTL-SDR: az olvasószál nem hozható létre
+signature CY absente	hiányzik a CY aláírás
+type d'image inattendu	nem várt firmwarefájl-típus
+image tronquee	csonka firmwarefájl
+section trop longue	túl hosszú szakasz
+somme de controle absente	hiányzik az ellenőrző összeg
+somme de controle fausse	hibás ellenőrző összeg
+dossier de destination inconnu	ismeretlen célmappa
+telechargement impossible (pas de connexion ?)	a letöltés nem sikerült (nincs kapcsolat?)
+fichier recu invalide : %s	érvénytelen letöltött fájl: %s
+le fichier du depot n'est plus celui qui a ete verifie (empreinte differente) : copiez SDDC_FX3.img a la main	a tárolóban lévő fájl már nem egyezik az ellenőrzöttel (eltérő ujjlenyomat): másolja be kézzel az SDDC_FX3.img fájlt
+ecriture impossible dans le dossier de donnees	az adatmappa nem írható
+ecriture incomplete	hiányos írás
+firmware invalide (%s)	érvénytelen firmware (%s)
+ecriture en memoire de la carte refusee (adresse %s, erreur %s)	a kártya memóriájának írása elutasítva (cím: %s, hiba: %s)
+verification du firmware charge : difference	a betöltött firmware ellenőrzése: eltérés
+%s ; 2e essai : %s	%s; 2. próbálkozás: %s
+RX888 : ouverture impossible (erreur %s) ; un autre logiciel utilise-t-il la carte ?	RX888: nem nyitható meg (hiba: %s); másik program használja a kártyát?
+RX888 : firmware sans reponse, carte remise a zero	RX888: a firmware nem válaszol, a kártya alaphelyzetbe állítva
+RX888 : fil de lecture impossible	RX888: az olvasószál nem hozható létre
+code inconnu (%s)	ismeretlen kód (%s)
+sdrplay_api.dll introuvable : installez l'API SDRplay (sdrplay.com, "Hardware API") puis relancez	az sdrplay_api.dll nem található: telepítse az SDRplay API-t (sdrplay.com, „Hardware API”), majd indítsa újra
+sdrplay_api.dll incomplete (fonctions manquantes)	az sdrplay_api.dll hiányos (hiányzó függvények)
+sdrplay_api_Open : faute interne de l'API	sdrplay_api_Open: az API belső hibája
+sdrplay_api_Open : %s (service SDRplay absent ou arrete : service sdrplay_api)	sdrplay_api_Open: %s (az SDRplay szolgáltatás hiányzik vagy le van állítva: sdrplay_api szolgáltatás)
+version de l'API SDRplay non prise en charge : %s (3.14 ou 3.15 requise)	nem támogatott SDRplay API verzió: %s (3.14 vagy 3.15 szükséges)
+faute interne	belső hiba
+parametres absents	hiányoznak a paraméterek
+aucun SDRplay libre (utilise par un autre logiciel ?)	nincs szabad SDRplay (másik program használja?)
+aucun SDRplay detecte (branche ? pilote installe ?)	nem észlelhető SDRplay (csatlakoztatva van? telepítve van az illesztőprogram?)
+SDRplay non ouvert	az SDRplay nincs megnyitva
+debit invalide	érvénytelen mintavételi frekvencia
+sdrplay_api_Init : faute interne de l'API	sdrplay_api_Init: az API belső hibája
+sdrplay_api_Init (fs %s Hz, decimation %s, bande %s kHz) : %s	sdrplay_api_Init (fs %s Hz, decimálás %s, sáv %s kHz): %s
+Serveur : sortie audio vers le poste impossible à ouvrir (%s)	Szerver: az adóvevő felé menő hangkimenet nem nyitható meg (%s)
+Distant : liaison perdue, PTT relâché	Távoli: a kapcsolat megszakadt, PTT elengedve
+PTT refusé : Sync coupé sur le serveur	PTT elutasítva: a Sync ki van kapcsolva a szerveren
+Distant : plus rien du client depuis 1 s, PTT relâché par sécurité	Távoli: 1 s óta nem jön semmi a klienstől, a PTT biztonsági okból elengedve
+PTT distant : émission terminée (délai de sécurité ou poste)	Távoli PTT: az adás véget ért (biztonsági időkorlát vagy adóvevő)
+Sync coupé : PTT relâché	Sync kikapcsolva: PTT elengedve
+device not found%s	az eszköz nem található%s
+enumerator%s	a hangeszközök listája nem érhető el%s
+activate refused%s	aktiválás elutasítva%s
+mix format%s	a hangformátum nem olvasható%s
+initialize refused%s	inicializálás elutasítva%s
+capture service%s	a hangrögzítési szolgáltatás nem érhető el%s
+start refused%s	indítás elutasítva%s
+not enough samples captured	nem érkezett elég minta
+sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
+sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
+sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s

@@ -7,7 +7,8 @@
 
 // ---- langues : traduction par recherche du texte francais (voir lang\xx.txt). Sans traduction ou en francais, le texte est rendu tel quel.
 std::wstring trw(const std::wstring& s);
-bool langLoad(const std::wstring& dir, const std::wstring& code);   // "fr" ou fichier absent : aucune traduction
+std::wstring trMsg(const std::wstring& s, int depth = 0);   // 1.68 : message avec une partie variable (erreurs) : cles a trous « %s »
+bool langLoad(const std::wstring& dir, const std::wstring& code);   // fichier absent : aucune traduction ; "fr" : lang\fr.txt (1.68)
 static inline HWND CreateWindowExTr(DWORD ex, LPCWSTR cls, LPCWSTR name, DWORD st, int x, int y, int w, int h, HWND p, HMENU m, HINSTANCE i, LPVOID lp) {
     if (name && name[0] && cls && !IS_INTRESOURCE(cls) && _wcsicmp(cls, L"EDIT") && _wcsicmp(cls, L"LISTBOX") && _wcsicmp(cls, L"COMBOBOX") && _wcsicmp(cls, L"SysListView32") && _wcsicmp(cls, L"SysTabControl32")) {
         std::wstring t = trw(name); return CreateWindowExW(ex, cls, t.c_str(), st, x, y, w, h, p, m, i, lp); }

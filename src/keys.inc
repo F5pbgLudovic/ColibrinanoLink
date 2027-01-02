@@ -28,6 +28,7 @@ static void notchWidthDlg() {
     SendMessageW(g_nwTxt, WM_SETFONT, (WPARAM)f, TRUE); SendMessageW(ok, WM_SETFONT, (WPARAM)f, TRUE);
     SendMessageW(g_nwSld, TBM_SETRANGE, TRUE, MAKELONG(10, 1000)); SendMessageW(g_nwSld, TBM_SETTICFREQ, 100, 0); SendMessageW(g_nwSld, TBM_SETPAGESIZE, 0, 50); SendMessageW(g_nwSld, TBM_SETLINESIZE, 0, 10);
     SendMessageW(g_nwSld, TBM_SETPOS, TRUE, (LPARAM)clampf(g_rx.notchBw.load(), 10, 1000)); nwUpdate(); SetFocus(g_nwSld);
+    if (!g_formAuditDir.empty()) { auditWindow(d, L"LargeurNotch"); DestroyWindow(d); return; }   // controle des textes
     g_nwOpen = true; MSG ms;
     while (g_nwOpen && GetMessageW(&ms, nullptr, 0, 0) > 0) { if (!IsDialogMessageW(d, &ms)) { TranslateMessage(&ms); DispatchMessageW(&ms); } }
     saveSettings();

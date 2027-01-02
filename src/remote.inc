@@ -337,7 +337,7 @@ static bool remPortFree(int port) {   // vrai si aucun autre programme n'occupe 
 static DWORD WINAPI srvProc(LPVOID) {
     remWsa(); SOCKET ls = INVALID_SOCKET; int lport = 0;
     while (g_remRun) {
-        if (!g_srvOn) { if (ls != INVALID_SOCKET) { closesocket(ls); ls = INVALID_SOCKET; } g_srvListenPort = 0; remSetTxt(g_srvInfo, L"Serveur arrêté"); Sleep(200); continue; }
+        if (!g_srvOn) { if (ls != INVALID_SOCKET) { closesocket(ls); ls = INVALID_SOCKET; } g_srvListenPort = 0; remSetTxt(g_srvInfo, trw(L"Serveur arrêté")); Sleep(200); continue; }
         if (ls == INVALID_SOCKET || lport != (int)g_srvPort) {
             if (ls != INVALID_SOCKET) closesocket(ls); lport = (int)g_srvPort; ls = socket(AF_INET6, SOCK_STREAM, IPPROTO_TCP); DWORD v6only = 0; setsockopt(ls, IPPROTO_IPV6, IPV6_V6ONLY, (char*)&v6only, sizeof v6only);   // IPv4 et IPv6
             sockaddr_in6 a = {}; a.sin6_family = AF_INET6; a.sin6_port = htons((u_short)lport); a.sin6_addr = in6addr_any; { wchar_t lo_[4] = {}; if (GetEnvironmentVariableW(L"COLIBRI_SRVLOCAL", lo_, 4)) { a.sin6_addr = in6addr_loopback; if (lo_[0] == L'4') { memset(&a.sin6_addr, 0, 16); a.sin6_addr.s6_addr[10] = 0xff; a.sin6_addr.s6_addr[11] = 0xff; a.sin6_addr.s6_addr[12] = 127; a.sin6_addr.s6_addr[15] = 1; } } }   // =4 : 127.0.0.1 (adb reverse)   // essais : ecoute locale seulement (pas de pare-feu)
@@ -347,7 +347,7 @@ static DWORD WINAPI srvProc(LPVOID) {
         fd_set rf; FD_ZERO(&rf); FD_SET(ls, &rf); timeval tv = { 0, 200000 }; if (select(0, &rf, nullptr, nullptr, &tv) <= 0) continue;
         sockaddr_storage ss = {}; int sl = sizeof ss; SOCKET cs = accept(ls, (sockaddr*)&ss, &sl); if (cs == INVALID_SOCKET) continue;
         wchar_t host[96] = {}; DWORD hl = 96; WSAAddressToStringW((sockaddr*)&ss, sl, nullptr, host, &hl); std::wstring peer = host; if (peer.rfind(L"[", 0) == 0) { size_t e = peer.find(L']'); peer = peer.substr(1, e == std::wstring::npos ? std::wstring::npos : e - 1); } else { size_t e = peer.rfind(L':'); if (e != std::wstring::npos) peer = peer.substr(0, e); } if (peer.rfind(L"::ffff:", 0) == 0) peer = peer.substr(7);
-        remSetTxt(g_srvInfo, L"Client connecté : " + peer); srvSession(cs, peer, ls);
+        remSetTxt(g_srvInfo, W(L"Client connecté : %s", peer.c_str())); srvSession(cs, peer, ls);
     }
     if (ls != INVALID_SOCKET) closesocket(ls); return 0;
 }
@@ -436,7 +436,7 @@ static void cliSend(const std::string& cmd) { std::lock_guard<std::mutex> l(g_cl
 static void cliProc() {
     remWsa(); int fails = 0;
     while (g_cliRun) {
-        remSetTxt(g_cliInfo, widen(g_cliHost) + W(L":%.0f : connexion…", g_cliPort));
+        remSetTxt(g_cliInfo, W(L"%s:%.0f : connexion…", widen(g_cliHost).c_str(), g_cliPort));
         addrinfoW hints = {}, *res = nullptr; hints.ai_family = AF_UNSPEC; hints.ai_socktype = SOCK_STREAM; hints.ai_protocol = IPPROTO_TCP;
         SOCKET s = INVALID_SOCKET;
         if (GetAddrInfoW(widen(g_cliHost).c_str(), W(L"%.0f", g_cliPort).c_str(), &hints, &res) == 0) {
@@ -444,14 +444,14 @@ static void cliProc() {
                 fd_set wf, ef; FD_ZERO(&wf); FD_ZERO(&ef); FD_SET(t, &wf); FD_SET(t, &ef); timeval tv = { 3, 0 }; if (select(0, nullptr, &wf, &ef, &tv) > 0 && FD_ISSET(t, &wf)) s = t; else closesocket(t); }
             FreeAddrInfoW(res);
         }
-        if (s == INVALID_SOCKET) { fails++; remSetTxt(g_cliInfo, widen(g_cliHost) + W(L":%.0f : serveur injoignable (nouvel essai dans 3 s)", g_cliPort)); for (int i = 0; i < 30 && g_cliRun; i++) Sleep(100); continue; }
+        if (s == INVALID_SOCKET) { fails++; remSetTxt(g_cliInfo, W(L"%s:%.0f : serveur injoignable (nouvel essai dans 3 s)", widen(g_cliHost).c_str(), g_cliPort)); for (int i = 0; i < 30 && g_cliRun; i++) Sleep(100); continue; }
         RemConn c; c.s = s; remNonBlock(s); bool ok = false, refused = false; char t; std::string d; bool bad; DWORD t0 = GetTickCount(); std::string nonceS, nonceC;
         while (g_cliRun && GetTickCount() - t0 < 6000) { if (!c.pump(20)) break; if (c.next(t, d, bad)) {
                 if (t == 'H') { std::string nonce; size_t a = d.find(' '), b = a == std::string::npos ? a : d.find(' ', a + 1); if (b != std::string::npos) { size_t e = d.find(' ', b + 1); nonce = d.substr(b + 1, e == std::string::npos ? std::string::npos : e - b - 1); } nonceS = nonce; nonceC = remNonce(); c.push('U', remSha256Hex(nonce + g_cliPass) + " " + nonceC); }
-                else if (t == 'O') { ok = !nonceC.empty() && c.aead.init(g_cliPass, nonceS, nonceC, false); if (!ok) remSetTxt(g_cliInfo, L"Serveur ColibrinanoLink trop ancien ou chiffrement indisponible"), refused = true; break; } else if (t == 'E') { refused = true; remSetTxt(g_cliInfo, trw(L"Serveur : ") + trw(widen(d))); break; } } if (bad) break; }
-        if (!ok) { c.close(); if (!refused) remSetTxt(g_cliInfo, widen(g_cliHost) + L" : pas de réponse du serveur ColibrinanoLink"); for (int i = 0; i < (refused ? 100 : 30) && g_cliRun; i++) Sleep(100); continue; }
+                else if (t == 'O') { ok = !nonceC.empty() && c.aead.init(g_cliPass, nonceS, nonceC, false); if (!ok) remSetTxt(g_cliInfo, trw(L"Serveur ColibrinanoLink trop ancien ou chiffrement indisponible")), refused = true; break; } else if (t == 'E') { refused = true; remSetTxt(g_cliInfo, trw(L"Serveur : ") + trMsg(widen(d))); break; } } if (bad) break; }
+        if (!ok) { c.close(); if (!refused) remSetTxt(g_cliInfo, W(L"%s : pas de réponse du serveur ColibrinanoLink", widen(g_cliHost).c_str())); for (int i = 0; i < (refused ? 100 : 30) && g_cliRun; i++) Sleep(100); continue; }
         fails = 0; { std::lock_guard<std::mutex> l(g_cliMu); g_cliConnP = &c; g_cliConn = true; } g_cliRs = RemRs(); g_rx.audio.clear();
-        g_cliReset = true; remSetTxt(g_cliInfo, L"Connecté à " + widen(g_cliHost) + L" (chiffré)"); g_cliOptDirty = true; RemAdpcm micAdp;
+        g_cliReset = true; remSetTxt(g_cliInfo, W(L"Connecté à %s (chiffré)", widen(g_cliHost).c_str())); g_cliOptDirty = true; RemAdpcm micAdp;
         DWORD tPing = GetTickCount(), tRate = GetTickCount(); uint64_t b0 = 0;
         while (g_cliRun) {
             if (!c.pump(4)) break;
@@ -460,8 +460,8 @@ static void cliProc() {
                 else if (t == 'S') { std::lock_guard<std::mutex> l(g_cliMu); g_cliState = d; g_cliStateNew = true; }
                 else if (t == 'L' && d.size() >= 14) { float sm, pk, pp; memcpy(&sm, d.data(), 4); memcpy(&pk, d.data() + 4, 4); memcpy(&pp, d.data() + 8, 4); g_rx.sMeterDb = sm; g_rx.peakDb = pk; g_rx.pepDb = pp;
                     int W_ = (unsigned char)d[12] | ((unsigned char)d[13] << 8); if ((int)d.size() >= 14 + W_) { std::vector<float> ln(W_); for (int x = 0; x < W_; x++) { int o = (unsigned char)d[14 + x]; ln[x] = o == 0 ? -200.f : (float)(o * 0.75 - 180.0); } std::lock_guard<std::mutex> l(g_cliMu); g_cliLine.swap(ln); g_cliLineNew = true; } }
-                else if (t == 'T') { std::lock_guard<std::mutex> l(g_cliMu); g_cliMsg = trw(widen(d)); }
-                else if (t == 'E') { std::lock_guard<std::mutex> l(g_cliMu); g_cliMsg = trw(L"Serveur : ") + trw(widen(d)); }
+                else if (t == 'T') { std::lock_guard<std::mutex> l(g_cliMu); g_cliMsg = trMsg(widen(d)); }
+                else if (t == 'E') { std::lock_guard<std::mutex> l(g_cliMu); g_cliMsg = trw(L"Serveur : ") + trMsg(widen(d)); }
             }
             if (bad) break;
             { std::vector<float> mb; { std::lock_guard<std::mutex> l(g_cliMicMu); mb.swap(g_cliMicBuf); } if (!mb.empty() && g_cliPtt) { int mr = g_cliMicDecRate / g_cliMicDec.D; if (g_cliAudio >= 1) { std::vector<short> s16(mb.size()); for (size_t i = 0; i < mb.size(); i++) s16[i] = (short)lrintf(std::max(-1.f, std::min(1.f, mb[i])) * 32767.f); c.push('J', remAdpcmEnc(micAdp, mr, s16)); } else { std::string k; remPut32(k, (uint32_t)mr); k += remPcm16(mb); c.push('K', k); } } }
@@ -470,7 +470,7 @@ static void cliProc() {
             if (now - tRate >= 2000) { uint64_t b = c.rxBytes.load(); g_cliKbps = (b - b0) * 8.0 / (now - tRate); b0 = b; tRate = now; }
         }
         { std::lock_guard<std::mutex> l(g_cliMu); g_cliConn = false; g_cliConnP = nullptr; } c.close();
-        remSetTxt(g_cliInfo, widen(g_cliHost) + L" : liaison perdue, reconnexion…"); { std::lock_guard<std::mutex> l(g_cliMu); g_cliLine.clear(); g_cliLineNew = true; }
+        remSetTxt(g_cliInfo, W(L"%s : liaison perdue, reconnexion…", widen(g_cliHost).c_str())); { std::lock_guard<std::mutex> l(g_cliMu); g_cliLine.clear(); g_cliLineNew = true; }
         for (int i = 0; i < 10 && g_cliRun; i++) Sleep(100);
     }
 }
@@ -481,15 +481,16 @@ static void cliMicOn(bool on) {
         { std::lock_guard<std::mutex> l(g_cliMicMu); g_cliMicBuf.clear(); } g_cliMic.start(); }
     else g_cliMic.stop();
 }
+static std::wstring cliPre() { return trw(L"Distant") + L" : "; }   // 1.68 : debut des etats du client distant, traduit
 static bool remClientStart() {
     std::string err; g_aud.devId = g_audioDev;
-    if (!g_aud.start(&g_rx.audio, err, g_audioExcl)) { g_status = trw(L"Erreur audio : ") + trw(widen(err)); return false; }
+    if (!g_aud.start(&g_rx.audio, err, g_audioExcl)) { g_status = trw(L"Erreur audio : ") + trMsg(widen(err)); return false; }
     g_rx.audioRate = g_aud.rate; g_rx.audio.clear(); int framesPer = (int)(g_aud.periodMs * g_aud.rate / 1000.0 + 0.5);
     g_aud.cushionPeriods = g_aud.exclusiveMode ? 1.0 : 1.5; g_rx.audioFillTarget = framesPer / 2 + 70; g_aud.keepFrames = framesPer + 120;
     g_aud.dropAbove = g_rx.audioFillTarget.load() + (int)(g_aud.rate * 0.40);   // la file du son distant garde ~50 ms de reserve contre la gigue du reseau
     if (!g_cliActive) { g_cliLocal = remGetAll(); g_cliActive = true; }
     g_cliRun = true; g_cliThr = std::thread(cliProc);
-    g_running = true; g_runStart = GetTickCount(); g_baseSet = true; g_status = L"Distant : connexion au serveur " + widen(g_cliHost);
+    g_running = true; g_runStart = GetTickCount(); g_baseSet = true; g_status = cliPre() + W(L"connexion au serveur %s", widen(g_cliHost).c_str());
     return true;
 }
 static void remClientStop() {
@@ -518,7 +519,7 @@ static void remLine(int W_) {
 static void cliTick() {
     DWORD now = GetTickCount(); auto& vs = remVars();
     { std::wstring m; { std::lock_guard<std::mutex> l(g_cliMu); m.swap(g_cliMsg); } if (!m.empty()) g_status = m; }
-    if (!g_cliConn) { static DWORD tI = 0; if (now - tI > 500) { tI = now; g_status = L"Distant : " + remGetTxt(g_cliInfo); } return; }
+    if (!g_cliConn) { static DWORD tI = 0; if (now - tI > 500) { tI = now; g_status = cliPre() + remGetTxt(g_cliInfo); } return; }
     if (g_cliReset.exchange(false)) { g_cliLast.clear(); g_cliHold.clear(); g_cliNotchKnown = false; }
     // 1) changements faits ici (boutons, reglettes, molette, clavier, fenetres) -> serveur
     { std::string nt = remNotchText(); if (g_cliNotchKnown && nt != g_cliNotchLast) { cliSend("notches " + nt); g_cliNotchLast = nt; g_cliHold["notches"] = now + 900; } }
@@ -538,7 +539,7 @@ static void cliTick() {
     }
     // 3) vue du spectre demandee au serveur
     { int W_ = R_spec.right - R_spec.left; double span = viewFs() / g_zoom; static std::string lastV; char b[128]; sprintf_s(b, "view %.3f %.3f %d %d", g_viewC, span, W_, g_peakHold ? 1 : 0); if (lastV != b || now % 2000 < 40) { lastV = b; cliSend(b); } }
-    { static DWORD tI = 0; if (now - tI > 1000) { tI = now; std::wstring m = L"Distant : connecté à " + widen(g_cliHost) + W(L"  (%.0f kbit/s)", g_cliKbps); if (g_cliMic.run && !g_cliMic.err.empty()) m += L"  —  " + g_cliMic.err; if (g_status.rfind(L"Distant : ", 0) == 0 || g_status.empty()) g_status = m; } }
+    { static DWORD tI = 0; if (now - tI > 1000) { tI = now; std::wstring m = cliPre() + W(L"connecté à %s  (%.0f kbit/s)", widen(g_cliHost).c_str(), g_cliKbps); if (g_cliMic.run && !g_cliMic.err.empty()) m += L"  —  " + g_cliMic.err; if (g_status.rfind(L"Distant : ", 0) == 0 || g_status.rfind(cliPre(), 0) == 0 || g_status.empty()) g_status = m; } }
 }
 static std::wstring remTitle() {
     if (g_source == 4) return L"  |  " + trw(L"Distant") + L" : " + (g_cliConn ? widen(g_cliHost) : trw(L"non connecté"));
@@ -708,9 +709,12 @@ static bool remScanLan(HWND parent, int port, std::string& outIp, bool kiwi) {  
     u.list = mk(CreateWindowExW(WS_EX_CLIENTEDGE, WC_LISTVIEWW, L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS, 12, 62, 836, 346, h, (HMENU)LAN_LIST, nullptr, nullptr));
     ListView_SetExtendedListViewStyle(u.list, LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES | LVS_EX_LABELTIP | LVS_EX_INFOTIP);
     { const wchar_t* cn[] = { L"Adresse IP", L"Nom", L"Détail" }; int cw[] = { 120, 200, 490 }; for (int i = 0; i < 3; i++) { std::wstring t = trw(cn[i]); LVCOLUMNW c = {}; c.mask = LVCF_TEXT | LVCF_WIDTH; c.pszText = (LPWSTR)t.c_str(); c.cx = cw[i]; ListView_InsertColumn(u.list, i, &c); } }
-    mk(CreateWindowW(L"STATIC", trw(kiwi ? L"Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC." : L"Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.").c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, 12, 414, 560, 66, h, nullptr, nullptr, nullptr));
+    mk(CreateWindowW(L"STATIC", trw(kiwi ? L"Cliquez sur un KiwiSDR pour placer son adresse. Aucun KiwiSDR trouvé : vérifier qu'il est allumé et relié par câble Ethernet à la même box (ou switch) que ce PC." : L"Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.").c_str(), WS_CHILD | WS_VISIBLE | SS_LEFT, 12, 414, 560, 100, h, nullptr, nullptr, nullptr));
     u.bStop = mk(CreateWindowW(L"BUTTON", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 584, 428, 170, 32, h, (HMENU)LAN_STOP, nullptr, nullptr));
     mk(CreateWindowW(L"BUTTON", trw(L"Fermer").c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 762, 428, 86, 32, h, (HMENU)LAN_CLOSE, nullptr, nullptr));
+    if (!g_formAuditDir.empty()) {   // controle des textes : fenetre photographiee avec les textes les plus longs, sans recherche sur le reseau
+        for (int i = 0; i < 2; i++) { SetWindowTextW(u.bStop, trw(i ? L"Relancer la recherche" : L"Arrêter la recherche").c_str()); SetWindowTextW(u.stat, (i ? W(trw(L"Recherche arrêtée : %d appareil(s) trouvé(s) sur %d adresses essayées.").c_str(), 12, 254) : W(trw(L"Recherche en cours : %d / %d adresses, %d appareil(s) trouvé(s)…").c_str(), 120, 254, 12)).c_str()); auditWindow(h, kiwi ? L"RechercheKiwi" : L"RechercheReseau"); }
+        DestroyWindow(h); DeleteObject(f); return false; }
     SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)&u); lanStart(&u, port);
     if (parent) EnableWindow(parent, FALSE); ShowWindow(h, SW_SHOW); UpdateWindow(h); SetTimer(h, 1, 150, nullptr); SendMessageW(h, WM_TIMER, 1, 0);
     MSG msg; bool quit = false; while (!u.done) { BOOL gr = GetMessageW(&msg, nullptr, 0, 0); if (gr <= 0) { quit = gr == 0; break; } if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); } }

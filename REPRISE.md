@@ -1,16 +1,13 @@
 # REPRISE — ColibrinanoLink
 
-**Pour reprendre : lire seulement jusqu'à « FIN DE LA REPRISE » (45 lignes). La suite est l'historique : `grep` par sujet, jamais en entier. Ne pas lire REPRENDRE.txt.**
+**Pour reprendre : lire seulement jusqu'à « FIN DE LA REPRISE » (38 lignes). La suite est l'historique : `grep` par sujet, jamais en entier. Ne pas lire REPRENDRE.txt.**
 
-## 1. État au 2026-12-31
-- **Publiée : 1.67** (tag v1.67). **Perso : v101.07** + zip tout-en-un 101.07 (APK PhoneColibrinanoLink 1.05). **Prochaine : 1.68 / v101.08.** Rien en cours ; dist à jour dans les deux arbres.
-- **Ce que la 1.67 a changé** :
-  - *Messages Windows invisibles et spectres figés en WFM* : une seule cause, venue de la 1.64. `paintPacer` redemandait une image pendant le dessin ; quand le dessin dépasse l'intervalle (47 ms), WM_PAINT ne s'arrête plus, WM_TIMER (`updateSpectrum`) n'est jamais servi, et Windows n'affiche un MessageBox que si la file de messages est vide. Correctif : image suivante demandée après la fin du dessin, avec un temps libre garanti (`g_paintPosted`, `g_busyEnd`, `g_idleMs`).
-  - *WFM* : voile de la bande passante écrit directement dans l'image (`blendFast`) ; dessin 67 % -> 21 % d'un coeur, image identique au pixel près.
-  - *Tous les messages* passent par `MessageBoxTr` (forms.h) : premier plan, portés par la fenêtre de réglages ouverte, fenêtre principale bloquée pendant la question.
-  - *Aide « ? » et aide IMD3* : `helpWindow` (forms.cpp), fenêtre à ascenseur non bloquante. L'ancien message faisait 1388 px de haut : fin du texte et bouton OK hors de l'écran.
-- **Retour attendu** : le testeur doit confirmer sur son PC (WFM + messages). Passage automatique 1.66 -> 1.67 essayé en vrai le 2026-12-31 : bon (16 s). S'il reste un défaut : lui demander le diagnostic exporté en WFM, sa cadence d'affichage et la taille de son écran ; ici, le reproduire avec `essai.ps1 -Coeur 3 -Charge` (PC deux fois plus lent, fenêtre agrandie, WFM : 1.66 publiée = spectres presque arrêtés, 1.67 = 21 images/s) ou `COLIBRI_SLOWPAINT=60`.
-- **Jamais vérifié en vrai** : gain auto sans à-coup sur une vraie ColibriNANO (1.64 ; effacement 1,2 s dans `Receiver::process`, à ajuster à l'oreille) ; « Poste (…) » du titre avec un vrai poste (1.66) ; bandes larges en mode FI (1.63).
+## 1. État au 2027-01-02
+- **Publiée : 1.68** (tag v1.68), perso v101.08 et zip tout-en-un 101.08 faits (62 fichiers, APK PhoneColibrinanoLink 1.05), installées dans dist. Rien en cours. **Prochaine : 1.69 / v101.09.**
+- **Ce que la 1.68 a changé** : traductions complétées dans les 22 langues, écran principal dans la langue choisie (détail en tête de l'historique). La clé d'un mot de l'écran principal reste le mot anglais du code ; `lang/fr.txt` les met en français ; « Français (termes HDSDR) » du menu Langue = code `fr0`, aucun fichier.
+- **Vu, pas corrigé (ancien, à proposer)** : sur un écran vertical, une fenêtre non agrandie a des commandes minuscules (WM_SIZE : échelle = la plus petite des deux proportions fenêtre / écran).
+- **Attendu** : avis de l'utilisateur sur l'écran principal en français ; idées « esthétiques » du testeur (demandées dans le mail du 2027-01-02), et la rubrique et la langue s'il reste un texte non traduit.
+- **Jamais vérifié en vrai** : fenêtre « Charge RX888 » avec une vraie RX888 (1.68) ; gain auto sans à-coup sur une vraie ColibriNANO (1.64 ; effacement 1,2 s dans `Receiver::process`, à ajuster à l'oreille) ; « Poste (…) » du titre avec un vrai poste (1.66) ; bandes larges en mode FI (1.63).
 
 ## 2. Règles
 - Répondre en français, court. **Publier ou pousser seulement sur demande.** Toute modification se fait dans **les deux arbres** : `J:\claude\colibrinano` (en ligne, MIT) et `_ Hors github` (perso, jamais publié).
@@ -21,12 +18,12 @@
 
 ## 3. Faire une version : `python "J:/claude/colibrinano/_ Hors github/outils/colibri.py" <commande>`
 1. Modifier les deux `src` avec le même script Python (compter les occurrences avant de remplacer).
-2. `doc fichier.json` : copier `outils/nouveautes-1.67.json`, changer numéros et textes FR/EN. Met à jour le numéro, l'aide « ? » FR/EN, les 3 LISEZMOI, le README et `release-notes.md`.
-3. `compiler` (les deux, ~50 s ; avertissement C4244 ancien, ignoré), puis essayer (section 4).
+2. `doc fichier.json` : copier `outils/nouveautes-1.68.json`, changer numéros et textes FR/EN. Met à jour le numéro, l'aide « ? » FR/EN, les 3 LISEZMOI, le README et `release-notes.md`.
+3. `compiler` (les deux, ~35 s ; avertissement C4244 ancien, ignoré), puis essayer (section 4).
 4. `installer` après chaque modification compilée : ferme dist s'il tourne, copie exe et langues, vérifie, relance.
-5. **Sur demande** : mettre la section 1 à jour, `publier "résumé"` (zip 25 fichiers, commit, tag, push, release, retéléchargement comparé, ancien zip à la Corbeille), puis `perso` (zip tout-en-un, 60 fichiers).
+5. **Sur demande** : mettre la section 1 à jour, `publier "résumé"` (zip 26 fichiers, commit, tag, push, release, retéléchargement comparé), puis `perso` (zip tout-en-un, 62 fichiers). Les anciens zips sont gardés ; `menage` les met à la Corbeille, sur demande seulement.
 6. Mettre à jour `_ Hors github/REPRISE-PERSO.md` et la mémoire (fiche + ligne d'index).
-- Nouveau texte à l'écran : `trw(L"…")` + une ligne « français<TAB>traduction » en fin des 22 `lang/*.txt` et des 22 `_ Hors github/lang/*.txt` (CRLF, UTF-8 sans BOM). Changer un texte français = changer sa clé partout. L'aide n'existe qu'en FR et EN (32 767 caractères au plus par langue ; 1.67 : 20 615 et 18 593).
+- **Nouveau texte à l'écran** : `trw(L"…")` (les formulaires, menus, boutons et MessageBox traduisent seuls) + une ligne « français<TAB>traduction » en fin des 22 `lang/*.txt` **des deux arbres** (CRLF, UTF-8 sans BOM), puis recompiler la perso (langues dans l'exe). Changer un texte français = changer sa clé partout. Contrôle : `outils/langues.py etat`, `manque` (textes sans clé), `fenetres ligne toutes` (toutes les fenêtres dans les 24 choix, 1 min 40 : textes coupés ou non traduits), `cites`. L'aide n'existe qu'en FR et EN (32 767 caractères au plus par langue).
 - Si `src/remote.inc` change (clé ou commande) : mettre à jour PhoneColibrinanoLink (lire son REPRISE.md).
 
 ## 4. Essayer (copie isolée, jamais dist)
@@ -43,6 +40,18 @@
 ---
 
 ## HISTORIQUE DES VERSIONS (à chercher avec `grep` ; les consignes qui y figurent sont remplacées par le début du fichier)
+- **1.68 PUBLIÉE 2027-01-02 (tag v1.68) / perso v101.08 + zip 101.08** (le testeur signalait des traductions manquantes, sans dire où) :
+  - *Traductions* : fenêtres « Mesure de l'IMD3 » et « Charge RX888 » jamais traduites dans 21 langues, 86 textes et 79 messages d'erreur oubliés ; « clé » (USB) traduit par clé de porte ou mot de passe dans la plupart des langues : corrigé.
+  - *Écran principal* : les 16 mots repris de HDSDR (SDR-Device, Soundcard, Start, FreqMgr, Waterfall…) suivent la langue. La clé reste le mot anglais du code. Nouveau fichier `lang/fr.txt` (23 fichiers en tout) ; menu Langue : « Français (termes HDSDR) » = code `fr0`, aucun fichier.
+  - *Messages composés* : `trMsg` (forms.cpp) retrouve la clé à trous « %s » et traduit chaque trou.
+  - *Textes coupés* : explication de « Charge RX888 » (passée comme unité du champ), largeur du menu Options calculée sur la ligne la plus longue. Un mot trop long rétrécit au lieu d'être coupé : `setFont` / `textFit` (forms.cpp, 15 à 11 px) pour les fenêtres, `narrowFont` (main.cpp) pour les boutons de l'écran principal. Aide IMD3 réécrite avec ses accents.
+  - *Aide anglaise et notices* : menus, onglets et boutons cités sous leur vrai nom, « key » -> « dongle », paragraphe RX888 traduit (`langues.py cites` les compare à l'interface).
+- **1.67 PUBLIÉE 2026-12-31 (commit ad366c9, tag v1.67) / perso v101.07 + zip 101.07** :
+  - *Messages Windows invisibles et spectres figés en WFM* : une seule cause, venue de la 1.64. `paintPacer` redemandait une image pendant le dessin ; quand le dessin dépasse l'intervalle (47 ms), WM_PAINT ne s'arrête plus, WM_TIMER (`updateSpectrum`) n'est jamais servi, et Windows n'affiche un MessageBox que si la file de messages est vide. Correctif : image suivante demandée après la fin du dessin, avec un temps libre garanti (`g_paintPosted`, `g_busyEnd`, `g_idleMs`).
+  - *WFM* : voile de la bande passante écrit directement dans l'image (`blendFast`) ; dessin 67 % -> 21 % d'un coeur, image identique au pixel près.
+  - *Tous les messages* passent par `MessageBoxTr` (forms.h) : premier plan, portés par la fenêtre de réglages ouverte, fenêtre principale bloquée pendant la question.
+  - *Aide « ? » et aide IMD3* : `helpWindow` (forms.cpp), fenêtre à ascenseur non bloquante (l'ancien message faisait 1388 px de haut).
+  - PC lent reproduit avec `essai.ps1 -Coeur 3 -Charge` (WFM agrandie : 1.66 = spectres presque arrêtés, 1.67 = 21 images/s) ou `COLIBRI_SLOWPAINT=60`. Passage automatique 1.66 -> 1.67 essayé en vrai : bon (16 s).
 - **1.66 PUBLIÉE 2026-12-25 (commit dad9db9, tag v1.66, Latest, zip 25 fichiers + exe retéléchargés identiques ; zip 1.65 à la Corbeille) / perso v101.06 + zip tout-en-un 101.06 (60 fichiers, APK 1.05 ; 101.05 à la Corbeille)** = titre de la fenêtre principale traduit (buildTitle : audio, latence, trous audio, rafale IQ, perdus, (FI), « Poste (%s) : … » avec trw(RIG_IF_NAMES[…]) ; remTitle : PTT distant). 5 textes ajoutés aux 22 langues x 5 dossiers lang. Partie « Poste » non vue à l'écran (vrai poste non connecté). ATTENTION : la chaîne d'aide showHelp dépassait la limite MSVC d'un littéral (C2026) : coupée par `" L"` après le paragraphe 1.66 ; recouper ainsi si l'erreur revient.
 - **1.65 PUBLIÉE 2026-12-24 (commit 42308f4, tag v1.65, Latest, zip 25 fichiers + exe retéléchargés identiques ; zip 1.64 à la Corbeille) / perso v101.05 + zip tout-en-un 101.05 (60 fichiers, APK 1.05 ; 101.04 à la Corbeille)** = fenêtre Réglages entièrement traduite (vérifié onglet par onglet en anglais avec COLIBRI_OPENSETTINGS=1 + COLIBRI_OPENTAB=1..9 + ui-shot) : ~100 textes x 22 langues ajoutés EN FIN des 5 dossiers lang (en ligne lang + dist/lang ; perso lang + dist/lang + portable/lang). Code : trw() sur les textes à trous (W(trw(L"…%s…").c_str(), …)), rigGetStatus() renvoie trw(g_rigStatus). **Méthode pour trouver les textes non traduits** : script Python = littéraux L"…" de openSettingsImpl absents de lang/en.txt (+ noms g_ucol), puis captures. (1.64 : la mise à jour du zip de langues avait été faite sous le même tag.)
 - **1.64 PUBLIÉE 2026-12-24 (commit 2054265, tag v1.64, Latest, zip 25 fichiers + exe retéléchargés identiques ; zip 1.63 à la Corbeille) / perso v101.04 + zip tout-en-un 101.04 (60 fichiers, APK 1.05)** — RIEN d'essayé sur la vraie ColibriNANO (tout en /demo) :

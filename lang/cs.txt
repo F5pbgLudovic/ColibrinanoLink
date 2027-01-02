@@ -14,7 +14,7 @@ Violet	Fialová
 Accord verrouillé (Maj+T pour déverrouiller)	Ladění uzamčeno (Shift+T odemkne)
 Accord verrouillé sur le poste : activer « Piloter » pour accorder le poste depuis ici	Ladění uzamčeno na transceiveru: zapněte „Řídit“ pro ladění transceiveru odsud
 Arrêtée	Zastaveno
-Erreur clé : 	Chyba klíče : 
+Erreur clé : 	Chyba donglu: 
 Erreur audio : 	Chyba zvuku : 
 Erreur démarrage : 	Chyba spuštění : 
 En marche	Běží
@@ -51,7 +51,7 @@ Fort (1 s)	Silné (1 s)
 Très fort (2 s)	Velmi silné (2 s)
 TX — son coupé	TX — zvuk vypnut
 AGC moy.	AGC střed.
-audio libéré (Mute)	zvuk uvolněn (Mute)
+audio libéré (Mute)	zvuk uvolněn (Ztlumit)
 audio %s %.1f ms, latence ≈ %.0f ms	zvuk %s %.1f ms, latence ≈ %.0f ms
 partagé	sdílený
  (FI)	 (IF)
@@ -147,8 +147,8 @@ HamRadioLink (fréquence et mode du poste)	HamRadioLink (kmitočet a režim tran
 Se connecter à HamRadioLink pour suivre le poste	Připojit k HamRadioLink pro sledování transceiveru
 Piloter le poste (envoyer fréquence et mode)	Řídit transceiver (odesílat kmitočet a režim)
 Adresse du serveur	Adresa serveru
-Clé	Klíč
-SDR-Device : cadence IQ, ATT / Preamp…	SDR-Device : rychlost IQ, ATT / Preamp…
+Clé	Dongle
+SDR-Device : cadence IQ, ATT / Preamp…	Přijímač: rychlost IQ, ATT / předzesilovač…
 Calibration (FI, décalages, miroir, réalignement)… (ferme cette fenêtre)	Kalibrace (IF, posuny, zrcadlo, vyrovnání)… (zavře toto okno)
 La calibration ne se modifie qu'à cet endroit (ou dans Options > Calibration).	Kalibraci lze měnit pouze zde (nebo v Možnosti > Kalibrace).
 Gain de réception par bande (spectre, S-mètre et son)	Zisk příjmu podle pásem (spektrum, S-metr a zvuk)
@@ -172,10 +172,10 @@ Récepteurs SDR connus et état de prise en charge…	Známé přijímače SDR a
 Mémoires	Paměti
 Fréquences et bandes	Kmitočty a pásma
 Mémoires de fréquences…	Paměti kmitočtů…
-Gestionnaire de bandes (FreqMgr)…	Správce pásem (FreqMgr)…
+Gestionnaire de bandes (FreqMgr)…	Správce pásem (tlačítko Pásma)…
 Réglages ColibrinanoLink	Nastavení ColibrinanoLink
 Calibration de la ColibriNANO	Kalibrace ColibriNANO
-La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Klíč je na výstupu IF transceiveru (zobrazení = kmitočet transceiveru)
+La clé est sur la sortie FI du poste (affichage = fréquence du poste)	Dongle je na výstupu IF transceiveru (zobrazení = kmitočet transceiveru)
 Fréquence FI	Kmitočet IF
 Décalage global	Celkový posun
 Décalages par mode (Hz) :	Posuny podle režimu (Hz) :
@@ -187,10 +187,10 @@ Inverser le signe des décalages de mode	Obrátit znaménko posunů režimů
 Miroir du spectre RF en général (inversion de spectre)	Zrcadlení RF spektra obecně (inverze spektra)
 Miroir seulement à partir d'une fréquence :	Zrcadlení pouze od kmitočtu :
 … fréquence limite	… mezní kmitočet
-Horloge du convertisseur de la clé	Hodiny převodníku klíče
+Horloge du convertisseur de la clé	Hodiny převodníku donglu
 Niveau correspondant à S9	Úroveň odpovídající S9
 Valeurs d'origine et alignement	Původní hodnoty a vyrovnání
-Réinit : valeurs d'origine de cette clé	Reset: původní hodnoty tohoto klíče
+Réinit : valeurs d'origine de cette clé	Reset: původní hodnoty tohoto donglu
 Réalignement automatique (tous les modes, commande le poste)	Automatické vyrovnání (všechny režimy, ovládá transceiver)
 Réalignement rapide (mode en cours seulement)	Rychlé vyrovnání (pouze aktuální režim)
 Calibration	Kalibrace
@@ -201,15 +201,15 @@ Bord haut	Horní okraj
 Largeur totale du filtre	Celková šířka filtru
 Ordre du filtre (4 à 16)	Řád filtru (4 až 16)
 Bande passante et AGC	Šířka pásma a AGC
-ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — příjem ColibriNANO s nízkou latencí\n\n• Klik do vodopádu nebo spektra: ladění. Kolečko: ladění (Shift = ×10, Ctrl = zoom).\n• Tažení žlutých čar spektra: šířka pásma. Pravé tlačítko + tažení: zoom. Prostřední klik: zruší posun.\n• Číslice kmitočtu: klik nahoře = +, dole = −, nebo kolečko.\n• Žádné klávesové zkratky: vše se ovládá myší.\n• SDR-Device : rychlost IQ a ATT/Preamp (−31,5 až +6 dB, režim Auto). Možnosti > Kalibrace: nastavení klíče (jediné místo).\n• IF transceiveru: klíč je na výstupu IF transceiveru; HamRadioLink sleduje kmitočet a režim transceiveru (Řídit: také je odesílá).\n• REC: nahrává zvuk jako MP3 do Documents\\ColibrinanoLink. Při zavření během REC se program zeptá, zda uložit QSO.\n\nVšechna nastavení se provádějí na obrazovce a ukládají se automaticky.
+ColibrinanoLink — réception ColibriNANO à faible latence\n\n• Cliquer dans la cascade ou le spectre : accorder. Molette : accorder (Maj = ×10, Ctrl = zoom).\n• Glisser les traits jaunes du spectre : bande passante. Clic droit + glisser : zoom. Clic milieu : annule le décalage.\n• Chiffres de la fréquence : clic en haut = +, clic en bas = −, ou molette.\n• Aucun raccourci clavier : tout se commande à la souris.\n• SDR-Device : cadence IQ et ATT/Preamp (−31,5 à +6 dB, mode Auto). Options > Calibration : réglages de la clé (seul endroit).\n• FI radio : la clé est sur la sortie FI du poste ; HamRadioLink suit la fréquence et le mode du poste (Piloter : les envoie aussi).\n• REC : enregistre l'audio en MP3 dans Documents\\ColibrinanoLink. La fermeture pendant un REC demande si on enregistre le QSO.\n\nTous les réglages se font à l'écran et sont mémorisés automatiquement.	ColibrinanoLink — příjem ColibriNANO s nízkou latencí\n\n• Klik do vodopádu nebo spektra: ladění. Kolečko: ladění (Shift = ×10, Ctrl = zoom).\n• Tažení žlutých čar spektra: šířka pásma. Pravé tlačítko + tažení: zoom. Prostřední klik: zruší posun.\n• Číslice kmitočtu: klik nahoře = +, dole = −, nebo kolečko.\n• Žádné klávesové zkratky: vše se ovládá myší.\n• Přijímač : rychlost IQ a ATT/Preamp (−31,5 až +6 dB, režim Auto). Možnosti > Kalibrace: nastavení klíče (jediné místo).\n• IF transceiveru: klíč je na výstupu IF transceiveru; HamRadioLink sleduje kmitočet a režim transceiveru (Řídit: také je odesílá).\n• REC: nahrává zvuk jako MP3 do Documents\\ColibrinanoLink. Při zavření během REC se program zeptá, zda uložit QSO.\n\nVšechna nastavení se provádějí na obrazovce a ukládají se automaticky.
 Aide	Nápověda
 +6 dB (préampli)	+6 dB (předzesilovač)
-SDR-Device : clé ColibriNANO	SDR-Device : klíč ColibriNANO
+SDR-Device : clé ColibriNANO	Přijímač: dongle ColibriNANO
 Cadence d'échantillonnage IQ	Vzorkovací rychlost IQ
 Auto : l'atténuation suit le niveau du convertisseur (sature = plus d'atténuation)	Auto: útlum sleduje úroveň převodníku (přebuzení = větší útlum)
-Valeur actuelle de la clé : 	Aktuální hodnota klíče : 
+Valeur actuelle de la clé : 	Aktuální hodnota donglu: 
 Autres récepteurs SDR : liste et état de prise en charge…	Další přijímače SDR: seznam a stav podpory…
-Soundcard : sortie audio	Soundcard : zvukový výstup
+Soundcard : sortie audio	Zvuková karta: zvukový výstup
 Réglages…  (onglets)	Nastavení…  (karty)
 Calibration…	Kalibrace…
 Maintien des crêtes (Peak hold)	Podržení špiček (Peak hold)
@@ -228,10 +228,10 @@ PTT : HamRadioLink non connecté ou « Piloter le poste » désactivé	PTT : Ham
 PTT : retour en réception	PTT : návrat do příjmu
 PTT : émission	PTT : vysílání
 Émission arrêtée automatiquement après 	Vysílání automaticky zastaveno po 
- (délai de sécurité, clic droit sur PTT pour le changer)	 (bezpečnostní prodleva, změna pravým klikem na PTT)
-Délai de sécurité TX (bouton PTT)	Bezpečnostní prodleva TX (tlačítko PTT)
-Délai de sécurité TX : 	Bezpečnostní prodleva TX : 
-Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Vlastní šířka: táhněte žluté čáry spektra nebo Možnosti > Nastavení > Příjem
+ (délai de sécurité, clic droit sur PTT pour le changer)	 (časový limit, změna pravým klikem na PTT)
+Délai de sécurité TX (bouton PTT)	Časový limit vysílání (tlačítko PTT)
+Délai de sécurité TX : 	Časový limit vysílání: 
+Largeur personnalisée : glisser les traits jaunes du spectre, ou Options > Réglages > Réception	Vlastní šířka: táhněte žluté čáry ve spektru nebo použijte Možnosti > Nastavení > Příjem
 Filtre 	Filtr 
 Latence mini : mode exclusif activé (bloque les autres sons)	Min. latence: výhradní režim zapnut (blokuje ostatní zvuky)
 Latence mini désactivée : mode partagé	Min. latence vypnuta: sdílený režim
@@ -272,7 +272,6 @@ Tout supprimer	Smazat vše
 Fréquence invalide : tapez une valeur en kHz, par ex. 7074 ou 14074.5	Neplatný kmitočet: zadejte hodnotu v kHz, např. 7074 nebo 14074.5
 Mémorisée dans les mémoires de fréquences.	Uloženo do pamětí kmitočtů.
 Mem — 20 dernières fréquences	Mem — posledních 20 kmitočtů
-Liste vide : « Store » ou l'enregistrement automatique l'alimentent.	Prázdný seznam: plní ho „Store“ nebo automatické ukládání.
 Double-clic : rappeler la fréquence et le mode.	Dvojklik: vyvolat kmitočet a režim.
 Mémoriser	Uložit
 Fréquence (kHz)	Kmitočet (kHz)
@@ -326,9 +325,9 @@ aucun peripherique FTDI	žádné zařízení FTDI
 la ColibriNANO est deja ouverte par un autre programme (ExpertSDR3, HDSDR...)	ColibriNANO je již otevřena jiným programem (ExpertSDR3, HDSDR...)
 ColibriNANO non trouvee (verifier le cordon USB)	ColibriNANO nenalezena (zkontrolujte USB kabel)
 ouverture de la ColibriNANO impossible	ColibriNANO nelze otevřít
-clé non ouverte	klíč není otevřen
+clé non ouverte	dongle není otevřen
 débit invalide	neplatná vzorkovací frekvence
-échec d'envoi des commandes à la clé	odeslání příkazů do klíče selhalo
+échec d'envoi des commandes à la clé	odeslání příkazů do donglu selhalo
 WASAPI : énumérateur indisponible	WASAPI: enumerátor není dostupný
 aucune sortie audio par défaut	žádný výchozí zvukový výstup
 sortie audio inaccessible	zvukový výstup není dostupný
@@ -395,10 +394,10 @@ RX888 : horloge du convertisseur	RX888: hodiny převodníku
 61,44 MHz (par défaut : 0 à 30 MHz, mêmes cadences IQ)	61,44 MHz (výchozí: 0 až 30 MHz, stejné rychlosti IQ)
 122,88 MHz (couvre aussi les 50 MHz, processeur plus chargé)	122,88 MHz (pokrývá i 50 MHz, vyšší zatížení procesoru)
 RX888 : réception directe des ondes courtes (pas de mode FI) ; l'accord suit la Sync. Le firmware SDDC_FX3.img (projet ExtIO_sddc, MIT) est chargé en mémoire de la carte à chaque démarrage ; s'il manque, le logiciel propose de le télécharger.	RX888: přímé vzorkování krátkých vln (bez režimu IF); ladění sleduje Sync. Firmware SDDC_FX3.img (projekt ExtIO_sddc, MIT) se při každém spuštění nahraje do paměti desky; pokud chybí, program nabídne jeho stažení.
-RTL-SDR : 24 à 1766 MHz (VHF, UHF), accord direct sans mode FI ; nécessite rtlsdr.dll 32 bits + libusb-1.0.dll à côté du programme (non fournis) et le pilote WinUSB du dongle (Zadig). Gain : curseur Gain du logiciel (36 dB + valeur).	RTL-SDR: 24 až 1766 MHz (VHF, UHF), přímé ladění bez režimu IF; vyžaduje rtlsdr.dll 32bitovou + libusb-1.0.dll vedle programu (nejsou součástí) a ovladač WinUSB klíče (Zadig). Gain: posuvník Gain programu (36 dB + hodnota).
+RTL-SDR : 24 à 1766 MHz (VHF, UHF), accord direct sans mode FI ; nécessite rtlsdr.dll 32 bits + libusb-1.0.dll à côté du programme (non fournis) et le pilote WinUSB du dongle (Zadig). Gain : curseur Gain du logiciel (36 dB + valeur).	RTL-SDR: 24 až 1766 MHz (VHF, UHF), přímé ladění bez režimu IF; vyžaduje rtlsdr.dll 32bitovou + libusb-1.0.dll vedle programu (nejsou součástí) a ovladač WinUSB donglu (Zadig). Gain: posuvník Gain programu (36 dB + hodnota).
 Le changement de source redémarre la réception.	Změna zdroje restartuje příjem.
 La carte RX888 attend son firmware (fichier SDDC_FX3.img), qui n'est pas fourni avec ColibrinanoLink.\n\nLe télécharger maintenant depuis le dépôt public de son auteur (github.com/ik1xpv/ExtIO_sddc, licence MIT) ?\nIl sera enregistré dans le dossier Documents\\ColibrinanoLink, vérifié, puis chargé seulement en mémoire de la carte (rien n'est écrit dedans).\n\nSinon, copiez vous-même SDDC_FX3.img à côté du programme.	Deska RX888 čeká na svůj firmware (soubor SDDC_FX3.img), který není součástí ColibrinanoLink.\n\nStáhnout jej nyní z veřejného úložiště autora (github.com/ik1xpv/ExtIO_sddc, licence MIT)?\nBude uložen do složky Documents\\ColibrinanoLink, zkontrolován a nahrán pouze do paměti desky (nic se do ní nezapisuje).\n\nJinak zkopírujte SDDC_FX3.img sami vedle programu.
-La source RTL-SDR a besoin de la bibliothèque rtlsdr.dll (version 32 bits, avec libusb-1.0.dll), qui n'est pas fournie avec ColibrinanoLink.\n\nCopiez ces deux fichiers à côté de ColibrinanoLink.exe (binaires osmocom « rtl-sdr », dossier x32). Le dongle doit avoir le pilote WinUSB (Zadig), comme pour SDR#.\n\nOuvrir la page des binaires osmocom dans le navigateur ?	Zdroj RTL-SDR potřebuje knihovnu rtlsdr.dll (32bitová verze, s libusb-1.0.dll), která není součástí ColibrinanoLink.\n\nZkopírujte tyto dva soubory vedle ColibrinanoLink.exe (binárky osmocom « rtl-sdr », složka x32). Klíč musí mít ovladač WinUSB (Zadig), stejně jako pro SDR#.\n\nOtevřít stránku s binárkami osmocom v prohlížeči?
+La source RTL-SDR a besoin de la bibliothèque rtlsdr.dll (version 32 bits, avec libusb-1.0.dll), qui n'est pas fournie avec ColibrinanoLink.\n\nCopiez ces deux fichiers à côté de ColibrinanoLink.exe (binaires osmocom « rtl-sdr », dossier x32). Le dongle doit avoir le pilote WinUSB (Zadig), comme pour SDR#.\n\nOuvrir la page des binaires osmocom dans le navigateur ?	Zdroj RTL-SDR potřebuje knihovnu rtlsdr.dll (32bitová verze, s libusb-1.0.dll), která není součástí ColibrinanoLink.\n\nZkopírujte tyto dva soubory vedle ColibrinanoLink.exe (binárky osmocom « rtl-sdr », složka x32). Dongle musí mít ovladač WinUSB (Zadig), stejně jako pro SDR#.\n\nOtevřít stránku s binárkami osmocom v prohlížeči?
 Essai d'entrée I/Q abandonné : pas de réponse du périphérique	Zkouška vstupu I/Q přerušena: zařízení neodpovídá
 RX888 introuvable (ni 04B4:00F3 ni 04B4:00F1) : carte non branchee en USB 3 ou pilote Cypress CYUSB3 absent	RX888 nenalezena (ani 04B4:00F3, ani 04B4:00F1): deska není připojena k USB 3 nebo chybí ovladač Cypress CYUSB3
 RX888 : firmware SDDC_FX3.img introuvable	RX888: firmware SDDC_FX3.img nenalezen
@@ -410,18 +409,18 @@ RX888 : reglage de l'horloge du convertisseur refuse	RX888: nastavení hodin př
 RX888 : demarrage du flux refuse	RX888: spuštění toku odmítnuto
 cadence non realisable avec cette horloge	rychlost nelze s těmito hodinami realizovat
 rtlsdr.dll introuvable (32 bits, avec libusb-1.0.dll) : a placer a cote du programme	rtlsdr.dll nenalezena (32bitová, s libusb-1.0.dll): umístit vedle programu
-RTL-SDR introuvable : dongle non branche, ou pilote WinUSB absent (a installer avec Zadig, comme pour SDR#)	RTL-SDR nenalezen: klíč není připojen nebo chybí ovladač WinUSB (nainstalovat pomocí Zadig, jako pro SDR#)
-RTL-SDR : ouverture impossible (un autre logiciel utilise-t-il le dongle ?)	RTL-SDR: otevření není možné (nepoužívá klíč jiný program?)
+RTL-SDR introuvable : dongle non branche, ou pilote WinUSB absent (a installer avec Zadig, comme pour SDR#)	RTL-SDR nenalezen: dongle není připojen nebo chybí ovladač WinUSB (nainstalovat pomocí Zadig, jako pro SDR#)
+RTL-SDR : ouverture impossible (un autre logiciel utilise-t-il le dongle ?)	RTL-SDR: otevření není možné (nepoužívá dongle jiný program?)
 RTL-SDR non ouvert	RTL-SDR není otevřen
 RTL-SDR : cadence refusee	RTL-SDR: rychlost odmítnuta
 RTL-SDR : frequence refusee	RTL-SDR: kmitočet odmítnut
 cadence non realisable	rychlost nelze realizovat
-disponible en essai (Options > SDR-Device > Source de réception)	dostupné jako zkouška (Možnosti > SDR-Device > Zdroj příjmu)
+disponible en essai (Options > SDR-Device > Source de réception)	dostupné jako zkouška (Přijímač > Zdroj příjmu)
 Firmware SDDC_FX3.img (MIT) à placer à côté du programme, ou téléchargé avec votre accord. Testée avec une RX888 mk2 ; à valider avec une antenne.	Firmware SDDC_FX3.img (MIT) umístit vedle programu nebo stáhnout s vaším souhlasem. Testováno s RX888 mk2; k ověření s anténou.
 8 bits, 2,4 MS/s, USB 0BDA:2832 ou 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).	8 bitů, 2,4 MS/s, USB 0BDA:2832 nebo 0BDA:2838 (NooElec NESDR SMArt, RTL-SDR Blog...).
 24 à 1766 MHz (R820T). Utilise rtlsdr.dll 32 bits + libusb-1.0.dll (osmocom) chargées à l'exécution, non fournies (GPL).	24 až 1766 MHz (R820T). Používá rtlsdr.dll 32bitovou + libusb-1.0.dll (osmocom) načítané za běhu, nejsou součástí (GPL).
-Pilote WinUSB du dongle (Zadig) requis, comme pour SDR#.	Vyžadován ovladač WinUSB klíče (Zadig), stejně jako pro SDR#.
-Testé hors ligne avec une fausse DLL ; à valider avec un vrai dongle.	Testováno offline s falešnou DLL; k ověření se skutečným klíčem.
+Pilote WinUSB du dongle (Zadig) requis, comme pour SDR#.	Vyžadován ovladač WinUSB donglu (Zadig), stejně jako pro SDR#.
+Testé hors ligne avec une fausse DLL ; à valider avec un vrai dongle.	Testováno offline s falešnou DLL; k ověření se skutečným donglem.
 Sync : que suit la réception ?	Sync: co sleduje příjem?
 Normal : fréquence et mode du poste, en tout temps	Normální: kmitočet a druh provozu transceiveru, vždy
 Ignorer l'émission : garder la fréquence de réception (relais, split)	Ignorovat vysílání: ponechat přijímací kmitočet (převaděč, split)
@@ -434,8 +433,8 @@ mode du poste non suivi	druh provozu transceiveru není sledován
 Largeur personnalisée créée : ajustez-la en glissant les traits jaunes du spectre	Vlastní šířka vytvořena: upravte ji tažením žlutých čar ve spektru
 FM large (WFM) : bande 180 kHz, audio 15 kHz, désaccentuation 50 µs (réception à 192 kHz ou plus conseillée) ; un clic sur FM revient à la FM étroite	Široká FM (WFM): pásmo 180 kHz, zvuk 15 kHz, deemfáze 50 µs (doporučeno 192 kHz nebo více); kliknutí na FM vrátí úzkou FM
 FM étroite	Úzká FM
-Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	Oversampling ColibriNANO (zkouška): ladění klíče až do 500 MHz
-Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: přímé ladění (režim IF během relace vypnut), Nyquistovy zóny nad 61,44 MHz: nižší citlivost, aliasing při nefiltrované anténě (doporučen externí pásmový filtr). Vypněte Sync pro poslech mimo rozsah transceiveru. Nezaškrtnuto = klíč funguje jako dříve.
+Oversampling ColibriNANO (essai) : accorder la clé jusqu'à 500 MHz	Oversampling ColibriNANO (zkouška): ladění donglu až do 500 MHz
+Oversampling : accord direct (mode FI coupé pendant la session), zones de Nyquist au-delà de 61,44 MHz : sensibilité réduite, repliements si l'antenne n'est pas filtrée (filtre passe-bande externe conseillé). Couper Sync pour écouter hors de la gamme du poste. Décoché = la clé fonctionne comme avant.	Oversampling: přímé ladění (režim IF během relace vypnut), Nyquistovy zóny nad 61,44 MHz: nižší citlivost, aliasing při nefiltrované anténě (doporučen externí pásmový filtr). Vypněte Sync pro poslech mimo rozsah transceiveru. Nezaškrtnuto = dongle funguje jako dříve.
 SDRplay RSP (essai, nécessite le pilote officiel « SDRplay API » 3.14 ou 3.15)	SDRplay RSP (zkušební, vyžaduje oficiální ovladač „SDRplay API“ 3.14 nebo 3.15)
 SDRplay : gain par la CAG de l'API	SDRplay: zesílení řízené AGC rozhraní API
 SDRplay : échanger USB et LSB (à cocher si l'USB s'entend en LSB)	SDRplay: prohodit USB a LSB (zaškrtněte, pokud USB zní jako LSB)
@@ -460,76 +459,76 @@ Inverser le fonctionnement de la molette de la souris	Obrátit funkci kolečka m
 Mode large bande RX888 (spectre complet de la carte)	Širokopásmový režim RX888 (úplné spektrum karty)
 RX888 : mode large bande (spectre complet du convertisseur)	RX888: širokopásmový režim (úplné spektrum převodníku)
 RX888 : mode large bande coupé	RX888: širokopásmový režim vypnut
-Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Širokopásmový režim: aktivní, jakmile je zdrojem příjmu RX888 (Možnosti > Nastavení > Klíč)
-Charge du processeur RX888…	RX888 CPU load…
-Charge du processeur (RX888)	CPU load (RX888)
-Pleine charge (horloge choisie dans Réglages > Clé)	Full load (clock chosen in Settings > Key)
-Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Economy (61.44 MHz clock below 28 MHz and on VHF/UHF)
-Adaptative (selon la charge visée)	Adaptive (according to the target load)
-Charge visée du cœur de réception (%)	Target load of the receiving core (%)
-Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptive: when the load exceeds this value, the clock drops to 61.44 MHz, then the wide-band waterfall is refreshed less often; 100 % = real-time limit
-Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Current load: %.0f %%   converter clock: %.2f MHz   wide-band waterfall: 1 frame out of %d
-Charge RX888	RX888 load
-Copier vers Mémoires	Copy to Memories
-Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Copied to Options > "Frequency memories..." (not to FreqMgr).
+Mode large bande : actif dès que la source de réception est la RX888 (Options > Réglages > Clé)	Širokopásmový režim: aktivní, jakmile je zdrojem příjmu RX888 (Možnosti > Nastavení > Dongle)
+Charge du processeur RX888…	Zatížení procesoru RX888…
+Charge du processeur (RX888)	Zatížení procesoru (RX888)
+Pleine charge (horloge choisie dans Réglages > Clé)	Plné zatížení (hodiny zvolené v Nastavení > Dongle)
+Économique (horloge 61,44 MHz sous 28 MHz et en VHF/UHF)	Úsporné (hodiny 61,44 MHz pod 28 MHz a na VHF/UHF)
+Adaptative (selon la charge visée)	Adaptivní (podle cílového zatížení)
+Charge visée du cœur de réception (%)	Cílové zatížení jádra pro příjem (%)
+Adaptative : si la charge dépasse cette valeur, l'horloge passe à 61,44 MHz puis la cascade large bande est rafraîchie moins souvent ; 100 % = limite du temps réel	Adaptivní: pokud zatížení překročí tuto hodnotu, hodiny se přepnou na 61,44 MHz a poté se širokopásmový vodopád obnovuje méně často; 100 % = limit reálného času
+Charge actuelle : %.0f %%   horloge du convertisseur : %.2f MHz   cascade large bande : 1 image sur %d	Aktuální zatížení: %.0f %%   hodiny převodníku: %.2f MHz   širokopásmový vodopád: 1 snímek z %d
+Charge RX888	Zatížení RX888
+Copier vers Mémoires	Kopírovat do pamětí
+Copiée dans Options > « Mémoires de fréquences… » (et non dans FreqMgr).	Zkopírováno do Možnosti > „Paměti kmitočtů…“ (nikoli do „Pásma“).
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni le gain, ni la taille de la FFT.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency, the gain or the FFT size.
-Type de signal	Signal type
-Signal à bande (BLU, voix)	Band signal (SSB, voice)
-Deux tons	Two tones
-Fréquence mini (kHz)	Minimum frequency (kHz)
-Fréquence maxi (kHz)	Maximum frequency (kHz)
-Lancer la mesure	Start measurement
-Arrêter la mesure	Stop measurement
-Mesure de l'IMD3	IMD3 measurement
-Mesure arrêtée.	Measurement stopped.
-ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	WARNING: converter close to saturation (%.1f dBFS), add attenuation (Gain).
-Zone hors de la bande reçue.	Zone outside the received band.
+Type de signal	Typ signálu
+Signal à bande (BLU, voix)	Pásmový signál (SSB, hlas)
+Deux tons	Dva tóny
+Fréquence mini (kHz)	Nejnižší kmitočet (kHz)
+Fréquence maxi (kHz)	Nejvyšší kmitočet (kHz)
+Lancer la mesure	Spustit měření
+Arrêter la mesure	Zastavit měření
+Mesure de l'IMD3	Měření IMD3
+Mesure arrêtée.	Měření zastaveno.
+ATTENTION : convertisseur proche de la saturation (%.1f dBFS), ajoutez de l'atténuation (Gain).	POZOR: převodník je blízko přebuzení (%.1f dBFS), přidejte útlum (Gain).
+Zone hors de la bande reçue.	Oblast mimo přijímané pásmo.
 Les deux tons ne sont pas trouvés aux fréquences données (niveau trop faible).	The two tones were not found at the given frequencies (level too low).
-mieux que -%.1f dB	better than -%.1f dB
-Tons : %.1f et %.1f dB (pleine échelle)	Tones: %.1f and %.1f dB (full scale)
-IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 low (%.3f kHz): %ls    IM3 high (%.3f kHz): %ls
-IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (worst side)
-Tons déséquilibrés de plus de 3 dB.	Tones unbalanced by more than 3 dB.
-Pics voisins hors de ± %.0f Hz ignorés.	Neighbouring peaks outside ± %.0f Hz are ignored.
-Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signal too weak or absent (less than 15 dB above the noise floor).
--%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signal too steady, neighbours not separated)
-Signal crête : %.1f dB (pleine échelle)	Peak signal: %.1f dB (full scale)
-IM3 bas : %ls    IM3 haut : %ls	IM3 low: %ls    IM3 high: %ls
+mieux que -%.1f dB	lepší než -%.1f dB
+Tons : %.1f et %.1f dB (pleine échelle)	Tóny: %.1f a %.1f dB (vůči plnému rozsahu)
+IM3 bas (%.3f kHz) : %ls    IM3 haut (%.3f kHz) : %ls	IM3 dolní (%.3f kHz): %ls    IM3 horní (%.3f kHz): %ls
+IMD3 = -%.1f dB (pire côté)	IMD3 = -%.1f dB (horší strana)
+Tons déséquilibrés de plus de 3 dB.	Tóny se liší o více než 3 dB.
+Pics voisins hors de ± %.0f Hz ignorés.	Sousední špičky mimo ± %.0f Hz se ignorují.
+Signal trop faible ou absent (moins de 15 dB au-dessus du plancher).	Signál je příliš slabý nebo chybí (méně než 15 dB nad úrovní šumu).
+-%.1f dB (signal trop constant, voisins non séparés)	-%.1f dB (signál je příliš stálý, sousední signály neodděleny)
+Signal crête : %.1f dB (pleine échelle)	Špička signálu: %.1f dB (vůči plnému rozsahu)
+IM3 bas : %ls    IM3 haut : %ls	IM3 dolní: %ls    IM3 horní: %ls
 Brut, voisins inclus : -%.1f / -%.1f dB   Confiance : %.2f / %.2f	Raw, neighbours included: -%.1f / -%.1f dB   Confidence: %.2f / %.2f
-Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Mostly linear broadening (filter, phase noise): not pure IMD3.
-Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Measurement cancelled: a setting was changed during the test (frequency, FFT size, gain or stop).
+Élargissement plutôt linéaire (filtre, bruit de phase) : pas de l'IMD3 pur.	Rozšíření je spíše lineární (filtr, fázový šum): nejde o čisté IMD3.
+Mesure annulée : réglage modifié pendant le test (fréquence, taille FFT, gain ou arrêt).	Měření zrušeno: během testu se změnilo nastavení (kmitočet, velikost FFT, zisk nebo zastavení).
 Mesure en cours : %.0f s (maximum 50 s)…	Measuring: %.0f s (maximum 50 s)…
-Mesure terminée en %.0f s (résultat stabilisé).	Measurement finished in %.0f s (result stabilised).
+Mesure terminée en %.0f s (résultat stabilisé).	Měření dokončeno za %.0f s (výsledek ustálen).
 Mesure terminée en %.0f s (durée maximale atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration reached, less reliable result).
-Démarrez la réception (Start) avant la mesure.	Start reception (Start) before measuring.
+Démarrez la réception (Start) avant la mesure.	Před měřením spusťte příjem (tlačítko Spustit).
 Désactivez le bouton Auto du gain : la mesure exige un gain fixe.	Turn off the gain Auto button: the measurement needs a fixed gain.
-Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Spacing too small for the spectrum resolution (%.1f Hz per bin): increase the FFT size.
-Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	The signal and its IM3 zones must fit in the received band.
+Écart trop petit pour la résolution du spectre (%.1f Hz par case) : augmentez la taille de la FFT.	Příliš malý odstup pro rozlišení spektra (%.1f Hz na bin): zvětšete velikost FFT.
+Le signal et ses zones d'IM3 doivent tenir dans la bande reçue.	Signál a jeho oblasti IM3 se musí vejít do přijímaného pásma.
 Mesure en cours…	Measuring…
 Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure (8 à 50 s), ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement (8 to 50 s), do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Gain d'origine rétabli.	Original gain restored.
-Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Setting the gain: %+.1f dB (peak %.1f dBFS)…
-Réglage du gain…	Setting the gain…
-Un réglage automatique du gain est en cours : attendez sa fin.	An automatic gain adjustment is in progress: wait for it to finish.
+Gain d'origine rétabli.	Původní zisk obnoven.
+Réglage du gain : %+.1f dB (crête %.1f dBFS)…	Nastavování zisku: %+.1f dB (špička %.1f dBFS)…
+Réglage du gain…	Nastavování zisku…
+Un réglage automatique du gain est en cours : attendez sa fin.	Probíhá automatické nastavení zisku: počkejte na jeho dokončení.
 Mesure arrêtée (résultat partiel).	Measurement stopped (partial result).
 Mesure en cours : %.0f s (maximum 50 s, arrêt anticipé si le résultat est stable)…	Measuring: %.0f s (maximum 50 s, stops early when the result is stable)…
-Sortir	Close
-Brut, voisins inclus : -%.1f / -%.1f dB	Raw, neighbours included: -%.1f / -%.1f dB
-Confiance : %.2f / %.2f (%ls)	Confidence: %.2f / %.2f (%ls)
-non évaluable (signal trop constant)	not assessable (signal too steady)
-bonne	good
-moyenne	fair
-faible	low
+Sortir	Zavřít
+Brut, voisins inclus : -%.1f / -%.1f dB	Hrubá hodnota včetně sousedních signálů: -%.1f / -%.1f dB
+Confiance : %.2f / %.2f (%ls)	Spolehlivost: %.2f / %.2f (%ls)
+non évaluable (signal trop constant)	nelze vyhodnotit (příliš stálý signál)
+bonne	dobrá
+moyenne	střední
+faible	nízká
 nulle : borne seulement	none: bound only
-non mesurable précisément	cannot be measured precisely
+non mesurable précisément	nelze přesně změřit
 Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le résultat actuel)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the current result)…
-Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Measurement finished in %.0f s (maximum duration of 5 min reached, less reliable result).
-Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	IMD3 measurement on the received signal (displayed spectrum). Enter the minimum and maximum frequencies of the signal. Band signal: the edges of the band. Two tones: the frequency of each tone. During the measurement, do not change the frequency or the FFT size. The gain is set automatically (gain Auto turned off) and restored at the end.
-Mesure en cours	Measuring
-Meilleur résultat obtenu pendant la mesure (à %.0f s).	Best result obtained during the measurement (at %.0f s).
-Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Converter close to saturation: gain reduced to %+.1f dB, measurement restarted.
-Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Measuring: %.0f s (stops by itself when the result is stable and reliable; Stop keeps the best result)…
-Mesure arrêtée (meilleur résultat conservé).	Measurement stopped (best result kept).
+Mesure terminée en %.0f s (durée maximale de 5 min atteinte, résultat moins sûr).	Měření dokončeno za %.0f s (dosažena maximální doba 5 min, výsledek je méně spolehlivý).
+Mesure de l'IMD3 sur le signal reçu (spectre affiché). Indiquez les fréquences mini et maxi du signal. Signal à bande : les bords de la bande. Deux tons : la fréquence de chaque ton. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT. Le gain est réglé automatiquement (Auto du gain coupé) puis rétabli à la fin.	Měření IMD3 na přijímaném signálu (zobrazené spektrum). Zadejte nejnižší a nejvyšší kmitočet signálu. Pásmový signál: okraje pásma. Dva tóny: kmitočet každého tónu. Během měření neměňte kmitočet ani velikost FFT. Zisk se nastaví automaticky (tlačítko Auto u zisku se vypne) a na konci se obnoví.
+Mesure en cours	Probíhá měření
+Meilleur résultat obtenu pendant la mesure (à %.0f s).	Nejlepší výsledek dosažený během měření (v čase %.0f s).
+Convertisseur proche de la saturation : gain réduit à %+.1f dB, mesure reprise.	Převodník je blízko přebuzení: zisk snížen na %+.1f dB, měření začíná znovu.
+Mesure en cours : %.0f s (s'arrête seule quand le résultat est stable et fiable ; Arrêter garde le meilleur résultat)…	Probíhá měření: %.0f s (zastaví se samo, jakmile je výsledek stabilní a spolehlivý; „Zastavit měření“ ponechá nejlepší výsledek)…
+Mesure arrêtée (meilleur résultat conservé).	Měření zastaveno (nejlepší výsledek zachován).
 CPU ColibrinanoLink : %.0f %%	CPU ColibrinanoLink: %.0f %%
 Mem : 	Paměť: 
 Test Réception	Test příjmu
@@ -548,11 +547,11 @@ Ton 1	Tón 1
 Ton 2	Tón 2
 Niveau de chaque ton	Úroveň každého tónu
 Durée maximale d'émission	Maximální doba vysílání
-Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Klíč v základním pásmu: na kmitočtu vysílače, bez posunu mezifrekvence (obnoveno po testu)
+Clé en bande de base : sur la fréquence de l'émetteur, sans décalage de FI (rétablie après le test)	Dongle v základním pásmu: na kmitočtu vysílače, bez posunu mezifrekvence (po testu se obnoví)
 Mesure	Měření
 Générer le deux tons	Generovat dva tóny
 Arrêter le deux tons	Zastavit dva tóny
-Démarrez la réception (Start) avant le test.	Před testem spusťte příjem (Start).
+Démarrez la réception (Start) avant le test.	Před testem spusťte příjem (tlačítko Spustit).
 Choisissez la sortie audio reliée à l'entrée du poste (USB, ligne ou micro).	Vyberte zvukový výstup připojený ke vstupu transceiveru (USB, linka nebo mikrofon).
 Tons incorrects : ton 1 d'au moins 50 Hz, ton 2 supérieur d'au moins 200 Hz, 5000 Hz au plus.	Nesprávné tóny: tón 1 alespoň 50 Hz, tón 2 alespoň o 200 Hz vyšší, nejvýše 5000 Hz.
 PTT : HamRadioLink doit être connecté avec « Piloter le poste » actif. Sinon choisissez VOX.	PTT: HamRadioLink musí být připojen s aktivním „Řídit transceiver“. Jinak zvolte VOX.
@@ -568,9 +567,9 @@ PTT demandé, attente de l'émission du poste…	PTT vyžádáno, čekání na v
 ● ÉMISSION deux tons %.0f + %.0f Hz (%s), arrêt automatique dans %d s	● VYSÍLÁNÍ dvou tónů %.0f + %.0f Hz (%s), automatické zastavení za %d s
 PTT	PTT
 VOX	VOX
-Mesure du signal reçu, clé en bande de base.	Měření přijímaného signálu, klíč v základním pásmu.
+Mesure du signal reçu, clé en bande de base.	Měření přijímaného signálu, dongle v základním pásmu.
 Pas d'émission.	Nevysílá se.
-Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Klíč v základním pásmu (bez posunu mezifrekvence), obnoveno na konci testu.
+Clé en bande de base (sans décalage de FI), rétablie à la fin du test.	Dongle v základním pásmu (bez posunu mezifrekvence), na konci testu se obnoví.
 Le deux tons généré demande le mode USB ou LSB (changez le mode du poste ou de la réception).	Generované dva tóny vyžadují režim USB nebo LSB (změňte režim transceiveru nebo příjmu).
 Sortie audio vers le poste : 	Zvukový výstup do transceiveru: 
 Bande latérale émise	Vysílané postranní pásmo
@@ -596,7 +595,7 @@ Sortie audio vers le poste (micro distant)	Zvukový výstup do transceiveru (vzd
 (même sortie que le Test Émission de l'IMD3)	(stejný výstup jako Test vysílání IMD3)
 Adresse(s) IP de ce PC à saisir sur l'autre appareil : 	IP adresa(y) tohoto PC k zadání na druhém zařízení: 
 Serveur arrêté	Server zastaven
-Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Místní síť: na druhém PC zvolte zdroj „Vzdálený ColibrinanoLink“ (SDR-Device > Zdroj příjmu) s IP adresou tohoto PC a stejným heslem. Při prvním spuštění Windows požádá o povolení ColibrinanoLink ve firewallu: povolte pro soukromé sítě.
+Réseau local : sur l'autre PC, choisir la source « ColibrinanoLink distant » (SDR-Device > Source de réception) avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Místní síť: na druhém PC zvolte zdroj „Vzdálený ColibrinanoLink“ (Přijímač > Zdroj příjmu) s IP adresou tohoto PC a stejným heslem. Při prvním spuštění Windows požádá o povolení ColibrinanoLink ve firewallu: povolte pro soukromé sítě.
 Le PTT distant passe par HamRadioLink (« Piloter » actif) ; il est relâché si la liaison se tait pendant 1 s. Le micro distant est joué sur la sortie audio choisie ci-dessus (entrée audio USB du poste).	Vzdálené PTT jde přes HamRadioLink („Řídit transceiver“ aktivní); uvolní se, pokud spojení 1 s mlčí. Vzdálený mikrofon se přehrává na výše zvoleném zvukovém výstupu (zvukový vstup USB transceiveru).
 Un mot de passe est obligatoire pour activer le serveur.	K zapnutí serveru je nutné heslo.
 Serveur distant désactivé	Vzdálený server vypnut
@@ -642,11 +641,11 @@ Choix Serveur distant / Client…	Volba vzdálený server / klient…
 Choix Serveur distant / Client	Volba vzdálený server / klient
 Client (ce PC affiche un ColibrinanoLink distant)	Klient (tento PC zobrazuje vzdálený ColibrinanoLink)
 Activation Client : ce PC affiche et commande le ColibrinanoLink d'un autre PC (le serveur)	Aktivace klienta: tento PC zobrazuje a ovládá ColibrinanoLink jiného PC (serveru)
-Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Mikrofon, datový tok zvuku a snímky za sekundu klienta: SDR-Device > Zdroj příjmu. Zrušení zaškrtnutí „Aktivace klienta“ vrátí dříve používaný místní přijímač.
+Micro, débit du son et images par seconde du client : SDR-Device > Source de réception. Décocher « Activation Client » reprend le récepteur local utilisé avant.	Mikrofon, datový tok zvuku a snímky za sekundu klienta: Přijímač > Zdroj příjmu. Zrušení zaškrtnutí „Aktivace klienta“ vrátí dříve používaný místní přijímač.
 Indiquez l'adresse du PC serveur pour activer le client.	Pro aktivaci klienta zadejte adresu PC serveru.
 Client activé : affichage du ColibrinanoLink distant	Klient aktivován: zobrazení vzdáleného ColibrinanoLink
 Client désactivé : retour au récepteur local	Klient deaktivován: návrat k místnímu přijímači
-Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Místní síť: na druhém PC zaškrtněte „Aktivace klienta“ v tomto stejném okně (nebo SDR-Device > Zdroj příjmu > „Vzdálený ColibrinanoLink“) s IP adresou tohoto PC a stejným heslem. Při prvním spuštění Windows požádá o povolení ColibrinanoLink ve firewallu: povolte pro soukromé sítě.
+Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre (ou SDR-Device > Source de réception > « ColibrinanoLink distant ») avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Místní síť: na druhém PC zaškrtněte „Aktivace klienta“ v tomto stejném okně (nebo Přijímač > Zdroj příjmu > „Vzdálený ColibrinanoLink“) s IP adresou tohoto PC a stejným heslem. Při prvním spuštění Windows požádá o povolení ColibrinanoLink ve firewallu: povolte pro soukromé sítě.
 Rechercher les adresses IP du réseau local	Vyhledat IP adresy místní sítě
 port %d ouvert : serveur ColibrinanoLink probable	port %d otevřen: pravděpodobně server ColibrinanoLink
 ce PC	tento PC
@@ -668,8 +667,8 @@ Détail	Podrobnosti
 Cliquez sur un appareil pour placer son adresse IP dans la case « Adresse du PC serveur ». Le PC de la station a souvent le port du serveur ouvert, si son serveur distant est activé.	Klepnutím na zařízení vložíte jeho IP adresu do pole „Adresa PC serveru“. PC stanice má často otevřený port serveru, pokud je jeho vzdálený server zapnut.
 VMware (carte réseau virtuelle)	VMware (virtuální síťová karta)
 Hyper-V (carte réseau virtuelle)	Hyper-V (virtuální síťová karta)
-Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klient aktivován: tento PC zobrazuje vzdálený ColibrinanoLink, přijímač zde nelze změnit. Pro návrat k místnímu přijímači zrušte zaškrtnutí „Aktivace klienta“ v Možnosti > Volba vzdálený server / klient.
-Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Zrušení zaškrtnutí „Aktivace klienta“ vrátí dříve používaný místní přijímač. Stejné nastavení jako SDR-Device > Zdroj příjmu > „Vzdálený ColibrinanoLink“.
+Client activé : ce PC affiche le ColibrinanoLink distant, le récepteur ne se change pas ici. Pour revenir à un récepteur local, décocher « Activation Client » dans Options > Choix Serveur distant / Client.	Klient aktivován: tento počítač zobrazuje vzdálený ColibrinanoLink, přijímač zde nelze změnit. Pro návrat k místnímu přijímači zrušte zaškrtnutí „Aktivace klienta“ v Možnosti > Volba vzdálený server / klient.
+Décocher « Activation Client » reprend le récepteur local utilisé avant. Même réglage que SDR-Device > Source de réception > « ColibrinanoLink distant ».	Zrušení zaškrtnutí „Aktivace klienta“ vrátí dříve používaný místní přijímač. Stejné nastavení jako Přijímač > Zdroj příjmu > „Vzdálený ColibrinanoLink“.
 ColibrinanoLink distant (écran déporté) : choisir cette source ouvre Options > Choix Serveur distant / Client (adresse du serveur, mot de passe, micro, son), où tout le client se règle.	Vzdálený ColibrinanoLink (vzdálená obrazovka): volba tohoto zdroje otevře Možnosti > Volba vzdálený server / klient (adresa serveru, heslo, mikrofon, zvuk), kde se nastavuje celý klient.
 Réseau local : sur l'autre PC, cocher « Activation Client » dans cette même fenêtre avec l'adresse IP de ce PC et le même mot de passe. Au premier lancement, Windows demande d'autoriser ColibrinanoLink dans le pare-feu : accepter pour les réseaux privés.	Místní síť: na druhém PC zaškrtněte „Aktivace klienta“ v tomto stejném okně s IP adresou tohoto PC a stejným heslem. Při prvním spuštění Windows požádá o povolení ColibrinanoLink ve firewallu: povolte pro soukromé sítě.
 Détection automatique (modèle lu sur la page d'état du KiwiSDR)	Automatické rozpoznání (model přečtený ze stavové stránky KiwiSDR)
@@ -679,7 +678,7 @@ KiwiSDR 1 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 1 v režimu 3 ši
 KiwiSDR 2 en mode 3 canaux larges (rx3 : IQ 20,25 kHz)	KiwiSDR 2 v režimu 3 širokých kanálů (rx3: IQ 20,25 kHz)
 pas de réponse de 	žádná odpověď od 
 adresse introuvable : 	adresa nenalezena: 
-adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	adresa KiwiSDR není zadána (SDR-Device > Zdroj příjmu)
+adresse du KiwiSDR non renseignée (SDR-Device > Source de réception)	adresa KiwiSDR není zadána (Přijímač > Zdroj příjmu)
 KiwiSDR hors service (page d'état : offline)	KiwiSDR mimo provoz (stavová stránka: offline)
 KiwiSDR complet (	KiwiSDR plný (
 réessayer plus tard ou choisir un autre KiwiSDR	zkusit později nebo zvolit jiný KiwiSDR
@@ -721,7 +720,7 @@ Vitesses de l'AGC	Rychlosti AGC
 Choix vitesse en fonction du mode	Volba rychlosti podle druhu provozu
 Lissage du seuil de l'AGC Auto	Vyhlazení prahu AGC Auto
 La RX888 n'est pas visible par Windows. Au démarrage du PC, elle rate parfois sa connexion USB (débrancher et rebrancher la prise la remet en marche).\n\nColibrinanoLink peut relancer la détection USB à la place. Windows va demander l'autorisation administrateur.\n\nRelancer la détection USB maintenant ?\n\nPour éviter ce défaut : désactiver le « démarrage rapide » de Windows (Options d'alimentation) ou brancher la RX888 sur un autre port USB 3.	Windows nevidí RX888. Při startu PC její připojení USB někdy selže (odpojení a připojení kabelu ji obnoví).\n\nColibrinanoLink může místo toho znovu spustit detekci USB. Windows požádá o oprávnění správce.\n\nZnovu spustit detekci USB nyní?\n\nJak se této chybě vyhnout: vypnout „rychlé spuštění“ Windows (Možnosti napájení) nebo připojit RX888 do jiného portu USB 3.
-La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 stále není vidět: její USB čip zůstává zablokovaný, dokud se nepřeruší napájení. Odpojte a znovu připojte kabel USB a klikněte na Start.\n\nAby se tato chyba neopakovala, zvolte:\n• vypnout „rychlé spuštění“ Windows (Ovládací panely > Možnosti napájení > Nastavit chování tlačítek napájení);\n• zapnout ErP v BIOSu (napájení USB se při vypnutém PC odpojí);\n• připojit RX888 k napájenému rozbočovači USB 3.0 s vypínačem.\n\nPro jedno úplné vypnutí: vypnout PC se stisknutou klávesou Shift.
+La RX888 n'est toujours pas visible : sa puce USB reste bloquée tant que son alimentation n'est pas coupée. Débranchez et rebranchez sa prise USB, puis cliquez sur Start.\n\nPour ne plus avoir ce défaut, au choix :\n• désactiver le « démarrage rapide » de Windows (Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation) ;\n• activer l'ErP dans le BIOS (l'USB est coupé quand le PC est éteint) ;\n• brancher la RX888 sur un hub USB 3.0 alimenté avec interrupteur.\n\nPour un seul arrêt complet : arrêter le PC en tenant la touche Maj enfoncée.	RX888 stále není vidět: její USB čip zůstává zablokovaný, dokud se nepřeruší napájení. Odpojte a znovu připojte kabel USB a klikněte na Spustit.\n\nAby se tato závada neopakovala, zvolte jednu z možností:\n• vypnout „rychlé spuštění“ Windows (Ovládací panely > Možnosti napájení > nastavení tlačítek napájení);\n• zapnout ErP v BIOSu (napájení USB se při vypnutém PC odpojí);\n• připojit RX888 k napájenému rozbočovači USB 3.0 s vypínačem.\n\nPro jedno úplné vypnutí: vypněte PC se stisknutou klávesou Shift.
 Volume auto : le niveau d'écoute reste constant (clic droit : niveau cible et réactivité)	Automatická hlasitost: úroveň poslechu zůstává stálá (pravé tlačítko: cílová úroveň a reakce)
 Volume manuel	Ruční hlasitost
 Volume utilisé	Použitá hlasitost
@@ -833,8 +832,8 @@ Boutons de gauche : fond	Levá tlačítka: pozadí
 Boutons de gauche : bord	Levá tlačítka: okraj
 Boutons de gauche : texte	Levá tlačítka: text
 Boutons de gauche : survol	Levá tlačítka: najetí
-Start / SDR-Device actif : fond	Start / SDR-Device aktivní: pozadí
-Start / SDR-Device actif : bord	Start / SDR-Device aktivní: okraj
+Start / SDR-Device actif : fond	Spustit / Přijímač aktivní: pozadí
+Start / SDR-Device actif : bord	Spustit / Přijímač aktivní: okraj
 Boutons de mode : fond	Tlačítka režimů: pozadí
 Boutons de mode actifs : fond	Aktivní tlačítka režimů: pozadí
 Boutons de mode : texte	Tlačítka režimů: text
@@ -862,3 +861,165 @@ Poste ne répond pas : 	Transceiver neodpovídá:
 Poste (%s) : %lld Hz %s	Transceiver (%s): %lld Hz %s
 Poste (%s) : %s	Transceiver (%s): %s
  (PTT distant, micro %.0f ko)	 (vzdálené PTT, mikrofon %.0f kB)
+SDR-Device	Přijímač
+Soundcard	Zvuková karta
+Start	Spustit
+Stop	Zastavit
+FreqMgr	Pásma
+AGC Thresh.	Práh AGC
+Mute	Ztlumit
+Mute PTT	Ztlumit PTT
+USER	Vlastní
+Avg	Prům.
+L'entrée audio « %s » n'a pas répondu en 15 secondes (périphérique ou câble audio virtuel bloqué). L'essai est abandonné.	Audio vstup „%s“ neodpověděl do 15 sekund (zablokované zařízení nebo virtuální zvukový kabel). Test byl přerušen.
+Liste vide : « Mémoriser » ou l'enregistrement automatique l'alimentent.	Prázdný seznam: plní ho „Uložit“ nebo automatické ukládání.
+Fin	Konec
+Pas	Krok
+Clé / récepteur absent ou arrêté (pas de réception) : la télécommande du poste reste active	Dongle / přijímač chybí nebo je zastaven (žádný příjem): dálkové ovládání transceiveru zůstává aktivní
+, débit IQ mesuré : %.0f Hz	, naměřená rychlost IQ: %.0f Hz
+SANS RÉCEPTION	BEZ PŘÍJMU
+Clé / récepteur absent ou arrêté (la télécommande du poste reste active)	Dongle / přijímač chybí nebo je zastaven (dálkové ovládání transceiveru zůstává aktivní)
+Durée %02d:%02d:%02d   Taille %.2f Mo   Libre %.2f Go	Délka %02d:%02d:%02d   Velikost %.2f MB   Volno %.2f GB
+écart %+.1f Hz → %+.1f Hz (%d porteuses) ; %s = %.1f.	odchylka %+.1f Hz → %+.1f Hz (%d nosných); %s = %.1f.
+\n\nLe réglage s'est arrêté avant la bande %s.\nReprendre à cette bande ?	\n\nNastavování se zastavilo před pásmem %s.\nPokračovat od tohoto pásma?
+Le réglage précédent s'est arrêté avant la bande %s.\n\nOui = reprendre à cette bande\nNon = recommencer depuis 160 m\nAnnuler = ne rien faire	Předchozí nastavování se zastavilo před pásmem %s.\n\nAno = pokračovat od tohoto pásma\nNe = začít znovu od 160 m\nZrušit = nedělat nic
+Bande %s : accordez d'abord l'émetteur-récepteur (boîte de couplage, antenne) sur cette bande.\n\nCliquez sur OK seulement quand l'accord est terminé ; le bruit sera alors mesuré (6 s). Le programme n'émet jamais.	Pásmo %s: nejprve vylaďte transceiver na tomto pásmu (anténní tuner, anténa).\n\nNa OK klikněte teprve po dokončení ladění; poté se změří šum (6 s). Program nikdy nevysílá.
+Bande %s : le poste est placé sur %.3f MHz.\n\nAccordez maintenant l'émetteur-récepteur sur cette bande (boîte de couplage, antenne) AVANT de cliquer sur Oui. C'est à vous de le faire, le programme n'émet jamais.\n\nOui = mesurer le bruit de cette bande (une fois l'accord terminé)\nNon = passer cette bande\nAnnuler = arrêter et remettre le poste comme avant	Pásmo %s: transceiver je nastaven na %.3f MHz.\n\nNyní vylaďte transceiver na tomto pásmu (anténní tuner, anténa) PŘED kliknutím na Ano. Je to na vás, program nikdy nevysílá.\n\nAno = změřit šum tohoto pásma (po dokončení ladění)\nNe = přeskočit toto pásmo\nZrušit = zastavit a vrátit transceiver do původního stavu
+Gain de la bande %s réglé à %+.1f dB.	Zisk pásma %s nastaven na %+.1f dB.
+Mise à jour de ColibrinanoLink	Aktualizace ColibrinanoLink
+Téléchargement de la version %s…	Stahování verze %s…
+Installation puis relance du logiciel…	Instalace a restart programu…
+La mise à jour n'a pas pu être téléchargée ou installée. Le logiciel reste inchangé.	Aktualizaci se nepodařilo stáhnout nebo nainstalovat. Program zůstává beze změny.
+Arrêtez l'émission et l'enregistrement avant de mettre à jour.	Před aktualizací zastavte vysílání a nahrávání.
+Impossible de joindre GitHub (connexion Internet ?).	GitHub není dostupný (připojení k internetu?).
+Le logiciel est à jour (version %s).	Program je aktuální (verze %s).
+La version %s est disponible (vous avez la %s).\n\nInstaller maintenant ? Le logiciel va se relancer ; vos réglages sont conservés.	K dispozici je verze %s (máte verzi %s).\n\nNainstalovat nyní? Program se restartuje; vaše nastavení zůstane zachováno.
+Rouge	Červ.
+Vert	Zelená
+Bleu	Modrá
+Couleur RVB (0 à 255) :	Barva RGB (0 až 255):
+Par défaut	Výchozí
+Nouvelle	Nová
+Actuelle	Aktuální
+Étalonnage du S-mètre (par rapport au poste)	Kalibrace S-metru (podle transceiveru)
+Signal stable : lisez le S-mètre du poste, entrez la valeur, cliquez Étalonner.	Stabilní signál: odečtěte S-metr transceiveru, zadejte hodnotu a klikněte na Kalibrovat.
+S-mètre du poste : S (0 à 9)	S-metr transceiveru: S (0 až 9)
+… plus dB au-dessus de S9	… plus dB nad S9
+Étalonner maintenant (mesure du signal reçu)	Kalibrovat nyní (změří přijímaný signál)
+Démarrez la réception (Start) avec un signal stable lu sur le S-mètre du poste.	Spusťte příjem (tlačítko Spustit) se stabilním signálem odečteným na S-metru transceiveru.
+Étalonnage du S-mètre	Kalibrace S-metru
+Offset calculé : %+.1f dB. Il sera appliqué en permanence en validant la fenêtre.	Vypočtená korekce: %+.1f dB. Po potvrzení okna se bude používat trvale.
+Offset du S-mètre appliqué : %+.1f dB	Použitá korekce S-metru: %+.1f dB
+Remettre l'offset à 0	Vynulovat korekci
+AGC, squelch, notch	AGC, squelch a notch
+Le test se fait en USB : passez le poste en USB (et la réception en USB si le poste n'est pas piloté).	Test probíhá v USB: přepněte transceiver na USB (a příjem na USB, pokud transceiver není řízen).
+Test Émission : ColibrinanoLink génère un signal deux tons envoyé au poste (PTT ou VOX) et mesure l'IMD3 de l'émetteur sur la clé. Charge fictive et puissance réduite recommandées. Le test se fait en USB : le poste doit être en USB. Pendant la mesure, ne changez ni la fréquence, ni la taille de la FFT.	Test vysílání: ColibrinanoLink generuje dvoutónový signál posílaný do transceiveru (PTT nebo VOX) a měří IMD3 vysílače pomocí donglu. Doporučuje se umělá zátěž a snížený výkon. Test probíhá v USB: transceiver musí být v USB. Během měření neměňte kmitočet ani velikost FFT.
+ATT / Preamp	ATT / předzesilovač
+Négatif = atténuateur (pas de 0,5 dB) ; +6 dB = préampli.	Záporná hodnota = atenuátor (krok 0,5 dB); +6 dB = předzesilovač.
+Désactivé	Vypnuto
+PTT indisponible : Sync coupé (activer Sync pour émettre)	PTT není k dispozici: Sync vypnut (pro vysílání zapněte Sync)
+Largeur personnalisée retrouvée	Vlastní šířka obnovena
+CAG automatique : seuil = fond de bruit + rapport S/N	Automatické AGC: práh = šumové pozadí + poměr S/N
+CAG manuel (curseur AGC Thresh.)	Ruční AGC (posuvník Práh AGC)
+Gain RF SDRplay automatique : il baisse d'un cran en cas de surcharge	Automatický zisk RF SDRplay: při přebuzení se sníží o jeden stupeň
+Gain RF SDRplay manuel (curseur ou molette, un cran du LNA)	Ruční zisk RF SDRplay (posuvník nebo kolečko, jeden stupeň LNA)
+ATT automatique : l'atténuation suit le niveau du convertisseur	Automatický ATT: útlum sleduje úroveň převodníku
+ATT manuel (curseur ou molette, pas de 0,5 dB)	Ruční ATT (posuvník nebo kolečko, krok 0,5 dB)
+Essai VHF/UHF de la RX888 : le rapport a été enregistré automatiquement.\n\nOui = ouvrir un mail déjà adressé (il suffit de joindre le fichier, déjà sélectionné dans l'explorateur, puis d'envoyer)\nNon = rien d'autre	Test VHF/UHF RX888: protokol byl automaticky uložen.\n\nAno = otevřít předem adresovaný e-mail (stačí připojit soubor, který je již vybrán v Průzkumníku, a odeslat)\nNe = nic dalšího
+Zoom : clic droit + glisser, ou molette + Maj, pour pouvoir déplacer le spectre	Zoom: tažení pravým tlačítkem nebo kolečko + Shift, aby bylo možné spektrum posouvat
+Hauteur du son CW (tonalité)	Výška tónu CW (pitch)
+Hauteur du son CW : %.0f Hz	Výška tónu CW: %.0f Hz
+micro indisponible (0x%08X)	mikrofon není k dispozici (0x%08X)
+Port %d indisponible (déjà utilisé ?)	Port %d není k dispozici (už se používá?)
+En attente d'un client sur le port %d	Čekání na klienta na portu %d
+Client connecté : %s	Klient připojen: %s
+PTT distant : émission	Vzdálené PTT: vysílání
+%s:%.0f : connexion…	%s:%.0f: připojování…
+%s:%.0f : serveur injoignable (nouvel essai dans 3 s)	%s:%.0f: server není dostupný (nový pokus za 3 s)
+%s : pas de réponse du serveur ColibrinanoLink	%s: server ColibrinanoLink neodpovídá
+Connecté à %s (chiffré)	Připojeno k %s (šifrováno)
+%s : liaison perdue, reconnexion…	%s: spojení ztraceno, opětovné připojování…
+connexion au serveur %s	připojování k serveru %s
+connecté à %s  (%.0f kbit/s)	připojeno k %s  (%.0f kbit/s)
+   —   %.0f ko envoyés, micro reçu %.0f ko	   —   odesláno %.0f kB, z mikrofonu přijato %.0f kB
+fonction FTDI manquante : %s	chybí funkce FTDI: %s
+mot de passe refusé par le KiwiSDR	KiwiSDR odmítl heslo
+Pas de serveur TCI sur %s	Žádný server TCI na %s
+Pas de serveur TCI sur %s (poignee de main refusee)	Žádný server TCI na %s (navázání spojení odmítnuto)
+Pas de serveur HRD sur %s (activez le serveur IP dans HRD Rig Control).	Žádný server HRD na %s (zapněte server IP v HRD Rig Control).
+Connexion HRD fermee	Spojení s HRD ukončeno
+Connexion HRD fermee ou sans reponse	Spojení s HRD ukončeno nebo bez odezvy
+Reponse HRD invalide	Neplatná odpověď HRD
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld").	Žádný rigctld na %s (spusťte rigctld nebo zaškrtněte „Hamlib: spouštět rigctld sám“).
+Pas de rigctld sur %s (lancez rigctld, ou cochez "Lancer rigctld"). rigctld : %s	Žádný rigctld na %s (spusťte rigctld nebo zaškrtněte „Hamlib: spouštět rigctld sám“). rigctld: %s
+Connexion rigctld fermee ou sans reponse	Spojení s rigctld ukončeno nebo bez odezvy
+Connexion rigctld fermee	Spojení s rigctld ukončeno
+Impossible de lancer rigctld (tube)	Nelze spustit rigctld (chyba pipe)
+Impossible de lancer rigctld (erreur %s)	Nelze spustit rigctld (chyba %s)
+Impossible de lancer rigctld : %s	Nelze spustit rigctld: %s
+OmniRig n'est pas installe (OmniRig.OmniRigX introuvable).	OmniRig není nainstalován (OmniRig.OmniRigX nenalezen).
+Impossible de lancer OmniRig (verifiez qu'il est bien installe).	Nelze spustit OmniRig (zkontrolujte, zda je správně nainstalován).
+OmniRig : acces au poste Rig%s impossible.	OmniRig: přístup k transceiveru Rig%s není možný.
+Port série impossible à ouvrir	Sériový port nelze otevřít
+Modèle Yaesu inconnu : %s	Neznámý model Yaesu: %s
+Choisissez un modèle de poste	Zvolte model transceiveru
+Adresse CI-V invalide (ex. 70 pour l'IC-7000)	Neplatná adresa CI-V (např. 70 pro IC-7000)
+rigctld.exe (Hamlib) introuvable : indiquez son emplacement ou installez Hamlib	rigctld.exe (Hamlib) nenalezen: zadejte jeho umístění nebo nainstalujte Hamlib
+Choisissez un modèle de poste (Marque / Modèle)	Zvolte model transceiveru (Značka / Model)
+Interface non prise en charge	Rozhraní není podporováno
+Port COM occupe par un autre programme	Port COM používá jiný program
+Port COM introuvable	Port COM nenalezen
+Ouverture du port COM impossible (erreur %s)	Port COM nelze otevřít (chyba %s)
+Reglage du port COM impossible (vitesse ?)	Port COM nelze nastavit (rychlost?)
+cadence inconnue	neznámá vzorkovací frekvence
+RTL-SDR : fil de lecture impossible	RTL-SDR: nelze vytvořit čtecí vlákno
+signature CY absente	chybí signatura CY
+type d'image inattendu	neočekávaný typ obrazu
+image tronquee	neúplný obraz
+section trop longue	příliš dlouhá sekce
+somme de controle absente	chybí kontrolní součet
+somme de controle fausse	nesprávný kontrolní součet
+dossier de destination inconnu	neznámá cílová složka
+telechargement impossible (pas de connexion ?)	stažení se nezdařilo (chybí připojení?)
+fichier recu invalide : %s	stažený soubor je neplatný: %s
+le fichier du depot n'est plus celui qui a ete verifie (empreinte differente) : copiez SDDC_FX3.img a la main	soubor v úložišti už není ten, který byl ověřen (jiný otisk): zkopírujte SDDC_FX3.img ručně
+ecriture impossible dans le dossier de donnees	do složky s daty nelze zapisovat
+ecriture incomplete	neúplný zápis
+firmware invalide (%s)	neplatný firmware (%s)
+ecriture en memoire de la carte refusee (adresse %s, erreur %s)	zápis do paměti desky odmítnut (adresa %s, chyba %s)
+verification du firmware charge : difference	kontrola nahraného firmwaru: neshoda
+%s ; 2e essai : %s	%s; 2. pokus: %s
+RX888 : ouverture impossible (erreur %s) ; un autre logiciel utilise-t-il la carte ?	RX888: nelze otevřít (chyba %s); nepoužívá desku jiný program?
+RX888 : firmware sans reponse, carte remise a zero	RX888: firmware neodpovídá, deska resetována
+RX888 : fil de lecture impossible	RX888: nelze vytvořit čtecí vlákno
+code inconnu (%s)	neznámý kód (%s)
+sdrplay_api.dll introuvable : installez l'API SDRplay (sdrplay.com, "Hardware API") puis relancez	sdrplay_api.dll nenalezena: nainstalujte SDRplay API (sdrplay.com, „Hardware API“) a spusťte znovu
+sdrplay_api.dll incomplete (fonctions manquantes)	sdrplay_api.dll je neúplná (chybějí funkce)
+sdrplay_api_Open : faute interne de l'API	sdrplay_api_Open: interní chyba API
+sdrplay_api_Open : %s (service SDRplay absent ou arrete : service sdrplay_api)	sdrplay_api_Open: %s (služba SDRplay chybí nebo je zastavena: služba sdrplay_api)
+version de l'API SDRplay non prise en charge : %s (3.14 ou 3.15 requise)	nepodporovaná verze SDRplay API: %s (vyžaduje se 3.14 nebo 3.15)
+faute interne	interní chyba
+parametres absents	chybějí parametry
+aucun SDRplay libre (utilise par un autre logiciel ?)	žádné volné SDRplay (používá ho jiný program?)
+aucun SDRplay detecte (branche ? pilote installe ?)	nebylo nalezeno žádné SDRplay (je připojeno? je nainstalován ovladač?)
+SDRplay non ouvert	SDRplay není otevřeno
+debit invalide	neplatná vzorkovací frekvence
+sdrplay_api_Init : faute interne de l'API	sdrplay_api_Init: interní chyba API
+sdrplay_api_Init (fs %s Hz, decimation %s, bande %s kHz) : %s	sdrplay_api_Init (fs %s Hz, decimace %s, pásmo %s kHz): %s
+Serveur : sortie audio vers le poste impossible à ouvrir (%s)	Server: zvukový výstup do transceiveru nelze otevřít (%s)
+Distant : liaison perdue, PTT relâché	Vzdálený: spojení ztraceno, PTT uvolněno
+PTT refusé : Sync coupé sur le serveur	PTT odmítnuto: Sync je na serveru vypnut
+Distant : plus rien du client depuis 1 s, PTT relâché par sécurité	Vzdálený: od klienta 1 s nic nepřišlo, PTT z bezpečnostních důvodů uvolněno
+PTT distant : émission terminée (délai de sécurité ou poste)	Vzdálené PTT: vysílání ukončeno (časový limit nebo transceiver)
+Sync coupé : PTT relâché	Sync vypnut: PTT uvolněno
+device not found%s	zařízení nenalezeno%s
+enumerator%s	seznam zvukových zařízení není k dispozici%s
+activate refused%s	aktivace odmítnuta%s
+mix format%s	formát zvuku nelze načíst%s
+initialize refused%s	inicializace odmítnuta%s
+capture service%s	služba záznamu zvuku není k dispozici%s
+start refused%s	spuštění odmítnuto%s
+not enough samples captured	přijato příliš málo vzorků
+sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
+sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
+sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s
