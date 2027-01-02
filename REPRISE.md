@@ -21,7 +21,7 @@
 2. `doc fichier.json` : copier `outils/nouveautes-1.68.json`, changer numéros et textes FR/EN. Met à jour le numéro, l'aide « ? » FR/EN, les 3 LISEZMOI, le README et `release-notes.md`.
 3. `compiler` (les deux, ~35 s ; avertissement C4244 ancien, ignoré), puis essayer (section 4).
 4. `installer` après chaque modification compilée : ferme dist s'il tourne, copie exe et langues, vérifie, relance.
-5. **Sur demande** : mettre la section 1 à jour, `publier "résumé"` (zip 26 fichiers, commit, tag, push, release, retéléchargement comparé), puis `perso` (zip tout-en-un, 62 fichiers). Les anciens zips sont gardés ; `menage` les met à la Corbeille, sur demande seulement.
+5. **Sur demande** : mettre la section 1 à jour, `publier "résumé"` (zip 26 fichiers, commit, tag, push, release, retéléchargement comparé), puis `perso` (zip tout-en-un, 62 fichiers). Ensuite `outils/essai-maj.ps1` : vraie mise à jour automatique depuis la version précédente, sur une copie isolée (25 s). Les anciens zips sont gardés ; `menage` les met à la Corbeille, sur demande seulement.
 6. Mettre à jour `_ Hors github/REPRISE-PERSO.md` et la mémoire (fiche + ligne d'index).
 - **Nouveau texte à l'écran** : `trw(L"…")` (les formulaires, menus, boutons et MessageBox traduisent seuls) + une ligne « français<TAB>traduction » en fin des 22 `lang/*.txt` **des deux arbres** (CRLF, UTF-8 sans BOM), puis recompiler la perso (langues dans l'exe). Changer un texte français = changer sa clé partout. Contrôle : `outils/langues.py etat`, `manque` (textes sans clé), `fenetres ligne toutes` (toutes les fenêtres dans les 24 choix, 1 min 40 : textes coupés ou non traduits), `cites`. L'aide n'existe qu'en FR et EN (32 767 caractères au plus par langue).
 - Si `src/remote.inc` change (clé ou commande) : mettre à jour PhoneColibrinanoLink (lire son REPRISE.md).
@@ -40,7 +40,7 @@
 ---
 
 ## HISTORIQUE DES VERSIONS (à chercher avec `grep` ; les consignes qui y figurent sont remplacées par le début du fichier)
-- **1.68 PUBLIÉE 2027-01-02 (tag v1.68) / perso v101.08 + zip 101.08** (le testeur signalait des traductions manquantes, sans dire où) :
+- **1.68 PUBLIÉE 2027-01-02 (commit e454512, tag v1.68 ; mise à jour automatique depuis la 1.67 essayée en vrai : bonne, 17 s) / perso v101.08 + zip 101.08** (le testeur signalait des traductions manquantes, sans dire où) :
   - *Traductions* : fenêtres « Mesure de l'IMD3 » et « Charge RX888 » jamais traduites dans 21 langues, 86 textes et 79 messages d'erreur oubliés ; « clé » (USB) traduit par clé de porte ou mot de passe dans la plupart des langues : corrigé.
   - *Écran principal* : les 16 mots repris de HDSDR (SDR-Device, Soundcard, Start, FreqMgr, Waterfall…) suivent la langue. La clé reste le mot anglais du code. Nouveau fichier `lang/fr.txt` (23 fichiers en tout) ; menu Langue : « Français (termes HDSDR) » = code `fr0`, aucun fichier.
   - *Messages composés* : `trMsg` (forms.cpp) retrouve la clé à trous « %s » et traduit chaque trou.
