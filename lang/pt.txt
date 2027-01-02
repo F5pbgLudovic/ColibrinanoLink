@@ -372,7 +372,7 @@ Niveau (types 1 à 3)	Nível (tipos 1 a 3)
 Niveau %d	Nível %d
 Réduction de bruit et notch automatique (types de SDRLink)	Redução de ruído e notch automático (tipos do SDRLink)
 Type de réduction de bruit (NR)	Tipo de redução de ruído (NR)
-Niveau du NR (types 1 à 3 : 1 à 10)	Nível do NR (tipos 1 a 3: 1 a 10)
+Niveau du NR (types 1 à 4 : 1 à 10)	Nível do NR (tipos 1 a 4: 1 a 10)
 Type de notch automatique (ANotch)	Tipo de notch automático (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Nível do ANotch (tipos 1 a 3: 1 a 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Do menor ao maior atraso; o atraso soma-se à latência (exibida no título).
@@ -1022,3 +1022,5 @@ not enough samples captured	não foram recebidas amostras suficientes
 sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
 sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
 sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s
+IA 2 (RNNoise, modèle récent) — délai ≈ 30 ms	IA 2 (RNNoise, modelo recente) — atraso ≈ 30 ms
+Niveau (types 1 à 4)	Nível (tipos 1 a 4)

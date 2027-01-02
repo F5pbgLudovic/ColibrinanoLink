@@ -373,7 +373,7 @@ Niveau (types 1 à 3)	Επίπεδο (τύποι 1 έως 3)
 Niveau %d	Επίπεδο %d
 Réduction de bruit et notch automatique (types de SDRLink)	Μείωση θορύβου και αυτόματο notch (τύποι SDRLink)
 Type de réduction de bruit (NR)	Τύπος μείωσης θορύβου (NR)
-Niveau du NR (types 1 à 3 : 1 à 10)	Επίπεδο NR (τύποι 1 έως 3: 1 έως 10)
+Niveau du NR (types 1 à 4 : 1 à 10)	Επίπεδο NR (τύποι 1 έως 4: 1 έως 10)
 Type de notch automatique (ANotch)	Τύπος αυτόματου notch (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Επίπεδο ANotch (τύποι 1 έως 3: 1 έως 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Από τη μικρότερη στη μεγαλύτερη καθυστέρηση· η καθυστέρηση προστίθεται στον λανθάνοντα χρόνο (εμφανίζεται στον τίτλο).
@@ -1025,3 +1025,5 @@ not enough samples captured	δεν ελήφθησαν αρκετά δείγμα�
 sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
 sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
 sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s
+IA 2 (RNNoise, modèle récent) — délai ≈ 30 ms	ΤΝ 2 (RNNoise, νεότερο μοντέλο) — καθυστέρηση ≈ 30 ms
+Niveau (types 1 à 4)	Επίπεδο (τύποι 1 έως 4)

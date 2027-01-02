@@ -88,7 +88,7 @@ Numéros de boutons acceptés par `btn` : 40 inversion du spectre, 49 LO=, 55 Ha
 |---|---|
 | Fréquence et mode | `rx` (Hz), `mode` (0 LSB, 1 USB, 2 CW, 3 DIG, 4 AM, 5 SAM, 6 FM ; +100 = variante CW-R, DATA-L, etc.), `wfm` |
 | Filtre et CAG | `bwlo`, `bwhi`, `agc` (0 à 3), `agcThr`, `agcAuto`, `agcSnr` |
-| NR et NB | `nr`, `nrAmt`, `nrType`, `nrLvl`, `nbRf`, `nbIf`, `nbLvl`, `nbIfLvl` |
+| NR et NB | `nr`, `nrAmt`, `nrType` (0 actuel, 1 IA, 2 Wiener, 3 MMSE-LSA, 4 IA 2 depuis la 1.69), `nrLvl`, `nbRf`, `nbIf`, `nbLvl`, `nbIfLvl` |
 | Notch et égaliseur | `anotch`, `dnfType`, `dnfLvl`, `notch`, `notchBw`, `afc`, `eq`, `eq0` à `eq9` |
 | Réglages divers | `sq`, `att`, `attAuto`, `syncNoTx`, `syncNoMode`, `muteTx`, `step`, `lock`, `cwPitch`, `pttTo` |
 

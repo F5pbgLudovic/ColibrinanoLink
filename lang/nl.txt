@@ -372,7 +372,7 @@ Notch automatique (ANotch) : type et délai ajouté	Automatisch notchfilter (ANo
 Niveau (types 1 à 3)	Niveau (types 1 tot 3)
 Réduction de bruit et notch automatique (types de SDRLink)	Ruisonderdrukking en automatisch notchfilter (SDRLink-types)
 Type de réduction de bruit (NR)	Type ruisonderdrukking (NR)
-Niveau du NR (types 1 à 3 : 1 à 10)	NR-niveau (types 1 tot 3: 1 tot 10)
+Niveau du NR (types 1 à 4 : 1 à 10)	NR-niveau (types 1 tot 4: 1 tot 10)
 Type de notch automatique (ANotch)	Type automatisch notchfilter (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch-niveau (types 1 tot 3: 1 tot 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Van laagste naar hoogste vertraging; de vertraging komt bij de latentie (getoond in de titel).
@@ -1018,3 +1018,5 @@ not enough samples captured	niet genoeg samples ontvangen
 sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
 sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
 sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s
+IA 2 (RNNoise, modèle récent) — délai ≈ 30 ms	AI 2 (RNNoise, recent model) — vertraging ≈ 30 ms
+Niveau (types 1 à 4)	Niveau (types 1 tot 4)

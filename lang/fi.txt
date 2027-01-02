@@ -376,7 +376,7 @@ Niveau (types 1 à 3)	Taso (tyypit 1–3)
 Niveau %d	Taso %d
 Réduction de bruit et notch automatique (types de SDRLink)	Kohinanvaimennus ja automaattinen notch (SDRLinkin tyypit)
 Type de réduction de bruit (NR)	Kohinanvaimennuksen tyyppi (NR)
-Niveau du NR (types 1 à 3 : 1 à 10)	NR-taso (tyypit 1–3: 1–10)
+Niveau du NR (types 1 à 4 : 1 à 10)	NR-taso (tyypit 1–4: 1–10)
 Type de notch automatique (ANotch)	Automaattisen notchin tyyppi (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch-taso (tyypit 1–3: 1–10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Pienimmästä suurimpaan viiveeseen; viive lisätään latenssiin (näkyy otsikossa).
@@ -1025,3 +1025,5 @@ not enough samples captured	näytteitä vastaanotettu liian vähän
 sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
 sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
 sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s
+IA 2 (RNNoise, modèle récent) — délai ≈ 30 ms	Tekoäly 2 (RNNoise, uudempi malli) — viive ≈ 30 ms
+Niveau (types 1 à 4)	Taso (tyypit 1–4)

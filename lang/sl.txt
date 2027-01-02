@@ -383,7 +383,7 @@ Niveau (types 1 à 3)	Raven (vrste 1 do 3)
 Niveau %d	Raven %d
 Réduction de bruit et notch automatique (types de SDRLink)	Zmanjšanje šuma in samodejni notch (vrste SDRLink)
 Type de réduction de bruit (NR)	Vrsta zmanjšanja šuma (NR)
-Niveau du NR (types 1 à 3 : 1 à 10)	Raven NR (vrste 1 do 3: 1 do 10)
+Niveau du NR (types 1 à 4 : 1 à 10)	Raven NR (vrste 1 do 4: 1 do 10)
 Type de notch automatique (ANotch)	Vrsta samodejnega notcha (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	Raven ANotch (vrste 1 do 3: 1 do 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Od najmanjše do največje zakasnitve; zakasnitev se prišteje latenci (prikazani v naslovu).
@@ -1026,3 +1026,5 @@ not enough samples captured	prejetih je premalo vzorcev
 sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
 sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
 sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s
+IA 2 (RNNoise, modèle récent) — délai ≈ 30 ms	UI 2 (RNNoise, novejši model) — zakasnitev ≈ 30 ms
+Niveau (types 1 à 4)	Raven (vrste 1 do 4)

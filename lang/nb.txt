@@ -377,7 +377,7 @@ Niveau (types 1 à 3)	Nivå (type 1 til 3)
 Niveau %d	Nivå %d
 Réduction de bruit et notch automatique (types de SDRLink)	Støyreduksjon og automatisk notch (typer fra SDRLink)
 Type de réduction de bruit (NR)	Type støyreduksjon (NR)
-Niveau du NR (types 1 à 3 : 1 à 10)	NR-nivå (type 1 til 3: 1 til 10)
+Niveau du NR (types 1 à 4 : 1 à 10)	NR-nivå (type 1 til 4: 1 til 10)
 Type de notch automatique (ANotch)	Type automatisk notch (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch-nivå (type 1 til 3: 1 til 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Fra lavest til høyest forsinkelse; forsinkelsen legges til latensen (vist i tittelen).
@@ -1021,3 +1021,5 @@ not enough samples captured	for få sampler mottatt
 sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
 sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
 sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s
+IA 2 (RNNoise, modèle récent) — délai ≈ 30 ms	AI 2 (RNNoise, nyere modell) — forsinkelse ≈ 30 ms
+Niveau (types 1 à 4)	Nivå (type 1 til 4)

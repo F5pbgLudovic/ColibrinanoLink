@@ -382,7 +382,7 @@ Niveau (types 1 à 3)	Szint (1–3. típus)
 Niveau %d	Szint %d
 Réduction de bruit et notch automatique (types de SDRLink)	Zajcsökkentés és automatikus notch (SDRLink típusok)
 Type de réduction de bruit (NR)	Zajcsökkentés típusa (NR)
-Niveau du NR (types 1 à 3 : 1 à 10)	NR szint (1–3. típus: 1–10)
+Niveau du NR (types 1 à 4 : 1 à 10)	NR szint (1–4. típus: 1–10)
 Type de notch automatique (ANotch)	Automatikus notch típusa (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch szint (1–3. típus: 1–10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	A legkisebbtől a legnagyobb késleltetésig; a késleltetés hozzáadódik a látenciához (a címsorban látható).
@@ -1026,3 +1026,5 @@ not enough samples captured	nem érkezett elég minta
 sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
 sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
 sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s
+IA 2 (RNNoise, modèle récent) — délai ≈ 30 ms	MI 2 (RNNoise, újabb modell) — késleltetés ≈ 30 ms
+Niveau (types 1 à 4)	Szint (1–4. típus)

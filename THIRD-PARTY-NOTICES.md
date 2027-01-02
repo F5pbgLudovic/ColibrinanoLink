@@ -3,6 +3,7 @@
 | Composant | Utilisation | Licence | Fichiers |
 |---|---|---|---|
 | **RNNoise** 0.1.1 (Jean-Marc Valin, Mozilla, Xiph.Org) | DNR « IA » : reseau de neurones de reduction de bruit, porte de SDRLink (meme auteur de ColibrinanoLink) avec ses poids d origine | BSD 3 clauses (texte ci-dessous) | `src/dnr.cpp`, `src/rnn_weights.inc` |
+| **RNNoise** actuel, commit 70f1d25 (Jean-Marc Valin, Amazon, Mozilla, Xiph.Org) | DNR « IA 2 » : code C et grand modele officiels, non modifies, compiles en bibliotheque par `src/rnnoise/build-rnnoise.ps1` | BSD 3 clauses (texte ci-dessous) | `src/rnnoise/rnnoise2.lib` |
 | **ftd2xx.dll** (FTDI) | pilote USB D2XX de la ColibriNANO | licence FTDI | `ftd2xx.dll` |
 
 Les reducteurs de bruit DNR (Wiener, MMSE-LSA) et les notchs DNF (d origine, adaptatif NLMS, spectral) de `src/dnr.cpp` sont portes de SDRLink (C#) par le meme auteur.
@@ -11,6 +12,8 @@ The DNR (Wiener, MMSE-LSA) and DNF (original, NLMS adaptive, spectral) algorithm
 ## Licence de RNNoise / RNNoise licence
 
 ```
+Copyright (c) 2007-2017, 2024 Jean-Marc Valin
+Copyright (c) 2023 Amazon
 Copyright (c) 2017, Mozilla
 Copyright (c) 2007-2017, Jean-Marc Valin
 Copyright (c) 2005-2017, Xiph.Org Foundation

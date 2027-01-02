@@ -381,7 +381,7 @@ Niveau (types 1 à 3)	Lygis (1–3 tipai)
 Niveau %d	Lygis %d
 Réduction de bruit et notch automatique (types de SDRLink)	Triukšmo mažinimas ir automatinis notch (SDRLink tipai)
 Type de réduction de bruit (NR)	Triukšmo mažinimo tipas (NR)
-Niveau du NR (types 1 à 3 : 1 à 10)	NR lygis (1–3 tipai: 1–10)
+Niveau du NR (types 1 à 4 : 1 à 10)	NR lygis (1–4 tipai: 1–10)
 Type de notch automatique (ANotch)	Automatinio notch tipas (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch lygis (1–3 tipai: 1–10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Nuo mažiausio iki didžiausio vėlinimo; vėlinimas pridedamas prie delsos (rodomos pavadinime).
@@ -1025,3 +1025,5 @@ not enough samples captured	gauta per mažai signalo duomenų
 sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
 sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
 sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s
+IA 2 (RNNoise, modèle récent) — délai ≈ 30 ms	DI 2 (RNNoise, naujesnis modelis) — vėlinimas ≈ 30 ms
+Niveau (types 1 à 4)	Lygis (1–4 tipai)

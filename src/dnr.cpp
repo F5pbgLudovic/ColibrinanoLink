@@ -147,6 +147,7 @@ protected:
 
 // ======================= IA : RNNoise 0.1.1 a 48 kHz, tranches de 10 ms =======================
 class Rnn : public FxCore {
+    friend class Rnn2;     // meme reechantillonneur (Rs)
     enum { FS = 480, WS = 960, FQ = 481, NB = 22, PBS = 1728, CM = 8 };
     static const int* eb() { static const int v[22] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 20, 24, 28, 34, 40, 48, 60, 78, 100 }; return v; }
     static const int* SC() { static const int v[16] = { 0, 0, 3, 2, 3, 2, 5, 2, 3, 2, 3, 2, 5, 2, 3, 2 }; return v; }
@@ -462,6 +463,67 @@ public:
     }
 };
 
+// ======================= IA 2 (1.69) : RNNoise actuel et son grand modele, 48 kHz, tranches de 10 ms =======================
+// Code C officiel (Xiph.Org, licence BSD) compile a part : src\rnnoise\rnnoise2.lib, fabrique par src\rnnoise\build-rnnoise.ps1.
+struct DenoiseState;
+extern "C" { DenoiseState* rnnoise_create(void* model); void rnnoise_destroy(DenoiseState* st); int rnnoise_init(DenoiseState* st, void* model); float rnnoise_process_frame(DenoiseState* st, float* out, const float* in); }
+// Meme enchainement que Rnn2 de SDRLink (src\Dnr2.cs) : le niveau 1 a 10 remet une part du son d'origine, retarde d'autant que RNNoise (LAT), de -6 a -34 dB ; 10 = RNNoise seul.
+// En plus de SDRLink, un filet de securite : ce modele prend parfois une voix radio (bande etroite) pour du bruit et l'efface pendant des secondes (vrais enregistrements 40 m : 6 a 39 % des
+// passages nets ; filtre de 2,1 kHz : toute la voix). IA 1 tourne donc a cote, sur les memes tranches, et prend le relais quand elle garde nettement une voix que IA 2 coupe (2 a 8 % perdus, comme IA 1).
+// Seulement si le son depasse nettement le bruit de fond : avec un filtre large, IA 1 laisse passer un souffle continu qu'IA 2 enleve. Mesures : _ Hors github\outils\essai-nr.
+class Rnn2 : public FxCore {
+    enum { FS = 480, LAT = 960 };
+    DenoiseState* st; Rnn r1; Rnn::Rs up, dn; std::vector<float> u48, dnb, f48, in16, out16, oq, dry, w1; int D = 0, fpos = 0, dpos = 0, sr_; long long oqr = 0, oqw = 0; float floorG = 0.1f; double e1 = 0, e2 = 0, ed = 0, mix = 0, lows[16], low = 1e30; unsigned nf = 0;
+    static double ramp(double v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    bool frame() {                                             // f48 : 10 ms de son -> 10 ms debruitees, 20 ms plus tard
+        for (int b = 0; b < FS; b++) { in16[b] = f48[b] * 32768.f; r1.xin[b] = in16[b]; }
+        rnnoise_process_frame(st, out16.data(), in16.data());
+        float* d = &dry[dpos]; dpos = (dpos + FS) % LAT;       // son d'origine d'il y a 20 ms ; w1 = tranche precedente de IA 1 (10 ms de retard seulement) : tout est aligne
+        double E1 = 1, E2 = 1, Ed = 1; for (int b = 0; b < FS; b++) { E1 += (double)w1[b] * w1[b]; E2 += (double)out16[b] * out16[b]; Ed += (double)d[b] * d[b]; }
+        e1 = 0.5 * (e1 + E1); e2 = 0.5 * (e2 + E2); ed = 0.5 * (ed + Ed);
+        if (++nf > 5) { low = std::min(low, ed); if (nf % 10 == 0) { lows[nf / 10 % 16] = low; low = ed; } }      // bruit de fond : plus faible energie des 1,6 dernieres secondes
+        double bg = std::min(low, *std::min_element(lows, lows + 16));
+        // part de IA 1, de 0 a 1 : IA 1 depasse IA 2 de 4 a 10 dB, elle baisse le son de moins de 12 a 6 dB (elle entend une voix), le son depasse le bruit de fond de 5 a 8 dB ; retour en 0,2 s
+        double m = std::max(ramp((10 * log10(e1 / e2) - 4) / 6) * ramp((10 * log10(e1 / ed) + 12) / 6) * ramp((10 * log10(ed / bg) - 5) / 3), mix - 0.05); bool ok = true;
+        for (int b = 0; b < FS; b++) {
+            float w = out16[b] + (float)(mix + (m - mix) * (b + 1) / FS) * (w1[b] - out16[b]); if (bad(w)) ok = false;
+            f48[b] = (w + floorG * (d[b] - w)) / 32768.f; d[b] = in16[b];
+        }
+        mix = m; r1.frame(); for (int b = 0; b < FS; b++) w1[b] = (float)r1.y480[b];
+        return ok;
+    }
+public:
+    explicit Rnn2(int sr) : st(rnnoise_create(nullptr)), r1(48000), up(sr, 48000), dn(48000, sr), u48(1 << 15), dnb(4096), f48(FS), in16(FS), out16(FS), oq(1 << 15), dry(LAT), w1(FS), sr_(sr) {
+        D = (int)ceil(FS * sr / 48000.0) + up.Lat + (int)ceil(dn.Lat * sr / 48000.0) + 4;
+        r1.setLevel(10); setLevel(5); if (st) reset();
+    }
+    Rnn2(const Rnn2&) = delete; Rnn2& operator=(const Rnn2&) = delete;
+    ~Rnn2() override { if (st) rnnoise_destroy(st); }
+    bool ok() const { return st != nullptr; }
+    void setLevel(int l) override { l = clampi(l, 1, 10); floorG = l >= 10 ? 0.f : (float)pow(10.0, -(6 + 3.5 * (l - 1)) / 20); }
+    void reset() override {
+        rnnoise_init(st, nullptr); r1.reset(); up.reset(); dn.reset(); std::fill(oq.begin(), oq.end(), 0.f); std::fill(dry.begin(), dry.end(), 0.f); std::fill(w1.begin(), w1.end(), 0.f); e1 = e2 = ed = mix = 0; std::fill(lows, lows + 16, 1e30); low = 1e30; nf = 0; oqr = 0; oqw = D; fpos = 0; dpos = 0;
+    }
+    double delaySamples() const override { return D + LAT * (sr_ / 48000.0); }      // mesure : 30,1 ms a 48 kHz (une tranche de 10 ms + 20 ms dans RNNoise)
+    void process(const float* x, int n, float* y) override {
+        int M = (int)oq.size() - 1, p = 0;
+        while (p < n) {
+            int m = std::min(n - p, 1024), c = up.push(x + p, m, u48.data());
+            for (int a = 0; a < c; a++) {
+                f48[fpos++] = u48[a];
+                if (fpos == FS) {
+                    if (!frame()) { reset(); return; }
+                    int k = dn.push(f48.data(), FS, dnb.data());
+                    for (int b = 0; b < k; b++) { oq[(int)(oqw & M)] = dnb[b]; oqw++; }
+                    fpos = 0;
+                }
+            }
+            for (int a = 0; a < m; a++) { y[p + a] = oqr < oqw ? oq[(int)(oqr & M)] : 0.f; if (oqr < oqw) oqr++; }
+            p += m;
+        }
+    }
+};
+
 // ======================= DNF =======================
 // D'origine : coupe-bande etroits qui suivent les raies stables (analyse toutes les 100 ms) ; aucun retard sur le son.
 class NotchOriginal : public FxCore {
@@ -606,5 +668,9 @@ public:
     }
 };
 
-FxCore* makeDnr(int type, int sr) { if (sr < 4000) sr = 48000; return type == 1 ? (FxCore*)new Rnn(sr) : type == 2 ? (FxCore*)new Wiener(sr) : type == 3 ? (FxCore*)new Lsa(sr) : nullptr; }
+FxCore* makeDnr(int type, int sr) {
+    if (sr < 4000) sr = 48000;
+    if (type == 4) { Rnn2* r = new Rnn2(sr); if (r->ok()) return r; delete r; type = 1; }      // memoire insuffisante : l'ancienne IA
+    return type == 1 ? (FxCore*)new Rnn(sr) : type == 2 ? (FxCore*)new Wiener(sr) : type == 3 ? (FxCore*)new Lsa(sr) : nullptr;
+}
 FxCore* makeDnf(int type, int sr) { if (sr < 4000) sr = 48000; return type == 1 ? (FxCore*)new NotchOriginal(sr) : type == 2 ? (FxCore*)new NotchAdaptive(sr) : type == 3 ? (FxCore*)new NotchSpectral(sr) : nullptr; }

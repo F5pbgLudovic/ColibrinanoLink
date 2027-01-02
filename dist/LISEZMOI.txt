@@ -1,4 +1,4 @@
-ColibrinanoLink 1.68 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
+ColibrinanoLink 1.69 @F5PBG 2026  -  FRANCAIS puis ENGLISH (plus bas / below)
 =============================================================================
 
 === FRANCAIS ===
@@ -37,6 +37,8 @@ BOUTONS DE GAUCHE : Récepteur, Carte son, Options, Démarrer / Arrêter.
 - TRADUCTIONS COMPLETEES (1.68) : tous les textes des fenetres, des menus, des aides courtes et des messages d'erreur sont traduits dans toutes les langues. Hors francais et anglais, les fenetres « Mesure de l'IMD3 » et « Charge du processeur RX888 » et une partie des messages n'etaient pas traduites.
 - ECRAN PRINCIPAL EN FRANCAIS (1.68) : les boutons et les curseurs suivent la langue choisie, ils etaient toujours en anglais comme dans HDSDR : Recepteur (avant SDR-Device), Carte son (Soundcard), Demarrer / Arreter (Start / Stop), Bandes (FreqMgr), Perso (USER), Muet (Mute), Seuil AGC (AGC Thresh.), Cascade (Waterfall), Spectre (Spectrum), Moy. (Avg), Vitesse (Speed). Pour garder les mots de HDSDR : Options > Langue > « Francais (termes HDSDR) ».
 - TEXTES AFFICHES EN ENTIER (1.68) : l'explication de « Charge du processeur RX888 » n'est plus coupee, le menu Options s'elargit quand une ligne est longue, un mot trop long pour son bouton s'ecrit un peu plus petit au lieu d'etre coupe, et l'aide de la mesure d'IMD3 a retrouve ses accents.
+- REDUCTION DE BRUIT IA 2 (1.69) : nouveau type dans le clic droit sur NR : le modele recent de RNNoise, ajoute en meme temps dans SDRLink, bien plus gros que celui du type « IA ». Il enleve nettement plus de souffle entre les mots, mais il ajoute 30 ms de delai au lieu de 20 et demande environ 5 % d'un coeur au lieu de 2. Comme ce modele prend parfois une voix radio pour du bruit, surtout avec un filtre etroit, le type « IA » tourne a cote de lui et prend le relais des qu'il coupe une voix. Niveau 1 a 10, comme les autres. Aussi dans Options > Reglages > Reception. Sur le telephone : PhoneColibrinanoLink 1.06.
+- MENUS NR ET ANOTCH EN UNE COLONNE (1.69) : les niveaux 1 a 10 sont dans la meme colonne que les types ; le menu s'ouvre vers le haut, au-dessus de la touche.
 - MISE A JOUR AUTOMATIQUE (1.62) : elle ne peut plus tourner en boucle. Si le remplacement du programme echoue (fichier verrouille, dossier protege...), l'ancienne version est gardee, la raison est notee dans le journal de diagnostic, et la meme version n'est plus retentee automatiquement : un message propose la page de telechargement. Plusieurs essais de copie si un fichier est verrouille, droits administrateur demandes si le dossier est protege (Program Files), verification que le nouvel exe est bien en place. Si vous etes en 1.59 ou 1.61 et que la mise a jour tourne en boucle : installez la 1.62 a la main une fois (zip sur GitHub).
 - VOLUME AUTO (1.61) : bouton Auto a droite de la reglette Volume (le bouton Auto de l'AGC est descendu un peu). En allumant Auto, le niveau d'ecoute du moment devient la cible (le son ne change pas au clic), puis il reste constant quand le signal change de force ; la reglette Volume bouge et montre le gain applique (la toucher repasse en manuel). Seuls les passages au-dessus du fond de bruit comptent : les pauses et le bruit seul ne font pas remonter le son ; aucun saut de volume : le gain monte et descend progressivement, a la vitesse de la reactivite. Clic droit sur la reglette Volume ou sur son bouton Auto : niveau d'ecoute cible (dBFS, -14 par defaut), reactivite de 1 % (tres lente, environ 1 min) a 100 % (environ 1 s), 30 % par defaut (environ 18 s), gain maximal (30 dB par defaut), et un bouton pour prendre le niveau d'ecoute actuel comme cible. Fige pendant l'emission. Marche aussi en client distant. Si le gain maximal est atteint et que le son reste trop bas, le S/N de l'AGC Auto est abaisse de 1 dB, puis encore 1 dB apres une pause, jusqu'au niveau voulu (jamais sous 3 dB) ; il remonte de même quand le gain a de la marge (case dans le clic droit, cochee par defaut).
 - MENU DES BANDES (1.60) : sur la bande en cours, le menu recale seulement le spectre (frequence et mode inchanges). Vers une autre bande, il reprend la derniere frequence et le dernier mode utilises sur cette bande, meme apres un arret du logiciel. Sans frequence connue : 160 m 1,840 ; 80 m 3,650 ; 60 m 5,360 ; 40 m 7,103 ; 30 m 10,120 ; 20 m 14,200 ; 15 m 21,200 ; 12 m 24,920 ; 11 m 27,555 USB ; 10 m 28,500 ; 6 m 50,100 ; 2 m 145,000 MHz. Le 11 m va de 26,565 a 28 MHz (trait rouge du spectre et liste des bandes ; l'ancienne entree CB est fusionnee). Les bandes deja modifiees par l'utilisateur ne sont pas touchees.
@@ -81,7 +83,7 @@ AFFICHAGE ET COMMANDES
 - DIAGNOSTIC (Options > Reglages > Diagnostic) : « Exporter le journal de diagnostic » ecrit un fichier texte dans Documents\ColibrinanoLink (version, Windows, materiel USB present, reglages, evenements) a envoyer avec un compte rendu d'essai. Aucun peripherique n'est ouvert pour cela. « Recepteurs SDR connus » liste, avec leur etat, la ColibriNANO (active), le RX888 mk2/mk3, les cles 12 bits MSI.SDR (clone RSP1), SDRplay, Airspy, HackRF et RTL-SDR ; la ColibriNANO est la source par defaut, le RX888 (1.13) et le RTL-SDR (1.14) sont pris en charge en essai, les autres sont documentes pour de futurs essais (la liste est aussi dans Récepteur).
 - ESSAI D'ENTREE I/Q (Options > Reglages > Diagnostic) : lit pendant 4 s une entree audio stereo (ex. prise I/Q du Xiegu G90 branchee sur l'entree ligne du PC), en lecture seule, et affiche niveaux, raie dominante, ordre I/Q et rejection d'image ; le resultat est aussi dans le journal de diagnostic. Procedure : ESSAI-XIEGU-G90.md sur GitHub. La reception par carte son n'est pas encore disponible.
 - REDUCTION DE BRUIT (NR) ET NOTCH AUTOMATIQUE (ANotch) : tous les types de SDRLink, classes du plus faible au plus fort retard (le retard s'ajoute a la latence affichee dans le titre). Clic droit sur NR ou ANotch = choisir le type et le niveau (1 a 10) ; aussi dans Options > Reglages > Reception.
-  NR : actuel (adaptatif ALE, delai 0 ms, choix par defaut) ; IA RNNoise (delai ≈ 20 ms) ; classique Wiener (≈ 21 ms) ; ameliore MMSE-LSA (≈ 21 ms).
+  NR : actuel (adaptatif ALE, delai 0 ms, choix par defaut) ; IA RNNoise (delai ≈ 20 ms) ; classique Wiener (≈ 21 ms) ; ameliore MMSE-LSA (≈ 21 ms) ; IA 2, RNNoise avec son modele recent (≈ 30 ms).
   ANotch : actuel (automatique FFT + coupe-bande, 0 ms, defaut) ; d'origine SDRLink (coupe-bande suiveurs, 0 ms) ; adaptatif NLMS (0 ms) ; spectral FFT (≈ 43 ms).
   Les types « actuel » gardent la latence minimale ; les autres filtrent souvent mieux mais ajoutent leur delai theorique. Le curseur vertical regle le niveau (1 a 10) des nouveaux types.
 - HAMRADIOLINK INJOIGNABLE : si la liaison est activee mais injoignable apres 12 s, aucun message (1.44) : la connexion est retentee toutes les 10 s, en silence ; le titre affiche « non connecte (serveur IP active ?) ». Sans cle, le message « Cle / recepteur absent » s'affiche mais la telecommande du poste reste active.
@@ -172,6 +174,8 @@ LEFT BUTTONS: SDR-Device, Soundcard, Options, Start/Stop.
 - TRANSLATIONS COMPLETED (1.68): every text in the windows, menus, hints and error messages is translated in all languages. Apart from French and English, the "IMD3 measurement" and "RX888 CPU load" windows and some of the messages were not translated.
 - MAIN SCREEN IN YOUR LANGUAGE (1.68): the buttons and sliders follow the chosen language; they were always in English. Nothing changes if you use English.
 - TEXTS SHOWN IN FULL (1.68): the explanation in "RX888 CPU load" is no longer cut, the Options menu widens when a line is long, and a word too long for its button is written slightly smaller instead of being cut.
+- AI 2 NOISE REDUCTION (1.69): new type in the right-click menu of NR: the recent RNNoise model, added to SDRLink at the same time, much larger than the one of the 'AI' type. It removes clearly more hiss between words, but it adds 30 ms of delay instead of 20 and needs about 5 % of one core instead of 2. As this model sometimes takes a radio voice for noise, mostly with a narrow filter, the 'AI' type runs beside it and takes over as soon as it cuts a voice. Level 1 to 10, like the others. Also in Options > Settings > Reception. On the phone: PhoneColibrinanoLink 1.06.
+- NR AND ANOTCH MENUS IN ONE COLUMN (1.69): levels 1 to 10 are in the same column as the types; the menu opens upwards, above the button.
 - AUTOMATIC UPDATE (1.62): it can no longer loop. If replacing the program fails (locked file, protected folder…), the old version is kept, the reason is written to the diagnostic log, and the same version is not tried again automatically: a message offers the download page. Several copy attempts if a file is locked, administrator rights requested if the folder is protected (Program Files), check that the new exe is really in place. If you run 1.59 or 1.61 and the update loops: install 1.62 by hand once (zip on GitHub).
 - AUTO VOLUME (1.61): Auto button right of the Volume slider (the AGC Auto button moved down slightly). When Auto is switched on, the current listening level becomes the target (the sound does not change on the click), then it stays constant when the signal strength changes; the Volume slider moves and shows the gain applied (moving it returns to manual). Only passages above the noise floor count: pauses and noise alone do not raise the sound; no volume jumps: the gain rises and falls progressively, at the response speed. Right-click on the Volume slider or its Auto button: target listening level (dBFS, -14 by default), response from 1 % (very slow, about 1 min) to 100 % (about 1 s), 30 % by default (about 18 s), maximum gain (30 dB by default), and a button to use the current listening level as the target. Frozen while transmitting. Also works as a remote client. If the maximum gain is reached and the sound is still too low, the AGC Auto S/N is lowered by 1 dB, then 1 dB more after a pause, until the wanted level is reached (never below 3 dB); it goes back up the same way when the gain has headroom (checkbox in the right-click window, ticked by default).
 - BAND MENU (1.60): on the current band the menu only re-frames the spectrum (frequency and mode unchanged). To another band it returns to the last frequency and mode used there, even after the program was closed. With no known frequency: 160 m 1.840; 80 m 3.650; 60 m 5.360; 40 m 7.103; 30 m 10.120; 20 m 14.200; 15 m 21.200; 12 m 24.920; 11 m 27.555 USB; 10 m 28.500; 6 m 50.100; 2 m 145.000 MHz. The 11 m band runs from 26.565 to 28 MHz (red line on the spectrum and band list; the old CB entry is merged). Bands already edited by the user are left unchanged.
@@ -216,7 +220,7 @@ DISPLAY AND CONTROLS
 - DIAGNOSTIC (Options > Settings > Diagnostics): "Export the diagnostic log…" writes a text file in Documents\ColibrinanoLink (version, Windows, USB hardware present, settings, events) to send with a test report. No device is opened for this. "Known SDR receivers" lists, with their status, the ColibriNANO (active), RX888 mk2/mk3, 12-bit MSI.SDR dongles (RSP1 clone), SDRplay, Airspy, HackRF and RTL-SDR; the ColibriNANO is the default source, the RX888 (1.13) and the RTL-SDR (1.14) are supported as a trial, the others are documented for future tests (the list is also in SDR-Device).
 - I/Q INPUT TEST (Options > Settings > Diagnostics): reads a stereo audio input for 4 s (e.g. the Xiegu G90 I/Q jack connected to the PC line input), read-only, and shows levels, dominant tone, I/Q order and image rejection; the result is also in the diagnostic log. Procedure: ESSAI-XIEGU-G90.md on GitHub. Sound-card reception is not available yet.
 - NOISE REDUCTION (NR) AND AUTOMATIC NOTCH (ANotch): every SDRLink type, sorted from lowest to highest delay (the delay is added to the latency shown in the title). Right-click NR or ANotch = choose type and level (1 to 10); also in Options > Settings > Reception.
-  NR: current (adaptive ALE, 0 ms delay, default); AI RNNoise (≈ 20 ms); classic Wiener (≈ 21 ms); improved MMSE-LSA (≈ 21 ms).
+  NR: current (adaptive ALE, 0 ms delay, default); AI RNNoise (≈ 20 ms); classic Wiener (≈ 21 ms); improved MMSE-LSA (≈ 21 ms); AI 2, RNNoise with its recent model (≈ 30 ms).
   ANotch: current (automatic FFT + notch filters, 0 ms, default); original SDRLink (tracking notch filters, 0 ms); adaptive NLMS (0 ms); spectral FFT (≈ 43 ms).
   The "current" types keep the minimum latency; the others often filter better but add their theoretical delay. The vertical slider sets the level (1 to 10) of the new types.
 - HAMRADIOLINK UNREACHABLE: if the link is enabled but unreachable after 12 s, no message (1.44): the connection is retried every 10 s, silently; the title shows "not connected (IP server enabled?)". With no dongle, a "Dongle / receiver missing" message is shown but the radio remote control stays active.
@@ -274,5 +278,39 @@ First full run (2026-11-26): global -6.8 Hz; LSB 1520; USB -1400; CW and CW-R 60
 
 Autres recepteurs (RX888, MSI.SDR...) : voir ESSAIS-AUTRES-RECEPTEURS.md sur GitHub, rapport a f5pbg29@gmail.com
 Other receivers (RX888, MSI.SDR...): see ESSAIS-AUTRES-RECEPTEURS.md on GitHub, report to f5pbg29@gmail.com
+
+COMPOSANT TIERS / THIRD-PARTY COMPONENT : RNNoise (NR types IA et IA 2 / AI and AI 2), licence BSD 3 clauses / 3-clause BSD licence
+Copyright (c) 2007-2017, 2024 Jean-Marc Valin
+Copyright (c) 2023 Amazon
+Copyright (c) 2017, Mozilla
+Copyright (c) 2005-2017, Xiph.Org Foundation
+Copyright (c) 2003-2004, Mark Borgerding
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+- Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+
+- Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+
+- Neither the name of the Xiph.Org Foundation nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION
+OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 73 de F5PBG

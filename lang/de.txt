@@ -373,7 +373,7 @@ Niveau (types 1 à 3)	Stufe (Typen 1 bis 3)
 Niveau %d	Stufe %d
 Réduction de bruit et notch automatique (types de SDRLink)	Rauschminderung und automatischer Notch (SDRLink-Typen)
 Type de réduction de bruit (NR)	Rauschminderungstyp (NR)
-Niveau du NR (types 1 à 3 : 1 à 10)	NR-Stufe (Typen 1 bis 3: 1 bis 10)
+Niveau du NR (types 1 à 4 : 1 à 10)	NR-Stufe (Typen 1 bis 4: 1 bis 10)
 Type de notch automatique (ANotch)	Typ des automatischen Notch (ANotch)
 Niveau de l'ANotch (types 1 à 3 : 1 à 10)	ANotch-Stufe (Typen 1 bis 3: 1 bis 10)
 Du plus faible au plus fort délai ; le délai s'ajoute à la latence (affichée dans le titre).	Von der geringsten zur größten Verzögerung; die Verzögerung addiert sich zur Latenz (im Titel angezeigt).
@@ -1021,3 +1021,5 @@ not enough samples captured	nicht genügend Samples empfangen
 sdrplay_api_GetDevices : %s	sdrplay_api_GetDevices: %s
 sdrplay_api_SelectDevice : %s	sdrplay_api_SelectDevice: %s
 sdrplay_api_GetDeviceParams : %s	sdrplay_api_GetDeviceParams: %s
+IA 2 (RNNoise, modèle récent) — délai ≈ 30 ms	KI 2 (RNNoise, neueres Modell) — Verzögerung ≈ 30 ms
+Niveau (types 1 à 4)	Stufe (Typen 1 bis 4)

@@ -1,12 +1,12 @@
 # REPRISE — ColibrinanoLink
 
-**Pour reprendre : lire seulement jusqu'à « FIN DE LA REPRISE » (38 lignes). La suite est l'historique : `grep` par sujet, jamais en entier. Ne pas lire REPRENDRE.txt.**
+**Pour reprendre : lire seulement jusqu'à « FIN DE LA REPRISE » (40 lignes). La suite est l'historique : `grep` par sujet, jamais en entier. Ne pas lire REPRENDRE.txt.**
 
-## 1. État au 2027-01-02
-- **Publiée : 1.68** (tag v1.68), perso v101.08 et zip tout-en-un 101.08 faits (62 fichiers, APK PhoneColibrinanoLink 1.05), installées dans dist. Rien en cours. **Prochaine : 1.69 / v101.09.**
-- **Ce que la 1.68 a changé** : traductions complétées dans les 22 langues, écran principal dans la langue choisie (détail en tête de l'historique). La clé d'un mot de l'écran principal reste le mot anglais du code ; `lang/fr.txt` les met en français ; « Français (termes HDSDR) » du menu Langue = code `fr0`, aucun fichier.
+## 1. État au 2027-01-02 : rien en cours
+- **Publiée : 1.69** (tag v1.69). **Perso : v101.09**, installée dans dist, zip tout-en-un 101.09 fait. **Prochaine : 1.70 / v101.10.** Ce que la 1.69 a changé : tête de l'historique.
+- **Téléphone** : PhoneColibrinanoLink 1.06 (type « IA 2 »), publiée et installée. Il a sa propre session et son REPRISE.md (`J:\claude\PhoneColibrinanoLink`) : lire son `git log` avant d'y toucher.
+- **Attendu de l'utilisateur** : avis à l'oreille sur « IA 2 » (mesuré, jamais écouté) ; avis sur l'écran principal en français ; idées « esthétiques » du testeur, et la rubrique et la langue s'il reste un texte non traduit.
 - **Vu, pas corrigé (ancien, à proposer)** : sur un écran vertical, une fenêtre non agrandie a des commandes minuscules (WM_SIZE : échelle = la plus petite des deux proportions fenêtre / écran).
-- **Attendu** : avis de l'utilisateur sur l'écran principal en français ; idées « esthétiques » du testeur (demandées dans le mail du 2027-01-02), et la rubrique et la langue s'il reste un texte non traduit.
 - **Jamais vérifié en vrai** : fenêtre « Charge RX888 » avec une vraie RX888 (1.68) ; gain auto sans à-coup sur une vraie ColibriNANO (1.64 ; effacement 1,2 s dans `Receiver::process`, à ajuster à l'oreille) ; « Poste (…) » du titre avec un vrai poste (1.66) ; bandes larges en mode FI (1.63).
 
 ## 2. Règles
@@ -18,28 +18,40 @@
 
 ## 3. Faire une version : `python "J:/claude/colibrinano/_ Hors github/outils/colibri.py" <commande>`
 1. Modifier les deux `src` avec le même script Python (compter les occurrences avant de remplacer).
-2. `doc fichier.json` : copier `outils/nouveautes-1.68.json`, changer numéros et textes FR/EN. Met à jour le numéro, l'aide « ? » FR/EN, les 3 LISEZMOI, le README et `release-notes.md`.
+2. `doc fichier.json` : copier `outils/nouveautes-1.69.json`, changer numéros et textes FR/EN. Met à jour le numéro, l'aide « ? » FR/EN, les 3 LISEZMOI, le README et `release-notes.md`.
 3. `compiler` (les deux, ~35 s ; avertissement C4244 ancien, ignoré), puis essayer (section 4).
 4. `installer` après chaque modification compilée : ferme dist s'il tourne, copie exe et langues, vérifie, relance.
-5. **Sur demande** : mettre la section 1 à jour, `publier "résumé"` (zip 26 fichiers, commit, tag, push, release, retéléchargement comparé), puis `perso` (zip tout-en-un, 62 fichiers). Ensuite `outils/essai-maj.ps1` : vraie mise à jour automatique depuis la version précédente, sur une copie isolée (25 s). Les anciens zips sont gardés ; `menage` les met à la Corbeille, sur demande seulement.
+5. **Sur demande** : mettre la section 1 à jour, vérifier `SIGNATURE` (modèle de la session, en tête de colibri.py), `publier "résumé sans accents"` (zip 26 fichiers, commit, tag, push, release, retéléchargement comparé), puis `perso` (zip tout-en-un, 62 fichiers). Ensuite `outils/essai-maj.ps1` : vraie mise à jour automatique depuis la version précédente, sur une copie isolée (25 s). Les anciens zips sont gardés ; `menage` les met à la Corbeille, sur demande seulement.
 6. Mettre à jour `_ Hors github/REPRISE-PERSO.md` et la mémoire (fiche + ligne d'index).
 - **Nouveau texte à l'écran** : `trw(L"…")` (les formulaires, menus, boutons et MessageBox traduisent seuls) + une ligne « français<TAB>traduction » en fin des 22 `lang/*.txt` **des deux arbres** (CRLF, UTF-8 sans BOM), puis recompiler la perso (langues dans l'exe). Changer un texte français = changer sa clé partout. Contrôle : `outils/langues.py etat`, `manque` (textes sans clé), `fenetres ligne toutes` (toutes les fenêtres dans les 24 choix, 1 min 40 : textes coupés ou non traduits), `cites`. L'aide n'existe qu'en FR et EN (32 767 caractères au plus par langue).
 - Si `src/remote.inc` change (clé ou commande) : mettre à jour PhoneColibrinanoLink (lire son REPRISE.md).
 
 ## 4. Essayer (copie isolée, jamais dist)
 - `_ Hors github\outils\essai.ps1` (usage en tête du fichier) : `/demo` = signal simulé, fenêtre sur l'écran de VS Code, liste des fenêtres, photos, n'arrête que son processus. Deux essais à la fois : `-Dir a` et `-Dir b`. `outils/bouge.py a.png b.png` : les spectres bougent-ils ?
-- Options de lancement : `/dlg=help`, `/dlg=agc`, `/dlg=vol`. Variables : `COLIBRI_DATA` (dossier des réglages et des exports), `PERF=1` (perf.txt toutes les 5 s), `SLOWPAINT=ms` (PC lent simulé après 12 s), `MSGTEST=1` (message à 13 s), `DIAG=1` (export à 6 s), `GAINQ=1` (gain de la bande à 10 s), `OPENSETTINGS=1..8` + `OPENTAB=1..9` (1 réglages, 2 calibration, 3 SDR-Device, 5 serveur, 6 source ; ouvre à 9 s, ferme à 18 s), `FORMAUDIT=dossier` (textes coupés), `UPDTEST=1` (vraie mise à jour), `BANDGO=11m`, `BANDTEST`, `VOLAUTOTEST`, `SNRTEST`, et pour l'écran déporté `FAKEIQ`, `FAKEPTT`, `SRVLOCAL`, `TESTESS`, `TESTPORT` (toutes préfixées `COLIBRI_`).
+- **Réduction de bruit** : `outils/essai-nr/essai-nr.py` (2 min) mesure la voix gardée et le souffle enlevé par chaque type, sur de vrais enregistrements 40 m et sur des voix de synthèse passées par le vrai récepteur. À relancer après toute modification de `dnr.cpp`.
+- Options de lancement et variables `COLIBRI_…` (fenêtre ouverte toute seule, bande, mise à jour, écran déporté…) : l'annexe, sous « FIN DE LA REPRISE ».
 
 ## 5. Où est quoi (`grep` du nom)
 - `src/main.cpp` : `WndProc` (WM_TIMER 33 ms = calculs, WM_APP+90 = dessin), `paint`, `drawSpectrum`, `drawWaterfall`, `updateSpectrum`, `buildTitle`, `showHelp`, `openSettingsImpl`, `setBand`, `volGateTick`, `attAutoSet`, `gainAutoStart`, `applyRadioState` (Sync), `updInstall`/`updManual`, `saveSettings`/`loadSettings`, `fitOnScreen`.
+- `src/dnr.cpp` : types de NR et d'ANotch ; IA 2 = classe `Rnn2` + `src/rnnoise/rnnoise2.lib` (code officiel compilé par `src/rnnoise/build-rnnoise.ps1`, à refaire seulement pour changer de version de RNNoise).
 - `src/forms.*` : fenêtres de réglages (`runForm`, `formTop`), langues (`trw`), messages, aide. `diag.inc` : `exportDiag`. `remote.inc` : écran déporté (docs/protocole-distant.md). `defaults.inc` : réglages d'une première installation. `dsp.*`, `audio.*` (WASAPI), `colibri.*` (D2XX), `rx888.*`, `rtl.*`, `sdrplay.*`, `kiwi.*` : récepteurs (SOURCES-RECEPTION.md).
 - Mise à jour ratée chez un testeur : lui demander `%TEMP%\ColibrinanoLink-update.log`.
 
 **FIN DE LA REPRISE**
 
+## ANNEXE : options et variables d'essai (à lire seulement pour essayer)
+- Options de lancement : `/dlg=help`, `/dlg=agc`, `/dlg=vol`. Variables : `COLIBRI_DATA` (dossier des réglages et des exports), `PERF=1` (perf.txt toutes les 5 s), `SLOWPAINT=ms` (PC lent simulé après 12 s), `MSGTEST=1` (message à 13 s), `DIAG=1` (export à 6 s), `GAINQ=1` (gain de la bande à 10 s), `OPENSETTINGS=1..8` + `OPENTAB=1..9` (1 réglages, 2 calibration, 3 SDR-Device, 5 serveur, 6 source ; ouvre à 9 s, ferme à 18 s), `FORMAUDIT=dossier` (textes coupés), `UPDTEST=1` (vraie mise à jour), `BANDGO=11m`, `BANDTEST`, `VOLAUTOTEST`, `SNRTEST`, et pour l'écran déporté `FAKEIQ`, `FAKEPTT`, `SRVLOCAL`, `TESTESS`, `TESTPORT` (toutes préfixées `COLIBRI_`).
+
 ---
 
 ## HISTORIQUE DES VERSIONS (à chercher avec `grep` ; les consignes qui y figurent sont remplacées par le début du fichier)
+- **1.69 PUBLIÉE 2027-01-02 (tag v1.69) / perso v101.09 + zip 101.09** :
+  - *IA 2* (NR type 4, dernier de la liste car le plus fort délai : 30,1 ms à 48 kHz) : RNNoise actuel (commit 70f1d25), même modèle que `Rnn2` de SDRLink 1.93, compilé par MSVC en bibliothèque liée à l'exe (1,9 -> 5,5 Mo ; AVX2 ou SSE choisi au démarrage). Écart avec la DLL de SDRLink : -53 dB (arrondis).
+  - *Pourquoi un filet* : ce modèle, appris sur des voix d'au moins 3 kHz de large, prend parfois une voix radio pour du bruit et l'efface pendant des secondes. Voix perdue sur trois enregistrements 40 m : 30 / 22 / 9 % (IA : 7 / 1,0 / 1,1 %) ; filtre de 2,1 kHz ou moins : toute la voix. Même résultat avec la DLL de SDRLink. Sans effet : échauffement, souffle ajouté, gain, accélération du son.
+  - *Le filet* (`Rnn2::frame`) : IA tourne sur les mêmes tranches et prend le relais quand les trois conditions sont réunies : elle dépasse IA 2 de 4 à 10 dB, elle garde le son (moins de 12 à 6 dB de baisse), et le son dépasse le bruit de fond des 1,6 dernières secondes de 5 à 8 dB. Cette dernière est indispensable : avec le filtre 10-3000 Hz, IA laisse passer un souffle continu (-1 dB au bout de 8 s) alors qu'IA 2 l'enlève (-30 dB). Résultat : voix perdue 8 / 1,3 / 1,2 %, souffle comme IA 2 seule. Charge 4,5 % d'un cœur (IA 2 %).
+  - *Repris ailleurs* : le filet est aussi dans SDRLink 1.95 et PhoneSDRLink 1.45 (posé et mesuré par leurs sessions) ; type « IA 2 » sur le téléphone : PhoneColibrinanoLink 1.06.
+  - *Menus* : plus de `MF_MENUBARBREAK` ; `TPM_BOTTOMALIGN` et zone exclue = la touche.
+  - *Licences* : `THIRD-PARTY-NOTICES.md` et fin des LISEZMOI (le zip n'a pas le premier).
 - **1.68 PUBLIÉE 2027-01-02 (commit e454512, tag v1.68 ; mise à jour automatique depuis la 1.67 essayée en vrai : bonne, 17 s) / perso v101.08 + zip 101.08** (le testeur signalait des traductions manquantes, sans dire où) :
   - *Traductions* : fenêtres « Mesure de l'IMD3 » et « Charge RX888 » jamais traduites dans 21 langues, 86 textes et 79 messages d'erreur oubliés ; « clé » (USB) traduit par clé de porte ou mot de passe dans la plupart des langues : corrigé.
   - *Écran principal* : les 16 mots repris de HDSDR (SDR-Device, Soundcard, Start, FreqMgr, Waterfall…) suivent la langue. La clé reste le mot anglais du code. Nouveau fichier `lang/fr.txt` (23 fichiers en tout) ; menu Langue : « Français (termes HDSDR) » = code `fr0`, aucun fichier.
