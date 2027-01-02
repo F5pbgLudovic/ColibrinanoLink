@@ -3,7 +3,7 @@
 **Pour reprendre : lire seulement jusqu'à « FIN DE LA REPRISE » (40 lignes). La suite est l'historique : `grep` par sujet, jamais en entier. Ne pas lire REPRENDRE.txt.**
 
 ## 1. État au 2027-01-02 : rien en cours
-- **Publiée : 1.69** (tag v1.69). **Perso : v101.09**, installée dans dist, zip tout-en-un 101.09 fait. **Prochaine : 1.70 / v101.10.** Ce que la 1.69 a changé : tête de l'historique.
+- **Publiée : 1.69** (tag v1.69, téléchargement et mise à jour automatique vérifiés). **Perso : v101.09**, installée dans dist, zip tout-en-un 101.09 fait. **Prochaine : 1.70 / v101.10.** Ce que la 1.69 a changé : tête de l'historique.
 - **Téléphone** : PhoneColibrinanoLink 1.06 (type « IA 2 »), publiée et installée. Il a sa propre session et son REPRISE.md (`J:\claude\PhoneColibrinanoLink`) : lire son `git log` avant d'y toucher.
 - **Attendu de l'utilisateur** : avis à l'oreille sur « IA 2 » (mesuré, jamais écouté) ; avis sur l'écran principal en français ; idées « esthétiques » du testeur, et la rubrique et la langue s'il reste un texte non traduit.
 - **Vu, pas corrigé (ancien, à proposer)** : sur un écran vertical, une fenêtre non agrandie a des commandes minuscules (WM_SIZE : échelle = la plus petite des deux proportions fenêtre / écran).
@@ -45,7 +45,7 @@
 ---
 
 ## HISTORIQUE DES VERSIONS (à chercher avec `grep` ; les consignes qui y figurent sont remplacées par le début du fichier)
-- **1.69 PUBLIÉE 2027-01-02 (tag v1.69) / perso v101.09 + zip 101.09** :
+- **1.69 PUBLIÉE 2027-01-02 (commit b7768ae, tag v1.69 ; mise à jour automatique depuis la 1.68 essayée en vrai : bonne, 19 s) / perso v101.09 + zip 101.09** :
   - *IA 2* (NR type 4, dernier de la liste car le plus fort délai : 30,1 ms à 48 kHz) : RNNoise actuel (commit 70f1d25), même modèle que `Rnn2` de SDRLink 1.93, compilé par MSVC en bibliothèque liée à l'exe (1,9 -> 5,5 Mo ; AVX2 ou SSE choisi au démarrage). Écart avec la DLL de SDRLink : -53 dB (arrondis).
   - *Pourquoi un filet* : ce modèle, appris sur des voix d'au moins 3 kHz de large, prend parfois une voix radio pour du bruit et l'efface pendant des secondes. Voix perdue sur trois enregistrements 40 m : 30 / 22 / 9 % (IA : 7 / 1,0 / 1,1 %) ; filtre de 2,1 kHz ou moins : toute la voix. Même résultat avec la DLL de SDRLink. Sans effet : échauffement, souffle ajouté, gain, accélération du son.
   - *Le filet* (`Rnn2::frame`) : IA tourne sur les mêmes tranches et prend le relais quand les trois conditions sont réunies : elle dépasse IA 2 de 4 à 10 dB, elle garde le son (moins de 12 à 6 dB de baisse), et le son dépasse le bruit de fond des 1,6 dernières secondes de 5 à 8 dB. Cette dernière est indispensable : avec le filtre 10-3000 Hz, IA laisse passer un souffle continu (-1 dB au bout de 8 s) alors qu'IA 2 l'enlève (-30 dB). Résultat : voix perdue 8 / 1,3 / 1,2 %, souffle comme IA 2 seule. Charge 4,5 % d'un cœur (IA 2 %).
